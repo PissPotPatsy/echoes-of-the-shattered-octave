@@ -18,7 +18,7 @@ The cutter came in out of the west at dusk on Memoryday, low and fast, under a b
 
 He was on the wall above the mooring-yard with Mags, watching the light go. Below them the *Kestrel* swung on her lines at the Watch's mast with her patched bag and her three tanks, and on her foredeck the engineer sat with his back against the press and the sack on his arm. Vesper was beside him on the bitts with her coat wrapped tight round the thing that strained in it. Two-Eleven stood at the foot of the mast-ladder talking about his dog.
 
-Mags saw the cutter first. She always saw things first. She touched his arm and pointed, and he followed her finger west along the line of the land, and there it was against the last of the sunset. A narrow hull under a narrow bag, built for speed and nothing else, with two swivel-guns on brackets at the bow and a long brass listening-horn on the stern like the bell of a trumpet. A silver scale on the envelope, the Arbiterium's mark, catching the red light.
+Mags saw the cutter first, as she saw everything first. She touched his arm and pointed, and he followed her finger west along the line of the land, and there it was against the last of the sunset: a narrow hull under a narrow bag, built for speed and nothing else, with two swivel-guns on brackets at the bow and a long brass listening-horn on the stern like the bell of a trumpet. The silver scale was the Arbiterium's mark. It had caught the red light.
 
 "Equity," said Vane, reading the name on her bow through the glass as she came in. "They always name them after something they haven't got."
 
@@ -28,7 +28,7 @@ He counted the men on her deck as she came down to the Watch's second mast, fift
 
 "Justiciar," said Vane. "Advance of the column. Come to post the writ at the gate for the statutory period." He lowered the glass. "Come to see the bread stops."
 
-Mags looked at him. Then she looked down at the *Kestrel*, at the engineer on the foredeck, fifty yards from the cutter's mast. Then at Vane again.
+Mags looked down at the engineer on the *Kestrel*'s foredeck, fifty yards from the cutter's mast, and then at Vane.
 
 *Him?* she signed.
 
@@ -38,11 +38,11 @@ Mags looked at him. Then she looked down at the *Kestrel*, at the engineer on th
 
 The Justiciar's name was Corvan Lisle, and he was twenty-six, and he was polite.
 
-Vane would remember that most about him afterward. He came to the General's room at the top of Tower Nine at the first hour of the night with two of his men, and took off his gloves at the door. He bowed to the General as you bow to a superior officer of another service, exactly as deep as the protocol required. The second button was gone from his coat. On any other man you would not have noticed. He did not look at Vane, who was standing by the window, or at Sable, who had come up from the Shelf in the basket at dusk and was sitting on the stool by the door with the Ledger on her knees. He looked at the General. He spoke to the General. And when 94 began to talk, quietly, about the price of lamp-oil, he looked at 94 with the faint courteous puzzlement of a man who has heard that voice somewhere lately, and cannot think where.
+He came to the General's room at the top of Tower Nine at the first hour of the night with two of his men, and took off his gloves at the door. He bowed to the General as you bow to a superior officer of another service, exactly as deep as the protocol required. The second button was gone from his coat. On any other man you would not have noticed. He did not look at Vane, who was standing by the window, or at Sable, who had come up from the Shelf in the basket at dusk and was sitting on the stool by the door with the Ledger on her knees. He spoke to the General. And when 94 began to talk, quietly, about the price of lamp-oil, he looked at 94 with the faint courteous puzzlement of a man who has heard that voice somewhere lately, and cannot think where.
 
 "General Ward," said Corvan Lisle. "You'll have had the writ by chime. I'm instructed to post it at your gate and see it executed. It will be posted at first light. The statutory period runs from the posting." He drew a folded paper from his coat. "I'm also instructed to remind you of the prior writ, respecting the vessel *Drift-Kestrel*. I'm told she's at your mast."
 
-The General looked at him. She did not tap.
+The General did not tap.
 
 "I'm told also," said Lisle, quite gently, "that provision continues to be made to the residuals at the lip. Nightly. By rope. From the buttress below Tower Nine." He looked at the paper in his hand and did not unfold it. "The Refusal clause waits on the third Nullday. The provision clause says *forthwith*. I'm instructed to read that word strictly. I'm sure it's an oversight."
 
@@ -56,7 +56,7 @@ Lisle waited for more. There was no more.
 
 "No," said Vane, from the window. "You wouldn't."
 
-The Justiciar turned his head and looked at him for the first time. He had grey eyes, very clear, very young, and absolutely no fear in them at all. Vane had seen that look on boys at Fortis before their first wave. Not the absence of fear that Orrin Hale had. The other kind. The kind that has not yet been introduced to anything.
+The Justiciar turned his head and looked at him for the first time. He had grey eyes, very clear and very young, and there was no fear in them at all. Vane had seen that look on boys at Fortis before their first wave. Orrin Hale's was another thing; Orrin's had been taken out of him. This lad's had simply not been introduced to anything yet.
 
 "Captain Vane," said Corvan Lisle. "I've read your file. *Reliable. Does not ask questions.*" He folded his gloves together and put them in his pocket. "I'd hoped that would still be true."
 
@@ -64,7 +64,7 @@ The Justiciar turned his head and looked at him for the first time. He had grey 
 
 The Quartermaster went out to the buttress at the third hour, as he had every night for six years.
 
-Vane went with him. He had not decided to. He had been standing at the postern at the foot of Tower Nine when the old man came out of the dark with the basket on his back and his lantern, and the old man had looked at him and not stopped. Vane had fallen in beside him the way you fall in beside a man walking to a funeral.
+Vane went with him. He had not decided to. He had been standing at the postern at the foot of Tower Nine when the old man came out of the dark with the basket on his back and his lantern, and had gone by without stopping, and Vane had fallen in beside him as you do beside a man who is walking to a funeral.
 
 "They'll be at the crane," said Vane.
 
@@ -80,11 +80,11 @@ Vane did not go back.
 
 They were at the crane.
 
-He saw their lanterns from a hundred yards off: a ring of them on the end of the buttress where it ran out into the Rift like a pier into a sea, round the black oak gallows-frame of the crane and its wheel and its rope. Ten men in black at the crane, with carbines, one of them a large slow sergeant with a cold in his head, and nineteen more strung back along the spine of the buttress behind them, and the Justiciar in the middle of them with his hands behind his back. Beyond them, nothing. The not-colour. The edge of the world, thirty yards off the end of the buttress, where the land stopped being there.
+He saw their lanterns from a hundred yards off. The buttress ran out from the foot of Tower Nine like a pier, sixty yards of bare black rock with no rail to it. On the south side it went straight down into the Rift. On the north side, and at the end, there was only a step, knee-high, down to the grey ground; and the grey ground ran on for another thirty yards, quite flat, and stopped being there. It was nine feet wide at the neck, where you came on to it, and it opened to twenty at the far end, where the crane stood on the south corner over the drop, a gallows-frame of black oak with its wheel and its drum. There were ten men in black round the crane with carbines, one of them a large slow sergeant with a cold in his head. There were nineteen more strung back along the spine of the rock in twos and threes. The Justiciar was standing by the wheel with his hands behind his back.
 
-And between the buttress and the edge, at intervals along the lip, the Lead Brothers. Standing. Hooded. Quite still. Their faces sealed in lead.
+And out on the grey ground, at intervals along the edge of the world, stood the Lead Brothers, hooded, quite still, their faces sealed in lead.
 
-The Quartermaster walked into the lantern-light and stopped in front of the Justiciar and set the basket down on the rock.
+The Quartermaster stepped along the middle of the rock. Nobody on the Watch ever walked on the north side, and nobody on the Watch, if you asked, could have told you that it was a rule. He came into the lantern-light and stopped in front of the Justiciar and set the basket down.
 
 "Evening, sir," he said.
 
@@ -96,29 +96,29 @@ The Quartermaster walked into the lantern-light and stopped in front of the Just
 
 "I've heard," said the Quartermaster. "I don't read. Never learned. I can write my name, and two words more, and that's the lot." He looked at the crane, at the wheel, at the rope wound on the drum with its knots. "That's my rope, sir. Begging your pardon. I'd like to get on."
 
-Lisle looked at him for a long moment. Vane, standing at the edge of the light with his good hand in his coat on the butt of *Last Rites*, watched the young man look. He watched him see an old penal legionnaire in a lead coat with a basket of bread at his feet. He watched him consider it, carefully, the way he had been trained to consider things: as a problem in law. And he watched him come, in his clear young eyes, to the answer the law gave.
+Vane stood at the edge of the light with his good hand in his coat on the butt of *Last Rites* and watched the young man look at an old penal legionnaire in a lead coat, with a basket of bread at his feet. He saw him consider it, carefully, as he had been trained to consider things, as a problem in law; and he saw him come, in his clear young eyes, to the answer the law gave.
 
 "I'm sorry," said the Justiciar. "I really am. Sergeant, cut the rope."
 
 ---
 
-It happened very quickly. That was the thing about it, the thing Vane would never be able to make anybody understand who had not been there. Every terrible thing he had ever seen had happened quickly. Afterward he would have years to think about it, and it would have taken six seconds.
+Every terrible thing Vane had ever seen had happened quickly, and afterward there were years to think about it. This took six seconds.
 
 The sergeant stepped to the crane with a short-handled axe from his belt. The Quartermaster moved.
 
-Not fast. He was sixty and he wore a lead coat. He took one step toward the crane and put his hand out, not at the sergeant, not at the axe, at the rope. Just at the rope, where it came off the drum over the wheel, as if to hold it. As if to keep it from being hurt.
+He was sixty, and he wore a lead coat, and he was not fast. He took one step toward the crane and put his hand out to the rope. Not to the sergeant, or the axe. Just to the rope, where it came off the drum over the wheel, as if to keep it from being hurt.
 
 The axe came down.
 
-The rope parted at the wheel with a sound like a bowstring. The cut end whipped up and over the top of the crane and away out over the lip of the buttress into the Rift. It went down. Hundreds of feet of it, off the drum, spinning the drum, a long grey snake of hemp going over the edge into the dark with its knots.
+The rope parted at the wheel with a sound like a bowstring. The cut end whipped up and over the top of the crane and away out over the lip of the buttress into the Rift. Hundreds of feet of it went after, spinning the drum, a long grey snake of hemp going over the edge into the dark with its knots.
 
 Two thousand and twenty-two knots.
 
-Vane watched them go. He could not help it; he counted. They went over the edge of the buttress in a blur, too fast to count, and he counted them anyway. *Two thousand, two thousand and one.* Gone into the dark of the Rift, down past the black glass, down toward a ledge three hundred feet below where three hundred and seventy-nine people were sitting round a cooking fire waiting for bread.
+Vane could not help it. They went over the edge of the buttress in a blur, too fast to count, and he counted them. *Two thousand, two thousand and one.* Down past the black glass, down toward a ledge three hundred feet below where three hundred and seventy-nine people were sitting round a cooking fire waiting for bread.
 
 The Quartermaster went after it.
 
-He did not jump. He grabbed. The last of the rope was running off the drum, and he caught it with both hands as it went. It took him. Vane saw it take him: the old man jerked off his feet toward the edge, his lead coat dragging on the rock, his heels digging and sliding. Both fists were locked on the rope, and the knots ran through them, tearing the palms, and he did not let go.
+The last of the rope was running off the drum, and he caught it with both hands as it went, and it took him. It jerked him off his feet toward the edge with his lead coat dragging on the rock and his heels digging and sliding. Both fists were locked on the rope, and the knots ran through them, tearing the palms, and he did not let go.
 
 Vane was moving before he knew it. He dropped *Last Rites* back into his coat and threw himself flat on the rock and got his good hand into the back of the old man's collar. And the rope pulled, and the Quartermaster pulled, and Vane pulled, with his cracked ribs screaming, and the old man stopped. A yard from the edge of the buttress. Stretched out flat on the rock with both arms out over the drop, both fists still locked on the rope, and the rope going down into the dark taut as a bar.
 
@@ -132,11 +132,11 @@ The shot was very loud.
 
 He did not see who fired. He would find out afterward, from the boy himself, who lived until the noon with a hand on his belly and wanted somebody to understand it. He was nineteen, from the Justiciary depot at Hob's Cutting, in his first year. Clem Adair, he said his name was, and he spelled it. His sergeant had told him to keep his carbine on the old man. He had seen the old man go toward the edge and the captain go after him, and had thought, he said, as if he were already at his court-martial, that they were going over the edge together to get down to the residuals. He had thought it was an escape. He had been told to prevent provision.
 
-The ball took the Quartermaster in the back, below the shoulder, through the lead coat. Vane felt it go in. He felt the old man's body jerk under his hand like a man struck with a hammer. He felt the fists open.
+The ball took the Quartermaster in the back, below the shoulder, through the lead coat. Vane had him by the collar and felt it go in. The old body jerked under his hand, and the fists opened.
 
 The rope went.
 
-It went down into the Rift, all of it, the last of it, off the end of the buttress, gone. And the Quartermaster lay on his face on the rock with Vane's hand in his collar and his arms out over the drop and his palms open and torn and black with blood. He made a small sound. Not a word. The sound a man makes when he puts down something heavy at the end of a very long day.
+It went down into the Rift, all of it, the last of it, off the end of the buttress, gone. And the Quartermaster lay on his face on the rock with Vane's hand in his collar and his arms out over the drop and his palms open and torn and black with blood. He made the small sound that a man makes when he puts down something heavy at the end of a very long day.
 
 Vane rolled him over.
 
@@ -154,15 +154,15 @@ The Quartermaster closed his eyes.
 
 He heard the General before he saw her.
 
-Iron. Knuckles on iron, coming across the grey ground from the postern at Tower Nine at a run. Not one blow at a time. A rhythm. Fast, flat, hard, over and over, the same phrase. And behind it, running, more feet than he could count, and voices. The Watch. Talking. Coming out of the postern and across the ground toward the buttress, dozens of them, a hundred, in their lead coats, with their carbines and their swords and their battery-rammers, at a run. Every one of them talking, steadily, about nothing, the way they always talked, onions and days of the week and cable-eyes, a great rolling murmur of ordinary talk coming at the run across the edge of the world in the dark.
+It was iron, knuckles on iron, coming across the grey ground from the postern at Tower Nine at a run. It had a rhythm, fast and flat and hard, the same phrase over and over. And behind it, running, came more feet than he could count, and voices. The Watch was coming out of the postern in its lead coats, a hundred of it, with carbines and swords and battery-rammers, and every one of them was talking. They talked as they always talked, steadily, about nothing, onions and cable-eyes and the days of the week, a great rolling murmur of ordinary talk coming at a run across the edge of the world in the dark.
 
 He had never heard anything so frightening in his life.
 
-The Justiciary men turned toward it. He saw the young officer's face in the lantern-light go from puzzlement to understanding to something Vane did not think it had ever been before. He saw the carbines come up.
+The men on the spine turned toward it. In the lantern-light the young officer's face went from puzzlement to understanding to something that it did not look as if it had ever had to do before. The carbines came up.
 
 "*Stand*," said Corvan Lisle. Clear, young, carrying. "*Stand. Present. These men are in breach of a writ of the Arbiterium—*"
 
-The General came out of the dark into the lantern-light at the head of her garrison. She stopped twenty yards from the crane. She stood with her feet apart and her short grey hair wet with sweat, and she looked at the Quartermaster lying on his back on the rock with Vane kneeling over him. Then she looked at Corvan Lisle.
+The General stopped at the neck of the rock with her garrison behind her. She stood with her feet apart and her short grey hair wet with sweat, and looked down sixty yards of lanterns to where the Quartermaster was lying on his back with Vane kneeling over him. Then she looked at Corvan Lisle.
 
 Then she struck her breastplate. Once. A single blow, so hard that Vane heard the iron ring.
 
@@ -170,97 +170,93 @@ He did not need 94 to tell him what that one meant.
 
 ---
 
-It was not a battle. Vane had been in battles. A battle had sides and a shape and a moment where it turned, and afterward you could draw it on a chart and say *here, this is where it went*. This had no shape. It was a hundred people in lead coats and thirty in black coming together on a spit of rock at the edge of the world in the dark, by the light of a dozen lanterns. The lanterns swung and fell and went out one by one.
+The nineteen on the spine fired first, at twenty yards, all together. It was a good volley. Vane heard some of it spark and whine off lead, and the rest did not whine, and the front of the Watch folded up in the neck of the rock with seven down and the ones behind them tripping. There is half a minute in a carbine between one shot and the next. The Watch came over its own people and in.
 
-The Justiciary fired first. A ragged volley, carbines at twenty yards, into the front of the Watch. He saw men go down. He saw a ball strike a lead coat and spark and whine away, and another go through and the man behind it fold. Then the Watch were in among them with rammers and swords and fists, and it was a brawl on a rock in the dark, and he could not see anything except bodies and lantern-light and the gleam of bayonets.
+They came in pairs. It was the only drill they had. One of each pair did the hitting, and the other had hold of the back of her coat, and talked; and nine feet of rock is three pairs wide.
 
-He pulled the Quartermaster back from the edge by the collar, a yard, two yards, and left him against the foot of the crane. He took out *Last Rites*. He did not know who to shoot. It was dark and everyone was moving and everyone was shouting—
+The first pair on the north side was a big man with a battery-rammer and 112 on his breast, and a small woman hanging on behind him who was telling him about a christening. The rammer was seven feet of ash with a brass head on it like a bucket. He did not swing it. He set the head of it against a man's breastbone, and leaned, and walked. The bayonet waved about a yard short of his face. The man went back, and back, hacking at the ash, with his boots skidding, and came to the side, and there was the step; and he went down it backward and sat down hard on the grey ground.
 
-No. Not everyone.
+One-Twelve lifted the rammer off him and turned round for another.
 
-He heard it in the middle of the fight, and it went through him like cold water. The Watch were shouting. The Watch were *talking*. Every trooper on that rock in a lead coat, swinging a rammer or a sword or a fist, was talking as he fought. Steadily, breathlessly, about nothing. *Rootday, Hearthday, Massday. And then your onions. Forty-one, forty-two.* Talking through it the way they talked through everything, because they had been taught to talk the way other soldiers are taught to keep their guard up.
+Vane saw him do it four times before he understood it. He was at the far end, on his knees at the foot of the crane, where he had dragged the old man by the collar out of the way of people's feet, with *Last Rites* in his fist and one ball in her. In front of him the spine was all lead coats and black ones, jammed breast to breast. Rammers went up and came down. A sergeant of the Watch had lost her sword and was using a man's own helmet. Somebody was screaming, and through that and over it, breathless, from the whole of the front rank, went *Rootday, Hearthday, Massday* and *you want them thin* and *forty-one, and that's forty-two*. And the big man went along the north side of it like a man sweeping a yard. He put them down the step one after another and left them there. He never so much as looked to see if they were getting up.
 
-The Justiciary were not.
+They did get up. They were not hurt. They stood on the flat with their carbines in their hands, blowing, twenty yards from the edge of the world, and nobody was fighting them any more.
 
-They had fired their volley, and shouted their orders, and then they were fighting for their lives in the dark on the edge of the world. And men fighting for their lives do not talk. They grunt. They gasp. They go quiet, the way men go quiet in a fight, every breath for the arm and the legs, nothing to spare for the mouth.
+"*First rank, to me!*" It was the large sergeant. He had not moved from the crane. He had ten carbines there, and nine of them still had a ball in, and he had seen what to do with them, and he was right. He got them across the end of the rock from side to side, five kneeling and five standing, and laid them on the neck, where the Watch was packed three abreast and thirty deep behind its own dead. At fifty yards, down a lane nine feet wide, each ball would go through two people. "*On the Justiciar's word. Breathe in. And hold it.*"
 
-Thirty yards from the lip.
+That is the drill. Every army has it. You breathe in, and you hold it, so that the muzzle shall not wander, and you wait for the word.
 
-He saw the first one go.
+The word did not come. The Justiciar was forty yards off, in the thick of it, with his sword out. Ten men knelt and stood across the end of the buttress, the best-trained men on that rock, with their cheeks against the wood; and it was thirty yards from there to the edge; and they held their breath.
 
----
+The one on the left lowered his carbine.
 
-A Justiciary trooper at the end of the buttress, nearest the edge. He had been fighting a big man in a lead coat with a rammer, bayonet against iron, and the big man had knocked him back a step. Toward the edge. Then another step. And the trooper stopped fighting.
+He was a man of forty with a plain, sensible face. He lowered it as you put down a parcel when somebody has opened the door to you. He looked round, over his shoulder, at the not-colour, and Vane was ten feet from him, with a lantern on the ground between them, and saw him be startled, and then saw it go.
 
-He just stopped. He stood there on the rock with his carbine in his hands and his mouth a little open. He turned his head and looked toward the edge, toward the not-colour. Vane saw his face in the light of a fallen lantern. It was the face of the man at the far end of the Shelf, the one Lyra had told them about. Startled. Then not startled.
+He leaned the carbine tidily against the crane. He went down the step, and walked away across the grey ground, between two of the Lead Brothers, who turned their sealed faces to him and let him pass, because he was not one of theirs. Vane looked away. You could not look at it. When he looked back there were nine.
 
-*Relieved.*
-
-He lowered his carbine. He let it fall. And he walked toward the edge. Not ran. Walked, steadily, the way a man walks home at the end of a shift. Past the end of the buttress onto the bare grey ground beyond, between two of the Lead Brothers, who turned their sealed faces toward him and did not move to stop him, because he was not one of theirs. Toward the not-colour. And Vane looked away, because you could not look at it, and when he looked back the man was not there.
-
-The big trooper with the rammer stood looking at the place where he had been. Then, without stopping talking — *and that's forty-four, and that's the south face* — he turned round and went back into the fight.
+Then the man who had been next to him got up off his knees.
 
 ---
 
-Vane understood it then. He understood the whole of it, the way he had understood the guns on the embankment at the Hanging Water, all at once, half-way down.
+It went through Vane like cold water. He had it all at once, as he had had the guns on the embankment at the Hanging Water. The Watch could not lose this, not here, not if there had been three hundred of them. They had stood on this wall for six years with that thing at their elbows, and talked, and talked, and never once stopped, and they had not stopped now, with their arms broken. The Justiciary had been here one night. Men who are fighting for their lives do not talk. They want it all for the arms and the legs. They grunt, and go quiet; and these had been taught to do it better than anyone.
 
-The Watch could not lose this. Not here. Not on this rock. Every one of them had stood on this wall for years with the edge of the world thirty yards away, and talked, and talked, and talked, and never once stopped. The Justiciary had been here one night. They did not know. Nobody had told them. Nobody had told them because the man who should have told them, the young officer who had read every file, had heard 94 talking about lamp-oil and thought it was a quaint provincial custom.
+Somebody else had seen it. He heard him, over everything, from the neck of the rock, a clear young voice that had never in its life been raised, except to be heard over a gale.
 
-*Keep talking.*
+"*They're not talking!*" shouted 94. "*General! They don't know! They've got to*—" He had got up on something. He had his chest filled and one arm flung out toward the crane, like a boy on a quay who sees the boat go without its bung. "*Talk! You there! For God's sake, you've got to* talk—"
 
-He opened his mouth. He found that he had not been talking either. He had been fighting with his mouth shut, the way you fight. He had been thirty yards from the edge, kneeling by a dying man, with *Last Rites* in his hand, silent.
+One of the nine turned his head to it. He was quite young. He looked puzzled, and as if he would have liked to hear the rest.
 
-And he had not felt it. Not yet. But he understood, with a cold clear certainty, that he would have.
+The General took him by the belt, and brought him down, and put her hand over his mouth.
 
-"*Two thousand and twenty-two*," said Vane aloud. Loudly. To nobody. To the rock. "Two thousand and twenty-two knots. Two thousand and twenty-two baskets. Bread and a blanket and a lantern. Six years. Two thousand and twenty-two—"
+She did it from behind, with her whole arm round his head. She held it there. He took hold of her wrist in both hands, and she looked over his shoulder, down the length of the rock, at ten carbines laid on her people, and then at seven grey heaps that she was standing among, and then, past everyone, at the old man on his back by the crane. With her other hand she struck the iron. It was three blows, evenly spaced.
 
-He began to count. He counted the knots. All of them. One, two, three, out loud, steadily, in the dark on the end of the buttress with the fight going on round him. He found as he counted that the cold place in the middle of him, the place he had not known was opening, closed up again like a hand.
+The Watch stepped back.
 
----
+They did it all along the spine, in pairs, three paces, with their guard up, like people making room for a cart. There was a yard of black rock between the two lines, and then two yards, with men lying in it. And they stood there, bleeding, with their rammers grounded, and told one another about cable-eyes; and they did nothing else.
 
-He saw the rest of it as he counted. He would see it for the rest of his life.
+The black coats had their hands on their knees. They were getting their wind.
 
-He saw the Justiciary go. Not all of them. Not even most. The Watch killed most of them. Rammers and swords and fists in the dark, without mercy, the way you would expect from a garrison of the condemned who had just watched a man of theirs shot in the back for carrying bread. But some of them went to the edge. A man here, at the end of the buttress, who stopped fighting and turned and walked. A man there, on the rock, wounded, sitting down against the crane with his hand on his belly and his face turned toward the not-colour, very peaceful. He sat there until the big trooper with the rammer came and took him by the collar and dragged him back, still talking. Another, who simply knelt down, and put his carbine down beside him, and closed his eyes, and stopped. Vane did not see him breathe again.
+Vane opened his mouth, and found that he had not been talking either. He had been kneeling thirty yards from the lip with his teeth shut and his ears full, silent as a stone, for he did not know how long. There was a place in the middle of him, under the ribs, about the size of a hand. It was cold, and it was not at all unpleasant.
 
-*Fifty-one. Fifty-two.*
+"*Two thousand and twenty-two*," said Vane aloud, to nobody, to the rock. "Two thousand and twenty-two knots. Two thousand and twenty-two baskets. Bread and a blanket and a lantern. One. Two. Three—"
 
-He saw Corvan Lisle.
+He counted the knots. He did it as loudly as he could, and the cold place closed up like a fist. There were six of them left across the end of the rock by then, ten feet from him, with their cheeks on the wood. They could hear him perfectly well. They would have taken him for a man gone off his head. It wanted one word more, *talk*, or *sing*, or only *shout, you poor bastards*, and he had it ready, he had it in his mouth between nineteen and twenty; and he looked down at what he had under his hand. The old man had just got hold of another breath. It took him two tries.
 
-The young Justiciar had his sword out. A narrow straight blade, a duelling sword, the kind they gave you with the silver collar. He was using it well. Vane had time to see that. He was very good, and very fast, and he had put two troopers of the Watch on the ground in the time it took Vane to count to thirty. Once he glanced along it, and Vane saw him puzzled, as if he had expected it to be clean. He was fighting his way back along the buttress toward the postern, toward the mooring-yard, toward his cutter, with three of his men round him. And he was shouting orders. Clear and young and carrying. *To me. Close up. Fall back on the ship.* He had not stopped shouting.
+*Twenty-one*, said Vane.
 
-And then he did.
+So he saw the rest of it. Some of them went, off the end, and off the flat on the north side where One-Twelve had put them. They went one at a time and in no hurry, and none of them called out to the others. One knelt down where he was, and laid his carbine beside him, and closed his eyes, and Vane did not see him breathe again. A boy with raw wrists, whom somebody had opened with a sword, was sitting against the leg of the crane with his hand on his belly and his face turned to the edge, very peaceful, until One-Twelve came and took him by the collar and dragged him in to the lanterns, still talking. The Watch had not been told that it was not to finish what it had begun. On the spine they were killing the ones who did not put their hands up, and some who did. The old man had been carrying bread.
 
-He had broken through. He had cut his way out of the knot of the fight at the landward end of the buttress, and his three men with him. There was nothing between him and the postern but forty yards of grey ground, and he stopped shouting orders because there was nobody left to give them to. He drew breath to run.
+The young Justiciar had cut his way out of it. He had a narrow straight blade, a duelling sword, the kind they gave you with the silver collar, and he was very good, and very fast. He had put two troopers of the Watch on the ground in the time it took Vane to count to thirty. Once he glanced along the steel, and seemed puzzled, as if he had expected it to be clean. He had gone the only way that made any sense, which was landward, down the south side, a foot from the drop, where nobody would follow him, with three men at his back; and all the way he had been shouting orders, clear and young and carrying. *To me. Close up. Fall back on the ship.* That was what had kept him.
 
-And he looked back.
+And he broke through. He came out past the neck with his three behind him and there was nothing between them and the postern but forty yards of grey ground, and he left off shouting, because there was nobody left to shout to. He drew breath to run.
 
-Not at the fight. Past it. Out past the end of the buttress, at the edge.
+He looked back.
 
-He stood still on the grey ground with his narrow sword in his hand, and looked. Vane, counting, kneeling by the crane, saw his face in the light of the one lantern still burning on the rock. He saw the clear grey eyes that had never been afraid of anything go wide. Then go soft. One finger had begun to move, at his side, very slightly, as if it were keeping time.
+He looked past the fight, and past the end of the rock. He stood still with the narrow sword in his hand, and by the light of the last lantern Vane saw the clear grey eyes that had never been afraid of anything go wide. One finger had begun to move, at his side, very slightly, as if it were keeping time.
 
 "*Oh*," said Corvan Lisle. Quite clearly. In a tone of enormous surprise. "*Oh, it's—*"
 
-He did not finish. His three men had stopped too.
+His three men had stopped too.
 
-He dropped the sword. He turned round. And he walked back the way he had come, toward the edge. Through the fight, as if it were not there, and nobody touched him, because there was something in his face that made men step back. Past the crane. Past Vane, kneeling by the Quartermaster, counting. Close enough that Vane could have reached out and caught his ankle.
+He dropped the sword. He turned round and walked back the way he had come, the whole sixty yards of it, down the lane that the Watch had made, and nobody touched him. 94 was sitting on the rock at the General's feet with his face in his arms. He passed the crane. He passed Vane, kneeling by the Quartermaster, counting. Close enough that Vane could have reached out and caught his ankle.
 
-He did not. He would think about that. He would think about it as he thought about the hawser and the strap and the sentence at the wheel. He was holding *Last Rites* in one hand and the Quartermaster's collar in the other, and the old man had just taken a breath, a bad one, wet. Vane did not let go of either to catch the boy who had ordered the rope cut. He watched him walk past, out to the end of the buttress and off it, between the Lead Brothers. They turned their sealed faces to watch him go and did not lift a hand.
+He would think about that, as he thought about the hawser and the strap and the sentence at the wheel. He was holding *Last Rites* in one hand and the Quartermaster's collar in the other, and the old man had just taken a breath, a bad one, wet. Vane let go of neither. The boy who had ordered the rope cut went by him to the end of the buttress, and down the step, and off between the Lead Brothers, and they turned their sealed faces to watch him go and did not lift a hand.
 
 *Seventy-three*, said Vane. Aloud. *Seventy-four.*
 
-He did not look at the edge to see the Justiciar go. He looked at the old man's face.
+He did not look at the edge. He looked at the old man's face.
 
 ---
 
-It was over in perhaps five minutes. The Watch stood on the buttress in the light of the lanterns they had picked up and relit, talking, breathing hard, over the bodies of nineteen men in black coats. Seven of their own lay among them. Four more of their own were sitting on the rock being bound up, and every one of them was still talking. Eleven of the Justiciary were not on the buttress at all. They were on the grey ground beyond it, or past that, where nobody looked.
+It had taken perhaps five minutes. The Watch stood on the buttress in the light of the lanterns they had picked up and relit, talking, breathing hard, over nineteen men in black coats. Seven of their own lay among them. Four more of their own were sitting on the rock being bound up, and every one of them was still talking. Eleven of the Justiciary were not on the buttress at all. They were on the grey ground beyond it, or past that, where nobody looked.
 
 The General came and knelt down by the Quartermaster on the other side from Vane.
 
-He was still alive. The ball had gone in under the left shoulder blade and not come out, and there was blood at the corner of his mouth, and his breath bubbled. Vane had heard that sound before, on the *Wave-Cutter*, in the Roaring Strait, from a man who had died before dawn. The Quartermaster's eyes were open. They found the General. And something came into his face that Vane would not have thought could be in a face that grey.
+He was still alive. The ball had gone in under the left shoulder blade and not come out, and there was blood at the corner of his mouth, and his breath bubbled. Vane had heard that sound before, on the *Wave-Cutter*, in the Roaring Strait, from a man who had died before dawn. The Quartermaster's eyes were open. They found the General. And something came into his face that Vane would not have thought there was room for.
 
 "General," said the Quartermaster.
 
-She looked at him.
+She bent down to him.
 
 "I'm not stopping," he said. "Tell the lad. The one with the dog. Two-Eleven. Tell him. It's his rope now." He coughed, and there was more blood. "He'll have to get another rope. They took mine. Tell him to knot it. Every one. Tell him that's important. Every one."
 
@@ -278,21 +274,21 @@ And stopped.
 
 ---
 
-The General did not move for a long time.
+The General did not move for some time.
 
-She knelt on the rock beside him with her hands on her thighs. The Watch stood round in the lantern-light, talking, quietly now, lower, a long murmur of onions and days of the week, like a congregation praying in a language nobody remembered the meaning of. Vane knelt on the other side with his hand still in the old man's collar. He found he could not take it out.
+She knelt on the rock beside him with her hands on her thighs. The Watch stood round in the lantern-light, talking, quietly now, lower, a long murmur of onions and days of the week, like a congregation in a language that nobody remembers. Vane still had his hand in the old man's collar. He found he could not take it out.
 
-Then the General lifted her right hand. She did not strike her breastplate. She laid her hand flat on the old man's chest, on the lead coat, over his heart. And she tapped there instead. On him. Slowly, with one finger. A long phrase. Vane did not know iron-cant, but he could see that it was not an order. It had the shape of something else. A name, perhaps. Several words.
+Then the General lifted her right hand and laid it flat on the old man's chest, on the lead coat, over his heart, and tapped there, on him, slowly, with one finger. It was a long phrase. Vane had no iron-cant, but it did not have the shape of an order. It might have been a name. It was several words.
 
-94 had come up behind her. He stood at her shoulder with his face wet in the lantern-light, and when she had finished he spoke. His voice was quite steady.
+94 had come up behind her. He did not come quite as close as he usually did. His face was wet, and there were the marks of her fingers on it, white, across the cheek; and when she had finished he spoke, and his voice was as steady as ever.
 
 "The General says," said 94, "*Halvard Greer. Of Greystairs, in the Peaks. Quartermaster of the old garrison at Null-Watch from 406. Penal legion from the spring of 413. Quartermaster.*" He drew a breath. "*Discharged.*"
 
 The Watch stopped talking.
 
-All of them, at once, on the buttress, in the lantern-light, at the edge of the world. A hundred people who had not been silent in six years. For one breath. Two. Three. The silence went out across the grey ground toward the not-colour like a held note. Vane felt it pull at him: the cold place opening, the warm water, the wanting to sit down.
+All of them, at once, in the lantern-light at the edge of the world, a hundred people who had not been silent in six years. One breath. Two. Three. It went out across the grey ground toward the not-colour like a held note, and Vane felt the cold place come open under his ribs, and the warm water, and the wanting to sit down.
 
-Then the big trooper with the rammer said, very loudly, in a voice that cracked in the middle, "*Rootday.*"
+Then One-Twelve said, very loudly, in a voice that cracked in the middle, "*Rootday.*"
 
 And they all said it with him. *Rootday, Hearthday, Massday.* And went on.
 
@@ -300,15 +296,15 @@ And they all said it with him. *Rootday, Hearthday, Massday.* And went on.
 
 He found the engineer in the mooring-yard, and the cutter taken.
 
-He came back through the postern at Tower Six at the fifth hour, with blood on his coat that was not his and the Quartermaster's basket on his back. He had picked it up off the rock without thinking. He had carried it all the way back across the grey ground and only noticed when the strap cut into his shoulder at the foot of the stair. He came out into the mooring-yard on the west side of the Watch, and stopped.
+He came back through the postern at Tower Six at the fifth hour, with blood on his coat that was not his and the Quartermaster's basket on his back. He had picked it up off the rock without thinking, and had only noticed when the strap cut into his shoulder at the foot of the stair. He came out into the mooring-yard on the west side of the Watch, and stopped.
 
-The *Equity* was at her mast, fifty yards from the *Kestrel*, where she had moored at dusk. But she was not at rest. Her black envelope was full and straining. Her lift-tanks were open; he could hear them, a high hard hiss. Every line that had held her to the mast was gone, cut, the ends hanging. She should have been a thousand feet up and going west to report.
+The *Equity* was at her mast, fifty yards from the *Kestrel*, where she had moored at dusk. Her black envelope was full and straining. Her lift-tanks were open; he could hear them, a high hard hiss. Every line that had held her to the mast was gone, cut, the ends hanging. She should have been a thousand feet up and going west to report.
 
 She was not, because the engineer was holding her.
 
 He stood on the cobbles at the foot of the cutter's mast. Her bow mooring-hawser, a five-inch cable of tarred hemp, was wrapped round his left arm from the wrist to the elbow, three turns. The sack was off. The glass was bare, burning cyan in the dark, and the green vein in it was bright. The hawser ran from his arm up to the cutter's bow, taut as a bar, humming in the wind. And the *Equity*, with her tanks wide open and every pound of lift she had pulling, could not move him one inch.
 
-He was not straining. That was the thing. He was standing quite still, with his feet apart on the cobbles and the hawser round his arm, and his face grey and set. The glass was not pulling against the cutter. It was simply not moving. As if the arm had been bolted to the world.
+He was not straining. He was standing quite still, with his feet apart on the cobbles and the hawser round his arm, and his face grey and set, and the glass did not so much pull against the cutter as decline to move. It might have been bolted to the world.
 
 Velocity, Vane thought. The green. A drowned bell that had stopped a twelve-pound ball dead in the Valley. It was doing to the cutter what it had done to the ball. Every time she strained and began to move, the green drank the start of it, and held it, and she went nowhere.
 
@@ -320,9 +316,7 @@ Vane looked up at the cutter.
 
 Vesper was standing in the open hatch of the *Equity*'s deckhouse, on the bow, in the light of the cutter's binnacle-lamp. She had one whole side of her white, and her coat drawn round her, and the thing in it pressing at the cloth. She looked down at him. She nodded once.
 
-That was all.
-
-He went up the cutter's ladder. He did not need to look. He looked anyway. He found what he had known he would find. In the deckhouse, by the chime-pair, three men sitting against the bulkhead, side by side, with two crossed cuts across each of their bellies and frost on the edges and no blood on the deck at all. One of them had his hand still on the chime-pair's key. He had not finished sending.
+He went up the cutter's ladder, though he knew what he would find. In the deckhouse, by the chime-pair, three men were sitting against the bulkhead side by side, with two crossed cuts across each of their bellies and frost on the edges and no blood on the deck at all. One of them still had his hand on the chime-pair's key. He had not finished sending.
 
 "Did they get anything off?" said Vane.
 
@@ -330,11 +324,11 @@ He went up the cutter's ladder. He did not need to look. He looked anyway. He fo
 
 "That's enough for someone."
 
-"It's not enough for anyone," said Vesper. "Not tonight. It'll be enough tomorrow." She looked at him: the blood on his coat, the basket on his back. Her eyes went to the basket and stayed there. "Who?"
+"It's not enough for anyone," said Vesper. "Not tonight. It'll be enough tomorrow." She had seen the blood on his coat. Now she saw the basket. "Who?"
 
 "The Quartermaster."
 
-She did not say anything. Under her coat the thing that leaned toward the edge of the world stopped leaning, for a moment, and was still.
+Under her coat the thing that leaned toward the edge of the world stopped leaning, for a moment, and was still.
 
 ---
 
@@ -348,7 +342,7 @@ It was about Halvard Greer. Everything Two-Eleven knew about him, which was not 
 
 When the basket reached the Shelf and the rope went slack, Two-Eleven stopped. He looked at the rope where it came off the drum. Then he took the end of it in his big slow fingers and tied a knot. Small and hard. Pulled it tight. The first knot in the new rope.
 
-He looked at it for a long time.
+He did not take his eyes off it.
 
 "Two thousand and twenty-three," said Two-Eleven.
 
@@ -358,19 +352,17 @@ Fen was at the foot of the rope when they came down.
 
 She had seen the lantern fall. The whole Shelf had. At the third hour of the night, three hundred people sitting round a cooking fire waiting for bread had looked up at the sound of a shot on the buttress far above. Then they had seen the rope come down. All of it. Pouring down the black glass past the Shelf into the dark below, hundreds of feet of it, with no basket on the end. And somewhere in it, Fen said, they had seen the knots go by, very fast, like beads off a broken string.
 
-She stood at the foot of the new rope in the Quartermaster's coat with the sleeves rolled back four times, and looked at Vane as he climbed out of the basket. She did not ask. She saw his face, and she did not need to.
+She stood at the foot of the new rope in the Quartermaster's coat with the sleeves rolled back four times, and saw Vane's face as he climbed out of the basket, and did not ask.
 
-She did not cry. Vane had expected her to cry. She stood there in the grey morning at the foot of the rope, eighteen years old and twelve, and she started to talk.
+Vane had expected her to cry. She stood there in the grey morning at the foot of the rope, eighteen years old and twelve, and she started to talk.
 
 "His name was Halvard," said Fen. "Did you know that? Nobody knew that. He never told anybody. He used to write me notes in the basket, every night, very bad writing, he never learned properly. *Keep talking.* Every note. Six years. *Keep talking, Fen.* I've got them all. Nearly two thousand notes. I kept every one. In a box in my hole in the wall. Next to Orrin's tin." She was looking at the rope. "Who's going to write the notes now?"
-
-Nobody answered her.
 
 And then, from above, from three hundred feet up the black glass, very faint, a voice came down the new rope. A big slow voice, cracked, talking. About Halvard Greer, and a bakery in Greystairs, and a boy who had been struck, and a basket. Talking steadily, the way you talk to keep a man company, the way you talk down a rope.
 
 Fen looked up.
 
-She listened for a long time. Then she put her small hand on the new rope where it hung down the Rift wall beside her, stiff and yellow, and held it.
+She listened until it had got as far as the bakery. Then she put her small hand on the new rope where it hung down the Rift wall beside her, stiff and yellow, and held it.
 
 "Oh," said Fen. Very quietly. "It's the one with the dog."
 
@@ -384,13 +376,13 @@ She read that one twice.
 
 "This is a door," said Sable. Not to anybody. To the paper. "This is a key to a door."
 
-She wrote it down. Vane watched her. He watched her lay it out on the order-book in her small clear hand, line by line, the way she had once laid out a harvest schedule. Every name and every task and every time.
+And she laid it out on the order-book in her small clear hand, line by line, as she had once laid out a harvest schedule: every name, and every task, and every time.
 
 *The* Equity *to the Organum. Four days. Under her own colours. Lisle's commission and the Dread Arbiter's letter.*
 
 *Aboard: a crew of the Justiciary, returning from the Watch.* Ward's troopers, in the dead men's coats. The General had offered them before Sable asked. Six. Penal legionnaires, most of whom had been soldiers before they were condemned, and knew a parade drill and could hold a carbine as the Justiciary held one. And who would, Vane knew, talk all the way to the Organum and all the way back, about onions, and nobody in Registry Square would think anything of it, because nobody in Registry Square ever listened to anybody.
 
-*An officer of the Office of the Catalogue, returning a residual for examination.* Sable. In grey. With her access key severed and her face as it had always been.
+*An officer of the Office of the Catalogue, returning a residual for examination.* Sable, in grey, with her access key severed and her face as it had always been.
 
 *A residual.* Orrin Hale. Who had asked why the trays had names on them.
 
@@ -408,7 +400,7 @@ She looked at it for a moment. Then she wrote under it, smaller still:
 
 *Lyra goes with him.*
 
-She did not look up. Lyra was across the fire, with Bridie Cole's daughter asleep in the sling against her chest for the last time. She had read it upside-down, the way she read everything. She reached across the fire and took the grease-pencil out of Sable's fingers, and under Sable's line, in square careful capitals, she wrote one word.
+She did not look up. Lyra was across the fire, with Bridie Cole's daughter asleep in the sling against her chest for the last time. She had read it upside-down, as she read everything. She reached across the fire and took the grease-pencil out of Sable's fingers, and under Sable's line, in square careful capitals, she wrote one word.
 
 *YES.*
 
@@ -446,7 +438,7 @@ The engineer nodded slowly.
 
 "Because it's ten days," said Vane, "and it's four to the Organum, and he'll know we're coming, and we're going anyway." He heard himself say *the Organum*. He heard it go into the glass. He did not care. It was a door, and the old man had known for a week that they would come to it. "Because everybody I know has told me that it's better if you don't know things, and they were right, every one of them, and I'm sick of it. I'm sick of sending you out of rooms." He laughed, the short one. It died three feet from his mouth. "So there it is. That's where. You can tell him. He can have it. It won't do him any good. The Watch holds the wall, and the scribe's got a key to a door, and the Quartermaster's dead, and I'm going."
 
-The engineer looked at him for a long time.
+The engineer looked at him. His thumb was going up and down on the edge of the folded note.
 
 Then, slowly, he held out his right hand.
 
@@ -456,9 +448,9 @@ Vane took it.
 
 "I never do," said Vane. "That's the trick of it. You be somewhere else."
 
-He went down the ladder. He did not look back. He had stopped looking back at things a long time ago.
+He went down the ladder without looking back. He had stopped looking back at things a long time ago.
 
-But from the foot of the ladder he heard, behind him on the foredeck, the engineer begin to talk. Not to Vane. Not to anybody. Steadily, in his ringing double voice, to the glass on his own arm. The eight stages of a bore-head's calibration under load, and every tolerance in every stage. Seat clearance under a twelve-ton thrust. Flange torque at the third collar. Three hundred figures, one after another, aloud, so that the old man in his white room would have something to listen to that was not the sound of his friends leaving.
+But from the foot of the ladder he heard, behind him on the foredeck, the engineer begin to talk, steadily, in his ringing double voice, to the glass on his own arm. The eight stages of a bore-head's calibration under load, and every tolerance in every stage. Seat clearance under a twelve-ton thrust. Flange torque at the third collar. Three hundred figures, one after another, aloud, so that the old man in his white room would have something to listen to that was not the sound of his friends leaving.
 
 Vane stood at the foot of the ladder for a while and listened to it too.
 
@@ -482,7 +474,7 @@ Vane told her on the first night out from the Watch, at the cutter's binnacle, i
 
 "I said it," he said. "To the engineer. On the foredeck. *The Organum.* Aloud. A foot from the glass."
 
-Sable was standing beside him with the Ledger under her arm. She had been looking at the stars over the bow. She went on looking at them.
+Sable was standing beside him with the Ledger under her arm, looking at the stars over the bow. She went on looking at them.
 
 "I know," she said.
 
@@ -490,7 +482,13 @@ He turned his head.
 
 "I was in the hold," said Sable. "Under the foredeck. Writing. The hatch was open." She did not look at him. "I heard you say it. I heard you laugh afterward. I heard the engineer begin the Vance Sequence." She was quiet for a moment. "I have been waiting for you to tell me."
 
-He did not say anything for a while. The *Equity* ran west under her black bag with the silver scale on it. Behind them, on the foredeck, six troopers of Null-Watch in dead men's coats sat round a hooded lantern, talking about onions.
+He did not say anything for a while. The *Equity* ran west under her black bag with the silver scale on it. Behind them, on the foredeck, six troopers of Null-Watch in dead men's coats sat round a hooded lantern, talking. The sergeant had the floor. She was a broad woman of forty-five with 33 on the breast of a coat that would not do up on her, and Sable had known the voice before she ever saw the face; it was the first that had come up off the wall to them, on the night the *Kestrel* came in. "—and you want them sliced thin," Thirty-Three was saying, "not chopped, thin, and you want a heavy pan—"
+
+"And that's the watch, Sergeant," said somebody.
+
+"Is it? I'll tell you after."
+
+It was always the watch, or somebody's turn. She had been on that wall for four years, and nobody had ever got her past the pan.
 
 "I'm sorry," said Vane.
 
@@ -502,21 +500,21 @@ He did not say anything for a while. The *Equity* ran west under her black bag w
 
 ---
 
-The Organum came up out of the grey on the morning of the fourth day. She had forgotten. She had walked its streets for nineteen years, and lived there, and slept there, and she had forgotten. She stood at the cutter's rail with the Ledger in its oilcloth under her arm and watched it rise out of the low land east of the Woods, and it was like a word in a language she had once spoken fluently coming back to her all at once, with all its meanings.
+The Organum came up out of the grey on the morning of the fourth day. She had walked its streets for nineteen years, and slept there, and she had forgotten it. She stood at the cutter's rail with the Ledger in its oilcloth under her arm and watched it rise out of the low land east of the Woods, and it was like a word in a language she had once spoken fluently coming back to her all at once, with all its meanings.
 
 It was a city built on a chord.
 
-Under it, deep under the grey stone, the eight roots of the eight Anchors met. The Keynote, the old texts called it: the one place on the continent where every law could be reached at once. And the Synod had built its capital on top of it. Not as a palace or a fortress. As an *instrument*.
+Under it, deep under the grey stone, the eight roots of the eight Anchors met. The Keynote, the old texts called it: the one place on the continent where every law could be reached at once. And the Synod had built its capital on top of it. And it had built it as an *instrument*.
 
-The towers were pipes. That was the first thing anyone saw. Seventeen hundred of them, near enough, rising out of the low grey sprawl of the city in ranks, like the pipes of an organ standing on end. Tall and thin and grey, with narrow mouths cut in their sides near the top, and lead caps. The least of them, at the city's edge, stood no higher than a house; the great ranks rose to four hundred feet; and round the Choir-Hall stood the giants, six hundred feet of grey pipe. They stood in rows, in tiers, in sweeping curved banks across the city from end to end. The streets ran between them in straight lines, laid out like the ranks of a keyboard. And when the wind came across the low land from the Woods it went into the mouths of the towers and they sounded. Not loudly. A low, vast, continuous breath, every pipe at once, a chord with no top and no bottom, felt in the chest and the teeth more than heard.
+The towers were pipes. There were seventeen hundred of them, near enough, rising out of the low grey sprawl of the city in ranks, tall and thin and grey, with narrow mouths cut in their sides near the top, and lead caps. The least of them, at the city's edge, stood no higher than a house; the great ranks rose to four hundred feet; and round the Choir-Hall stood the giants, six hundred feet of grey pipe. They stood in rows, in tiers, in sweeping curved banks across the city from end to end. The streets ran between them in straight lines, laid out like the ranks of a keyboard. And when the wind came across the low land from the Woods it went into the mouths of the towers and they sounded. It was a low, vast, continuous breath, every pipe at once, a chord with no top and no bottom, felt in the chest and the teeth more than heard.
 
 When the Synod spoke, the city played.
 
-She had heard it play. The Organum did not sound the hours, and it did not keep the feasts; the bellows under the Choir-Hall drove air into the ranks only when a law was made. Every decree of the Synod, every writ of the Office, every verdict of the Arbiterium had its chord, and when one was passed the city sounded it in a single chord that went out across the low land for thirty miles, and every clerk in every office in the Organum looked up from his desk and then down again. On the day the Edict of Symmetry was proclaimed, the old clerks said, it had played for nine hours without stopping, and three people in the lower city had bled from the ears.
+She had heard it play. The Organum did not sound the hours, and it did not keep the feasts; the bellows under the Choir-Hall drove air into the ranks only when a law was made. Every decree of the Synod, every writ of the Office, every verdict of the Arbiterium had its chord, and when one was passed it went out across the low land for thirty miles, and every clerk in every office in the Organum looked up from his desk and then down again. On the day the Edict of Symmetry was proclaimed, the old clerks said, it had played for nine hours without stopping, and three people in the lower city had bled from the ears.
 
 She had walked to work through the breathing of the pipes every morning for nineteen years, and through the chords of a thousand writs. She had stopped hearing them in a week.
 
-She heard it now, from the cutter's rail, from twenty miles out. The low vast breath of the pipes in the wind. And under it, so deep she was not sure she heard it at all, something else. From below. From under the city. A sound like a very large thing breathing slowly in its sleep.
+She heard it now, from the cutter's rail, from twenty miles out: the low vast breath of the pipes in the wind, and under it, so deep she was not sure she heard it at all, something else, from beneath the city, like a very large thing breathing slowly in its sleep.
 
 She had stopped hearing that in a week too.
 
@@ -524,13 +522,13 @@ She had stopped hearing that in a week too.
 
 The *Equity* came in to the Arbiterium's mast at the eighth hour of the morning, under her own colours, and nobody fired.
 
-The mast stood on the roof of the Arbiterium, on the north side of Registry Square, an iron spire sixty feet high with a mooring-ring at its head and a winch-house at its foot. A Justiciary clerk came out of the winch-house as Vane brought the cutter in, with a ledger under his arm and a pen behind his ear, and stood at the foot of the spire looking up at them. He looked at the silver scale on the envelope. He looked at the troopers in black lining the rail, talking. He did not look at anything else.
+The mast stood on the roof of the Arbiterium, on the north side of Registry Square, an iron spire sixty feet high with a mooring-ring at its head and a winch-house at its foot. A Justiciary clerk came out of the winch-house as Vane brought the cutter in, with a ledger under his arm and a pen behind his ear, and stood at the foot of the spire looking up at them. His eye went to the silver scale on the envelope, and to the troopers in black lining the rail, talking, and it did not go to anything else.
 
-Sable watched him from the rail with her hands clasped behind her back. Her heart was going so hard that she could feel it in her throat. She stood quite still and let it.
+Sable stood at the rail with her hands clasped behind her back. Her heart was going so hard that she could feel it in her throat. She kept quite still and let it.
 
 Vane went down the ladder with Lisle's papers.
 
-She watched him do it. She watched him hand the papers to the clerk at the foot of the spire with exactly the mixture of boredom and impatience of a cutter-master who has been four days in the air and wants his breakfast. She watched the clerk read them. The commission. The certificate of passage. And the letter, on heavy cream paper, under the Dread Arbiter's own hand. *Leave to bring the* Equity *to the Arbiterium's mast at need, without delay, on the Justiciary's business.*
+He handed the papers to the clerk at the foot of the spire with exactly the mixture of boredom and impatience of a cutter-master who has been four days in the air and wants his breakfast. The clerk read them: the commission, the certificate of passage, and the letter, on heavy cream paper, under the Dread Arbiter's own hand. *Leave to bring the* Equity *to the Arbiterium's mast at need, without delay, on the Justiciary's business.*
 
 The clerk read the letter twice. Then he looked up at the cutter.
 
@@ -546,7 +544,7 @@ The clerk looked up at the troopers lining the rail. *Forty-one, forty-two. And 
 
 The clerk looked past Vane, up the cutter's side, at Sable at the rail in her grey Office coat. And then at the big grey-bearded man standing beside her in a clerk's ruined black, with a buff card pinned to his breast.
 
-The clerk did not look at the card. He did not look at the man. He looked at Sable, for perhaps a second. Then he looked down at his ledger and wrote in it.
+The clerk did not look at the card, or at the man. He looked at Sable, for perhaps a second, and then down at his ledger, and wrote in it.
 
 "Hall of Carriage is across the square," he said. "East side. No plate on the door. You'll know it."
 
@@ -554,13 +552,13 @@ The clerk did not look at the card. He did not look at the man. He looked at Sab
 
 She went down the ladder into Registry Square, and it was exactly the same.
 
-She had not known what she expected. Something. That it would look different, now that she knew what it was. That the grey stone would show it somehow, the way a face shows a fever. It did not. It was a rectangle of grey stone buildings, four storeys each but one, no ornament, with a brass plate by every door. The paving was grey. The sky over it was grey, the even northern grey of the Organum in Ashfall. In the windows of every building, at long desks, under lamps already lit at the eighth hour of the morning, clerks were writing.
+She had not known what she expected. That the grey stone would show it somehow, she supposed, as a face shows a fever. It was a rectangle of grey stone buildings, four storeys each but one, no ornament, with a brass plate by every door. The paving was grey. The sky over it was grey, the even northern grey of the Organum in Ashfall. In the windows of every building, at long desks, under lamps already lit at the eighth hour of the morning, clerks were writing.
 
 And pigeons. She had forgotten the pigeons.
 
 Beyond the Arbiterium's roof stood the one thing in the Organum that had been made beautiful on purpose: the Chapel of the Organum, older than the pipes, its whole roof a field of stained glass on ribs of steel and copper gone green. On a grey morning it showed nothing, a dark hump of leading against the sky. She had seen it once on a clear day, in her first spring, and stood in the square with her ledger against her chest while the colours came down through it, until a clerk behind her said *Noted?* and she moved on.
 
-Clerks crossed the square in twos and threes with ledgers under their arms. They did not talk. Nobody in Registry Square talked in the open; it was not done. Their footsteps went across the paving, and the pipes breathed in the wind overhead, a low vast chord with no top and no bottom. And in the south-east corner of the square, under a striped canvas awning so faded you could not tell what colour the stripes had been, a coffee stall.
+Clerks crossed the square in twos and threes with ledgers under their arms. Nobody in Registry Square talked in the open; it was not done. Their footsteps went across the paving, and the pipes breathed in the wind overhead, a low vast chord with no top and no bottom. And in the south-east corner of the square, under a striped canvas awning so faded you could not tell what colour the stripes had been, a coffee stall.
 
 She stopped.
 
@@ -574,7 +572,7 @@ She went on. She had to go past it. It stood between the Office and the Hall, at
 
 She stopped.
 
-Ambrose was a small round man of seventy with white whiskers and a leather apron. He had stood under that awning every morning for sixty years and served coffee to every clerk in Registry Square. He was looking at her from behind his copper urn with his round face creased in a smile. The same smile. Exactly the same.
+Ambrose was a small round man of seventy with white whiskers and a leather apron. He had stood under that awning every morning for sixty years and served coffee to every clerk in Registry Square. He was looking at her from behind his copper urn with his round face creased in a smile, and it was exactly the same smile.
 
 "Haven't seen you a while," said Ambrose. "Been away?"
 
@@ -592,7 +590,7 @@ She thought of the Shelf, three hundred feet down the black glass of the Rift. O
 
 "Ah, well," said Ambrose. "It's not warm here either. Never is, in Ashfall." He pushed the cup an inch toward her. "Go on. On the house. Welcome back."
 
-She picked it up. She drank it. It was exactly the same: black, a little sugar, too hot, the chip on the rim against her lip in exactly the same place. She set it down. She put a coin on the counter, one of the ones Vane had given her, and Ambrose pushed it back.
+She drank it. Black, a little sugar, too hot, and the chip on the rim came against her lip in the place where it always had. She put a coin on the counter, one of the ones Vane had given her, and Ambrose pushed it back.
 
 "On the house," he said. And then, past her, to Orrin Hale, with the same smile, the same creased round face: "And you, sir? You look like you could use one."
 
@@ -610,27 +608,27 @@ He had never once asked anybody what they did.
 
 ---
 
-There was no plate on the door of the Hall of Carriage. There was a door, of plain grey-painted oak, in the long grey front of the building, and a step. She went up the step. She put her hand on the brass knob, worn bright by thousands of hands, and turned it.
+There was no plate on the door of the Hall of Carriage. It was plain grey-painted oak, in the long grey front of the building, up one step. She put her hand on the brass knob, worn bright by thousands of hands, and turned it.
 
 Inside it smelled of honey.
 
-Not strongly. Faintly. Under the smells of ink and floor-polish and wet wool and coal-smoke that every building in Registry Square smelled of. A warm thin sweetness, like a hive in a wall. She had forgotten that too. She had forgotten it so completely that when it came to her she stopped on the threshold and could not, for a moment, go any further. Thirty-three, the Watch sergeant behind her, put a hand very lightly on her back.
+It was faint. It lay under the smells of ink and floor-polish and wet wool and coal-smoke that every building in Registry Square smelled of, a warm thin sweetness, like a hive in a wall. She had forgotten that too. She had forgotten it so completely that she stopped on the threshold and could not, for a moment, go any further. Thirty-Three, behind her, put a hand very lightly on her back.
 
 She went in.
 
-The first floor was Receiving. A long room under clerestory windows, with lamps lit all down it on brass arms, and a long counter like a bank's. Behind the counter, clerks at desks. In front of it, crates. Wooden crates on the stone floor in rows, nailed shut, stencilled. Some of them were stencilled *GLASS — FRAGILE*, and those were packed in straw. Some of them were stencilled with the marks of harvest-houses. *Ebb Cross. The Malting. Hollin Ford.* And those were not packed in anything, and they murmured.
+The first floor was Receiving. A long room under clerestory windows, with lamps lit all down it on brass arms, and a long counter like a bank's. Behind the counter, clerks at desks. In front of it, on the stone floor, stood rows of wooden crates, nailed shut and stencilled. Some of them were stencilled *GLASS — FRAGILE*, and those were packed in straw. Some of them were stencilled with the marks of harvest-houses. *Ebb Cross. The Malting. Hollin Ford.* And those were not packed in anything, and they murmured.
 
-She heard them as she came in. The sound the *Kestrel*'s hold made at night. Voices, hundreds of them, very faint, through the wood of the crates. Saying names. Saying them over and over in the dark, the way the hold said them, so they would not forget. The clerks at their desks behind the counter were writing in their ledgers with their heads bent, under the lamps, in the warm faint smell of honey, and none of them looked up.
+It was the sound that the *Kestrel*'s hold made at night: voices, hundreds of them, very faint, through the wood of the crates, saying their names over and over in the dark so as not to forget them. The clerks at their desks behind the counter were writing in their ledgers with their heads bent, under the lamps, in the warm faint smell of honey, and none of them looked up.
 
 They had stopped hearing it in a week.
 
-Orrin Hale stood beside her in the doorway and looked down the long room, at the counter and the clerks and the crates. He did not say anything. His face did not change at all. He had worked in this room for nineteen years. He had stood at that counter and signed for those crates. She saw him look at the third desk from the end, under the fourth lamp, where a young man with fair hair was writing.
+Orrin Hale stood beside her in the doorway and looked down the long room, at the counter and the clerks and the crates. He had stood at that counter for nineteen years and signed for those crates. His face did not change at all. He was looking at the third desk from the end, under the fourth lamp, where a young man with fair hair was writing.
 
 "That was mine," said Orrin. Quite pleasantly. "That desk."
 
 ---
 
-The clerk at the counter was a woman of forty with a pen behind her ear and ink on her fingers. She looked up as Sable came to the counter, and saw the grey Office coat. She looked at Sable's face, and Sable watched her not recognise it, and then watched her begin to, and then watched her decide not to.
+The clerk at the counter was a woman of forty with a pen behind her ear and ink on her fingers. She looked up as Sable came to the counter, and saw the grey Office coat. She looked at Sable's face, and did not recognise it, and then began to, and then decided not to.
 
 "Good morning," said the clerk.
 
@@ -642,7 +640,7 @@ Then she stamped the writ. A red wax seal, pressed with a brass die from a drawe
 
 "Sorting's expecting you," she said.
 
-Sable went quite still.
+Sable's hand stayed where it was, on the counter, an inch from the stamp.
 
 "Basement," said the clerk. "Down the stair at the end. You'll know the way." She slid the stamped writ back across the counter. She looked at Sable for one moment longer, and there was something in her face that Sable could not read. Then she looked down at her ledger and began to write.
 
@@ -650,7 +648,7 @@ Sable went quite still.
 
 Sable picked up the writ. She folded it and put it in her coat. She turned round, and Orrin was looking at her, and Seraphina Aubade behind him, in a Justiciary cloak over her plate with the hood up and the bundle of the Blade on her back. Mags, with her one good hand on the carbine she carried like a trooper and her eyes on the clerk's mouth. Thirty-Three and the others.
 
-Mags had read it. Sable saw her read it. Mags looked at Sable and her eyes said what Sable's own mind was saying.
+Mags had read it. She looked at Sable, and her eyes said what Sable's own mind was saying.
 
 *Nobody should be expecting us.*
 
@@ -666,7 +664,7 @@ Orrin and Seraphina and Mags and three of the troopers to the basement. Sable an
 
 *Sorting's expecting you.*
 
-She stood at the foot of the stair in Receiving with the honey in her nose and the crates murmuring, and thought about it. She thought about it the way she had thought about every efficiency she had ever built. Coldly, step by step, as a problem.
+She stood at the foot of the stair in Receiving with the honey in her nose and the crates murmuring, and thought about it as she had thought about every efficiency she had ever built, coldly, step by step.
 
 If they were expected in Sorting, then Sorting was a trap. If Sorting was a trap, then going down was walking into it. But bin seven was in Sorting, and three hundred and sixty-five people on a shelf of rock in the Rift had only half of themselves, and the other half was on a shelf in bin seven.
 
@@ -688,7 +686,7 @@ She turned to Orrin.
 
 The stair was stone, and wound round inside the south end of the building, and she went up it with Thirty-Three behind her and the two troopers behind Thirty-Three. On the first landing she passed a clerk coming down with a ledger. He stood aside for her against the wall with his eyes on his shoes, the way junior clerks stood aside for officers in grey, and did not look at her face.
 
-The second floor was Assignment. A long room like Receiving, under clerestories, with long desks down both sides and clerks at them. Ledgers. Racks of pigeonholes along the walls, stuffed with dockets. The light grey and even, the lamps lit, the honey faint. And no crates; nothing murmured here. Here the people in the crates were only numbers, and numbers made no sound.
+The second floor was Assignment. It was a long room like Receiving, under clerestories, with long desks down both sides and clerks at them, and racks of pigeonholes along the walls stuffed with dockets. The light was grey and even and the honey was faint. There were no crates, and nothing murmured here. Here the people in the crates were only numbers, and numbers made no sound.
 
 At the far end of the long room, beside the door to the corner room, at a desk by herself under the last window, a woman in a grey cardigan was knitting.
 
@@ -698,13 +696,11 @@ Hester Vell looked up.
 
 ---
 
-She saw Sable. Sable watched her see her.
-
 The needles stopped.
 
-Hester Vell sat at her desk under the last window with the blue knitting in her lap and looked at Sable coming down the long room toward her. Past the clerks at their desks, who did not look up. In her grey Office coat. With the Ledger in its oilcloth under her arm. With three Justiciary troopers behind her talking quietly about cable-eyes.
+Hester Vell sat with the blue knitting in her lap and looked at Sable coming down the long room toward her, past the clerks at their desks, who did not look up, in her grey Office coat, with the Ledger in its oilcloth under her arm and three Justiciary troopers behind her talking quietly about cable-eyes.
 
-Hester's face did not change. It was a soft, lined, kind face, and it stayed soft and lined and kind. But Sable, who had spent half her life reading faces in this building, saw what went across it. She saw it go across the way a cloud goes across a field.
+Hester's face did not change. It was a soft, lined, kind face, and it stayed soft and lined and kind. But Sable had spent half her life reading faces in this building, and something went across it, as a cloud goes across a field.
 
 Then the needles started again. Click. Click. Click.
 
@@ -746,9 +742,9 @@ She began the new row, and her needles went click, click, click, very steady, in
 
 The corner room was not locked.
 
-It was small and square, with one window, and shelves on three walls from floor to ceiling, and every shelf was ledgers. Hundreds of them. Brown calf, black buckram, grey cloth, by year and by house and by schedule. The accounts of the Office of the Catalogue since the day the Silent Veil had been absorbed into it. And on the fourth wall, on a lectern of black oak, open, a book.
+It was small and square, with one window, and shelves on three walls from floor to ceiling, and every shelf was ledgers, brown calf and black buckram and grey cloth, by year and by house and by schedule. The accounts of the Office of the Catalogue since the day the Silent Veil had been absorbed into it. And on the fourth wall, on a lectern of black oak, open, a book.
 
-It was the size of an altar-book. Larger. Two feet tall and eighteen inches wide, bound in grey leather gone dark at the edges with handling, with brass corners and brass clasps. It lay open on the lectern at a page near the middle. The page was ruled in red into columns, and the columns were filled with a small clear hand, close and regular, row after row after row.
+It was larger than an altar-book, two feet tall and eighteen inches wide, bound in grey leather gone dark at the edges with handling, with brass corners and brass clasps. It lay open on the lectern at a page near the middle. The page was ruled in red into columns, and the columns were filled with a small clear hand, close and regular, row after row after row.
 
 She knew the hand. It was her own. She had not written a word of it. They had taught the new clerks from her pages.
 
@@ -756,7 +752,7 @@ She knew the hand. It was her own. She had not written a word of it. They had ta
 
 On the shelf behind it, the first and second volumes, closed, on their sides. Third shelf on the left.
 
-She took down the second. It was as heavy as Hester had said; she staggered, and Thirty-Three caught the corner. Between them they laid it on the floor and Sable knelt and opened the clasps and turned the pages.
+She took down the second. It was as heavy as Hester had said; she staggered, and Thirty-Three caught the corner. "Heavy as a—" said Thirty-Three, and thought better of it, in that room. Between them they laid it on the floor, and Sable knelt and opened the clasps and turned the pages.
 
 *The Concordance. Vol. II. 416. The Whisper-Grove Harvest.*
 
@@ -780,7 +776,7 @@ Annet Sowerby. Six years old. Who had asked Pim Carder his name through the side
 
 Twenty-two had lived. Eight had gone into the quiet. Fourteen were sitting at the far end of the Shelf with their hands in their laps.
 
-Sable knelt on the floor of the corner room with the Concordance open in front of her. She put her finger on the line, *WG-41,006*, and kept it there. She read the line above it again. *Labour.* Not closed. Not in red. She put her thumb over it. She did not move for a long time.
+Sable knelt on the floor of the corner room with the Concordance open in front of her. She put her finger on the line, *WG-41,006*, and kept it there. She read the line above it again. *Labour.* Not closed. Not in red. She put her thumb over it. She stayed like that.
 
 Thirty-Three put a hand very lightly on her shoulder.
 
@@ -814,25 +810,25 @@ Sable did not wait to see whether she would look up. She went out of the long ro
 
 She sent the troopers down with the book. She went up.
 
-She did not know why. Hester had told her. *Your tray's empty.* There was nothing up there for her. There was no time. Orrin and Seraphina and Mags were already in the basement, in Sorting, walking slowly toward a man sitting on a stool by the door of bin seven with his hands in his lap. Every minute she spent on the stair was a minute they were down there without her.
+*Your tray's empty.* There was nothing up there for her, and there was no time. Orrin and Seraphina and Mags were already in the basement, in Sorting, walking slowly toward a man sitting on a stool by the door of bin seven with his hands in his lap. Every minute she spent on the stair was a minute they were down there without her.
 
-She went up anyway. She went up because she had to see. Because she was a scribe, and a scribe does not take another person's word for a thing she can go and look at.
+She went up anyway. She was a scribe, and a scribe does not take another person's word for a thing that she can go and look at.
 
 She felt the carpet before she saw it.
 
-Orrin had said she would. *You'll feel it under your feet before you see it, coming up the stair. It changes how you walk.* She came up round the last turn of the stone stair, and her boot came down on something soft, and her whole body went quiet without her asking it to. Her step shortened. Her breath dropped. She came up onto the third floor of the Hall of Carriage walking the way you walk into a church.
+She came up round the last turn of the stone stair, and her boot came down on something soft, and her whole body went quiet without her asking it to. Her step shortened. Her breath dropped. She came up onto the third floor of the Hall of Carriage walking the way you walk into a church.
 
-A long corridor. Red carpet, thick, running the length of the building. Doors on either side, shut. Oil lamps on brass brackets on the walls, lit, turned low. No windows. The honey was stronger here, much stronger, warm and close and sweet, like a hive.
+The corridor ran the whole length of the building, red and thick underfoot, with shut doors on either side and oil lamps on brass brackets, turned low. There were no windows. The honey was much stronger here, warm and close and sweet.
 
 And at the far end of the corridor, an open door, and a small room.
 
-She walked down the carpet toward it. Her feet made no sound. She passed the doors, shut, with brass plates on them. *Deputy Registrar for Carriage. Audit.* She did not look at them. She looked at the open door at the end.
+She walked down the carpet toward it, past the brass plates, *Deputy Registrar for Carriage*, *Audit*, and her feet made no sound.
 
-She came to it. She stood in it. She had stood in it once before, and been told which tray was hers, and had said *thank you*.
+She stood in the doorway. She had stood in it once before, and been told which tray was hers, and had said *thank you*.
 
-The room was small and square and had no window. There was a lamp on a bracket on the left-hand wall, turned low. On the floor, a red carpet. And against the far wall, the cabinet.
+The room was small and square and had no window, only a lamp on the left-hand wall, turned low. Against the far wall was the cabinet.
 
-Walnut. Glass-fronted. Brass handles. Six trays, one above the other, pulling out like the drawers of a chest. Behind the glass, in the low lamplight, she could see the velvet. Dark red. And in the velvet, in rows, in little hollows pressed to fit them like eggs in a box, very small cores. Smaller than a thumbnail. Lilac. Faintly lit from inside, all of them, like coals banked for the night. Under each one, a tiny ivory tag.
+It was walnut, glass-fronted, with brass handles and six trays one above the other. Behind the glass, in the low lamplight, she could see the velvet, dark red, and the rows of little hollows, and in the hollows the cores, smaller than a thumbnail, lilac, faintly lit from inside, all of them, like coals banked for the night. Under each one was a tiny ivory tag.
 
 There was a card in a brass frame on the front of the cabinet, at the height of her eyes. She did not need to read it. She read it anyway.
 
@@ -844,21 +840,23 @@ She opened the glass. She put her hand on the brass handle of the third tray and
 
 Rows of little lilac cores in the dark red velvet. Twelve to a row, eight rows. Every one faintly lit. Every one with its ivory tag, hand-lettered.
 
-She read the tags. She could not help it. She was a scribe; she read labels. Names she knew. Clerks from the Office. Proctors. Scribes of the Veil who had stood up with her in 416, and taken the oath in the same hour, in the same room, and had a little fork put to the backs of their necks while they said it. The Third Article had told them a copy was kept. It had not told them it was being taken.
+She read the tags. She was a scribe; she read labels. They were names she knew, clerks from the Office, and proctors, and scribes of the Veil who had stood up with her in 416, and taken the oath in the same hour, in the same room, and had a little fork put to the backs of their necks while they said it. The Third Article had told them a copy was kept. It had not told them it was being taken.
 
 Near the middle of the tray, in the fourth row, there was a hollow in the velvet with no core in it.
 
-Just the hollow. The shape pressed into the dark red pile where something small and round had lain for three years. And under it, the ivory tag, still there, still lettered.
+There was only the shape, pressed into the dark red pile, where something small and round had lain for three years, and under it the ivory tag.
 
-She read it.
+She read that too.
 
 It was a name. It was a woman's name, two words, written in a fair round hand, the hand of the clerk who had lettered all the tags. It was her name. She knew that it was, because Orrin had told her where it was, and because the hollow above it was empty, and because Hester had said *your tray*. She read it three times. She said it in her head, slowly, each syllable.
 
 It meant nothing to her at all.
 
-It was a name. A woman's name. Somebody's. She had read seventy-four thousand names in the plazas of Whisper-Grove and every one of them had meant more to her than this. She looked at it and waited for something to happen. Some recognition. Some door to open somewhere inside her, onto a room she had forgotten she had.
+It was somebody's name. She had read seventy-four thousand names in the plazas of Whisper-Grove and every one of them had meant more to her than this. She looked at it and waited for something to happen. Some recognition. Some door to open somewhere inside her, onto a room she had forgotten she had.
 
 Nothing happened.
+
+She wrote it down. She rested the Ledger on the edge of the cabinet and copied it off the tag, two words, as she would have copied any label, and shut the book on it.
 
 She had spent it. In the harvest-house at the Malting, five weeks ago, to put a woman's name back in a woman. The name itself. Not the word: the *thing*. The self that had answered to the word. She had paid it out, and it was gone, and the word was only a word, in a fair round hand, on a scrap of ivory under an empty hollow in a velvet tray.
 
@@ -882,7 +880,7 @@ It was not lilac. It was grey. A dull, dead, cloudy grey, like a pearl that has 
 
 The tag under it said *Hale, O. Tally, Receiving. 416.* And under that, in a different hand, red ink: *Incomplete. Retained as example.*
 
-She looked at it for a long time.
+She stood over it until the lamp had begun to smoke.
 
 Then she took it out of the velvet. It was cold. Much colder than it should have been, cold enough to ache in her fingers. She closed her hand round it. Through her palm, very faint, she felt something in it move. Not a voice. Not a name. Something smaller and harder and more urgent than a name. Something that wanted, very badly, to get away.
 
@@ -894,11 +892,11 @@ And the Organum began to play.
 
 ---
 
-It came up through the floor first, as a shudder in the soles of her boots, though that was not where it would take hold. A shudder, deep and slow, like a ship's hull when the engines take hold. Then through the walls. Then through the air of the small room, until the glass of the cabinet hummed in its walnut frame and the little lilac cores in their velvet hummed with it.
+It came up through the floor first, as a shudder in the soles of her boots, though that was not where it would take hold. It was deep and slow, like a ship's hull when the engines take up. Then it was in the walls. Then through the air of the small room, until the glass of the cabinet hummed in its walnut frame and the little lilac cores in their velvet hummed with it.
 
 Then the sound.
 
-Every pipe in the city at once. Every tower, every rank, from the house-high pipes of the lower city to the six-hundred-foot giants round the Choir-Hall. Not a writ. She knew the writs; she had heard a thousand of them. This was not a writ. This was a chord she had heard only once in her life, in her first month at the Office, at a drill. It was the deepest the city could sound, and the widest, every note in every rank at full breath at once, so loud that it did not sound like sound. It sounded like the air turning solid. The lamp on its bracket on the wall flickered and nearly went out. Somewhere below her, through two floors of stone, glass broke.
+It was every pipe in the city at once, from the house-high pipes of the lower ranks to the six-hundred-foot giants round the Choir-Hall. She knew the writs; she had heard a thousand of them. This was a chord she had heard only once in her life, in her first month at the Office, at a drill. It was the deepest the city could sound, and the widest, every note in every rank at full breath at once, so loud that it did not sound like sound. It sounded like the air turning solid. The lamp on its bracket on the wall flickered and nearly went out. Somewhere below her, through two floors of stone, glass broke.
 
 The Lock.
 
@@ -906,7 +904,7 @@ She had heard the old clerks talk about it. *When the Synod speaks, the city pla
 
 She felt it take hold. It would have gone over her, three years ago.
 
-It was not pain. It was weight. As if the air had become water and she was standing at the bottom of it. She could move. Slowly. Every movement like moving through cold syrup. She could feel her own heart labouring against it.
+It did not hurt. It weighed. The air might have become water, and she was standing at the bottom of it. She could move, as one moves through cold syrup, and she could feel her own heart labouring.
 
 She thought of Mags. Who could not hear it.
 
@@ -914,7 +912,7 @@ She thought of the man on the stool in the basement with her name in his pocket,
 
 Because he wanted her to understand, before he used it, exactly what it was.
 
-She turned round. Slowly, through the weight of the chord. She went out of the small room and down the long red corridor, through the dark and the honey and the sound. Toward the stair, and the basement. Toward the man on the stool, who had taught her to rule a page.
+She turned round, through the weight of the chord, and went out of the small room and down the long red corridor, through the honey and the sound, toward the stair, and the basement, and the man on the stool, who had taught her to rule a page.
 
 She did not hurry. She could not have hurried if she had tried.
 
@@ -936,25 +934,25 @@ She went down.
 
 Seraphina Aubade had been taught that the soul has a sound. She had been taught it at six years old, in the Basilica school at Sol-Luminary, on a bench under the great east window, by a Cantor of the Pure Note with a tuning-rod and a voice like a bell. Every soul, the Cantor had said, holds one true note. Sin is the note going flat. Grace is the note held. And the Pure Note, sounded at the Altar every dawn by the Church's choirs, is the note that all souls were made to match: the note of God, which the faithful hold, and the faithless forget.
 
-She had believed it. She had believed it with her whole body for seventeen years. She had carried the bone of the god at her back in a scabbard of white leather because she believed it. She had arrested people for singing the second note.
+She had believed it with her whole body for seventeen years. She had carried the bone of the god at her back in a scabbard of white leather because she believed it. She had arrested people for singing the second note.
 
 She went down the stone stair into the basement of the Hall of Carriage at the eighth hour of the morning in a Justiciary cloak over her plate, with the Sun-Blade wrapped in black canvas on her back. And at the foot of the stair she smelled the honey, and heard the souls.
 
 ---
 
-It was a cellar. That was what she would remember first, afterward, when she tried to describe it to her sister and found she could not. It was not a dungeon or a pit or anything from a sermon about the punishment of the wicked. It was a cellar. Long and low and vaulted, brick, whitewashed, clean. It went back under the Hall for the whole length of the building, a hundred yards, two hundred, further than the lamplight reached. And it was full of racks.
+It was a cellar. When she tried to describe it to her sister, afterward, that was as far as she got. There was nothing in it from any sermon about the punishment of the wicked. It was a cellar, long and low and vaulted, brick, whitewashed, clean, and it went back under the Hall for the whole length of the building, a hundred yards, two hundred, further than the lamplight reached. And it was full of racks.
 
-Wine-racks. That was what they looked like. Racks of dark oiled wood from the floor to the curve of the vault, in rows, with aisles between them just wide enough for a person to walk. Each rack was a lattice of small square pigeonholes, hundreds of them. And in every pigeonhole, lying on a little pad of grey felt, a core.
+They might have been wine-racks. They were dark oiled wood from the floor to the curve of the vault, in rows, eleven of them, with aisles between just wide enough for a person to walk. Each was a lattice of small square pigeonholes, hundreds to the yard, and in every pigeonhole, on a little pad of grey felt, lay a core.
 
-Lilac. Faintly lit from inside. Thousands of them. Tens of thousands, row after row, aisle after aisle, glowing softly in the dim like the windows of a city seen at night from a long way off.
+They were lilac, faintly lit from inside. There were tens of thousands of them, row after row, aisle after aisle, glowing softly in the dim like the windows of a city seen at night from a long way off.
 
-And every one of them murmuring.
+And they murmured.
 
-She heard it as she came off the last step. Not loud. Never loud. A sound like a congregation praying under its breath in a very large church. Thousands of voices, each one tiny, each one saying the same thing over and over, very fast, very quietly, so as not to forget it. A name. Its own name. Tens of thousands of names at once, overlapping, in the dim and the honey and the cold. They made a single low continuous whisper that filled the vaulted cellar from end to end, the way the sea fills a cave.
+It was like a congregation praying under its breath in a great church: thousands of voices, each one tiny, each one saying its own name over and over, fast and low, so as not to forget it. Tens of thousands of names, overlapping, in the dim and the honey and the cold, made one long whisper that filled the vault from end to end, as the sea fills a cave.
 
 She stood at the foot of the stair and could not move.
 
-"Knight," said Orrin Hale beside her. Low. Pleasant. "You're stopping."
+"Knight," said Orrin Hale beside her, in his low pleasant voice. "You're stopping."
 
 "Yes," said Seraphina.
 
@@ -962,53 +960,49 @@ She stood at the foot of the stair and could not move.
 
 ---
 
-There were people working in Sorting. She had not expected that, though Orrin had told her. Somehow she had imagined it would be empty. Machines. A place without hands.
+There were people working in Sorting. Orrin had told her, and she had somehow gone on imagining that it would be empty, and done by machines.
 
-It was not. Along the near end of the cellar, under the lamps, there was a long table of scrubbed deal. On it, crates. Wooden crates like the ones in the *Kestrel*'s hold, with their lids prised off and leaning against them. And at the table, on stools, a dozen people in grey linen smocks with grey felt gloves on their hands, sorting.
+Along the near end of the cellar, under the lamps, there was a long table of scrubbed deal, and on it stood crates like the ones in the *Kestrel*'s hold, with their lids prised off and leaning against them. And at the table, on stools, a dozen people in grey linen smocks with grey felt gloves on their hands, sorting.
 
-She watched them do it.
-
-A woman of fifty with her grey hair under a cap reached into an open crate. She took out a core in her gloved hand. She held it up to her ear, the way you hold a shell up to hear the sea. She listened, with her eyes half-closed and her head on one side, for perhaps three seconds. Then she took a stick of chalk from the table and made a mark on the felt pad, *C*, and laid the core on it. She passed it to the boy at her elbow, who carried it away down an aisle between the racks and put it in a pigeonhole. Then she reached into the crate for the next.
+A woman of fifty with her grey hair under a cap reached into an open crate, took out a core in her gloved hand, and held it up to her ear, as you hold up a shell to hear the sea. She listened, with her eyes half-closed and her head on one side, for perhaps three seconds. Then she took a stick of chalk and made a mark on the felt pad, *C*, and laid the core on it, and passed it to the boy at her elbow, who carried it away down an aisle between the racks and put it in a pigeonhole. Then she reached into the crate for the next.
 
 Held it up. Listened. *C.*
 
 The next. Listened. Her brow creased. Listened again. *F.*
 
-The next. Listened. Listened again. Put it down on the table and picked it up and listened a third time. She shook her head very slightly, the way you shake your head at a child who has got a sum wrong. She did not chalk the felt. She laid the core in a shallow tray at her elbow. The tray was stencilled on its side in neat black letters: *RETURN TO STOCK*. There were eleven cores in it already.
+The next she listened to twice. She put it down on the table and picked it up and listened a third time, and shook her head, as you would at a child who has got a sum wrong. She laid the core in a shallow tray at her elbow. The tray was stencilled on its side in neat black letters: *RETURN TO STOCK*. There were eleven cores in it already.
 
 *Poor cores are returned to stock.*
 
-Seraphina looked at the tray.
-
-At the end of the table there was a machine. She saw it now. Small, brass, on a cast-iron stand, about the size of a coffee-mill. It had a hopper on top and a crank on the side and a little drawer underneath. A young man in a grey smock was turning the crank, slowly, steadily. The tray of poor cores was emptied into the hopper. And under the hopper, from inside the brass, came a sound. A small, dry, crunching sound, like a mill grinding sugar.
+At the end of the table there was a machine. It was small and brass, on a cast-iron stand, about the size of a coffee-mill, with a hopper on top and a crank on the side and a little drawer underneath. A young man in a grey smock was turning the crank, slowly, steadily. The tray of poor cores was emptied into the hopper. From inside the brass came a small, dry crunching, like a mill grinding sugar.
 
 And from the little drawer underneath, as he turned, a fine bright lilac powder.
 
-Seed. She understood it without anybody telling her. The press would not set a name in glass without something to set it round. The trench off Cape Dissonance sent forty bottles a month, and that was not enough. It had never been enough. So the Office used what it had. The cores that could not say their own names clearly enough to be worth assigning to a Legion or an engine went into the hopper, and the young man turned the crank. And what came out of the little drawer was put into the next press, at the next harvest-house, to give the next name something to set around.
+Seed. She understood it without anybody telling her. The press would not set a name in glass without something to set it round. The trench off Cape Dissonance sent forty bottles a month, and that had never been enough. So the Office used what it had. The cores that could not say their own names clearly enough to be worth assigning to a Legion or an engine went into the hopper, and the young man turned the crank. And what came out of the little drawer was put into the next press, at the next harvest-house, to give the next name something to set around.
 
-The young man at the crank was humming. Very softly, under his breath, a tune. She knew it. It was Hymn 9.
+The young man at the crank was humming under his breath. She knew the tune. It was Hymn 9.
 
 ---
 
-She felt her hand go to the bundle on her back. She did not tell it to. She felt it close on the hilt of the Blade through the black canvas.
+Her hand had gone to the bundle on her back. It had closed on the hilt of the Blade through the black canvas, and she had not told it to.
 
-Orrin's hand came down on her wrist. Lightly. It was quite steady.
+Orrin's hand came down on her wrist.
 
 "Not yet," said Orrin Hale. "Look."
 
-She looked where he was looking. Not at the table. Past it.
+He was looking past the table.
 
 At the far end of the long cellar, beyond the racks, two hundred yards away in the dim, there was a wall. In the wall a door, iron, painted grey, with a heavy lock and a small square grille at the height of a face. A lamp hung on a bracket above it. Beside the door, at its right hand, a tall iron stand like a music-stand, and on it, slung horizontal from two hooks, a bar of dark metal as long as a man's arm.
 
 And beside the bar, on a plain wooden stool, a man was sitting with his hands in his lap.
 
-He was small. Not short; small, the way a sparrow is small. Neat. Sixty, perhaps, in an Office coat of very good grey cloth, with a white stock at his throat and spectacles on his nose. His hair was thin and white and combed flat. His face was soft and pink and composed, the face of a man who has never in his life had to raise his voice to be obeyed. His hands lay folded in his lap. The fingers of the right hand, Seraphina saw even from that distance, were stained with ink to the second knuckle, the way Sable's were.
+He was small, as a sparrow is small, and neat, and sixty, perhaps, in an Office coat of very good grey cloth, with a white stock at his throat and spectacles on his nose. His hair was thin and white and combed flat. His face was soft and pink and composed, the face of a man who has never in his life had to raise his voice to be obeyed. His hands lay folded in his lap. The fingers of the right hand were stained with ink to the second knuckle, like Sable's.
 
-He was looking at them. He had been looking at them since they came off the stair. He did not get up.
+He had been looking at them since they came off the stair. He did not get up.
 
 "Mr Hale," he said.
 
-He did not raise his voice. It carried anyway, the whole length of the cellar, over the murmur of the racks. Soft and dry and courteous, like a pen moving on paper.
+It was a soft, dry, courteous voice, like a pen moving on paper, and it carried the whole length of the cellar, over the murmur of the racks, without being raised.
 
 "Good morning. You were in the fourth tray, I think." He tilted his head very slightly. "And you'll be the Aubade girl. The Consecrated. The one who put the Blade down." He looked at Mags, at the troopers. "And the deaf one. Yes. I see." He folded his hands a little tighter in his lap. "Do come down. We'll wait for her together, I think. She'll be along presently. She'll have gone upstairs first. She always did the second floor first."
 
@@ -1016,11 +1010,11 @@ He did not raise his voice. It carried anyway, the whole length of the cellar, o
 
 They went down the aisle. There was nothing else to do.
 
-Between the racks, in the dim, with the cores glowing on either side of them at the height of their faces. Seraphina could see the names on the little brass tags tacked under each pigeonhole. WG-40,118. WG-40,119. Hollin Ford, 416. Ebb Cross, 417. Grade C. Grade F. The murmur on either side so close now that she could hear individual voices in it. A man, saying a name she did not catch, over and over. A woman. A girl—
+They walked between the racks, in the dim, with the cores glowing on either side at the height of their faces. There were little brass tags tacked under the pigeonholes. *WG-40,118. WG-40,119. Hollin Ford, 416. Ebb Cross, 417. Grade C. Grade F.* The murmur was so close now that she could hear single voices in it. A man, saying a name she did not catch, over and over. A woman. A girl—
 
 She did not let herself hear the girl. She looked straight ahead at the small neat man on the stool, and walked.
 
-The three troopers walked behind her. Nineteen, a grey woman of fifty with a scar through one eyebrow. Sixty, a lean silent man with a face like a closed door. And Eighty-Eight, a boy of nineteen with a big nose and enormous hands, who had been sent to the Watch for stealing a horse. He had talked all the way from the Watch to the Organum about his mother's chickens. They were all talking now, very low, under their breath, the way the Watch talked. *Rootday, Hearthday, Massday.* It was the only sound in Sorting that was not a name.
+The three troopers walked behind her: Nineteen, a grey woman of fifty with a scar through one eyebrow; Sixty, a lean silent man with a face like a closed door; and Eighty-Eight, a boy of nineteen with a big nose and enormous hands, who had been sent to the Watch for stealing a horse. He had talked all the way from the Watch to the Organum about his mother's chickens. They were all talking now, under their breath, as the Watch talked. *Rootday, Hearthday, Massday.* It was the only sound in Sorting that was not a name.
 
 Mags walked beside Orrin. She had her carbine in her good hand and her strapped arm across her chest, and her eyes on the small man's mouth.
 
@@ -1028,13 +1022,11 @@ The sorters at the long table did not look up as they passed. The woman with her
 
 They stopped ten yards from the stool.
 
-The Registrar-General of the Office of the Catalogue looked up at them with his soft pink face. Seraphina saw that his eyes behind the spectacles were pale blue, and very tired, and very kind.
+The Registrar-General of the Office of the Catalogue looked up at them. His eyes behind the spectacles were pale blue, and tired, and very kind.
 
 "Pellam Quist," he said. "I don't think we've been introduced, Dame Seraphina. I knew your father. A great servant of the Church. He sent us a great many people." He nodded, very slightly, past her, back up the cellar toward the long table. "From the Basilica. For correction. You'll find the crates stencilled with the sun-disc, if you look. There are some on the table now. I believe you arrested several of them yourself."
 
-She did not look.
-
-She did not need to look. She had seen the crates on the table as she passed, and had not let herself read them, and she had read them anyway. White sun-discs, stencilled on the wood, the Church's mark. *Basilica of the Pure Note. For correction.*
+She did not look. She had seen the crates on the table as she passed, and had not let herself read them, and she had read them anyway. White sun-discs, stencilled on the wood, the Church's mark. *Basilica of the Pure Note. For correction.*
 
 She had arrested people for singing the second note. Seven of them, in her first year as a Consecrated. She had taken them to the Basilica, and they had been sent for correction. She had never asked where.
 
@@ -1054,7 +1046,7 @@ The Registrar-General looked at him with his pale tired kind eyes.
 
 "Reconciliation," he said.
 
-He unfolded his hands. He laid the right one, the one with the ink on it, very lightly on the iron bar slung on its stand beside him. Not gripping it. Resting on it. The way you rest your hand on the head of a dog.
+He unfolded his hands. He laid the right one, the one with the ink on it, very lightly on the iron bar slung on its stand beside him. It rested there, as it might have on the head of a dog.
 
 "Incomplete draws are retained against need," said Pellam Quist. "That's the rule. I wrote it myself, long ago. The Office does not throw away a voice. Even a broken one. You never know when one might be wanted." He stroked the bar, very lightly, with one ink-stained finger. "But the need has changed. There's a writ. You'll have seen it; you've come from the Watch. When the residuals at the lip are disposed of, as the writ directs, the incomplete draws in bin seven will have nothing left to be reconciled *with*. Nobody to go home to. They become surplus." He took his hand off the bar and folded it back in his lap. "Surplus is reconciled. That's a rule too."
 
@@ -1068,7 +1060,7 @@ He unfolded his hands. He laid the right one, the one with the ink on it, very l
 
 ---
 
-Seraphina saw it. She saw all of it, at once, the way she had once seen a line of Flambeaux on the Pilgrim Chain and known what would happen next. The small kind man on the stool. The iron bar on its stand. The grey door beside it with its grille, and behind the grille, very faint, a sound. A murmur, like the racks. But not like the racks. Broken. Ragged. Voices that started a name and stopped half-way and started again. Hundreds of them. Saying half a name, over and over, in the dark, and never reaching the end.
+Seraphina saw it. The small kind man on the stool. The iron bar on its stand. The grey door beside it with its grille, and behind the grille, very faint, another murmur, a ragged one. These started a name and stopped half-way and started again, hundreds of them, over and over, in the dark, and never reached the end.
 
 *Bin seven.*
 
@@ -1084,21 +1076,19 @@ And as he spoke, from somewhere above them, through two floors of stone, the Org
 
 ---
 
-Seraphina had been under the Bleach. She had stood at the Altar on Mount Lumina with two hundred throats of the Pure Note round her, and the god's own light coming off the Spire. She thought she knew what it was to be held by a sound.
+Seraphina had been under the Bleach. She had stood at the Altar on Mount Lumina with two hundred throats of the Pure Note round her, and the god's own light coming off the Spire, and she had thought that she knew what it was to be held by a sound.
 
-She had not known.
+It came down through the vault of the cellar like water through a roof. Deep and wide and total, every note at once, the whole city playing at full breath. The floor shuddered with it under the soles of her feet, and the plates of her armour rang. But it was at her ears that it came in. It went down, into her chest, her spine, her hips, her knees, and took hold, not of her body, exactly, but of the thing in her body that moved it. It was as if the air in the cellar had turned to cold syrup and she was standing at the bottom of it.
 
-It came down through the vault of the cellar like water through a roof. Deep and wide and total, every note at once, the whole city playing at full breath. The floor shuddered with it under the soles of her feet, and the plates of her armour rang. But it was at her ears that it came in. It came in at her ears and went down, into her chest, her spine, her hips, her knees. It took hold. Not of her body, exactly. Of the thing in her body that moved it. As if the air in the cellar had turned to cold syrup and she was standing at the bottom of it.
+She could move, as one might underwater in full plate. Her hand on the hilt of the Blade, through the canvas, felt as if it weighed a hundredweight.
 
-She could move. Slowly. Every movement like moving underwater in full plate. Her hand on the hilt of the Blade, through the canvas, felt as if it weighed a hundredweight.
-
-Around her, in the dim and the honey, everything had slowed. The three troopers had stopped talking. They were standing in the aisle with their mouths moving very slowly, the words coming out of them long and drawn, *Rooot-daaay*. Their faces were straining. Orrin Hale stood with his hands at his sides and his head a little bowed, as if he were walking into a wind. It would have gone over him once. Three years on the Shelf had put him out of tune. The sorters at the long table, back up the cellar, were sitting quite still on their stools with their gloved hands in their laps and their eyes closed. Not held. Waiting. They were of the Organum, they had lived over the Keynote all their lives, and the Lock did not hold them. It only told them to sit still.
+Around her, in the dim and the honey, everything had slowed. The three troopers had stopped talking. They were standing in the aisle with their mouths moving very slowly, the words coming out of them long and drawn, *Rooot-daaay*. Their faces were straining. Orrin Hale stood with his hands at his sides and his head a little bowed, as if he were walking into a wind. It would have gone over him once. Three years on the Shelf had put him out of tune. The sorters at the long table, back up the cellar, were sitting quite still on their stools with their gloved hands in their laps and their eyes closed. They were of the Organum, they had lived over the Keynote all their lives, and the Lock did not hold them. It only told them to sit still.
 
 And on the stool by the iron door, Pellam Quist sat with his hammer on his knee and his eyes on the foot of the stair, two hundred yards away, and did not seem to feel it at all.
 
 Mags moved.
 
-She was the only one. Seraphina saw her. The bosun took two steps forward down the aisle at an ordinary walking pace, as if the cellar were full of air and nothing else. She stopped, and looked round at the rest of them standing held in the syrup of the sound, and Seraphina saw her understand. Mags could not hear the city play. It went in at the ears and down and took hold, and Mags had no ears for it to go in at. She was standing in the middle of the Lock in the basement of the Hall of Carriage, and she was free.
+The bosun took two steps forward down the aisle at an ordinary walking pace, as if the cellar were full of air and nothing else. She stopped, and looked round at the rest of them standing held in the syrup of the sound, and understood. Mags could not hear the city play. It went in at the ears and down and took hold, and Mags had no ears for it to go in at. She was standing in the middle of the Lock in the basement of the Hall of Carriage, and she was free.
 
 She looked at the Registrar-General.
 
@@ -1110,15 +1100,15 @@ He looked back at her. For the first time something moved in the soft pink face.
 
 Sable came down the stair.
 
-Seraphina saw her at the far end of the cellar, two hundred yards back, coming down off the last step into the lamplight. Slowly. So slowly. Every step a labour, through the weight of the chord. Her grey Office coat. The Ledger under her arm in its oilcloth. Her face white and set. Behind her, slower still, the two troopers who had gone up with her. They were carrying something between them, slung on a carbine, wrapped in a black coat, heavy. Behind them Thirty-Three, with her carbine, her mouth moving long and slow.
+She was two hundred yards back, coming off the last step into the lamplight in her grey Office coat with the Ledger under her arm, and every step was a labour. Her face was white and set. Behind her, slower still, came the two troopers who had gone up with her, carrying something heavy between them, slung on a carbine and wrapped in a black coat. Behind them was Thirty-Three, her mouth moving long and slow.
 
 Sable did not stop at the foot of the stair. She did not stop at the long table, or at the crates with the sun-discs on them, or at the brass mill. She came down the aisle between the racks through the glow and the murmur and the Lock, one step and then the next. Her eyes were on the small man on the stool.
 
 He watched her come. He did not get up.
 
-When she was twenty yards off, he reached into his coat with his left hand. He took something out. He held it up to the lamp above the iron door between his finger and thumb.
+When she was twenty yards off, he reached into his coat with his left hand and held something up to the lamp between his finger and thumb.
 
-A core. Very small. Smaller than a thumbnail. Lilac, faintly lit.
+It was a core, smaller than a thumbnail, lilac, faintly lit.
 
 "Good morning, my dear," said Pellam Quist. "You've been to see the tray, I think. I'm sorry. I wanted you to know what this was before I used it. It didn't seem fair otherwise."
 
@@ -1126,15 +1116,13 @@ Sable stopped.
 
 "I offered you your desk back, at the Malting," said the Registrar-General. "You asked me to show you a pressing instead. I taught you to rule a page. Do you remember? Your first week. You'd come over from the Veil and your margins were all wrong. A Veil margin, an inch and a half, so much wasted paper. I sat beside you at Hester's desk and showed you. Three-quarters of an inch, and a double rule in red." He turned the tiny core in his fingers. "You were the best I ever had. The harvest schedule. The routing. F/3. *No further entry is required.* I've had it framed, you know. It's in my office. I show it to the new ones."
 
-Sable did not say anything.
-
 And Pellam Quist put the little lilac core to his lips, as if he were going to kiss it. He said, very softly, a name.
 
 Two words.
 
-Seraphina did not hear what they were. She would never know. She heard the shape of them, a woman's name, soft and dry and courteous. And she saw Sable stop.
+Seraphina did not catch them. She heard only the shape, a woman's name, soft and dry and courteous. And Sable stopped.
 
-Not stop walking. She had already stopped walking. *Stop.* All of her, at once, the way a clock stops. Her face went smooth. Her eyes went empty. Her hand on the Ledger under her arm went loose. She stood in the aisle between the racks in the glow and the honey with her mouth a little open and her eyes on nothing, and she did not breathe.
+She had already stopped walking. This was all of her, at once, as a clock stops. Her face went smooth. Her eyes went empty. Her hand on the Ledger under her arm went loose. She stood in the aisle between the racks in the glow and the honey with her mouth a little open and her eyes on nothing, and she did not breathe.
 
 "I'm sorry, my dear," said Pellam Quist. "Against the day."
 
@@ -1146,11 +1134,11 @@ He lifted the jeweller's hammer.
 
 It rang.
 
-Seraphina felt it before she heard it. It was not loud, not against the Lock. A thin clear note, high, glassy, very pure, like a fingernail drawn round the rim of a wineglass. It went out from the bar on its stand, and through the iron door beside it, and into bin seven.
+It was not loud, against the Lock. It was a thin clear note, high, glassy, very pure, like a fingernail drawn round the rim of a wineglass. It went out from the bar on its stand, and through the iron door beside it, and into bin seven.
 
 And bin seven broke.
 
-She heard it through the grille. She would hear it for the rest of her life. A sound like ice breaking on a pond in the spring, a long spreading crackle, starting at the door and running back into the dark. And under it, *in* it, the voices. The broken voices that had been saying half a name over and over behind the grille. She heard them stop. Not all at once. In a wave. One after another after another, running back from the door into the dark of the bin the way a crack runs across ice. Each one starting its half-name, and getting a syllable out, and stopping. With a tiny bright sound like a thimble dropped on stone.
+It came through the grille, a sound like ice breaking on a pond in the spring, a long spreading crackle, starting at the door and running back into the dark. And under it, *in* it, the voices. The broken voices that had been saying half a name over and over behind the grille. She heard them stop. Not all at once. In a wave. One after another after another, running back from the door into the dark of the bin the way a crack runs across ice. Each one starting its half-name, and getting a syllable out, and stopping. With a tiny bright sound like a thimble dropped on stone.
 
 *Ma—* crack. *Hol—* crack. *Ed—* crack.
 
@@ -1158,9 +1146,9 @@ Back and back and back.
 
 Orrin Hale made a sound.
 
-She had never heard him make a sound. Not on the Shelf, not in the cutter, not walking along the lip of the Rift with his boots half over the drop. He made one now. It was not fear. He had none. It was something underneath fear, older, that the press had not reached. He took a step toward the iron door through the syrup of the Lock, and another.
+She had never heard him make one, not even walking along the lip of the Rift with his boots half over the drop. It was something underneath fear, older, that the press had not reached. He took a step toward the iron door through the syrup of the Lock, and another.
 
-The wave ran on into the dark of the bin. The bar on its stand went on ringing. Thin and high and pure, it hung in the air of the cellar and did not fade. A tuned bar, struck once, would ring for a long time.
+The wave ran on into the dark of the bin. The bar on its stand went on ringing, thin and high and pure. A tuned bar, struck once, will ring for a long time.
 
 *A minute*, Seraphina thought, with the coldness of the Order. *More. Long enough to reach the back of the bin. Long enough to—*
 
@@ -1168,21 +1156,21 @@ Mags put her arm round the bar.
 
 ---
 
-Seraphina saw her do it. She saw it the way she had seen the knight on the Pilgrim Chain step under the cage. A thing so simple it did not look like a decision at all.
+It was so simple a thing that it did not look like a decision at all.
 
-The bosun had been standing in the aisle, free in the Lock, with her eyes on Quist's mouth. She had watched him say the name and seen Sable stop. She had watched him lift the hammer. She could not hear the bar ring. She could not hear bin seven breaking.
+The bosun had been standing in the aisle, free in the Lock, with her eyes on Quist's mouth. She had watched him say the name, and seen Sable stop, and watched him lift the hammer. She could not hear the bar ring, or bin seven breaking.
 
-But she could feel it. Seraphina understood that afterward. Mags had spent her whole life reading the world through her skin. The deck through her feet. The signal line through her palm. A ship's mood through the wood of the rail. And the stone floor of Sorting had begun to shiver under her boots, very fine and fast, the way a deck shivers when a line is about to part. She had looked at the bar on its stand, and seen it trembling, a blur at its edges. She had understood what it was doing the way she understood a line.
+But she could feel it. Mags had spent her whole life reading the world through her skin. The deck through her feet. The signal line through her palm. A ship's mood through the wood of the rail. And the stone floor of Sorting had begun to shiver under her boots, very fine and fast, the way a deck shivers when a line is about to part. She had looked at the bar on its stand, and seen it trembling, a blur at its edges. She had understood what it was doing the way she understood a line.
 
-She dropped her carbine. She stepped up to the stand, past the Registrar-General on his stool, who did not move. She wrapped her one good arm round the ringing bar and pulled it in against her chest. Against her breastbone, against the strapped arm, against her whole body, as hard as she could. The way you put your hand flat on a bell to stop it.
+She dropped her carbine. She stepped up to the stand, past the Registrar-General on his stool, who did not move, and wrapped her one good arm round the ringing bar and pulled it in against her breastbone and the strapped arm, as hard as she could, as you put your hand flat on a bell to stop it.
 
-Seraphina saw her face go white.
+Her face went white.
 
-The bar was ringing at the pitch of a flaw. The bosun was holding it against her body with all the strength she had, and the ring went into her. Into her arm, her chest, her ribs, her teeth. Seraphina saw it go. She saw Mags's whole body shake, fine and fast, like a struck wire. She saw her eyes squeeze shut and her lips peel back from her teeth. She saw the blood come out of her nose, sudden and bright, and run down over her mouth and chin.
+The bar was ringing at the pitch of a flaw. The bosun was holding it against her body with all the strength she had, and the ring went into her. It went into her arm, her chest, her ribs, her teeth. Her whole body shook with it, fine and fast, like a struck wire. Her eyes squeezed shut and her lips peeled back, and the blood came out of her nose, sudden and bright, and ran down over her mouth and chin.
 
 Mags held on.
 
-And the ring began to die. Slower. Thinner. The thin high glassy note in the air of the cellar wavered, and broke, and was gone.
+And the ring began to die. The high glassy note wavered, and broke, and was gone.
 
 Behind the grille of the iron door, the long spreading crackle of ice stopped.
 
@@ -1192,7 +1180,7 @@ Somewhere in the dark of bin seven, beyond where the wave had reached, a broken 
 
 Pellam Quist looked at the bosun with his arms round his bar and her face covered in blood.
 
-"Oh," he said. Quite softly. As if someone had told him a fact he had not known. "Oh, that's clever."
+"Oh," he said, as if someone had told him a fact. "Oh, that's clever."
 
 He lifted the hammer again.
 
@@ -1200,27 +1188,27 @@ Seraphina drew the Blade.
 
 ---
 
-She would not remember drawing it. Not the movement of it. Her hand was on the hilt through the canvas, and the canvas was in the way. The Lock was in her arm and her shoulder like cold iron, and she had perhaps a second and a half before a jeweller's hammer struck a bar. She would remember only the thing she said, not aloud, to the bone of the god at her back. She had never said it before and did not know where it came from. *Please.* And then the canvas was gone, torn, and the Blade was in her hand, out, in the basement of the Hall of Carriage, and the light went to it.
+Her hand was on the hilt through the canvas, and the canvas was in the way. The Lock was in her arm and her shoulder like cold iron, and she had perhaps a second and a half before a jeweller's hammer struck a bar. She said something, not aloud, to the bone of the god at her back, that she had never said to it before. *Please.* And then the canvas was gone, torn, and the Blade was in her hand, out, in the basement of the Hall of Carriage, and the light went to it.
 
 All of it.
 
-Every lamp in Sorting. Every lamp on every bracket, the whole length of the cellar, two hundred yards of them. The light came off them the way it had come off the Pilgrim Chain, the way mist comes off water, and streamed down the aisles between the racks toward her and the Blade in her hand. The lamps went dark. Not out; the flames still burned, she could see them, small blue points on their wicks. But dark. Their light drawn off them and pulled down the cellar into the god's bone in her fist.
+It came off every lamp on every bracket, two hundred yards of them, as it had come off the Pilgrim Chain, as mist comes off water, and streamed down the aisles between the racks toward her and the Blade in her hand. The flames still burned; she could see them, small blue points on their wicks, giving nothing.
 
 And the cores.
 
-She had not thought of the cores. Tens of thousands of them, glowing faintly in their pigeonholes, lilac, like the lights of a city at night. Their glow came off them too. All of it. Their faint inner light rose out of them like breath on a cold morning and streamed down the aisles, a river of lilac through the dark, into the Blade. The racks went black. The whole of Sorting went black, from end to end, two hundred yards of vaulted cellar, in a single instant. Utterly, absolutely black.
+She had not thought of the cores. Their glow came off them too. It rose out of them like breath on a cold morning and streamed down the aisles, a river of lilac through the dark, into the Blade. The whole of Sorting went black, from end to end, in a single instant.
 
 Except the Blade.
 
-It blazed in her hand like a struck sun. Gold and white and lilac, all at once, every light in the room in it. It lit nothing. It lit only itself, and her hand on the hilt, and her face above it. It was so bright that she could not see anything else at all. Everything round her was a wall of black.
+It blazed in her hand like a struck sun, gold and white and lilac, with every light in the room in it, and it lit nothing but itself, and her hand on the hilt, and her face.
 
-And in the black, the light went round her. It parted round her as it always had, at the Foundry and on the Chain. She stood in the middle of it untouched, holding a sun.
+And the light went round her. It parted as it always had, at the Foundry and on the Chain, and she stood in the middle of it untouched.
 
-She heard Pellam Quist cry out. A short, sharp, startled sound, the sound of a man who has been looking at a lamp and has had it taken out of his eyes. She heard the jeweller's hammer strike something. Not the bar. Stone. The floor. A small bright ringing clink in the dark.
+Pellam Quist cried out, short and sharp, like a man who has been looking at a lamp and has had it taken out of his eyes. The jeweller's hammer struck something. It was stone. It was the floor.
 
 He had missed.
 
-He could not see. Nobody could see. Nobody in Sorting could see anything but a blazing point of light in a wall of black that hurt to look at, and they could not look away from it.
+Nobody in Sorting could see anything but a blazing point in a wall of black that hurt to look at, and they could not look away from it.
 
 Except one.
 
@@ -1228,15 +1216,15 @@ Except one.
 
 She felt Orrin Hale go past her in the dark.
 
-She did not see him. She felt him. A big slow body moving past her at a steady walk through the black and the Lock, toward the stool, toward the voice that had cried out. He walked as he walked along the lip of the Rift: without hurry, without hesitation, as if the dark were a garden path. He had walked into the Hush for an old woman and lost a boot. He walked now into a blinding black cellar toward a man with a hammer, and Seraphina heard him reach the stool.
+He was a big slow body moving at a steady walk through the black and the Lock, toward the voice that had cried out. He walked as he walked along the lip of the Rift, as if the dark were a garden path.
 
-She heard a scuffle. Short. A soft dry cry. A small sound of something light hitting the stone floor and rolling. And then Orrin Hale's voice, quite close, quite calm, in the dark.
+There was a scuffle, and a soft dry cry, and something light hit the stone floor and rolled. And then Orrin Hale's voice, quite close.
 
 "He's down. I've got his hands. Knight. Take the light off. I can't see what he dropped."
 
 She lowered the Blade.
 
-She did not sheathe it. She lowered the point to the floor, slowly, through the weight of the Lock. And she did what she had never had the patience to do on the Pilgrim Chain. She did not drop the light. She let it go. Slowly, a little at a time, the way you pay out a line. She felt it go out of the bone and back down the aisles, to the lamps on their brackets and the cores in their pigeonholes. The lamps came back. Dim, then less dim. The racks came back, glowing lilac, row on row. The cellar came back out of the dark.
+She lowered the point to the floor, through the weight of the Lock. And she did what she had never had the patience to do on the Pilgrim Chain. She let the light go a little at a time, as you pay out a line, and felt it go out of the bone and back down the aisles, to the lamps on their brackets and the cores in their pigeonholes. The lamps came back. The racks came back, glowing lilac, row on row.
 
 Pellam Quist was lying on his face on the stone floor beside his stool. Orrin Hale knelt on his back with one knee, holding both his wrists behind him in one big hand, as calmly as a man holding a parcel. The Registrar-General's spectacles had come off and lay on the floor a yard away. His face was turned sideways on the stone. His pale tired eyes were open, blinking, streaming with tears from the light.
 
@@ -1244,7 +1232,7 @@ Mags was on her knees by the stand with the bar still clutched against her chest
 
 And Sable was lying in the aisle where she had stood.
 
-She had fallen. When Quist went down and stopped speaking, the name had let go of her. She had dropped where she stood, on the stone floor between the racks, in her grey coat, with the Ledger fallen open beside her. She was on her side. She was breathing. Seraphina could see her breathe. Her eyes were open, and moving.
+She had fallen. When Quist went down and stopped speaking, the name had let go of her. She had dropped where she stood, on the stone floor between the racks, in her grey coat, with the Ledger fallen open beside her. She was on her side. She was breathing. Her eyes were open, and moving.
 
 "Scribe," said Orrin Hale. "Scribe. Can you hear me?"
 
@@ -1258,15 +1246,15 @@ Orrin looked at the floor round the stool. At the stone. At the jeweller's hamme
 
 Except that hers was smaller. Smaller than a thumbnail.
 
-"It rolled under the rack," said Orrin Hale. "Or into it. I don't know."
+"It rolled under the rack," said Orrin. "Or into it. I don't know."
 
 ---
 
 They looked for it for three minutes. It was all the time they had.
 
-Seraphina would remember those three minutes, afterward, more clearly than anything else in Sorting. Not the honey, not the racks, not the bar. Five people on their knees on the stone floor of a cellar at the bottom of the Hall of Carriage, through the weight of the Lock, with their faces to the floor. Peering under the foot of a rack. Running their hands along the dusty stone in the dark beneath it. Pulling cores out of the lowest pigeonholes one by one and holding them up to the lamp to see if one was smaller. The murmur of the racks going on and on above them, tens of thousands of names. And somewhere in it, very small, very faint, perhaps, one more. A woman's name. Two words. That nobody could hear, because it was saying itself in a voice the size of a thumbnail, among ten thousand others, in the dark.
+Seraphina would remember those three minutes more clearly than anything else in Sorting: five people on their knees on the floor of a cellar, through the weight of the Lock, with their cheeks on the stone, running their hands along the dust under a rack, and pulling cores out of the lowest pigeonholes one by one and holding them up to the lamp to see if one was smaller. Above them the racks went on and on, tens of thousands of names. And somewhere among those there was perhaps one more, two words, that was saying itself in a voice the size of a thumbnail.
 
-Sable did not look. She sat on the floor of the aisle with her back against a rack and the Ledger in her lap and watched them. Her face was quite smooth. She did not help.
+Sable sat on the floor of the aisle with her back against a rack and the Ledger in her lap and watched them. Her face was quite smooth.
 
 "Leave it," she said, after the third minute.
 
@@ -1280,25 +1268,25 @@ On the floor under Orrin's knee, the Registrar-General of the Office of the Cata
 
 Then the proctors came.
 
-Seraphina heard them before she saw them. Boots on the stair at the far end of the cellar, many of them, coming fast. Free in the Lock, because they were of the Organum and it did not hold them. She knew the sound of men coming down a stair to take somebody. She had been one of them, often enough.
+There were boots on the stair at the far end of the cellar, many of them, coming fast, free in the Lock because they were of the Organum and it did not hold them. She knew the sound of men coming down a stair to take somebody. She had been one of them, often enough.
 
 "Proctors," said Orrin Hale. Pleasantly. "That'll be the Lock, ringing them in. Thirty of them, I'd think. Felted rods and hand-forks. They'll want the scribe. And him." He looked down at the man under his knee. "And they'll want us, after."
 
 Seraphina looked at bin seven.
 
-The iron door was still locked. Beyond the grille, very faint, in the dark at the back where the wave had not reached, broken voices saying half a name.
+The iron door was still locked. Beyond the grille, in the dark at the back where the wave had not reached, broken voices saying half a name.
 
 "Mr Hale," she said. "The door."
 
-Orrin let go of Quist's wrists. He reached into the Registrar-General's coat, unhurried, and took out a key on a brass ring. He stood up. He went to the iron door and put the key in the lock and turned it. And the door swung open on the dark of bin seven, onto the sound of breaking.
+Orrin reached into the Registrar-General's coat, unhurried, and took out a key on a brass ring. He went to the iron door and put the key in the lock and turned it, and the door swung open on the dark of bin seven, onto the sound of breaking.
 
 ---
 
-She would remember bin seven as a room full of broken glass.
+Bin seven was a room full of broken glass.
 
-Shelves, floor to ceiling, like the racks outside, but narrower, closer. On them, on little felt pads, cores. Cracked cores, each one with its bright hairline flaw across it like ice. And the near half of the room, the half nearest the door, nearest the bar, was glass. Splinters. Lilac dust. Shards on every shelf and drifted on the floor, glittering faintly in the lamplight from the door, still faintly warm, smelling of honey. Hundreds of them. No voices there. The voices there had stopped in the middle.
+There were shelves from floor to ceiling, narrower than the racks outside, with little felt pads on them. In the near half of the room, the half nearest the bar, what lay on the pads was splinters. There was lilac dust on every shelf and drifted on the floor, still faintly warm, smelling of honey, and no voices.
 
-And the back half of the room, where the wave had not reached, was whole. Cracked cores on their felt pads, in their rows, by docket number. Saying half a name in the dark.
+The back half, where the wave had not reached, was whole. The cracked cores sat there on their pads in their rows, by docket number, each with its bright hairline flaw, saying half a name in the dark.
 
 Orrin Hale stood in the doorway with the tin box in his arms and looked at it.
 
@@ -1312,133 +1300,263 @@ Behind them, up the cellar, the boots reached the foot of the stair.
 
 They took what was whole.
 
-The three troopers and Thirty-Three and the two who had carried the book. Six of the Watch in dead men's coats, in the doorway of bin seven, sweeping cracked cores off the shelves into their arms, into their coats, into the canvas sacks they had brought rolled under their belts. They worked through the weight of the Lock as fast as men could move through water. They were still talking. *Rootday. Hearthday.* Orrin was among them, steady, unhurried, reading the numbers on the shelves aloud as he swept them. Mags, on her feet again, with blood on her face and her one good arm, holding a sack open.
+The six of the Watch stood in the doorway of bin seven in dead men's coats, sweeping cracked cores off the shelves into their arms, into their coats, into the canvas sacks they had brought rolled under their belts. They worked through the weight of the Lock as fast as men could move through water. They were still talking. *Rootday. Hearthday.* Orrin was among them, unhurried, reading the numbers on the shelves aloud as he swept them. Mags was on her feet again, with blood on her face, holding a sack open.
 
-And Seraphina in the aisle outside the door, facing the stair, with the Blade.
+And Seraphina stood in the mouth of the aisle, facing the stair, with the Blade.
 
-The proctors came down the cellar between the racks. Twenty. Thirty. Grey oilcloth coats, silver mesh over the faces, felted rods in one hand. In the other, the hand-forks: brass, tuned to seven hundred and forty-one, long as a forearm. A proctor with a hand-fork could take a name in eight seconds of contact. She had seen what that looked like now, in the cellar, in the racks.
+There were eleven racks in Sorting and ten aisles, and nine of the ten ended in a wall of pigeonholes. This was the one that came through to the door. It was two hundred yards long and as wide as a pantry, and she had not thought about what its walls were until she put up her guard. The Blade was four feet from the pommel to the point. To cut with a sword you must let it go round. At the end of her right elbow, in a square hole, on a pad of grey felt, somebody was saying *Martin Shawcross, Martin Shawcross*; and it was the same on the left.
 
-She did not draw the light. Not again. She could feel what it had cost her the first time, a heaviness in her arms that was not the Lock, a whiteness creeping in at the edges of her eyes. And she did not need it. They were coming down a narrow aisle between two racks, one or two at a time. She was a knight of the Choir-Church of the Pure Note, the best of her year, and she stood at the end of the aisle with the bone of the god in her hands.
+The proctors came down between the racks, twenty of them, thirty, in grey oilcloth coats, silver mesh over the faces, felted rods in one hand. In the other hand they had the forks, brass, tuned to seven hundred and forty-one, long as a forearm. A proctor with a hand-fork could take a name in eight seconds of contact. She had one on each side of her that had been taken so.
 
-The first proctor came at her with his rod up and his fork low, the way they were trained. She took his fork-hand off at the wrist. The fork rang on the stone. He screamed through his mesh, and she put him down with the pommel.
+She did not draw the light, not again. She could feel what it had cost her the first time, a heaviness in her arms that was not the Lock, and a whiteness creeping in at the edges of her eyes. And they could only come at her one at a time. She had been the best of her year.
+
+The first came with his rod up and his fork low, as they were trained. She kept both elbows against her ribs, like a woman getting through a stile with a basket, and let him have the edge as she drew it straight back past her hip, and it took his fork-hand off at the wrist. The fork rang on the stone. He screamed through his mesh, and she put him down with the pommel.
 
 The second, she killed.
 
-She did not mean to. He came in fast and low, and she was slow, the Lock in her shoulder, and the Blade went where she had not meant it to go. It went in under the mesh at his throat and out again. He fell against the rack beside him and slid down it, and the cores in their pigeonholes glowed lilac on either side of his face, murmuring their names. He lay at the foot of the rack with his blood running out across the stone floor of Sorting. It ran into the dust under the lowest pigeonholes, where somewhere, perhaps, a little core smaller than a thumbnail was lying in the dark, saying a woman's name.
+She did not mean to. He was fast, and she was slow, with the Lock in her shoulder, and she could not beat his rod aside without putting her point through the rack. So she only held it out in front of her, and he ran on to it. It went in under the mesh at his throat and out again. He fell against the pigeonholes and slid down them, and the cores glowed lilac on either side of his face. His blood went out across the floor of Sorting and in under the bottom row, into the dust, where a very little one might be lying, or might not.
 
-The third stepped over him.
+The third stepped over him, and he had been watching.
 
----
+They were not stupid men. He came in close along the left-hand side with his shoulder brushing the glass. He feinted high. She started the parry, and saw what was at the end of it, a hand's breadth of dark oiled wood and a row of small lights, and she stopped her own arm in the air; and the rod came down through the place where the Blade ought to have been, on the point of her shoulder, and the arm went dead to the fingers.
 
-She did not count them. She was not Vane. She held the end of the aisle, and they came, and she put them down. The Blade was heavy in the Lock, and she was slow, and they had forks. She knew that if one fork touched her neck for eight seconds she would be a core on a felt pad in a rack, and someone would hold her to an ear and chalk her *C* or *F*. And she held the aisle.
+He said a word or two, behind the mesh, to the man at his back. After that they all came down the left.
 
-Behind her, from the door of bin seven, the troopers talking. *Massday. Stasisday.* Sweeping glass. Orrin's voice reading numbers.
+She fought them with the point and the pommel, and gave ground. It was twenty yards from where she had begun to the door of bin seven, and then it was fifteen. She put one down with a thrust through the thigh. One she hit in the mouth with the cross of the hilt, through silver wire. The next set his back flat against the rack, with his arms spread, quite deliberately, as you might stand in front of children, and looked at her, and waited for his friend to come round him with the fork; and she had to give up three yards to get out of that. Her left arm would not come up past the elbow. It was ten yards. It was six. She was the best of her year, and she had never in her life been taught what to do in a corridor with people for walls.
+
+Behind her the troopers were talking. *Massday. Stasisday.* Glass went into canvas. Orrin's voice read numbers.
 
 And then, behind her, one voice stopped.
 
 ---
 
-She heard it the way the Watch would have heard it. She had been on the Watch only five days, and she heard it anyway. A voice that had been talking, steadily, about chickens, all the way from the Rift to the Organum, under everything. It stopped in the middle of a word.
+She had been on the Watch only five days, and she heard it as the Watch would have heard it. It was a voice that had been going steadily, about chickens, all the way from the Rift to the Organum, underneath everything, and it stopped in the middle of a word.
 
 "*Eighty-Eight!*"
 
-That was Nineteen. The grey woman with the scar through her eyebrow. Not talking. *Shouting.* The way the Watch was sworn to shout. "*Eighty-Eight's gone quiet! Eighty-Eight's gone—*"
+That was Nineteen, and she was shouting it, as the Watch was sworn to. "*Eighty-Eight's gone quiet! Eighty-Eight's gone—*"
 
 Seraphina turned her head.
 
-The boy with the big nose and the enormous hands was standing at the end of the shelves in bin seven, by a gap in the wall. Seraphina had not seen it. A low arch at the back of the bin, into the dark beyond. A proctor had come through it. A thin man in grey oilcloth, who must have known the other way in. And he had come up behind Eighty-Eight in the dark at the back of the bin. Eighty-Eight was standing with his arms full of cracked cores and his mouth open. And the proctor was standing behind him with his hand-fork pressed to the back of the boy's neck, under the skull, where it went in.
+The boy was standing at the end of the shelves in bin seven, by a low arch in the back wall that she had not known was there. A proctor had come through it, a thin man in grey oilcloth, who must have been told of the other way in. Eighty-Eight had his arms full of cracked cores and his mouth open, and the proctor was standing behind him with his hand-fork pressed to the back of the boy's neck, under the skull, where it went in.
 
 Eight seconds.
 
-She did not know how many had gone. She could not reach him. She was at the end of the aisle with a proctor in front of her and a fork coming at her face. And the boy was thirty feet away at the back of bin seven with the glass on the floor and the cores in his arms.
+She did not know how many had gone. He was thirty feet away from her, across broken glass, in the Lock.
 
 She watched it take him.
 
-She watched his face. The big nose. The enormous hands, holding the cores against his chest. She watched his eyes go wide, and then go soft. She watched his mouth, which had been open in the middle of a word about chickens, close. Slowly. Peacefully. She watched him stop.
+His big hands went on holding the cores against his chest. His mouth, which had been open in the middle of a word about chickens, came together, without hurry, like the mouth of somebody dropping off by a fire.
 
-Nineteen was there before Seraphina could move. The grey woman went across bin seven through the glass and the Lock like a ship through a heavy sea. She came at the proctor from the side with her carbine reversed, and swung it, and the butt took him across the side of the head through the mesh. He went down among the glass with his fork still in his hand. On the end of the fork, in the little brass cup where the glass went, something small and lilac and new, faintly lit, saying a name.
+Nineteen was there before Seraphina could move. She went across bin seven through the glass and the Lock like a ship through a heavy sea. She came at the proctor from the side with her carbine reversed, and swung it, and the butt took him across the side of the head through the mesh. He went down among the glass with his fork still in his hand; and on the end of the fork, in the little brass cup, there was something small and lilac and new, saying a name.
 
 Eighty-Eight stood where he had been standing.
 
-He did not fall. He stood quite still at the back of bin seven with his arms full of cracked cores and his face smooth and his eyes on nothing. He was breathing. He was a big boy of nineteen with a big nose and enormous hands, standing in a room full of broken glass, and he was not anybody at all.
+He stood at the back of bin seven with his arms full of cracked cores and his eyes on nothing. He was breathing. He was a big boy of nineteen in a room full of broken glass, and he was not anybody at all.
 
 Nineteen stood in front of him with the carbine in her hands.
 
 "*Eighty-Eight*," she said. Not shouting now. "*Eighty-Eight. Talk. Talk to me. Your mother's chickens. Tell me about the chickens. The brown one. The one that got in the house.*"
 
-The boy looked at her. His eyes were quite empty.
-
-He did not say anything.
+The boy looked at her. He did not say anything.
 
 ---
 
-Seraphina did not remember what she did about the fork. When she looked back up the aisle there were nine of them on the floor of it, some of them moving, and the rest had stopped at the long table and were not coming any further. She supposed that somebody had looked at her face.
+There was a fork an inch from Seraphina's face.
 
-Afterward, she would think that this was the moment Orrin Hale did the bravest thing she had ever seen anyone do. And he did it without any courage at all, because he had none.
+She had turned her head for as long as that. The man with his back to the rack had come off it, and his friend was round him, and both of them were inside her guard. She had six yards of floor behind her and a boy standing in it.
 
-He came across bin seven to the proctor lying among the glass. He knelt down. He took the hand-fork out of the man's limp fingers. Very carefully, the way you take an egg from under a hen, he took the little new lilac core out of the brass cup on the end of it. He held it up to the lamplight from the door.
+She turned round, and she swung.
 
-"Eighty-Eight," said Orrin Hale. Quite pleasantly. Reading it. "No. Not that. That's his number." He listened to it, his head on one side, the way the sorters did. "*Davey Pruett.* Of Coldharrow, in the Peaks. He's saying it very clearly. Grade C." He looked at the boy standing in the glass with his arms full. "Hello, Davey."
+It was a beautiful cut. They had made her do it ten thousand times, in white, in the yard at Sol-Luminary, at a straw man: both hands, dead arm and all, from the right shoulder, level, at the height of the eyes, with the hips in it. It took the first man through the neck and the second through the arm and the ribs. It took a yard and a half of the left-hand rack.
 
-Then he put the core in the inside of his own coat, against his chest. He took the boy by the arm, gently, and turned him toward the door.
+The names went out along the edge of the Blade as it came. *Mar—. Ade—. Pol—.* Each of them made a noise like a thimble. There were nine square holes, one after another, and then there was a gap in the lights as long as she was tall, with the felt hanging out of it; and one core, that had only been cracked, had been knocked off its pad and was lying in the bend of her elbow, on the plate, against her ear. It was a girl's. She had walked past that place half an hour ago with her eyes to the front and had taken great care not to hear her.
+
+"*Cissie Lorimer*," said the girl, very quickly and clearly, all the way to the end, like somebody who has been asked at last. And it went to dust, and ran down inside Seraphina's sleeve.
+
+Nobody else came.
+
+When she could see again there were nine of them on the floor of the aisle, and some of those were moving. The rest had stopped at the long table. They were not looking at the men. They were looking at the rack.
+
+Behind her, in the glass, Orrin Hale did the bravest thing she had ever seen anyone do. And he did it without any courage at all, because he had none.
+
+He went to the proctor lying among the shards, and knelt down, with the arch standing open in the dark at his back and boots coming along it, and took the hand-fork out of the man's fingers. He took the little new core out of the brass cup as you would take an egg from under a hen, and held it up to the light.
+
+"Eighty-Eight," said Orrin Hale. "No. That's his number." He listened to it, with his head on one side, as the sorters did. "*Davey Pruett.* Of Coldharrow, in the Peaks. He's saying it very clearly. Grade C." He looked at the boy standing in the glass with his arms full. "Hello, Davey."
+
+Then he put the core in the inside of his own coat, and shut the iron grating of the arch, which nobody else had noticed that it had, and dropped the pin in it. He took the boy by the arm, gently, and turned him toward the door.
 
 "Come on, Davey," he said. "We're going home. Bring those. Don't drop them."
 
-And the boy who had been Eighty-Eight, who had been Davey Pruett, who had stolen a horse and talked about chickens all the way from the edge of the world, walked out of bin seven beside him. Steadily. With his arms full of cracked cores. Saying nothing at all.
+And the boy who had stolen a horse, and talked about chickens all the way from the edge of the world, walked out of bin seven beside him with his arms full of cracked cores, and trod where he was put.
 
 ---
 
-The goods-hoist was at the north end of Sorting, behind the last rack, where Orrin had said it would be. A square iron cage on a chain, for bringing crates down from Receiving. It was not keyed to a Signature, because it was a winch, and winches did not care who turned them. The Lock had not touched it.
+The goods-hoist was at the north end of Sorting, behind the last rack, where Orrin had said it would be. It was a square iron cage on a chain, for bringing crates down from Receiving. It was not keyed to a Signature. It was a winch, Orrin said, and a winch does not care who turns it.
 
-They went up in it with everything they had. The six of the Watch, five now, and one who did not talk. Orrin. Mags, white-faced, with blood on her lip and her good arm shaking. Sable, on her feet, holding the Ledger, with her face smooth and her eyes on nothing in particular. The Concordance in its black coat. The sacks.
+They went up in it with everything they had: the six of the Watch, five now, and one who did not talk; and Orrin; and Mags, white-faced, with blood on her lip and her good arm shaking; and Sable, on her feet, holding the Ledger, with her eyes on nothing in particular; and the Concordance in its black coat, and the sacks.
 
-And Pellam Quist, with his hands tied behind him with his own white stock and his spectacles in Orrin's pocket. Because Orrin had looked down at him on the floor and said, "I think we'd better have him. I don't think we want to leave him here with the bar." And nobody had argued.
+And Pellam Quist, with his hands tied behind him with his own white stock and his spectacles in Orrin's pocket, because Orrin had looked down at him on the floor and said, "I think we'd better have him. I don't think we want to leave him here with the bar." And nobody had argued.
 
-Seraphina went up last. She stood at the gate of the hoist with the Blade bare in her hand. As the chain took the cage up out of the cellar, she looked back once.
+Seraphina went up last. As the chain took the cage up out of the cellar, she looked back once.
 
-Down the length of Sorting. The racks, row on row, glowing lilac. The long scrubbed table with its crates, the sun-discs stencilled on the wood, and the proctors stopped beside it. The sorters on their stools, sitting quite still in the Lock with their gloved hands in their laps and their eyes closed. The brass mill at the end of the table. The young man beside it, who had stopped turning the crank. The murmur of the names, tens of thousands, filling the vaulted dark from end to end like the sea in a cave.
+The racks went away down the length of Sorting, row on row, glowing lilac, with one dark place. There was the long scrubbed table with its crates, and the sun-discs stencilled on the wood, and the proctors stopped beside it. The sorters sat quite still in the Lock with their gloved hands in their laps and their eyes closed. At the end of the table was the brass mill, and the young man beside it, who had stopped turning the crank.
 
-And at the foot of the nearest rack, in the dust under the lowest pigeonholes, in the dark, too small to see: a woman's name. Two words. Saying itself to nobody.
+And at the foot of the nearest rack, in the dust, in the dark, too small to see, there might have been a woman's name, two words, saying itself to nobody.
 
 The cage rose, and the cellar went down out of sight beneath her feet.
 
 ---
 
-She counted them on the *Equity*'s deck an hour later, because there was nobody else to do it. Vane was at the wheel with the city behind him and the Arbiterium's guns on the rooftops still firing. Sable was sitting against the deckhouse with her face smooth and the Ledger in her lap and did not seem to see anything.
+The Receiving yard was full of ordinary daylight.
 
-They had come out of the hoist into the Receiving yard and across the end of Registry Square in the Lock, slowly. Mags had been in front, the only one of them walking at an ordinary pace, holding the others by their sleeves and pulling. The pipes were playing over their heads like the end of the world. Ambrose had been standing behind his copper urn under the faded awning. He had watched them go past, a party of Justiciary troopers and two Office officers and a man in a ruined clerk's coat, with sacks on their backs and the Registrar-General of the Office tied up among them. He had not said anything. Seraphina did not think he had noticed. He had been looking at his urn.
+It was the ninth hour of the morning. There was a dray in the yard with nobody on it and the horse asleep. The pipes stood up all round, over the roofs, rank behind rank, with every mouth of them open, and out here there was no stone between, and the sound came down off them like snow off a roof. One of the two who had the Concordance sat down on the cobbles under it, quite gently, and could not get up. Mags got him up.
 
-And the mooring-ring at the head of the Arbiterium's mast had been locked, as every ring in the city was locked, and the *Equity* chained to it. Vane had stood at the foot of the mast in the Lock and looked at the ring for a moment. Then he had climbed the sixty feet of iron rungs, slowly, through the weight of the city's chord, with his cracked ribs. He had not cut the ring. He had cut the cutter's own bow-hawser above the ring with the dead sergeant's axe. They had gone up off the roof of the Arbiterium with forty feet of hawser left on the ring and the guns on the rooftops opening up on them.
+She was the only thing in the city that was moving as it should. She had a log-line on her belt, forty feet of good white cord, and she went down the row of them taking a turn of it round each left wrist, and drawing it tight with her teeth, since she had one hand and that one shook. She put Orrin next to herself, with the Registrar-General, and then Sable, and the boy, and Nineteen, who would not let go of him, and the two with the book, and Sixty, and Thirty-Three. She did Seraphina last. She looked at the shoulder, and tied it to the other wrist. Then she went to the front, and put the end of the line over her own collarbone, the good one, and leaned, and walked out into Registry Square with ten people behind her like a string of barges.
+
+---
+
+It was eighty yards, corner to corner, to the door of the Arbiterium.
+
+You could lift a foot. You could put it down in front of the other. In between there was a long time in which to look about you. The even grey light lay on the even grey stone. In three hundred windows the lamps were lit, and under each of them somebody was writing. On the parapet of the Treasury there were men lying down. Seraphina counted four long barrels, and four cheeks laid along the stocks, and could not think why they did not fire. Then she saw that every one of the four was moving, very slightly, to and fro, to and fro, trying to find a place to put a ball in that was not the Registrar-General.
+
+"They'll have to ask someone," said Pellam Quist. He was walking with his eyes half shut, without his spectacles, taking short steps so as not to hurry Orrin. "It would have to be me, I'm afraid."
+
+There were proctors coming out of the Hall behind them. There were more by the Office steps, eight or nine, in their grey oilcloth, and they had not broken into a run. They came across the paving at the pace of men going to help with a cart. The line jerked; the one with the bad knees had gone down again, and the Concordance with him, and Mags put her head lower and did not stop, and he came along for five or six yards on his hip, with his arms round the book, like a child on a sledge. A pigeon got out of the way.
+
+They went by the coffee stall. The man there had a cloth in his hand. He was polishing his urn, up at the top, where he could see his own face in it.
+
+And in one window, on the second floor of the Hall, there was a woman with grey hair standing up. She had something blue against her chest. All the rest of those hundreds of heads were bent. She was looking straight down at them, at the string, and at Sable on it; and as Seraphina watched, a young man at the next desk saw her doing that, and turned to see what it was.
+
+---
+
+The porter of the Arbiterium did not feel the Lock either. He had a desk inside the door. He had half got up, and his mouth was open, and he looked from the sacks to the sword and then at a gentleman whom he had seen every working day for twenty years with his hands tied behind him. He turned his book round on the desk, and pushed it over, and held out a pen.
+
+Orrin signed for them. *O. Hale and ten.* He put the time.
+
+There were four storeys, and ninety-six stairs. She did those on her knees, mostly. Somebody was sobbing for breath, and it was herself. Behind and below them the outer door banged, and there were feet on the stone, coming up at the ordinary rate, two at a time.
+
+At the head of the stair was an iron flap, let into the roof. It opened outward. There was no bolt to it on either side. It was there in case of fire. They came up through that one after another into the wind, and Thirty-Three, who was last but one, reached back, and got Seraphina by the collar, and landed her like a fish. Then she let the flap down.
+
+The noise was a little less there, or it had left off being a noise. The roof was flat and leaded, thirty feet each way, with a winch-house at one side, and in the middle the mast went up like a spike, with iron rungs let into it, sixty feet of them. The *Equity* swung at the top on her ring. Two-thirds of the way up there was a man in a black coat that was not his, spread out flat against the iron, with his bandaged hand hooked over a rung and an axe down his back, and he took hold of the next one while she looked, and got his foot up to it. He had started before anybody had told him they were coming.
+
+A clerk with a pen behind his ear was sitting in the door of the winch-house, where the city had told him to sit. He had a ledger on his knee. He looked them over, and he made a mark in it.
+
+"There's a haul-down," Orrin said, "for the ships. The rope goes over a block at the masthead. They have a net." He was not even breathing hard. "It'll take five."
+
+Mags had cast off the line, and was going up the rungs already, past Vane, over the top of him, with one arm and her teeth. Sixty and the sound one of the bookmen went and got hold of the handles of the winch, and lay on them. The net began to rise. It had the sacks in it and the book, and Sable, and the boy with his arms still held out in front of him for cores he was no longer carrying, and the Registrar-General, and Orrin, sitting with his tin box on his knees like a man in a railway carriage.
+
+Something hit the iron flap from below, and it jumped.
+
+---
+
+"That won't do," said Thirty-Three.
+
+She looked round the roof. There was nothing on it. There was not so much as a bucket. So she walked over to the flap, and turned about, and hitched up the skirts of a dead man's coat behind, and sat down on it.
+
+She was a broad woman. They lifted her two inches, from underneath, on somebody's shoulders, and she came down again, and there was a yelp. She settled herself. She laid her carbine across her knees.
+
+"Now," said Thirty-Three. "Where was I? You take your onions."
+
+The net was at the masthead. Seraphina could see Mags lying out along the *Equity*'s rail with a boat-hook, fishing for it.
+
+"And you want them sliced *thin*," said Thirty-Three. She rose up, and came down. A felted rod had got through the gap, and it struck about, and found her calf. She clubbed it with the butt till it went away. "I've known people chop them. I don't say anything. But then they catch, you see, the small bits, and the big ones are raw. So it's thin. Mind your feet, miss."
+
+Seraphina had got there on her hands and one knee. She put the Blade in at the crack where the next rod was, and pushed. Somebody let go of it.
+
+The empty net was coming down, all anyhow, with a run. Nineteen was in it before it touched, and then the one with the knees. Sixty left the winch and put the sound man in, and got in after him, with his face like a shut door, and reached out a hand. There was nobody left to wind. There would be no need. When the ship went, it would go with her.
+
+"How many's that?" said Thirty-Three.
+
+"Four."
+
+"And the captain?"
+
+He was at the ring. He had one leg through the top rung, and he had got the axe off his back, and they saw him look at the ring, which was as thick as his wrist, and then above it, at the hawser. "He's there," said Seraphina.
+
+"How far do you make it from here to that net? I'd say thirty foot." She had been counting cable-eyes for four years. She went up, and came down. "In this. That's ten seconds. And there's what, twenty of them under me? They'd be out of here like beer." She thought about it. She had a wide, brown, sensible face, and the sweat was running off the end of her nose. "They'd have the four of them by the feet. And him up there with his back turned. No. You go on, miss."
+
+"I can hold them," said Seraphina.
+
+"I saw you hold them," said Thirty-Three. It was not said unkindly. "You've nothing left in that arm. Go on. I'm quite comfortable."
+
+And it came to Seraphina that there was one other thing which she could do. She had the bone of the god in her hand. There was a whole sky up there, such as it was, and lamps in three hundred windows. She could have every scrap of it; she could put out the day on this roof, and they might come up through that hole by the hundred and walk off the edge of it like sheep. It would be ten seconds of pitch dark. And sixty feet up there was a man with one sound hand, standing on an iron rung over a four-storey drop, who was that moment swinging an axe at a rope.
+
+She looked up at him. She looked at Thirty-Three, who had seen her do it, and nodded, as you do at a child that has got the sum right without being told.
+
+"A heavy pan," said Thirty-Three. "It wants to be *heavy*. You can't do it in tin."
+
+Seraphina went across the lead backward. It took ten seconds. She had once stood in a gallery and not looked, for three hundred mornings, and told herself afterward that it was discipline. She kept her eyes on that wide brown face the whole of the way, till the net came against the backs of her knees, and Sixty got his fist in her belt.
+
+The axe went in twice. Then the hawser spoke, and the roof dropped out from under them.
+
+---
+
+They went up like a cork. The net spun. The square went round beneath them, with all its bright windows, and got small, and there in the middle of a flat grey roof was a woman sitting on a trap-door with a carbine across her knees. Her voice was made for parapets. It came up after them, through the Lock and the wind, as clear as a bell, for a hundred feet.
+
+"—*and you want to get it good and hot, and then*—"
+
+The door of the winch-house opened. There was another stair.
+
+They were very quick about it, and orderly. They came out one behind the other in their grey coats, and went round her on both sides, and closed up. Seraphina saw her turn her head and say something civil. She had folded her arms. A brass fork flashed. And Seraphina, hanging on by her good hand in the net with the cords cutting her fingers, made herself count it, as the captain would have: one, and two, and three, and on until she got to eight.
+
+The ring of coats opened. The woman was sitting just as she had been. She seemed quite comfortable.
+
+"Thirty-Three's gone quiet," said Nineteen.
+
+She did not shout it. There was no one there to ring the bell.
+
+Then somebody on one of those roofs must have asked, and been answered, for all the guns opened at once. The first ball went under the net. The second took a piece out of the *Equity*'s rail, a yard from where the Registrar-General had been propped against the foot of the mast, and he turned toward the place his mild, blind face, with some splinters in its hair.
+
+"Ah," said Pellam Quist. "I've been reconciled."
+
+---
+
+She counted them on the *Equity*'s deck an hour later, because there was nobody else to do it. Vane was at the wheel, grey to the lips, and could not have told you his own name. Sable was sitting against the deckhouse with the Ledger in her lap and did not seem to see anything.
 
 She counted.
 
-Vane. Mags, with a cloth to her face and her good arm in her lap, shaking, and blood in her ear. She would never hear again on that side, Seraphina thought, if she had ever heard on either. Thirty-Three, Nineteen, Sixty, and the two who had carried the book. Orrin Hale. Sable. Herself.
+Vane. Mags, with a cloth to her face and her good arm in her lap, shaking, and blood in her ear. She would never hear again on that side, Seraphina thought, if she had ever heard on either. Nineteen, and Sixty, and the two who had carried the book. Orrin Hale. Sable. Herself.
 
 Davey Pruett, sitting against the rail with his big hands in his lap and his eyes on nothing. Nineteen sat beside him, talking to him steadily about chickens.
 
-Pellam Quist, tied to the foot of the mast with his own stock, without his spectacles. Blinking, very calm, as if he were waiting for a meeting to begin.
+Pellam Quist, tied to the foot of the mast with his own stock, very calm, as if he were waiting for a meeting to begin.
 
 And the sacks.
 
-Orrin had them open on the deck. He was going through them by the light of the binnacle-lamp, one core at a time. Holding each one up to his ear and listening to it say half its name, reading the number on its little brass tag, and finding the docket in the tin. He was moving them, card by card, from one side of the tin to the other, the way he had moved the dockets of the dead on the Shelf.
+Orrin had them open on the deck. He was going through them one core at a time, holding each up to his ear to hear it say half its name, reading the number on its little brass tag, and finding the docket in the tin, and moving the card from one side to the other, as he had moved the dockets of the dead on the Shelf.
 
-When he had finished, he sat back on his heels and looked at the two piles of cards.
+When he saw her standing there he stopped, and felt in his pocket.
 
-"A hundred and thirty-one," said Orrin Hale.
+"These are yours, I think," he said.
 
-Seraphina looked at him.
+They were brass tags, nine of them. He had gone back along the aisle for them while she was at the hoist. He had thought that somebody ought to. He read them out to her, since she did not take them: seven from Hollin Ford, and one from the Malting, and the last from the Basilica, for correction.
 
-"A hundred and thirty-one of ours," said Orrin. "Whole. Cracked, but whole. Low numbers broke. High numbers didn't." He looked at the larger pile of cards, the ones he had not moved. "Two hundred and thirty-two, gone. Fen's gone. F-four. She was near the door." He put the tin down on the deck very carefully. "Tessa's here. F-two-hundred-and-eleven. Except Tessa's already got hers. So it's an empty space on the shelf, hers." He looked at the cards. "Bridie's here."
+She carried them across to Sable in her hand.
 
-He sat there for a long time on the deck of the cutter, with the tin box and the cards and the sacks, in the binnacle-light. The Organum fell away behind them in the grey, and its pipes went on playing the Lock to nobody.
+"I want it entered," said Seraphina. "Not *broken*. I want you to write that I did it."
+
+The smooth face came up. The scribe held out her palm for the tags, and set them in a row along her knee in the order of the numbers. She opened the book.
+
+"There's no column for that," said Sable.
+
+"Then rule one."
+
+Sable considered it. She got out her pen, and laid the edge of the Ledger's oilcloth down the page, and ruled it, in ink, very straight, from the top to the bottom. She wrote *By whom* at the head. And she wrote the name nine times.
+
+"A hundred and thirty-one," said Orrin Hale, when he had finished.
+
+"Of ours," he said. "Whole. Cracked, but whole. Low numbers broke. High numbers didn't." He looked at the larger pile of cards, the ones he had not moved. "Two hundred and thirty-two, gone. Fen's gone. F-four. She was near the door." He put the tin down on the deck very carefully. "Tessa's here. F-two-hundred-and-eleven. Except Tessa's already got hers. So it's an empty space on the shelf, hers." He looked at the cards. "Bridie's here."
+
+He sat there on the deck of the cutter with the tin box and the cards and the sacks. The Organum fell away behind them in the grey, and its pipes went on playing the Lock to nobody.
 
 "I'll have to tell them," said Orrin Hale. "On the Shelf. Two hundred and thirty-two of them. Which ones." He looked at his hands. "I'll have to tell Fen."
 
-And Seraphina Aubade, who had been taught at six years old that the soul has a sound, sat down on the deck of the *Equity* beside a man who had no fear. She found that she was weeping. She could not stop. She did not try.
+And Seraphina Aubade, who had been taught at six years old that the soul has a sound, sat down on the deck of the *Equity* beside a man who had no fear, and found that she was weeping, and did not try to stop.
 
-Orrin Hale looked at her for a while.
+Orrin Hale watched her with great attention.
 
-"I'd like to do that," he said, after a time. "I can't. I know I ought to. I'd like to." He reached into his coat and took out the little core with Davey Pruett's name in it, and held it in his palm in the lamplight, and looked at it. "I'll tell Fen tomorrow. You'll have to do it for me today."
+"I'd like to do that," he said, after a time. "I can't. I know I ought to. I'd like to." He reached into his coat and took out the little core with Davey Pruett's name in it, and held it in his palm. "I'll tell Fen tomorrow. You'll have to do it for me today."
 
 So she did.
 
@@ -1456,25 +1574,35 @@ So she did.
 
 ---
 
-They came into the mist at the edge of the Woods on the evening of Massday, three days out from the Watch, and hid the *Kestrel* there to wait. And on that first night in the mist Lyra found out she could still whistle.
+They came into the mist at the edge of the Woods on the evening of Massday, three days out from the Watch, and tied up to a willow, and Hetty Bram took Lyra by the elbow and marched her below to see the fire put to bed.
 
-She had not tried. For two weeks she had thought of herself as a woman with no instrument. She had written on a slate, and signed with her hands, and beaten an iron pot with a ladle at the edge of the world because it was the only sound she could make. She had whistled once before with nothing in her throat, two fingers in her mouth, in a drowned plaza. She had thought that was gone with the rest, and had been afraid to find out. She was sitting on the foredeck that night with her knees drawn up and the lilac mist all round the ship. The silver willows were ghostly in it, and the phosphorescent pools glowed under them. And she put her lips together without thinking and blew. The way you do when you are tired and alone and there is nobody to hear.
+"Bettany says you're to have something to do with your hands," said Hetty. "Sit there. Not there, that's hot."
+
+She knelt down with a grunt. She had one wrist strapped, and she did it all with the other: raked the coals forward, and then back, and heaped them, and took the little shovel and put grey ash over the heap a bit at a time until there was not a glimmer of it to be seen. It looked as dead as a grave. Then she shut the door on it, but not to. She left it open by the width of her thumb. She put the thumb in, to show.
+
+"That's all it wants. It'll breathe through that till the morning." She sat back on her heels. "And then you don't look at it. That's what the girls never could learn, at the Boar. They would keep opening it to see. It knows you're looking." She wiped her hand on her apron, and considered the stove, with her head on one side. "I've not lit one since I was wed. I've never had to. I took this one over from Pennick, going, and I had the Boar's off old Mrs Tolley, going, and she'd had it from her gran. I don't suppose I'd know how, now." It seemed to strike her as funny. "Isn't that shocking? Fifty years a cook. I should have to ask somebody."
+
+Lyra had no slate with her. She put her own thumb in at the door of the stove, to see if she had got the width right, and Hetty Bram looked at it, and moved it over a hair.
+
+---
+
+And later, on that first night in the mist, with everybody in bed, Lyra found out she could still whistle.
+
+She had not tried. For two weeks she had thought of herself as a woman with no instrument. She had written on a slate, and signed with her hands, and beaten an iron pot with a ladle at the edge of the world because it was the only sound she could make. She had whistled once before with nothing in her throat, two fingers in her mouth, in a drowned plaza. She had thought that was gone with the rest, and had been afraid to find out. She was sitting on the foredeck with her knees drawn up and the lilac mist all round the ship, and the pools glowing under the willows, and she put her lips together without thinking and blew, as you do when you are tired and there is nobody to hear.
 
 A note came out.
 
-Thin. Breathy. Wavering. A hundred and seventy-four, the Root, the tending note, but whistled, not sung. It went out from the bow into the mist and hung there.
+It was thin and breathy, and it wavered. A hundred and seventy-four, the Root, the tending note. It went out from the bow into the mist and hung there.
 
-She stopped. She sat quite still.
-
-Then she tried again, carefully, and it came again. And this time it hurt. Not in the lips. Lower. In the throat, where the breath went up past the torn place on its way out. A long hot raw pull, like breathing through a burn. She felt something warm at the back of her tongue, and swallowed, and tasted iron.
+She stopped, and sat quite still. Then she tried again, carefully, and it came again, and this time it hurt, down in the throat, where the breath went up past the torn place on its way out. It was a long hot raw pull, like breathing through a burn. She felt something warm at the back of her tongue, and swallowed, and tasted iron.
 
 She did it anyway. Four notes and a falling fifth. The tending note of the Reach, whistled, into the mist at the edge of the Spectral Woods. Then she sat with her hand over her mouth and her eyes streaming and the taste of blood in her mouth, and could not have said whether she was weeping for the pain or for the other thing.
 
 From the foot of the press, in the dark, Kaelen said, "*Lyra.*"
 
-He had heard it. Of course he had heard it. Vesper had gone aft at the dead hour to walk the deck, as she did every night, and taken the quiet with her. For that hour he sat alone against the press with the old man at his back, and he had heard.
+Of course he had heard it. Vesper had gone aft at the dead hour to walk the deck, as she did every night, and taken the quiet with her. For that hour he sat alone against the press with the old man at his back, and he had heard.
 
-She looked at him. He was looking back at her through the mist, with the sack on his arm and his face grey and something in it she had not seen there in two weeks.
+He was looking at her through the mist, with the sack on his arm and his face grey and something in it she had not seen there in two weeks.
 
 She took her hand away from her mouth. She did not have the slate. She made the sign instead, with two fingers, the *Kestrel*'s hand-speech.
 
@@ -1486,11 +1614,11 @@ The quiet had been Kaelen's idea. He had written it on a slate on the first nigh
 
 *AT THE EDGE HE COULDN'T HEAR. THE QUIET THERE IS THE SAME THING AS YOURS. ISN'T IT. A LITTLE OF THE TRENCH. SIT WITH ME. LET'S SEE.*
 
-Vesper had read it twice, standing at the bow in the voiceless wind with her coat drawn round her and the thing in it straining east. She had looked at him for a long time with her violet eyes.
+Vesper had read it twice, standing at the bow in the voiceless wind with her coat drawn round her and the thing in it straining east.
 
 Then she had sat down beside him against the press.
 
-Lyra had watched it from the hatch. She had watched the quiet settle round the two of them like a cloak. The edge came off the creak of the rigging. The hum of the tanks went far away. The forward third of the ship turned into the place where nothing could be heard from outside. She had watched Kaelen sit inside it with his eyes shut and his whole body listening. Not with his ears. With the back of his neck, where he said the old man stood.
+Lyra had watched it from the hatch. The quiet had settled round the two of them like a cloak. The edge came off the creak of the rigging, and the hum of the tanks went far away, and the forward third of the ship turned into the place where nothing could be heard from outside. Kaelen had sat inside it with his eyes shut and his whole body listening, not with his ears but with the back of his neck, where he said the old man stood.
 
 After an hour he had opened his eyes and written on the slate.
 
@@ -1500,31 +1628,31 @@ And under it, after a moment:
 
 *HE KNOWS. I CAN FEEL HIM PRESSING. LIKE A MAN WITH HIS EAR TO A DOOR.*
 
-So they had a wall now. Not a room. A wall, with a man on the other side of it with his ear pressed to the plaster. It was more than they had had. Kaelen had sat in Vesper's quiet for four days, every hour of them, sleeping there, eating there, his back against the press and Vesper's shoulder against his. And the thing in Vesper's coat had leaned, not east now, but toward him.
+So they had a wall now, with a man on the other side of it with his ear pressed to the plaster. It was more than they had had. Kaelen had sat in Vesper's quiet for four days, every hour of them, sleeping there, eating there, his back against the press and Vesper's shoulder against his. And the thing in Vesper's coat had leaned, not east now, but toward him.
 
-Lyra had seen it lean. She had seen Vesper see it too, and put her hand on it, and hold it.
+And Vesper had seen it lean, and put her hand on it, and held it.
 
 ---
 
-The mist at the edge of the Woods was not like any mist Lyra had known. It did not lift with the sun. It did not thin at noon. It lay in the hollows between the silver willows at the height of a man's chest, lilac, faintly luminous, and the *Kestrel* lay in it with her keel a yard above the phosphorescent water of a pool. They had tied her to a willow with three lines, and her bag was black against the white sky and her deck was lost in the mist. If you stood on the deck you could see nothing past the rail but lilac and the grey shapes of trees.
+The mist at the edge of the Woods did not lift with the sun or thin at noon. It lay in the hollows between the silver willows at the height of a man's chest, lilac, faintly luminous, and the *Kestrel* lay in it with her keel a yard above the phosphorescent water of a pool. They had tied her to a willow with three lines, and her bag was black against the white sky and her deck was lost in the mist. If you stood on the deck you could see nothing past the rail but lilac and the grey shapes of trees.
 
 And you could hear the Woods.
 
-Not near. Far off. Miles. From somewhere deeper in, toward the heart of the Woods, where Whisper-Grove lay sunk in its marble plazas: voices. Very faint, at the edge of hearing, on the still air. Hundreds of them. Each one saying three or four words, over and over, at conversational volume, all at once, overlapping. The loops. Seventy-four thousand Hollows in the plazas of Whisper-Grove, repeating the last thing they had said before the Silencing. Lyra had heard them in Harvestmonth, walking through the Grove with Kaelen and Sable. She had seen a man set a table for four. She had heard them since the moment they came into the mist, at the edge of hearing, and she did not expect to stop.
+They were miles off, deeper in, toward the heart of the Woods, where Whisper-Grove lay sunk in its marble plazas: voices, very faint on the still air, each one saying three or four words, over and over, as you might over a fence. They were the loops, seventy-four thousand Hollows in the plazas of Whisper-Grove, repeating the last thing they had said before the Silencing. Lyra had heard them in Harvestmonth, walking through the Grove with Kaelen and Sable. She had seen a man set a table for four.
 
 Nobody on the *Kestrel* talked about it. Hetty Bram sang in the galley to cover it. Old songs, tavern songs from the Boar & Dulcimer, in a voice like a cart going over cobbles. Bettany sat in the hold with the Aegis and the crates and read aloud from the one book she had brought from Oakhaven, a herbal, the same pages over and over. Tobiah talked to the tanks. He had taken it up from Pennick without anybody noticing, and he did it now all the time, under his breath, in the cradle. *There's my girl. Steady now. Don't rush her.*
 
-Solenne sat in the lee of the tank-cradle with her broken wings folded wrong round her, and the priest sat beside her. Sometimes she sang. Two voices, copper and void. The copper one was Hymn 9, the soprano's line. The void one was nothing; it was the sound of a door opening onto nothing, under the copper, and Lyra could not listen to it for long.
+Solenne sat in the lee of the tank-cradle with her broken wings folded wrong round her, and the priest sat beside her. Sometimes she sang. She did it in two voices. The copper one had Hymn 9, the soprano's line. The void one was the sound of a door opening onto nothing, under the copper, and Lyra could not listen to it for long.
 
 The priest did not sing. Ignatius Crane had not said a word, as far as Lyra knew, since Lumina. He sat beside Solenne with his white hand in his lap and his eyes open. When she sang the void, he flinched. When she stopped, he looked at her. She did not look back.
 
-And the Aegis in the hold, with its thinned white back against the bulkhead and Bettany's herbal beside it, hummed the alto line of Hymn 9. Under everything. All day. All night.
+And the Aegis in the hold, with its thinned white back against the bulkhead and Bettany's herbal beside it, hummed the alto line of Hymn 9, under everything, all day and all night.
 
 ---
 
 On the morning after they moored, Stasisday, the Office came.
 
-Lyra heard them before anyone. It was the only craft she had left, and it had never failed her. She was sitting at the bow in the grey before dawn, with the mist lilac and still round the ship and the loops at the edge of hearing. And she heard, under the loops, a new sound. Far off. Coming nearer. A low steady hum, very faint, like a bee in a jar. And under the hum, rhythmic, a soft heavy *whuff*, *whuff*, *whuff*.
+Lyra heard them before anyone. It was the only craft she had left, and it had never failed her. She was sitting at the bow in the grey before dawn, with the mist lilac and still round the ship and the loops at the edge of hearing. And under the loops, a long way off and coming nearer, there was a low steady hum, like a bee in a jar, and under the hum a soft heavy *whuff*, *whuff*, *whuff*.
 
 Airscrews. A steam-cutter, running slow.
 
@@ -1532,27 +1660,25 @@ More than one.
 
 She was on her feet before she knew it. She had no voice and no slate. She ran aft along the deck through the mist to the tank-cradle, where Tobiah was asleep sitting up with his hand on the Dawnday's valve. She shook him. He woke and saw her face and stopped breathing.
 
-She pointed. South-east. Toward the sound. She held up three fingers.
+She pointed south-east, and held up three fingers.
 
-He listened. She watched him hear it.
+He listened, and then he had it too.
 
 "*Oh, Light*," said Tobiah Marsh.
 
 ---
 
-Three cutters. They came in over the willows out of the south-east in the grey before dawn, low, slow, in line abreast, a quarter of a mile apart. Office cutters, grey-hulled, under grey envelopes, with the key-and-quill of the Catalogue painted on their flanks inside a ring. Lyra saw them through the mist as grey shapes moving over the treetops. On the bow of each, under the envelope, a horn.
+Three cutters. They came in over the willows out of the south-east in the grey before dawn, low, slow, in line abreast, a quarter of a mile apart. Office cutters, grey-hulled, under grey envelopes, with the key-and-quill of the Catalogue painted on their flanks inside a ring. They were grey shapes moving over the treetops, and on the bow of each, under the envelope, was a horn.
 
-Listening-horns. Long brass trumpets, ten feet from mouth to bell, swivelling slowly on their mounts. On each horn a man sat with his ear to the narrow end and his eyes shut, turning it. Left. Right. Left. Sweeping the mist the way a lighthouse sweeps the sea, but backward. Not throwing light out. Drawing sound in.
+They were long brass trumpets, ten feet from mouth to bell, swivelling on their mounts. At each one a man sat with his ear to the narrow end and his eyes shut, turning it, left, and right, and left, sweeping the mist as a lighthouse sweeps the sea, but backward, to draw something in.
 
-They were listening for the ship.
-
-Lyra had heard about the horns. Sable had told the story on the *Kestrel* in Harvestmonth, of the night after Whisper-Grove when an Office cutter had hunted them by sound. *They can hear a man breathing at a quarter of a mile*, Sable had said. *They can hear four hundred and thirty-two cores saying their names in a hold at two miles. They found us by the hold.*
+Sable had told them about the horns, on the *Kestrel* in Harvestmonth, and of the night after Whisper-Grove when an Office cutter had hunted them by sound. *They can hear a man breathing at a quarter of a mile*, Sable had said. *They can hear four hundred and thirty-two cores saying their names in a hold at two miles. They found us by the hold.*
 
 The hold. Three hundred and ninety-six names, murmuring in the dark, under her feet.
 
 And the arm.
 
-She looked forward. At the press, and Kaelen against it in Vesper's quiet, and the faint cyan of the glass through the canvas. Ringing. It always rang. Five hundred and twenty-eight, high and faint and clear, and six hundred and thirty-nine under it. She had lived beside it for three weeks and stopped hearing it. A horn would not stop hearing it. A horn would hear it at two miles, if it were not inside the quiet.
+She looked forward, at Kaelen against the press in Vesper's quiet, and the faint cyan of the glass through the canvas. It always rang. She had lived beside it for three weeks and stopped hearing it. A horn would hear it at two miles, if it were not inside the quiet.
 
 It was inside the quiet. That was why he had been sitting there since the Watch.
 
@@ -1560,77 +1686,75 @@ But the hold was not.
 
 ---
 
-They had perhaps five minutes. She knew it by the sound of the airscrews, getting louder. Everyone on the ship was awake now, on deck, in the mist. Tobiah at the valves. Hetty in the galley hatch with her strapped wrist and a cleaver in her good hand. Bettany at the forward hatch. Solenne on her feet, tall in the lilac, with her broken wings half-spread. The priest beside her. Vesper and Kaelen at the bow.
+They had perhaps five minutes. She knew it by the sound of the airscrews, getting louder. Everyone on the ship was on deck now, in the mist. Tobiah was at the valves. Hetty stood in the galley hatch with her strapped wrist and a cleaver in her good hand, and Bettany at the forward one. Solenne had got to her feet, tall in the lilac, with her broken wings half-spread and the priest beside her.
 
-Nobody spoke. Lyra could not. But she could hear what they were all thinking, the way she could hear breath.
+She could hear what they were all thinking, as she could hear breath.
 
 *The hold.* Three hundred and ninety-six people in crates, saying their names in the dark. You could not tell them to be quiet. Sable had tried, once, on the Rust Coast, and they had not understood. They were saying their names so as not to forget them. It was the only thing they had.
 
 The horns would hear the hold.
 
-She looked at Vesper.
+Vesper was already looking at her.
 
-Vesper was already looking at her. The violet eyes, shot through with very small cold points of light, steady in the mist. Lyra saw her understand. She saw Vesper look at Kaelen beside her against the press, inside the quiet. Then aft, along the deck. At the after hatch, and the after hold beneath it, where the crates were lashed.
+The violet eyes were steady in the mist, with the very small cold points of light in them. They went to Kaelen beside her against the press, inside the quiet. Then they went aft, along the deck, to the after hatch and the hold beneath it, where the crates were lashed.
 
 The quiet covered the bow and the foredeck and the man against the press. The crates were lashed in the after hold, aft of the mast, forty feet beyond its reach. It could not cover both.
 
-Vesper looked at Kaelen for one long moment. Then she stood up.
+Vesper stood up.
 
-She held out her hand to him. He looked at it, and at the hatch, and shook his head. He pointed up, at the horns, and then at himself. If they heard the arm, they would come to the bow. If they heard the hold, they would burn it.
+She held out her hand to Kaelen. He looked at it, and at the hatch, and shook his head. He pointed up, at the horns, and then at himself. If they heard the arm, they would come to the bow. If they heard the hold, they would burn it.
 
-Lyra saw his face as the quiet went off him. As Vesper left him against the press and walked aft along the deck to the after hatch, and went down the ladder into the hold, and took the quiet with her. Lyra saw it go off Kaelen like a blanket pulled off a sleeper in a cold room. She saw his hand go to the back of his neck.
+Vesper walked aft along the deck to the after hatch, and went down the ladder into the hold, and took the quiet with her. It went off Kaelen like a blanket pulled off a sleeper in a cold room. His hand went to the back of his neck.
 
-She saw the old man come back.
-
-Kaelen sat against the press with the sack on his arm and his hand at his neck, out of the quiet, ringing. Five hundred and twenty-eight. Six hundred and thirty-nine. Clear and high and faint into the still lilac air, like a struck glass. He looked aft along the deck at Lyra. His face was quite calm.
+He sat against the press with the sack on his arm and the old man behind him, ringing, clear and high and faint into the still lilac air, like a struck glass. He looked aft along the deck at Lyra. His face was quite calm.
 
 The horn on the nearest cutter stopped swivelling.
 
-It swung. Slowly. Toward the *Kestrel*. And stopped.
+It swung toward the *Kestrel*, and stopped.
 
 ---
 
 They came down out of the grey on the *Kestrel* like hawks on a hen-coop.
 
-The near cutter dropped through the mist on her airscrews with her grapnels already swinging. Iron hooks on chains, thrown from her rail, coming down out of the lilac onto the *Kestrel*'s deck. One caught the rail by the tank-cradle. One caught the foremast shrouds. One went through the patched sailcloth of the bag over their heads with a sound like tearing silk. The chains came taut, and the cutter came down alongside, grey hull against brown, and the *Kestrel* heeled under the weight.
+The near cutter dropped through the mist on her airscrews with her grapnels already swinging. They were iron hooks on chains, and they came down out of the lilac onto the *Kestrel*'s deck. One caught the rail by the tank-cradle, and one the foremast shrouds, and one went through the patched sailcloth of the bag over their heads with a sound like tearing silk. The chains came taut, and the cutter came down alongside, grey hull against brown, and the *Kestrel* heeled under the weight.
 
 And they came over the rail.
 
-Proctors. Lyra knew them from the plaza at Whisper-Grove. Grey oilcloth, silver mesh over the face, felted rods. Hand-forks, brass, long as a forearm, tuned to seven hundred and forty-one. And behind them men she did not know. Men in grey with the key-and-quill on their breasts and carbines in their hands. Office marines, who did not take names. They took everything else.
+There were proctors, whom Lyra knew from the plaza at Whisper-Grove, grey oilcloth, silver mesh, felted rods, and the hand-forks, brass, long as a forearm. And behind them came men in grey with the key-and-quill on their breasts and carbines in their hands. They were Office marines, and they did not take names. They took everything else.
 
-Ten. Fifteen. Coming over the rail in the mist.
+There were ten of them, then fifteen, coming over the rail in the mist.
 
 And from the other two cutters, still circling overhead, more grapnels coming down.
 
+Three of the marines knew what they had come for. They did not stop to fight anybody. They went straight along the starboard side to the after hatch with a dark-lantern, and the first of them put his boot on the ladder, and they went down it one after another, quick and quiet, like men who have been told where a thing is kept.
+
+Lyra was by the mast, and could see down past the coaming. She saw the lantern go in among the crates. It swung to the left, and it swung to the right. Then it stopped swinging, and hung there, about waist-high, quite still. She could hear the boots of the men on deck, and somebody shouting orders over the rail. Out of the hatch there came nothing whatever. The light went along sideways for a yard or two, and sank down, and lay on the boards.
+
+A hand came up over the edge of the hatch. It was a big red hand with a ring on it. It went along the oak, patting, first to one side and then the other, in no particular hurry, like the hand of a man in bed feeling for his spectacles. There was frost on the cuff. It found the corner, and took hold of that. After a moment the fingers were straightened out from below, one at a time, and it went back down.
+
+Then something very much bigger started up the ladder.
+
+The Aegis came through the after hatch with a great grinding of iron, and the steam hissing out of the thinned plates of its back, and since the hatch had been built for a man and it was nine feet high, it brought most of the coaming with it. It stood in the lilac mist and turned its helm toward the rail. All day and all night, ever since the Watch, it had hummed the alto line under everything they did, and it had stopped. Across its chest, in old stencilled letters half rubbed away, it said *DEFEND THE SINGERS.*
+
+It went into the proctors like a wall falling down a hill.
+
+Lyra had seen it fight once, in the Cloister of the Lost Choir in Harvestmonth, when it stood up out of its alcove and broke Mags's collarbone, and she had thought then that she would never see anything more terrible. But it had not known its name then. It knew it now, and it fought like a child in front of his mother — no skill in it, no thought for himself, only the whole of his body, over and over. The first proctor it took by the mesh of his face and threw over the rail. It took the second by the arm, and the arm came off. The marines gave it a volley, and the balls rang off its chest like hail off a roof, and it walked on through them with the steam screaming out of its back and caught two of them, one in each hand, and brought them together.
+
+She looked away, so she only heard the next thing, which was a sound like a cracked bell. A proctor had got in under the arm with a felted rod and struck where the iron was white, on the plates that had held the Bleach off her for twenty minutes on the Pilgrim Chain.
+
+It turned round to see who had done it. Through the gap in its back, faint and rosy, like a hand held over a candle, she could see the light of the core.
+
 ---
 
-The Aegis came up out of the hold.
+She did not see Kaelen get up. When she looked he was in the middle of the deck.
 
-Lyra heard it come. A great grinding of iron at the after hatch, and steam hissing out of the thinned plates of its back. The hatch-coaming splintered as nine feet of riveted iron came up through a hatch built for a man, and stood on the deck in the lilac mist with its helm turned toward the rail. Its chest was not chiming the alto line now. It was not chiming anything. It was silent. And across its chest, in old stencilled letters, half rubbed away: *DEFEND THE SINGERS.*
+The strap of the sack had gone, and the arm was bare, cyan and blazing, the green vein in it bright as a river under ice. A proctor came at him with a hand-fork, as the ones in the plaza had come, low, at the arm. The fork struck the glass at the elbow.
 
-It went forward into the proctors like a wall falling down a hill.
+Seven hundred and forty-one. The Office's forks had locked it once before, in the plaza at Whisper-Grove, and they had learned. The arm went rigid. It locked out straight from his shoulder, like a bar of glass bolted to his body, and the joint where it met the flesh shrieked, and he went down on one knee on the deck with it stuck out stiff in front of him, ringing, flat, and useless.
 
-Lyra had seen it fight once, in the Cloister of the Lost Choir, in Harvestmonth. When it stood up out of its alcove and broke Mags's collarbone. She had thought then that it was the most terrible thing she had ever seen. She had not seen it fight with somebody in it.
+The proctor lifted his fork again, over the back of Kaelen's neck.
 
-It fought like a child defending its mother. Not skilfully. Not well. With its whole iron body, without thought for itself, wildly, terribly. It took the first proctor by the mesh over his face and threw him over the rail into the mist. It took the second by the arm and the arm came off. It walked into a volley of carbine-fire from the marines and the balls rang off its chest like hail off a roof. It kept walking, with the steam screaming out of its back. It caught two marines in its great iron hands and brought them together, and Lyra looked away.
-
-A proctor came in under its arm with a felted rod and struck it across the back. On the white, on the thinned plates that had held the Bleach off a Cantor for twenty minutes on the Pilgrim Chain.
-
-The plate gave. Lyra heard it give. A sound like a cracked bell.
-
-The Aegis turned round. Slowly. And through the gap in the white plate on its back, faint and rosy, like a hand held over a candle, Lyra saw the light of the core.
-
----
-
-She did not see Kaelen get up. She saw him in the middle of the deck.
-
-He had come off the press without the sack. The arm was bare, cyan and blazing, the green vein in it bright as a river under ice. A proctor came at him with a hand-fork, the way the proctors in the plaza had come. Not at his face. At his arm. The fork struck the glass at the elbow.
-
-Seven hundred and forty-one. The Office's forks had locked it once before, in the plaza at Whisper-Grove, and they had learned. The arm went rigid. Lyra saw it. She saw it lock out straight from his shoulder, like a bar of glass bolted to his body. She saw his face go white with the pain of it, the joint where glass met flesh shrieking. She saw him go down on one knee on the deck with his arm stuck out stiff in front of him, ringing, flat, and useless.
-
-The proctor lifted his fork again. Not at the arm. At the back of Kaelen's neck.
-
-Lyra was twenty feet away. She had no voice. She had no weapon. She had her breath, and her lips, and the craft her father had taught her in the wind-reed orchards before the reeds died. And she had the one thing Sable had told her that she had never forgotten: *breaking a unison. A note a hair flat makes them beat.*
+Lyra was twenty feet away with nothing in her hands. She had her breath, and her lips, and the craft her father had taught her in the wind-reed orchards before the reeds died. And she had one thing that Sable had told her: *breaking a unison. A note a hair flat makes them beat.*
 
 She put her lips together and whistled.
 
@@ -1638,29 +1762,29 @@ She put her lips together and whistled.
 
 Seven hundred and forty-one. The fork's own note. But a hair flat.
 
-It came out of her thin and high and wavering, and it tore her. She felt it tear. The breath went up past the raw place in her throat like a blade going up a sheath, and she tasted the blood come. She whistled anyway. She held it. Thin and high and a hair flat against the ringing of the fork in the glass of Kaelen's arm. And the two notes met in the air over the deck and began to *beat*.
+It came out of her thin and high and wavering, and it tore her. The breath went up past the raw place in her throat like a blade going up a sheath, and she tasted the blood come. She held it, a hair flat against the ringing of the fork in the glass of Kaelen's arm, and the two notes met in the air over the deck and began to *beat*.
 
-She heard it. A slow throb in the ringing, like a pulse. *Wah. Wah. Wah.* The lock in the arm and the note from her lips, fighting each other, a hair apart. Neither one could hold the other.
+It was a slow throb in the ringing, like a pulse. *Wah. Wah. Wah.* The lock in the arm and the note from her lips were fighting each other, a hair apart, and neither one could hold the other.
 
 The arm moved.
 
-She saw it. The rigid glass at Kaelen's elbow shivered, and bent, a degree. Two degrees. The lock was breaking, the way a unison breaks when someone sings a hair flat underneath it. It was coming apart from the inside.
+The rigid glass at Kaelen's elbow shivered, and bent, a degree. Two degrees. The lock was breaking, the way a unison breaks when someone sings a hair flat underneath it. It was coming apart from the inside.
 
 The proctor turned his head toward her.
 
-She held the note. Blood was in her mouth now, and running over her lip, and she held it. She saw the proctor take a step toward her across the deck through the mist, with his fork. And she held it. She could not stop. If she stopped, the lock would close again. She stood on the deck of the *Kestrel* with blood running down her chin and whistled a hair flat at the man coming to take her name.
+Blood was running over her lip now. The proctor took a step toward her across the deck through the mist, with his fork, and then another. If she stopped, the lock would close again. She stood on the deck of the *Kestrel* and whistled a hair flat at the man coming to take her name.
 
 And Hetty Bram stepped between them.
 
 ---
 
-Lyra saw her do it. She would see it every night for the rest of her life, the way Vane saw the hawser.
+She would see it every night for the rest of her life, the way Vane saw the hawser.
 
-Hetty came out of the galley hatch with the cleaver in her good hand and her broken wrist strapped against her chest. She was sixty, and broad, and grey, and she had kept the Boar & Dulcimer in Oakhaven for thirty years. She had fed the whole of Reedside through the Cascade famine and never once let the hearth go out. She came across the deck in the mist at a stumping, heavy run, the way a woman runs who has not run in twenty years. And she put herself between the proctor and Lyra and swung the cleaver.
+Hetty came out of the galley hatch with the cleaver in her good hand and her broken wrist strapped against her chest. She was sixty, and broad, and grey, and she had fed the whole of Reedside through the Cascade famine. She came across the deck in the mist at a stumping, heavy run, like a woman who has not run in twenty years, and she put herself between the proctor and Lyra and swung the cleaver.
 
 It took him in the side of the neck under the mesh.
 
-He went down. He went down onto the deck with his fork ringing on the planks. Hetty stood over him with the cleaver, breathing hard, and turned round and looked at Lyra. Her broad grey face was set like a woman carrying water up a hill.
+He went down with his fork ringing on the planks. Hetty stood over him, breathing hard, and turned round. Her broad grey face was set like a woman carrying water up a hill.
 
 "*Keep on, love*," said Hetty Bram. "*Keep on. Whatever that is. Keep on.*"
 
@@ -1668,17 +1792,17 @@ The marine behind her fired.
 
 ---
 
-Lyra saw it hit her. In the back, low, through the apron. She saw Hetty's face change. Not pain. Surprise. As if somebody had tapped her on the shoulder in a crowded room.
+It hit her in the back, low, through the apron. She looked surprised, as if somebody had tapped her on the shoulder in a crowded room.
 
 Hetty took one more step toward her. Then her knees went.
 
 Lyra did not stop whistling.
 
-She would not forgive herself for that. She would understand it, afterward, and know that it was right, and she would never forgive herself. Hetty Bram went down on the deck at her feet in the lilac mist with a ball in her back. And Lyra stood over her and did not stop. She did not drop to her knees. She did not take Hetty's head in her lap. She held the note, a hair flat, with the blood running down her chin, because Kaelen's arm was still locked and the lock was still breaking and if she stopped it would close.
+She would know afterward that it was right, and it would make no difference. Hetty Bram went down on the deck at her feet in the lilac mist with a ball in her back, and Lyra stood over her and held the note, a hair flat, with the blood running down her chin, because Kaelen's arm was still locked and the lock was still breaking and if she stopped it would close.
 
 Hetty looked up at her from the deck. Her lips moved.
 
-Lyra could not hear what she said. The note was in her ears and the blood was in her mouth. She saw the lips move, and she read them, the way Mags had taught her on the long nights in the hold.
+The note was in Lyra's ears, and she could not hear. She read the lips, the way Mags had taught her on the long nights in the hold.
 
 *Good girl.*
 
@@ -1688,41 +1812,37 @@ And behind her, from the middle of the deck, Lyra heard the arm break free.
 
 It was not a crack. It was a bell.
 
-Six hundred and thirty-nine. Deep. The drowned tenor of Wendmere, rung from the inside. It came up out of the arm all at once, and the lock went to pieces in it like ice in a flood. Lyra heard the fork's note go out of the glass. She heard the beat stop. She stopped whistling, and fell to her knees on the deck beside Hetty Bram, with the blood pouring out of her mouth.
+Six hundred and thirty-nine, the drowned tenor of Wendmere, rung from the inside. It came up out of the arm all at once, and the lock went to pieces in it like ice in a flood. The beat stopped. She stopped whistling, and fell to her knees on the deck beside Hetty Bram, with the blood pouring out of her mouth.
 
 And Kaelen stood up.
 
-She did not see what he did then. She was on her knees with her hands on Hetty's back, the good one and the burned one, on the wound, pressing, the way she had pressed a hundred wounds in a hundred fever-rooms, and there was too much blood. She heard it. She would hear it afterward when she closed her eyes.
+She did not see what he did then. She was on her knees with her hands on Hetty's back, the good one and the burned one, on the wound, pressing, the way she had pressed a hundred wounds in a hundred fever-rooms, and there was too much blood. But she heard it.
 
-She heard the green.
-
-There was no other word for it. A sound like the sea. Like the Drift, the endless Velocity wind of the Rust Coast that never stopped. Deep and green and moving, coming out of the glass of his arm. And under it, the other sound. The one she had heard once, in the Valley, from the hold. When he had caught a twelve-pound ball out of the air and the green had drunk its speed.
+It was a sound like the sea. It was like the Drift, the endless Velocity wind of the Rust Coast, deep and green and moving, coming out of the glass of his arm. And under it was the other one, that she had heard once, in the Valley, from the hold, when he had caught a twelve-pound ball out of the air and the green had drunk its speed.
 
 He was letting it out.
 
-All of it. Everything the green had drunk. The speed of the ball in the Valley. Every small start of motion the *Equity* had made for an hour at the Watch, straining on the end of a hawser, drunk a jerk at a time. It had all gone into the glass and stayed there, held, stored, the way a bell holds a note after it is struck. And he was letting it out.
+He let out the speed of the ball in the Valley, and every small start that the *Equity* had made for an hour at the Watch, straining on the end of a hawser, drunk a jerk at a time. It had all gone into the glass and stayed there, as a bell holds a note after it is struck.
 
 She heard the near cutter go.
 
 ---
 
-She looked up. She could not help it.
+She looked up.
 
-He was standing at the rail where the cutter's grapnels came over. Bare-armed, blazing green, his feet apart on the deck, his face white. He had his glass hand flat against the grey hull of the cutter where it lay alongside, the way he had laid it flat on the pier under the thirtieth arch. And the cutter was moving.
+He was standing at the rail where the cutter's grapnels came over. Bare-armed, blazing green, his feet apart on the deck, his face white. He had his glass hand flat against the grey hull of the cutter where it lay alongside, as he had laid it flat on the pier under the thirtieth arch. And the cutter was moving.
 
-Away from the *Kestrel*. Sideways. Off the rail, off the grapnels, which snapped one after another with a sound like gunshots, out into the mist. At the speed of a thrown stone. At the speed of a ball out of a gun. The grey hull went away from the *Kestrel* across the pool and the willows in the time it took Lyra to draw breath, with its crew on its deck and its envelope full. It went sideways through the lilac like a plate thrown across a room.
+It went sideways, off the grapnels, which snapped one after another with a sound like gunshots, out into the mist, at the speed of a thrown stone, and then at the speed of a ball out of a gun. The grey hull went away from the *Kestrel* across the pool and the willows in the time it took Lyra to draw breath, with its crew on its deck and its envelope full. It went sideways through the lilac like a plate thrown across a room.
 
 It hit the trees.
 
-The silver willows at the edge of the pool, a hundred yards off. The cutter went into them broadside at the speed of a ball out of a gun, and Lyra heard it break. The hull. The envelope, tearing. The lift-cells going, one after another, with a sound like a man coughing. The men on the deck. And then a long slow grinding crash as forty tons of skyship came down through the willows into the phosphorescent water of the pool. It lay there on its side with its bag draped over the trees like a shroud, burning a little, in the mist.
+The silver willows at the edge of the pool, a hundred yards off. The cutter went into them broadside, and Lyra heard all of it break: the hull, and the envelope, tearing, and the lift-cells going one after another with a sound like a man coughing, and the men on the deck. Then there was a long grinding crash as forty tons of skyship came down through the willows into the phosphorescent water of the pool. It lay there on its side with its bag draped over the trees like a shroud, burning a little, in the mist.
 
 Nobody came out of it.
 
-Kaelen stood at the rail with his hand still flat on the air where the hull had been. The green was going out of his arm. Slowly. Back into the vein.
+Kaelen stood at the rail with his hand still flat on the air where the hull had been. The green was going out of his arm, back into the vein.
 
-She saw the vein.
-
-She saw it from where she knelt, twenty feet away, through the mist, and she would never forget it. The green thread came up out of his shoulder along the collarbone, under the edge of the glass, toward the hollow of his throat. And at the top, where the glass ended, where for two weeks the green had run right up to the edge as if it were looking for a way out—
+She saw it from where she knelt, twenty feet away, through the mist. The green thread came up out of his shoulder along the collarbone, under the edge of the glass, toward the hollow of his throat. And at the top, where the glass ended, where for two weeks the green had run right up to the edge as if it were looking for a way out—
 
 It had found one.
 
@@ -1732,13 +1852,13 @@ There was green under the skin of his throat. A hair's breadth. Above the edge o
 
 The other two cutters went away.
 
-They had seen what happened to the first. They had been circling overhead with their grapnels ready. Lyra heard their airscrews change pitch and their horns stop swivelling, and they went up into the white sky and away to the south-east, fast. Back toward the Organum. To tell somebody.
+They had been circling overhead with their grapnels ready, and they had seen what happened to the first. Their airscrews changed pitch, and they went up into the white sky and away to the south-east, fast, back toward the Organum, to tell somebody.
 
-The marines and proctors still on the *Kestrel*'s deck went over the rail after their cutter, or tried to. The Aegis caught two. Solenne caught one. Lyra saw her do it. The tall woman with the broken wings had stood in the lee of the tank-cradle through the whole fight with the priest behind her. She had not moved and she had not sung, and she stepped out now into the path of a marine running for the rail. She sang the void at him. Not the copper. Only the void. The dark hollow pitchless sound that was the far side of a door opening onto nothing.
+The marines and proctors still on the *Kestrel*'s deck went over the rail after their cutter, or tried to. The Aegis caught two. Solenne caught one. She had stood in the lee of the tank-cradle through the whole fight with the priest behind her, and had not moved, and she stepped out now into the path of a marine running for the rail, and sang the void at him, without the copper, the dark hollow pitchless sound of the far side of a door.
 
 He stopped.
 
-Lyra saw his face. She had seen it before, on the Shelf, on a man at the far end of the ledge as the ground went quiet under him. Startled. Then not startled.
+He looked startled. Then he did not.
 
 Solenne stopped singing. He stood there on the deck with his carbine in his hands and his face soft and his eyes on nothing.
 
@@ -1746,7 +1866,7 @@ Solenne stopped singing. He stood there on the deck with his carbine in his hand
 
 He sat down.
 
-The priest stood behind her and looked at the marine sitting on the deck with his face soft, and then at Solenne. His face did something Lyra had not seen it do since Lumina.
+The priest stood behind her and looked at the marine sitting on the deck, and then at Solenne, and his face did something Lyra had not seen it do since Lumina.
 
 Solenne did not look at him.
 
@@ -1754,19 +1874,17 @@ Solenne did not look at him.
 
 Hetty Bram died at the ninth hour of the morning, on the deck, with her head in Lyra's lap.
 
-She did not say anything else. She had said *good girl*, and that was all. She lay on her side on the planks with Lyra's hands on her back and Bettany's hands on her front and the blood coming out between their fingers. She looked at the lilac mist going white with the morning, and breathed. And then she breathed more slowly. And Lyra knelt over her and could not say anything to her at all.
+She had said *good girl*, and that was all. She lay on her side on the planks with Lyra's hands on her back and Bettany's hands on her front and the blood coming out between their fingers. She looked at the lilac mist going white with the morning, and breathed. And then she breathed more slowly. And Lyra knelt over her and could not say anything to her at all.
 
-She wanted to sing. More than she had ever wanted anything. The Last Note. The family holds the dying person's pitch until the body lets it go, so the note is never alone in the air. Hetty's pitch was low and rough, a cart going over cobbles, and Lyra knew it. She had heard it singing tavern songs in the galley every night since the Watch to cover the loops. She could have held it. She had held a hundred.
-
-She had no voice.
+She wanted to sing her the Last Note. The family holds the dying person's pitch until the body lets it go, so the note is never alone in the air. Hetty's pitch was low and rough, a cart going over cobbles, and Lyra knew it. She had heard it singing tavern songs in the galley every night since the Watch to cover the loops. She could have held it. She had held a hundred.
 
 She put her lips together, bloody, and tried to whistle it.
 
-It would not come. The breath went up past the torn place in her throat and nothing came out but air and blood. She had spent the whistle on the arm. She had spent it holding a note a hair flat while Hetty Bram took a ball for her. There was nothing left.
+It would not come. The breath went up past the torn place in her throat and nothing came out but air and blood. She had spent the whistle on the arm. There was nothing left.
 
-So she put her face down close to Hetty's ear and breathed. Just breathed. Slow and steady, in and out, the way you breathe beside a sleeping child so it knows you are there. She did not know if Hetty could hear it. She breathed anyway, until Hetty stopped.
+So she put her face down close to Hetty's ear and breathed. She did it slow and steady, in and out, as you breathe beside a sleeping child so it knows you are there, until Hetty stopped.
 
-Bettany sat back on her heels with her hands red to the wrist and looked at Hetty's face for a long time.
+Bettany sat back on her heels with her hands red to the wrist.
 
 "Thirty years," said Bettany. "Thirty years she kept that fire in. At the Boar. Never once let it go out. Not in the famine. Not when the hounds came up the Ladder." She wiped her face with the back of a bloody hand and left a smear. "Who's going to keep the fire in?"
 
@@ -1774,47 +1892,47 @@ Bettany sat back on her heels with her hands red to the wrist and looked at Hett
 
 Tobiah had said two hours to patch the bag. It took nine. Bettany put a blanket round the marine, who was still sitting where Solenne had told him to sit, and he let her.
 
-The galley stove had gone out in the fight. Lyra did not notice until the noon, when she went below and found the galley cold and dark, with Hetty's pots on the hob and Hetty's apron on its hook.
+Somebody had kicked the galley stove open in the fight, or it had been shaken open, and it had burned itself out with nobody by. Lyra did not notice until the noon, when she went below and found the galley cold and dark, with Hetty's pots on the hob and Hetty's apron on its hook.
 
 And the priest on his knees in front of the stove.
 
-Ignatius Crane knelt on the galley floor with his white hand and his good hand, and a flint and steel, and a handful of tow from Hetty's tinder-box. He was trying to light the stove. He had been trying for some time, Lyra thought. There were spent sparks all over the hearthstone and the tow was black at the edges and had not caught. His hands were shaking.
+Ignatius Crane knelt on the galley floor with his white hand and his good hand, and a flint and steel, and a handful of tow from Hetty's tinder-box. He was trying to light the stove. He had been at it for some time. There were spent sparks all over the hearthstone and the tow was black at the edges and had not caught. His hands were shaking.
 
-He had been the brightest flame in the Church. Lyra had seen his fire at Oakhaven, in the Root-vault, white-gold and roaring, the glass-fire of the Flambeaux that burned as long as faith did. It had gone out on Lumina when Solenne looked at him, and it had not come back. He had no fire. He was a man on his knees in a dead woman's galley, trying to light a stove with a flint and steel like anybody else, and he could not get the tow to catch.
+He had been the brightest flame in the Church. Lyra had seen his fire at Oakhaven, in the Root-vault, white-gold and roaring, the glass-fire of the Flambeaux that burned as long as faith did. It had gone out on Lumina when Solenne looked at him, and it had not come back. He was a man on his knees in a dead woman's galley, trying to light a stove with a flint and steel like anybody else, and he could not get the tow to catch.
 
 He struck again. A spark. It fell on the tow and died.
 
 He struck again.
 
-Lyra stood in the galley door and watched him. He did not know she was there. She did not move.
+Lyra stood in the galley door. He did not know she was there.
 
 On the ninth strike, the tow caught. A small flame, yellow, ordinary, the colour of any fire in any kitchen in the world. He bent over it with his face close and blew on it, very gently, the way you blow on a fire you are afraid of losing. And it took. It went up into the kindling in the firebox and crackled, and the galley filled with the smell of woodsmoke.
 
-Ignatius Crane knelt in front of the stove with his hands in his lap and looked at the fire. It was not white-gold. It was not holy. It would burn whether anybody believed in it or not.
+Ignatius Crane knelt in front of the stove with his hands in his lap and looked at the fire. It would burn whether anybody believed in it or not.
 
-He did not see Lyra. He did not see anything but the fire. After a while he got up off his knees. He took Hetty's apron down from its hook and stood holding it, looking at it. Then he put it on. He tied it at the back, clumsily, the way a man ties an apron who has never worn one. And he took Hetty's big iron pot off the hob and went to the water-butt to fill it.
+After a while he got up off his knees. He took Hetty's apron down from its hook and stood holding it. Then he put it on, and tied it at the back, clumsily, like a man who has never worn one. And he took Hetty's big iron pot off the hob and went to the water-butt to fill it.
 
-Lyra went away and left him there.
+When he had gone up with it Lyra went in. He had shut the stove door tight. She opened it again, by the width of her thumb, and moved it over a hair, and did not look in.
 
 ---
 
 Kaelen was on the foredeck, against the press, where he always was. Vesper had come up out of the hold and was sitting beside him again with the quiet round them both. Lyra went forward and sat down on his other side, inside it, where the old man could only press his ear to the wall.
 
-He did not look at her. He was looking at his own hand.
+He was looking at his own hand.
 
-His right hand. The flesh one. It was lying in his lap, and he was looking at it as if he had never seen it before. And Lyra saw, with a cold slow sinking in her stomach, that the thing in Vesper's coat was not in Vesper's coat.
+It was the right one, the flesh one. It was lying in his lap, and he might never have seen it before. And Lyra understood, with a cold sinking in her stomach, that the thing in Vesper's coat was not in Vesper's coat.
 
-It was in his lap. Curled against his belly under his right hand. Small and pale and soft, the size of a cat, lit from inside with a night sky. Warm as a bath. Purring.
+It was curled against his belly under his right hand, small and pale and soft, the size of a cat, lit from inside with a night sky. It was purring.
 
 She looked at Vesper.
 
-Vesper's face was white. Whiter than the white side of it. She was looking at Mote in Kaelen's lap with her violet eyes very wide.
+Vesper's face was whiter than the white side of it.
 
 "I was in the hold," said Vesper. Very low. "With the quiet. With the cores. For the horns. I took it down with me. In the coat. And when the fighting started I put the coat down to—" She stopped. "It got out. While I was in the hold. It came up the ladder. It came here." She looked at Kaelen. "I didn't see. Nobody saw. Everybody was looking at the cutter. And at Hetty." Her hands were clenched in her lap. "When I came up it was already on him."
 
 Lyra looked at Kaelen.
 
-He looked back at her. His face was quite calm. Calmer than she had seen it in seven years, since the morning of the Foundry, since before. The grey was gone out of it. The set was gone out of the jaw. He looked, she thought, like a man who has just woken up from a long sleep in a warm room and does not yet remember where he is.
+He looked back at her. The grey was gone out of his face, and the set was gone out of the jaw. She had not seen him so in seven years, since before the morning of the Foundry. He looked like a man who has just woken up from a long sleep in a warm room and does not yet remember where he is.
 
 "Lyra," he said. His voice came out ringing, double, the Light and the bell. And under them now, so faint she was not sure she heard it, a third thing. A whisper of green. "I'm all right."
 
@@ -1822,13 +1940,13 @@ She did not have the slate. She made the sign with shaking fingers.
 
 *What did it take?*
 
-He looked at the sign. He thought about it. She watched him think about it, slowly, carefully, the way an engineer thinks about a reading he does not understand.
+He thought about it, carefully, as an engineer thinks about a reading he does not understand.
 
 "I don't know," he said. "Nothing. I don't feel like anything's gone." He looked down at Mote in his lap, purring under his hand. "It just doesn't hurt."
 
 Lyra went cold. *IT'S HOW I KNOW WHERE YOU ARE*, she had written, a fortnight ago, in the hold.
 
-"The throat," said Kaelen. Quite calmly. He lifted his right hand off the purring thing in his lap and touched the side of his neck. He touched the hollow under the jaw, where the fine thread of sea-green showed through the skin above the edge of the glass. He touched it the way you touch a bruise to see if it is still sore. "It's through. I can feel it. Under the skin. It's in my throat now." He took his hand away and looked at his fingers. "It doesn't frighten me."
+"The throat," said Kaelen. He lifted his right hand off the purring thing in his lap and touched the side of his neck. He touched the hollow under the jaw, where the fine thread of sea-green showed through the skin above the edge of the glass. He might have been trying a bruise, to see if it was still sore. "It's through. I can feel it. Under the skin. It's in my throat now." He took his hand away and looked at his fingers. "It doesn't frighten me."
 
 He said it with mild surprise, as if he had found a coin in his pocket.
 
@@ -1838,53 +1956,53 @@ The knotted string was hanging from the corner of the press, where she had put i
 
 Vesper reached across and took Mote out of his lap.
 
-She did it very gently, the way you take a sleeping child out of somebody's arms. Mote did not resist. It curled against her and purred, and she put it inside her coat and held it there with both hands. Lyra saw her face. It was the face of a woman holding something she loves, that has just done a thing she cannot forgive.
+She did it very gently, the way you take a sleeping child out of somebody's arms. Mote did not resist. It curled against her and purred, and she put it inside her coat and held it there with both hands. She had the face of a woman holding something she loves, that has just done a thing she cannot forgive.
 
-Kaelen watched it go. Lyra saw nothing in his face at all. No regret. No relief. Only the mild calm interest of a man watching weather.
+Kaelen watched it go with the mild interest of a man watching weather.
 
 ---
 
 The *Equity* came in out of the east at dusk, shot to pieces, with her bow-hawser trailing and her bag holed in nine places and her deck full of people who did not speak.
 
-Lyra saw her come. She was at the bow with Kaelen and Vesper. She heard the airscrews first, and then saw the black envelope with the silver scale come over the willows in the last of the light, low and lurching, losing lift. And she knew the man at the wheel by the way he held her.
+Lyra was at the bow with Kaelen and Vesper. She heard the airscrews first, and then the black envelope with the silver scale came over the willows in the last of the light, low and lurching, losing lift. She knew the man at the wheel by the way he held her.
 
-Vane brought the cutter down alongside the *Kestrel* in the lilac mist. He came across the gap on a line, one-handed, with his ribs strapped. He stood on the *Kestrel*'s deck and looked at it. At the splintered hatch where the Aegis had come up, and the white plate gone on its back. At the burned wreck in the willows across the pool. At Ignatius Crane in Hetty's apron at the galley hatch. At the long shape on the foredeck under a black blanket.
+Vane brought the cutter down alongside the *Kestrel* in the lilac mist. He came across the gap on a line, one-handed, with his ribs strapped. He stood on the *Kestrel*'s deck and took it in: the splintered hatch where the Aegis had come up, and the white plate gone on its back, and the burned wreck in the willows across the pool, and Ignatius Crane in Hetty's apron at the galley hatch. Last he saw the long shape on the foredeck under a black blanket.
 
-He looked at the blanket for a long time.
+He did not go any nearer to it.
 
-Then he looked at Lyra. At the blood dried on her chin and down the front of her shift. At her hands.
+Then he looked at Lyra, at the blood dried on her chin and down the front of her shift, and at her hands.
 
 "Who?" he said.
 
-She could not tell him. She had no voice, no whistle, no slate. She stood on the deck in front of him and did the only thing she could. She went to the blanket and knelt and lifted the edge of it, so that he could see Hetty Bram's broad grey face, calm, with her eyes closed.
+She went to the blanket and knelt and lifted the edge of it, so that he could see Hetty Bram's broad grey face, with her eyes closed.
 
-Vane looked at her.
-
-He did not say anything. He took his cap off. Lyra had never seen him wear a cap, and did not know where it had come from. Some dead Justiciar's, on the cutter. He took it off and stood holding it in his good hand, in the mist. Behind him, across the gap, the people on the *Equity*'s deck came over one by one.
+He took his cap off. Lyra had never seen him wear a cap, and did not know where it had come from; some dead Justiciar's, on the cutter. He stood holding it in his good hand, in the mist. Behind him, across the gap, the people on the *Equity*'s deck came over one by one.
 
 Mags, with dried blood on her lip and in her ear, and her good arm shaking so badly she could not hold the line.
 
-Orrin Hale, with a tin box under his arm, and beside him a big boy with a big nose and enormous hands. His face was smooth and empty and he did not look at anything. A grey woman with a scar through her eyebrow had him by the elbow and was talking to him, steadily, about chickens.
+Orrin Hale, with a tin box under his arm, and beside him a big boy with a big nose and enormous hands. His eyes were on nothing. A grey woman with a scar through her eyebrow had him by the elbow and was talking to him, steadily, about chickens.
 
 Seraphina, with the Sun-Blade bare on her back and her face swollen with weeping.
 
 A small neat man of sixty with his hands tied behind him with his own white stock, and no spectacles, blinking in the lilac mist. He looked at the *Kestrel*'s deck with mild interest, as if it were a building he had been sent to inspect.
 
+There had been a broad sergeant, who talked about cooking. Lyra looked for her along the cutter's rail until she had got to the end of it.
+
 And Sable.
 
-She came over last, with the Ledger under her arm. She stood on the deck in her grey Office coat and looked at Lyra. Lyra saw her face, and something in her went cold and still. Sable's face was smooth. Not calm. Not set. *Smooth.* The way Kaelen's was smooth. The way the face of a Hollow is smooth, in the plazas of Whisper-Grove, setting a table for four.
+She came over last, with the Ledger under her arm. She stood on the deck in her grey Office coat and looked at Lyra. Lyra saw her face, and something in her went cold and still. Sable's face was *smooth*. It was the face of a Hollow, in the plazas of Whisper-Grove, setting a table for four.
 
 Not quite. Not yet. There was something still behind it. But less than there had been.
 
-Sable looked at the blanket, and at Hetty's face, and at Lyra kneeling beside her. She did not say anything for a long time.
+Sable looked at the blanket, and at Hetty's face, and at Lyra kneeling beside her.
 
 Then she came and knelt on Hetty's other side. She opened the Ledger on her knees, and took out her pen, and wrote, in her small clear hand, by the light of the binnacle-lamp. Lyra watched her write it.
 
 *Henrietta Bram. Of the Boar & Dulcimer, Reedside, Oakhaven. Keeper of the hearth. Killed on the deck of the* Drift-Kestrel *at the edge of the Woods, the twenty-eighth of Ashfall, standing between the Cantor and a proctor.*
 
-She stopped. She looked at it.
+She stopped.
 
-Then, under it, in the same small clear hand, she wrote one more line. And Lyra, who read everything upside-down, read it.
+Then, under it, in the same small clear hand, she wrote one more line. Lyra read it upside-down.
 
 *She kept the fire in.*
 
@@ -1900,14 +2018,275 @@ Down in the galley, the stove was lit. The smell of woodsmoke came up through th
 
 The marine sat by the rail in his blanket. Sable had gone to him after Hetty, with the Ledger, and asked him his name, and waited, and written him down. *A marine of the Office. Emptied on this deck, the twenty-eighth of Ashfall.* She had left a space in front of it, the length of a name.
 
-Kaelen sat against the press with his hand at his throat, on the green, quite calm. He was looking at the people coming over the rail from the cutter: the boy who did not speak, the man with no fear, the scribe with a smooth face, the Registrar-General with his hands tied. And Lyra, kneeling by Hetty Bram with blood on her chin, watched him look. She saw that he was counting them, the way Vane counted. And she saw that it did not hurt him to count them. Not any of them. Not even her.
+Kaelen sat against the press with his hand at his throat, on the green, quite calm. He was looking at the people coming over the rail from the cutter: the boy who did not speak, the man with no fear, the scribe with a smooth face, the Registrar-General with his hands tied. And Lyra, kneeling by Hetty Bram with blood on her chin, saw that he was counting them, as Vane counted, and that it did not hurt him to count them. Not any of them. Not even her.
 
 She looked away into the mist.
 
-Somewhere far off, at the edge of hearing, the loops of Whisper-Grove went on. Seventy-four thousand people saying the last thing they had said, over and over, so as not to forget it. And on the *Kestrel*'s deck, in the lilac dark, Nineteen sat beside the boy who had been Davey Pruett. She went on talking to him about chickens, steadily, the way the Watch talked. As if he could still answer.
+Somewhere far off, at the edge of hearing, the loops of Whisper-Grove went on. Seventy-four thousand people saying the last thing they had said, over and over, so as not to forget it. And on the *Kestrel*'s deck, in the lilac dark, Nineteen sat beside the boy who had been Davey Pruett. She went on talking to him about chickens, steadily, as the Watch talked, as if he could still answer.
 
 As if, if she kept talking long enough, he would.
 
 ---
 
 *End of Part Two.*
+
+---
+
+## BETWEEN PARTS
+### The Pump
+
+> *There is no sign for "I am all right." There is one for "not now." Learn it early. You will be shown it a great deal.*
+>
+> — *A Primer of Hand-Speech, for the Use of Masters with Deaf Hands*, Port Cantabile, 391
+
+*The edge of the Spectral Woods, and then east-south-east. Stasisday the twenty-eighth of Ashfall, after dark, to Nullday the second of Frostmonth.*
+
+---
+
+Every one of them told her they were all right.
+
+They did it as she came to them, one after another, while she was going round the ship. The boy at the tanks told her. The midwife told her, with her sleeves red to the elbow and a bucket in each hand. The knight told her from eight inches off, very distinctly, as people do who think that deafness is a kind of distance. The scribe told her before she had asked, and nothing in the scribe's face moved except the lips, and that was the one Mags Tennant took away with her and thought about.
+
+People lie with their mouths; it is most of what they use them for. She read them in three languages and had never expected a great deal of any of the three. You looked at the mouth to see what a person would like you to believe, and then you looked at the hands. The boy's right hand was closing a valve that was closed already. The midwife had filled the same bucket twice. The knight had hold of her own wrist and was gripping it hard, like somebody seeing a child across a road.
+
+She was not all right herself, if it came to that. She had put her arm round an iron bar that morning and hugged it till it stopped, and it had not altogether stopped. It was in her ribs yet. It was in the roots of her teeth. When she laid her good hand flat on a rail or a plank she could feel it in there, going round and round, very small, like a wasp in a shut room, and at supper she had not been able to put the spoon in her mouth. There was blood dried in her left ear. Bettany had looked into it with a candle and asked her whether she could hear anything on that side, and then had stopped, and thought, and put her hand over her eyes and laughed until she had to be sat down on a crate.
+
+So Mags went round the ship, because that is what you do. She felt the three mooring-lines where they came over the rail. She put her palm on the willow. She counted the stitches in the patch on the bag, which were Tobiah's, and too long, and she would have them out in the morning. She walked round the after hatch, where there was no coaming any more, only the splintered oak standing up on all four sides like the teeth of a pike. She stepped over a marine in a blanket. She went and stood by the long shape on the foredeck for as long as seemed polite, and straightened the blanket at the foot, where it had rucked.
+
+Then she sat down on the windlass with a grapnel-chain across her knees that wanted unshackling, twelve feet from the press, and after a while the captain came forward to talk to the engineer.
+
+---
+
+Nobody on the *Kestrel* went near those two when Vesper was sitting with them. It had been the rule for five days. The quiet went with her wherever she sat, and it covered the bow and the press and the windlass and stopped a little short of the mast, and inside it, so Tobiah had explained to Mags with his hands, you could hear each other if you were close and nobody outside could hear you at all. So people kept aft, out of decency. They let the three of them have it. It was as good as a door.
+
+Not one of them had thought of Mags, sitting on the windlass in the middle of it with a shackle-key. People don't. She did not blame them for that, and had not, on the whole, found it a disadvantage.
+
+The sack was off. The strap of it had gone in the fighting, and the glass lay bare along the engineer's knees and lit the three of them from below, a clear steady blue, rather better than a lantern. Vesper was on his right hand with her back against the oak and her eyes shut and both arms round the front of her coat. Bettany had taken the Cantor below. Vane sat down on his heels in front of him, with his bad hand in his lap. She had the two of them side-on, with the light on their mouths. She would have had to turn her back in order not to see it, and she thought about doing that, and went on with the shackle.
+
+"I told him," said Vane.
+
+"Yes," said the engineer.
+
+"I stood on this deck and I said the name of the place, a foot from the glass. And I laughed. I was sick of sending you out of rooms. That was all it was, I wanted to say a thing to your face. I thought, *he knows it anyway*." He had the look of someone who has rehearsed, and has got ahead of himself. "The man was sitting by that bin at the seventh hour. He'd come down on purpose. He'd brought a hammer."
+
+"I thought it would be something of the kind," said Kaelen. "I've been working it through." He turned his right hand over on his knee and used it, as he always did, to show how two things met. "He'd have had it from me that same noon. If he passed it on by the evening, that gave them three clear days, and they'd want three, to do it tidily. So that's the Hall. Then I said *the Woods*, and I said *ten days*, so they knew where to send the cutters, and that there wasn't any hurry. That's this side. I make it two hundred and thirty-two, and the sergeant, on yours. And I've got Hetty." He looked at the two sides of his hand. "I put the ship here. It comes out about even, if you don't go by heads."
+
+And he waited, with his eyebrows a little up, to see if that had been of use.
+
+She had stopped turning the key.
+
+"Say something," said Vane. "God damn you."
+
+"I thought I had."
+
+"It's *Hetty*. She used to—" He turned his face away there, aft, and she lost it. When it came back it was wet. "—every morning, for you. Before the rest of us were up."
+
+"An egg," said Kaelen. "She put it at the bottom of the bowl, under the oatmeal, so nobody should see I'd got one. She thought I didn't know." He considered it. "I'd been meaning to say."
+
+Vesper's eyes were still shut. Under the coat her hands had moved, and one of them had closed over the other.
+
+"Tell me it's my fault," said Vane.
+
+"It is your fault," said the engineer, quite kindly. "And mine. I'd have thought that was plain. Would you like me to be angry? I could do that, if it would be any help to you. I can see where it would go."
+
+Vane hit him.
+
+That is, he began to. He came up off his heels with his whole back behind it and his right fist going for the side of the engineer's jaw, and it was a proper blow, a dockside blow, she had seen him lay out a purser with it — and an inch from the bone it stopped, with the arm shaking from the shoulder to the knuckles.
+
+Mags had hit a good many men. She had done it in most of the harbours between the Cape and the Strait, for the usual reasons, and she knew what they did. They flinch. The drunk ones do it late and the brave ones do it with only their eyes, and she had once seen a man flinch who had been dead asleep. A child in arms will do it. You bring your hand up fast in front of a baby that has never been struck in its life, and it blinks.
+
+Kaelen had watched it come. He had looked at it all the way in, as you would look at a gull. His eyes had not so much as narrowed. And since it had stopped there, in front of his face, in a good light, he went on looking at it.
+
+"You've got your thumb inside," he said. "You'll break it, like that."
+
+The fist stayed where it was. Vane looked at it too. After a time he opened it, and took out the thumb, and moved it about, as if it had been somebody else's and he had been asked for an opinion. Then he got up. He had to do it in two goes, because of his ribs. He came aft past the windlass and by the time he got to her he had arranged his face, and it was a good one, it would have done for anybody who was only listening. He saw her. He saw the shackle, and the twelve feet of deck. She watched him work it out.
+
+He had not much hand-cant that was any use for talking. It was all rope and weather. He stood there with his splinted hand and his whole one and hunted for it. In the end he made the sign you use for an anchor when you have hauled, and hauled, and it comes up light, and there is only the end of the cable.
+
+---
+
+She found the slate in the morning, before it was properly day.
+
+She was clearing the foredeck. You could not carry anybody across it as it was. There were four links of chain, and a felted rod with some hair on it, and the engineer's sack, and a grey glove, and she got down on her knees and felt along under the bed-timbers of the press to see what had rolled, and there was the Cantor's slate, gone right in to the back, face down. There was a boot-print on it. It had been kicked there, and one corner was off.
+
+It still had something on it. One word, across the middle, rather small, and not in capitals fit for a proclamation, as the Cantor did them for general use. It was in a hand that had been laughing.
+
+*TOMORROW.*
+
+She knelt there with it.
+
+She knew nothing about it. She had been four days off in the black ship, and could not have said what they had been talking of, or which night. But you do not get to be a bosun without being able to see how a thing was lying before it was disturbed. There was a crust of seed-cake down there too, and a blanket, and it had been a blanket for two.
+
+He was awake. He was sitting where he always sat, with his shirt open, and Bettany's string hung on the corner of the press by his head, swinging a bit, and he was not looking at that. So she held up the slate to him.
+
+He leaned forward and read it. She saw him remember. It went over his face quite visibly from one side to the other, and it was all there, there was nothing left out, he had every inch of it.
+
+"Yes," said Kaelen. "There were to be stairs. I'd left them off." He studied it with real interest, his head on one side. "I had a notion where they could go, too. I had it as I was dropping off."
+
+And there he stopped, and Mags waited, and she understood after some time that he had finished.
+
+She turned to get up. The Cantor was behind her. She was standing at the mast with one hand on it, in her stockings, in a grey coat a good deal too big, and she could not have heard him, because Vesper had gone aft and there was no quiet round them, but it was twelve feet and a poor light, and the wind was the wrong way. But she had been reading his mouth. Mags had taught her how, on the long nights in the hold, and had been proud of how quickly she got it.
+
+Mags held out the slate.
+
+The Cantor took it. She looked at the front of it for a little. Then she drew down her cuff over the heel of her hand, as she did forty times a day, and put it against the word, and did not rub it. In the end she turned the slate round with its face to her chest, and hung it on its cord like that, and went to see about the box.
+
+---
+
+They made it out of the after coaming. It was good oak, and there was enough of it, once you had cut away the splinters. Tobiah did the joints. He would not be helped. He had his tongue between his teeth, and every so often he sat back and put his hand to his side and looked at the hand, and went on.
+
+The big clerk and the two troopers dug, under the largest of the willows, where the ground came up out of the pool in a sort of knuckle, and when they got down among the roots the iron boy walked out through the water to his thighs and knelt, and did the rest of it with his fingers. The mist was up to everybody's chest. It had a light in it. They had all been told by the scribe, on a page, not to listen to the trees, and she could see them not listening.
+
+Bettany had washed her. She had the good blue dress on that she wore to market. They had left the cleaver in with her, and nobody had needed to discuss it. But the priest had come out of the galley with a cloth in his hand, and he was wearing her apron, and Mags saw Bettany see that. She saw her start forward. The old woman got as far as him, and took hold of the strings, at the back, where he had tied them in a granny, and stood there. Then she undid them and did them up again in a bow.
+
+The coat she had already given to the Cantor. It was round her now.
+
+Then there was a stop. Mags knew what came there. She had stood at the edge of enough of these since the Reach. The family gives them their note. When a person dies in Oakhaven the ones who loved them find out where the voice was, and hold it, all together, so it shall not have to go off by itself, and you do it at the bedside, if you can, and if you can't you do it at the hole. She had always liked that. She used to put her hand on whatever there was, the bed-foot or the box, and be in on it that way. And it was the Cantor who set them off. It was what a Cantor was for.
+
+The Cantor was standing at the head with her lips pressed together. There was a brown crust at the corner of them. She put two fingers to her throat, and took them away.
+
+They all looked at their feet. Bettany's chin had begun to go.
+
+"I can do it," said the engineer.
+
+He was on the other side of the hole with the sack on, pinned at the neck with a sail-needle, and Vesper at his shoulder. He said it helpfully. "Low F, near enough, with a rasp on it. I've got her exactly." And as nobody told him not to, he opened his mouth and gave it to them.
+
+Mags had her palm on the lid. She felt it arrive.
+
+She had felt singing through wood all her life, and it was a live thing — it wandered, it leaned on you and got its breath and came back a bit to one side. That was how you could tell that it was people. This came up into the oak like a peg going into the hole that had been bored for it, and there it stood. It was dead true. It had no more give in it than a rule. It was Hetty Bram, to the hair, with the rasp and everything, and it was as if they had been handed her on a plate. She looked across. He had his chin up and his face was attentive and mild, and he was not taking any trouble. He could have held it till the spring.
+
+The Cantor went round the end of the box. She did it quite quickly. She put her hand flat over his mouth.
+
+He looked at her above it. He raised his eyebrows. After a moment he understood that he was to leave off, and did, and nodded to show that he did not mind. She kept her hand there. Her shoulders were going up and down.
+
+Nobody was ever able to tell Mags who began it. She thought it was Bettany. There was nothing under her palm, and then there was a sort of a scrape, that gave out, and got hold again, a good way too high, and the boy came in beneath it, and she could feel the place where his side caught him. Then one she knew from the wheel, that was no singer and had never pretended to be. The grey trooper had it, with her eyes screwed up, and her hand through the arm of the lad who did not talk. The knight had it. The iron boy could not get down so far. He went as low as he could go and stayed there, an octave up, like a child reaching for a shelf. It was all over the place. It shook the lid so that the pegs ticked. And last, from away by the willow, out of a chest that was not used to asking whether it might, came another, low and cracked and very nearly right, and she did not look round, because he would have stopped.
+
+She felt all that, and it wanted something. There was a gap in it. It was on the left-hand side, about where she was standing.
+
+She had a voice. People forgot. It had been given her with the rest, and when she was nine she had used it, across the whole width of the fish-quay at Cantabile, to stop her sister stepping back under a crane. It had worked. Her sister had stopped. And so had the crane, and the carts, and the women at the gutting-tables, sixty or seventy people, and they had all turned round, and she had seen what was on their faces. Her sister had been as red as fire. *Don't*, her sister had said, when they got home, holding her by both arms, with her mouth very large and plain. *Don't ever.* She had not meant it unkindly. Mags had spoken aloud on four occasions since. She could have given you the dates.
+
+She shut her eyes. She leaned on the lid with the whole of her weight, and opened her mouth, and did what the others were doing.
+
+She did not know what came out. Nobody ever told her. But the iron boy shifted over in the water, and made room.
+
+---
+
+The captain took the *Equity*. She was holed in nine places and flew like a gate, and he did not ask anybody else to do it. So Mags had the *Kestrel*. The two of them went up out of the mist one behind the other at noon on Dawnday, with the sun behind it somewhere, and turned their backs on the trees.
+
+It is a dull thing, a long run in good air. She was glad of it. She sent the boy to lie down. She had the clerk with no fear up on the bag with a palm and needle, taking out the long stitches and putting in short ones, since he was as good as a cat up there, and he sewed very neatly, and told her with his hands, for he had picked it up in a morning, that he had a tin of cards with him and was wondering in what order you would read out a thing like that. She said she did not know. She said she would do the good ones last. He thought about it, and shook his head. *They'd be counting*, he signed. *They'd know by the middle.*
+
+The priest cooked. They were none of them going to say anything about it. On Driftday he did onions.
+
+She had gone down for a light, and stopped in the galley door because the trooper was in it, the grey one, Nineteen, with the lad beside her. She was talking to the lad, as she did all day long. But she had turned her head to see what was in the pan, and her mouth had slowed down.
+
+"Not chopped," said Nineteen. "Sliced. Thin."
+
+The priest looked up. He had cut them like a man splitting kindling. He looked in the pan, and he took out the bits one at a time with his good hand, blowing on his fingers, and got them on the board, and began to slice them thin.
+
+"That's it," said Nineteen. "And you want a heavy pan. And get it good and hot."
+
+He held it up, to show her: it was Hetty's iron one, and it took him two hands. She nodded. He put it back on the heat, and put in the onions, and they both of them stood and looked at it. It had begun to smoke.
+
+"What do I do now?" said the priest.
+
+Nineteen opened her mouth to tell him.
+
+She had heard it every night for four years; she had said so. She had had it through a wall, and across a stove, and on the parapet with the wind blowing, and all the way to the Organum. Everybody on that wall could have said it with her, up to a point. *You take your onions, and you want them sliced thin, not chopped, and you want a heavy pan.* And then somebody's turn would come round, or it would be the watch changing, or it would be a word about the price of something, and she would say, *I'll tell you after.*
+
+It stayed open for a while.
+
+"I don't know," said Nineteen. "She never said."
+
+The priest took the pan off. He held it, in both hands, well clear of the fire. He seemed to be waiting for someone to come in at the door and tell them.
+
+---
+
+They had the prisoner tied to the foot of the mast. He had asked for nothing but his spectacles, and been refused them, and had said that he quite saw that. He sat with his knees together in his nice coat and gave no trouble. Somebody had put him there because it was in the middle of things and could be watched. It was not until the evening of that day that it came to Mags what else it was. It was over the hold.
+
+She was splicing the forestay, and she had him in the tail of her eye. His lips were moving. She supposed that he was praying, or doing sums. People did. She got the third strand tucked and hammered down, and wiped her marlinspike, and looked at him properly.
+
+He had his head on one side. He was sitting very still, with the back of his skull against the mast, where it came up through the deck from the keelson, through the hold, from in among the crates.
+
+*C*, he was saying, with hardly any breath. And in a moment: *C.* He smiled a little. *Oh, that's a nice one. C.* His forehead creased, and he waited, and pressed his head harder to the wood. *F. No. F.* And then, with such regret, like somebody turning over a plate and finding the crack: *Oh, dear. P.*
+
+She had her neckcloth off before she had decided anything. She went over and stood astride of his good shoes and wound it round his head, twice, over the ears, and pulled it tight, and knotted it under his jaw. He let her do it. He tried moving his head about. Then his whole face lit up at her from under the red cotton, with those tired pale eyes, as if she had made him a present.
+
+"Is this what it's like?" said Pellam Quist.
+
+He took care how he said it. He was a man who had spent his life in making himself clear to the clerks. He used his lips well. He was the easiest person to read that she had ever met, and it made her sick.
+
+"I ought to have been told about you," he went on. "It's a fault in the drill. We tune it for the ear, you see. Nobody had thought." He considered her. He had got something else coming, and he was turning it round so as to give it to her by the handle. "You have it too, I think. My dear young lady's name. You weren't looking at her. All the others did. You were looking straight at me."
+
+She did not move her face at all.
+
+"I should be rather careful of that," said the Registrar-General. "It was a very little core. I'm sixty-three. And I don't believe that there's another."
+
+---
+
+She had had it for two days.
+
+She had not gone looking. When there is a small man on a stool with a hammer in his hand, you watch his mouth, because it will go before the hand does, and he had put a bead of glass to his lips and said two words over it, and she had been ten yards off with a lamp above him. She could no more have not read it than you can see your own name over a shop and not read that. She knew what it looked like. What it sounded like she could not have told you, but then she had never known that of anything.
+
+The scribe was in the hold, with the great book across her knees. She was going down a column with her finger. Mags came and stood in the light, and when the finger got to the foot of the page she put her hand down flat over the next one.
+
+She asked for the chalk. It would not go into hand-cant; the scribe had only the one sign.
+
+*I HAVE YOUR NAME*, wrote Mags on the lid of a crate. *I SAW HIM SAY IT.*
+
+You could tell nothing from that face now, and it had been the best on the ship. The scribe read it, and sat looking at it. Then she reached for her own book, the little one, and undid the oilcloth, and turned back three leaves, and gave it to her, and put her finger on the place.
+
+There was a line in ink. *The twenty-eighth. The third floor. Tray three, row four. The tag reads:* And after that the paper was bare, and a bit rough, like the skin where a blister has been.
+
+*I wrote it there*, the scribe put, beneath the other, on the crate-lid. *Standing in front of it.* She did it in her clear small hand, and it went along as straight as a line of print. *I had read it three times and it meant nothing, but I thought that I had better have it down. By the time I got to the cellar door the page was as you see. I could not have told you so much as the letter it began with.* She thought. *It takes its weight. I have known that for years. I had not known that it would help itself.*
+
+*I'LL GIVE IT YOU*, wrote Mags.
+
+The scribe looked at that for some time. All round them in the crates the four hundred were at it, saying who they were. You could feel it with your feet.
+
+*No.*
+
+*WHY.*
+
+*Because I should write it down.*
+
+There was nothing to be said to that. Mags sat back on her heels.
+
+*Keep it for me*, the scribe wrote. *You are the best place there is. No one can press it out of you by asking, and nobody will think to ask. And he will not hear it, for you will not say it.* She stopped to turn the chalk. *There will come a day when I leave off asking for it. I shall seem quite comfortable. That is when.*
+
+*THEN I GIVE IT YOU ON THE SLATE.*
+
+*It will not come to a slate.* The chalk went along. It did not hurry, and there was not a shake in it. *A name comes home if it is called. That is all we have ever found out. I'm afraid that it would have to be said.*
+
+Mags read this. She read it again, to see if there was any other way it could be taken. She looked up, and laid one finger on her own mouth, and lifted her eyebrows.
+
+"Yes," said the scribe.
+
+*I DON'T SAY THINGS*, wrote Mags.
+
+*I know*, wrote Sable.
+
+She was looking right at her. And for just so long as it takes to strike a match there was somebody at the window — the same person, dry, and frightened, and as sharp as a pin — and then the hand came out and squared the big book up on her knees, and found its place in the column.
+
+Mags wiped the lid with her sleeve. She did it thoroughly, into the corners. She went and stood behind the last row of crates, where it was dark, and put two fingers to the front of her neck, and made the shape of it with her mouth. First one word, and then the other. She did not put any breath behind it. She only wanted to find out if it would go.
+
+---
+
+On Memoryday they had the dead village under them, the one with the washing out. The same woman lay on the green with the same basket. The *Equity* went over it ahead of them with her bag in rags, and the shadow of her passed across the woman's face, and then theirs did.
+
+That would be the last night. Tomorrow, by dusk, there would be the wall. The boy had the wheel until the dead hour, and he sent her off to sleep, and she lay down on the galley floor by the stove, since it was warm there, and looked at the underside of the deck.
+
+She was tired, and she could not get off. Something was the matter. She lay and hunted for it.
+
+You will know how it is in a house, when you wake, and cannot think why, and it is that the clock has stopped. She had no use for clocks. She had the ship. She had it through her back, lying there, as she had had it through her feet since the day the captain brought it home: the bag tugging, and the wind in the stays, and the three tanks grumbling in their cradle where there used to be four, and the crates, going on, and on, like a mill-race under a floor. The bar had nearly gone, and it was not that. It was a thing that ought to have been there. There used to be a sort of shiver. It was small and quick and it never let up, day or night, and it came along the planks from somewhere forward. She must have been feeling it since Harvestmonth. She remembered lying in this very place, one night off the Coast, and thinking that it would be the bilge-pump, the little one under the foredeck, chattering on a worn valve-seat. There had been a great deal of going to see about the bilge-pump just then. The engineer was sent off to do it every time she came into a room. She remembered thinking that he could not be doing it properly, and that she must speak to Pennick.
+
+It had stopped.
+
+She got up. She went on deck in her stockings and forward along the rail, with one hand on it, all the way.
+
+They were asleep. The Cantor was on her side under the blanket with her back against his ribs and the slate inside her arm. Vesper sat against the press beside them with her chin on her chest and both hands inside her coat. And the engineer lay flat on his back on the bare planks as babies do. He had thrown off his half of the blanket. The glass was out at one side of him and shone on the deck, very clear, as steady as a lamp in a window, and the other hand, the live one, was open, with the palm up, nowhere near his throat.
+
+Mags got down on her knees, and put her hand on the deck beside him. She kept it there until her knees hurt. She moved it a foot nearer, and tried again.
+
+Then she went and got a lantern, and the box of leathers, and let herself down through the little hatch to where the pump was. She did it properly. She shut the cock and drew the bolts, and lifted out the piston, and the two valves, and the spring. She dried each thing on her sleeve as she came to it, and laid them all out in a row along the frame, in the order that they would have to go back. She held the lantern to them. She turned them over one by one.
+
+There was nothing the matter with it.
