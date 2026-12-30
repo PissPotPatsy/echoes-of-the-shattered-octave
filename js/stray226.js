@@ -35,14 +35,14 @@ const STRAY226 = (() => {
   if (typeof OFFICE221 === 'undefined' || !OFFICE221 || !OFFICE221.kit || typeof FIGHTS225 === 'undefined' || typeof RIFT100 === 'undefined') return null;
   const K = OFFICE221.kit, { blow, also, heading, level, isGuest, say, tellG, SY, sfx, clamp, groundRing } = K, Q = RIFT100.Q, R = RIFT100.B, RT = RIFT100.TX;
   const B = {
-    tell: 1.4, dur: 1.88, wrong: 0.9, relief: 7, grace: 0.35,
+    tell: 1.4, word: 0.5, dur: 1.88, wrong: 0.9, relief: 7, grace: 0.35,
     ends: [-2.2, 2.2], line: 4.1, late: 3.2, pace: [0.7, 1.15], again: 1.5, back: 1.1,      // its nine paces: so far to either side of its post, there by the end of the line; how soon the shaft takes you again, and how far it puts you
     slots: [[0.2, 'beat'], [4.2, 'about'], [6.1, 'about'], [7.95, 'pace'], [8.35, 'break'], [R.GAP0, 'gap']],
     down: { ahead: [0.2, 1.3], wide: 0.75, dmg: [12, 18] }, round: { reach: 2.3, from: -0.72, past: 0.74, dmg: [13, 20] },
     room: { ahead: [-0.65, 0.65], left: [0.35, 1.5], r: [0.78, 1.05], first: 0.6, mark: 0.9, ring: 0.36 }, wheel: 1.3, kegs: 1.45, near: 0.75,   // how close to it, on its left, you are let be; how wide it wheels round you; how long it takes to go about; how near powder it will not turn
   };
   const TX = {
-    beat: 'It walks its beat, with the shaft level before it. It will not go round you.', down: 'The shaft takes you in the chest and puts you back.', about: 'The halberd goes down on its right shoulder and out behind it. It is going to turn about.', under: 'The halberd comes round from behind it and into you.',
+    beat: 'It walks its beat, with the shaft level before it. It will not go round you. There is room at its left shoulder.', down: 'The shaft takes you in the chest and puts you back.', about: 'The halberd goes down on its right shoulder and out behind it. It is going to turn about.', under: 'The halberd comes round from behind it and into you.',
     room: 'It makes room for you on its left, and says nothing about it.', kegs: 'It looks past you at the kegs, and stops where it is.', mark: 'It is too near the kegs to turn. It marks time.', broke: 'It stops with one foot in the air, as if it had thought of something.',
   };
   const LISTS = ['stand', 'beat', 'about', 'mark', 'break', 'gap', 'wrong', 'relieved'];
@@ -91,6 +91,7 @@ const STRAY226 = (() => {
     beat(e, dt, o) {
       if (e.m226w) { if (o.soft) { wheels(e, dt); return; } e.m226w = null; }
       const x = Q.stray[0] + B.ends[o.s > 0 ? 1 : 0], y = Q.stray[1], left = (x - e.x) * o.s, a = Math.atan2(y - e.y, Math.max(left, 1.2) * o.s); face(e, e.m222f + clamp(normAng(a - e.m222f), -6 * dt, 6 * dt)); beside(e, o, dt);
+      if (!o.soft && !o.said && o.t >= B.word) { o.said = true; every('beat', 20, () => say(TX.beat, 'warn', 3200)); }   // (after the line of the song, so that both can be read)
       if (o.t >= B.tell && !o.soft) { if (!(o.t < o.next)) { const h = lands(e, 'down'); if (h === 'held') { marks(e, 0.8, 'kegs'); return; } if (h) { S.st.downs++; o.next = o.t + B.again; } } also(e, () => { if (!(o.t < o.next2) && lands(e, 'down')) o.next2 = o.t + B.again; beside(e, o, dt); }); }
       if (left <= 0.05 && !o.soft || !clear(e.x + Math.cos(e.m222f) * 0.5, e.y + Math.sin(e.m222f) * 0.5)) { if (o.dur - o.t > 0.25) act(e, 'mark', { dur: o.dur - o.t }); return; }
       if (Math.abs(normAng(a - e.m222f)) > 0.8) return; const s = o.v * dt; moveWithSlide(e, Math.cos(e.m222f) * s, Math.sin(e.m222f) * s, e);
@@ -124,7 +125,7 @@ const STRAY226 = (() => {
     const k = s[1];
     if (k === 'beat') {   // to the other end of its nine paces. From the middle of them, where it stopped: to the end you are nearer
       const at = e.x - Q.stray[0], way = Math.abs(at) > 0.6 ? -Math.sign(at) : Math.sign(cam().x - e.x) || 1, L = Math.abs(Q.stray[0] + B.ends[way > 0 ? 1 : 0] - e.x);
-      S.st.beats++; act(e, 'beat', { s: way, dur: B.line - u, v: clamp(L / (B.line - u - 0.2), B.pace[0], B.pace[1]) }); every('beat', 20, () => say(TX.beat, 'warn', 2600)); return true;
+      S.st.beats++; act(e, 'beat', { s: way, dur: B.line - u, v: clamp(L / (B.line - u - 0.2), B.pace[0], B.pace[1]) }); return true;
     }
     if (k === 'about') { abouts(e); return true; }
     if (k === 'pace') { act(e, 'beat', { s: Math.cos(e.m222f) >= 0 ? 1 : -1, soft: true, dur: 0.4, v: 0.9 }); return true; }

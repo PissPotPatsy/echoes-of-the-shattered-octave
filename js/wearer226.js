@@ -16,8 +16,8 @@
 //             charcoal drawing someone was smudging with a thumb" (l.1578). Walk to the voice, or stand, and you are in its line. Some
 //             of your voice, a little health. The answer: go across, or turn your back on the voice and meet it: a blow in the face as it
 //             comes breaks it off, while it does not know that blow too well. For a breath afterwards its back is to where it came from.
-//    listen   2 s. At a loud sound "the thing stopped talking at once and listened" (l.5384): a blow, a run, a Song, a stone, the lure,
-//             a companion's voice. It stops dead, its head to the sound and its back to whoever threw it well. It does not go to it (that is
+//    listen   2 s. Lyra made a sound that "was barely a noise", and "the thing stopped talking at once and *listened*" (l.5384). Here it
+//             takes more than that [PROPOSED]: a blow, a run, a Song, a stone, the lure, a companion's voice. It stops dead, its head to the sound and its back to whoever threw it well. It does not go to it (that is
 //             the Drowned Hollow's, js/drowned225.js). Of two it takes the nearer. One listening, and then it calls. Make no sound for
 //             five seconds and it can hear you breathe, and does not wait to call.
 //    learn    0.5 s, its head the other way. "It learned, and it kept what it learned forever" (l.6014): a weapon or a Song lands
@@ -62,7 +62,7 @@ const WEARER226 = (() => {
     // (somebody nobody knows. "a mimic never asks a question it does not already have the answer to", Volume IV, l.54: so it asks none)
     says: ['It is only a little further.', 'There you are.', 'I have left the lamp lit for you.', 'Nobody is listening but me.', 'You can put that down now.', 'Come where I can hear you.', 'The kettle is on.', 'I never went anywhere.'],
     listen: 'It stops dead, and turns its head to the sound, and listens.', breath: 'You have made no sound for some time. It can hear you breathe.',
-    comes: 'It is not where the voice is. It is on the other side of you, and it is coming.', miss: 'It goes by you, to where the voice was.', met: 'You meet it, and it breaks off.', knows: 'It knows the sound of that, and comes on through it.', took: 'It goes through you. Your edges go soft, and some of your voice goes with it.',
+    comes: 'It is not where the voice is. It is on the other side of you, and coming. Step across, or turn and strike it.', miss: 'It goes by you, to where the voice was.', met: 'You meet it, and it breaks off.', knows: 'It knows the sound of that, and comes on through it.', took: 'It goes through you. Your edges go soft, and some of your voice goes with it.',
     first: 'It puts its head over the other way. It has learned the sound of that: {0}.', second: 'It has heard that before. Six parts in ten of the blow land.', third: 'It knows that one exactly. Three parts in ten will land from now on, and never fewer.',
     behind: 'It did not hear that coming. The blow counts three times.',
     wrong: 'It whistles your Song back to you, wrong. The last note falls too far.', right: 'It whistles your Song back to you. It has it exactly right.', turned: 'Your own Song, turned on you. The voice you spent on it goes from you again.', cut: 'The whistle breaks off.',
@@ -156,7 +156,7 @@ const WEARER226 = (() => {
     },
     listen(e, o, dt) {
       const m = mind(e), s = m.s; if (!s) { act(e, 'circle'); return; } turns(e, Math.atan2(s.y - e.y, s.x - e.x), 5 * dt); if (o.t < o.dur && !(m.song && o.t >= B.call)) return;
-      if (m.song) { const w = m.song; m.song = null; st.whistles++; act(e, 'whistle', w); if (w.right) both(TX.right, 'bad'); return; } m.s = null; if (!calls(e)) act(e, 'circle');
+      if (m.song) { const w = m.song; m.song = null; st.whistles++; act(e, 'whistle', w); if (w.right) both(TX.right, 'bad'); return; } m.s = null; if (!calls(e)) { m.c = { x: s.x, y: s.y }; m.due = false; act(e, 'circle'); }   // (something in the way: it goes round the place, and another sound will stop it)
     },
     call(e, o) { if (o.t < o.dur) return; once('comes', () => both(TX.comes, 'warn')); act(e, 'go', { a: o.a, x: o.x, y: o.y, x0: o.x0, y0: o.y0, D: o.D }); },
     // along its line, till the one it is after is within its reach; or, if he has left the line, till it is where he was
@@ -175,7 +175,7 @@ const WEARER226 = (() => {
       m.s = m.next; m.next = null; m.due = false; m.quiet = 0; m.says = B.speaks; const p = nearest(e); if (p) m.c = { x: p.x, y: p.y }; if (m.s && m.s.t < 1.6) listens(e); else { m.s = null; act(e, 'circle'); }
     },
     learn(e, o) { if (o.t < o.dur) return; const m = mind(e); if (m.s) { act(e, 'listen').t = o.back || 0; } else act(e, 'circle'); },
-    whistle(e, o) { if (o.t < o.dur) return; if (o.right) { turnedOn(e, o); also(e, () => turnedOn(e, o)); } else both(TX.wrong, 'warn'); mind(e).s = null; if (!calls(e)) act(e, 'circle'); },
+    whistle(e, o) { if (o.t < o.dur) return; if (o.right) { turnedOn(e, o); also(e, () => turnedOn(e, o)); } else both(TX.wrong, 'warn'); { const m = mind(e), s = m.s; m.s = null; if (!calls(e)) { if (s) m.c = { x: s.x, y: s.y }; m.due = false; act(e, 'circle'); } } },
   };
   const off = (px, py, x0, y0, x1, y1) => { const dx = x1 - x0, dy = y1 - y0, L = dx * dx + dy * dy, u = L > 1e-9 ? clamp(((px - x0) * dx + (py - y0) * dy) / L, 0, 1) : 0; return hyp(px - x0 - dx * u, py - y0 - dy * u); };
   // it goes through someone: no steel is in the way of it, and it is as easily slipped as any blow
