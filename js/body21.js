@@ -977,7 +977,7 @@ const BODY21 = (() => {
       const e = ents[i]; if (!e || e.hidden || e.dead) continue;
       const dx = e.x - x, dy = e.y - y, d2 = dx * dx + dy * dy; if (d2 > 36) continue;
       const sp = e.sprite; let r = 0, c = null;
-      if (sp === 'kaelen' || e.item === 'shard' || e.item === 'core' || e.glassLamp) { r = sp === 'kaelen' ? 3.2 : 2.5; c = [18, 66, 58]; }
+      if (sp === 'kaelen' || e.item === 'shard' || e.item === 'core' || e.glassLamp) { r = sp === 'kaelen' ? 3.2 : 2.5; const k = sp === 'kaelen' && typeof PEOPLE229 !== 'undefined' && PEOPLE229 ? PEOPLE229.shine(e) : 1; c = [18 * k, 66 * k, 58 * k]; }
       else if (sp === 'lamp' && (e.glow === undefined || e.glow > 0.05)) { r = 4.5; c = [58, 38, 12]; }
       else if (sp === 'campfire' || sp === 'hearth') { r = 5.8; c = [78, 40, 10]; }
       else if (sp === 'basin' || sp === 'loom' || sp === 'web' || sp === 'cocoon') { r = 4.2; c = [34, 24, 64]; }

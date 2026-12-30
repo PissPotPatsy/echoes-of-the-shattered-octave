@@ -537,7 +537,8 @@ const PAINTFOLK = (() => {
   const queue = [];
   function enqueue(ents) {
     queue.length = 0; const seenIds = new Set();
-    for (const e of ents || []) { const id = e && e.sprite; if (!id || seenIds.has(id) || e.deathArt || !(e.kind === 'npc' || (e.kind === 'enemy' && id === 'legionnaire') || e.paintfolk)) continue; seenIds.add(id); queue.push(id); }
+    const PP = typeof PEOPLE229 !== 'undefined' && PEOPLE229 ? PEOPLE229 : null;   // (Phase 229) Kaelen and Lyra have rigs of their own, as people and as figures of a scene
+    for (const e of ents || []) { const own = PP && e ? PP.rigOf(e) : '', id = own || (e && e.sprite); if (!id || seenIds.has(id) || e.deathArt || !(own || e.kind === 'npc' || (e.kind === 'enemy' && id === 'legionnaire') || e.paintfolk)) continue; seenIds.add(id); queue.push(id); }
     // (Phase 214) a rig under a name of its own (the Proctor's) is built ahead too, after the people, when a foe with its
     // painting stands here and its owner wants it (its `when`)
     for (const [aid, A] of ALIAS) { if (models.has(aid) || (A.when && !A.when())) continue; if ((ents || []).some((e) => e && e.kind === 'enemy' && e.sprite === A.src && !e.dead)) queue.push(aid); }
@@ -594,7 +595,7 @@ if (typeof animDirectionalSprite === 'function' && typeof Engine !== 'undefined'
     // keeps on the figure) happens exactly as it did before this module, whether or not a painting is ready to move
     const old = _dir.apply(this, arguments);
     try {
-      if (GFX.paintfolk !== false && e && !e.deathArt && (e.kind === 'npc' || (e.kind === 'enemy' && e.sprite === 'legionnaire') || e.paintfolk) && e.sprite && PAINTFOLK.riggable(e.sprite)) {   // (12 Dec 2026: riggable, not ready: the model is built when first painted)
+      if (GFX.paintfolk !== false && e && !e.deathArt && !(typeof PEOPLE229 !== 'undefined' && PEOPLE229 && PEOPLE229.takes(e)) && (e.kind === 'npc' || (e.kind === 'enemy' && e.sprite === 'legionnaire') || e.paintfolk) && e.sprite && PAINTFOLK.riggable(e.sprite)) {   // (12 Dec 2026: riggable, not ready: the model is built when first painted)
         const cam = Engine.cam, q = PIXELFOLK.choose(e, cam), T = typeof ANIM !== 'undefined' ? ANIM.T : 0;
         if (T !== tick) { tick = T; made = 0; frameNo++; if (PAINTFOLK.lazy) PAINTFOLK.ahead(); }
         // (29 Nov 2026) far off (beyond seven cells, a figure some twenty pixels tall) a standing person keeps to one

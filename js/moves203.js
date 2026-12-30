@@ -250,7 +250,7 @@ const MOVES203 = (() => {
     // the turn of the whole body: winding, it turns away by `coil`; spinning, it comes back round through a full turn
     const sp = mv.spin, u = sp ? ease(clamp((t - sp[0]) / (sp[1] - sp[0]), 0, 1)) : 0;
     const turn = sp ? (mv.coil || 0) * (1 - u) - u * 2 * Math.PI : (mv.coil || 0) * ease(t);
-    const s = PAINTFOLK.render(F.id, name, 0, o * Math.PI / 4 + turn + (q.turn || 0));
+    const s = (F.from && F.from(m, i, o)) || PAINTFOLK.render(F.id, name, 0, o * Math.PI / 4 + turn + (q.turn || 0));   // (Phase 229) F.from: a picture made out of another of its own (Kaelen's arm brighter: js/figs229a.js)
     const s2 = s && F.after ? F.after(s, m, i, o) : s;   // (Phase 225) a figure may finish its own picture (the Wearer is thinned to air: js/figs222.js)
     if (t0) stats.ms += performance.now() - t0;
     stats.drawn++;
@@ -328,12 +328,13 @@ const MOVES203 = (() => {
       }
       return (s._half = { w, h, data: d, hs: s.hs, cx: s.cx, dy: s.dy, paintfolk: true, air: true, rim: s.rim, glim: s.glim });
     }
+    const em = s.emit ? new Uint8Array(w * h) : null;   // (Phase 229) what gives its own light does so far off too
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      let r = 0, g = 0, b = 0, n = 0;
-      for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { const p = s.data[(y * 2 + j) * s.w + x * 2 + i]; if (p >>> 24) { r += p & 255; g += (p >>> 8) & 255; b += (p >>> 16) & 255; n++; } }
-      if (n >= 2) d[y * w + x] = ((255 << 24) | (((b / n) | 0) << 16) | (((g / n) | 0) << 8) | ((r / n) | 0)) >>> 0;
+      let r = 0, g = 0, b = 0, n = 0, l = 0;
+      for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { const k = (y * 2 + j) * s.w + x * 2 + i, p = s.data[k]; if (p >>> 24) { r += p & 255; g += (p >>> 8) & 255; b += (p >>> 16) & 255; n++; if (em && s.emit[k]) l++; } }
+      if (n >= 2) { d[y * w + x] = ((255 << 24) | (((b / n) | 0) << 16) | (((g / n) | 0) << 8) | ((r / n) | 0)) >>> 0; if (l >= 2) em[y * w + x] = 1; }
     }
-    return (s._half = { w, h, data: d, hs: s.hs, cx: s.cx, dy: s.dy, paintfolk: true });
+    return (s._half = { w, h, data: d, emit: em, _mask: em, hs: s.hs, cx: s.cx, dy: s.dy, paintfolk: true });
   };
   const sized = (e, s) => { try { const cam = Engine.cam, r3d = typeof R3D !== 'undefined' && R3D.active && R3D.active(); return r3d && Math.hypot(e.x - cam.x, e.y - cam.y) > 3.6 ? half(s) : s; } catch (err) { return s; } };
 
