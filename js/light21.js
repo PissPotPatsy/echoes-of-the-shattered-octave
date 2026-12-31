@@ -113,7 +113,7 @@ const LIGHT21 = (() => {
     return out;
   }
 
-  if (typeof R3D === 'undefined' || !R3D.setChunk || !R3D.addPass) return { stats, ported, available: false, photoGrades };
+  if (typeof R3D === 'undefined' || !R3D.setChunk || !R3D.addPass) return { stats, ported, available: false, photoGrades, lamps() {}, caster() {}, lampShadows() { return false; } };
 
   const ZK = R3D.ZK, FX = R3D.FX;
 
@@ -433,6 +433,53 @@ vec3 l21Points(vec3 p, vec3 n, float wrap) {
   }
   return s;
 }
+// (Phase 235) up to six lamps of a room's own (LIGHT21.lamps below): a point (kind 1, and up to 1.4 for one that is wide, a doorway), or a fire under a pierced floor (kind 2: the
+// whole floor glows, and the heart of it throws the shadows). One at a time casts: a depth map seen from it, straight up or down.
+uniform vec4 uL21LA[6]; uniform vec4 uL21LC[6]; uniform vec4 uL21LS; uniform vec4 uL21LH; uniform mat4 uL21LVP; uniform int uL21LN;
+uniform highp sampler2DShadow uL21LMap;
+uniform vec4 uL21Sm; uniform vec4 uL21SmC;   // smoke in a room: how thick, its clock, how it leans, its top; its own colour, and how lit from below
+float l21LampShadow(vec3 p, float soft) {
+  vec4 q = uL21LVP * vec4(p.xy, p.z / uRight.w, 1.0); if (q.w <= 0.02) return 1.0;
+  vec3 d = vec3(q.xy / q.w * 0.5 + 0.5, q.z / q.w * 0.5 + 0.5); if (d.x <= 0.0 || d.y <= 0.0 || d.x >= 1.0 || d.y >= 1.0 || d.z >= 1.0) return 1.0;
+  d.z -= uL21LS.w * 0.045 / (q.w * q.w); float r = uL21LS.z * soft;
+  return (texture(uL21LMap, d) * 2.0 + texture(uL21LMap, d + vec3(r, r * 0.4, 0.0)) + texture(uL21LMap, d + vec3(-r * 0.4, r, 0.0)) + texture(uL21LMap, d + vec3(-r, -r * 0.4, 0.0)) + texture(uL21LMap, d + vec3(r * 0.4, -r, 0.0))) / 6.0;
+}
+// what the holes let through at a height h over the floor: spots close to it, an even glow above
+float l21Holes(vec2 p, float h) {
+  if (uL21LH.x < 0.5) return 1.0;
+  vec2 f = fract(p * uL21LH.x) - 0.5; float blur = 0.1 + h * 3.0, r = uL21LH.y * uL21LH.x;
+  float s = 1.0 - smoothstep(r - blur * 0.5, r + blur, length(f)); return mix(0.42 + 1.5 * s, 1.0, clamp(h * 3.4, 0.0, 1.0));
+}
+vec3 l21Lamps(vec3 p, vec3 n, float wrap, int kind) {
+  vec3 sum = vec3(0.0);
+  for (int i = 0; i < 6; i++) {
+    if (i >= uL21LN) break;
+    vec4 A = uL21LA[i], C = uL21LC[i]; vec3 dv = A.xyz - p; float d2 = dot(dv, dv), sh = 1.0;
+    vec3 l = dv / sqrt(max(d2, 1e-5));
+    if (float(i) == uL21LS.x && uL21LS.y > 0.0) sh = mix(1.0, l21LampShadow(p + l * (kind == 1 ? 0.3 : 0.02) + n * 0.025, C.w > 1.5 ? 1.2 : 1.1), uL21LS.y);
+    if (C.w > 1.5) {
+      float h = max(0.0, p.z), face = kind == 1 ? 0.62 : 0.5 - 0.5 * n.z, heart = max(0.0, dot(n, l) * (1.0 - wrap) + wrap);
+      vec2 fl = p.xy + dv.xy * clamp(h / max(h - A.z, 0.05), 0.0, 1.0);
+      float far = 1.0 / (1.0 + dot(dv.xy, dv.xy) * 0.022), e = face * (0.2 + 0.8 * sh) * 0.66 / (1.0 + h * 0.55) + heart * sh * 1.35 / (1.0 + h * 0.22);
+      if (kind == 1) e *= 0.62 + 0.9 * exp(-h * 3.2);
+      sum += C.rgb * A.w * e * far * l21Holes(fl, h);
+    } else sum += C.rgb * A.w * sh * (wrap + (1.0 - wrap) * max(0.0, dot(n, l))) / (0.6 + max(0.0, C.w - 1.0) * 5.0 + d2 * 0.32 + d2 * d2 * 0.006);
+  }
+  return sum;
+}
+// the smoke between the eye and a point: it drifts up, thickens under the roof, and holds what light there is: a lamp stands in it with a ring round it
+vec3 l21Smoke(vec3 c, vec3 p) {
+  if (uL21Sm.x <= 0.0) return c;
+  vec3 e = uEye.xyz, d = p - e; float L = length(d), t = uL21Sm.y; vec3 u = d / max(L, 1e-4);
+  vec3 m = e + u * min(L, 3.0) * 0.62, m2 = e + u * min(L * 0.5, 1.4);
+  float a = l21Noise(vec2(m.x * 0.8 + m.y * 0.55 + t * 0.05, m.z * 1.7 + m.y * 0.35 - t * 0.21)), b = l21Noise(vec2(m2.x * 1.9 - m2.y * 1.3, m2.z * 3.1 - t * 0.34));
+  float hi = clamp(p.z / max(uL21Sm.w, 0.1), 0.0, 1.0), k = uL21Sm.x * (0.42 + 0.75 * a + 0.4 * b) * (0.75 + 0.75 * hi);
+  float T = exp(-L * k * 0.36), z = clamp((p.z + e.z) * 0.5, 0.0, 2.0);
+  vec3 air = uL21SmC.rgb * (0.55 + 0.6 * a) + vec3(1.0, 0.42, 0.13) * uL21SmC.w * (0.05 + 0.42 * exp(-z * 2.3)) * (0.6 + 0.8 * b);
+  vec3 ring = vec3(0.0);
+  for (int i = 0; i < 6; i++) { if (i >= uL21LN) break; if (uL21LC[i].w > 1.5) continue; vec3 q = uL21LA[i].xyz - e; float s = clamp(dot(q, u), 0.0, L); vec3 v = q - u * s; float wd = (uL21LC[i].w - 1.0) * 2.5; ring += uL21LC[i].rgb * uL21LA[i].w * mix(0.2, 0.26, wd) / (mix(0.09, 0.8, wd) + dot(v, v) * mix(3.0, 1.0, wd)); }
+  float k1 = 1.0 - T; return c * T + air * k1 + ring * min(uL21Sm.x * 0.7 + 0.04, 0.42) * (0.35 + 0.65 * k1);
+}
 vec3 r3dShade(R3DSurf s) {
   vec3 eye = uEye.xyz;
   float dist = max(0.0, dot(s.pos.xy - eye.xy, uFwdH.xy));
@@ -507,7 +554,8 @@ vec3 r3dShade(R3DSurf s) {
     if (spr) pts = max(pts, s.ladd);
     if (spr && abs(s.mat - 6.25) < 0.1) pts *= 0.55;
     c = s.albedo * (f * (bright ? 1.04 : 0.86) + pts * 1.15) + pts * 0.06;
-    if (uL21P.z > 1.5 && s.emissive < 0.5) c *= l21Dark(lp);
+    if (uL21P.z > 1.5 && s.emissive < 0.5 && uL21LN == 0) c *= l21Dark(lp);
+    if (uL21LN > 0) c += s.albedo * l21Lamps(lp, n, s.kind == 0 ? 0.08 : 0.5, s.kind);   // (Phase 235)
     fogK = 0.0;
     if (bright && s.kind != 1) c = mix(c, uFog.rgb, pow(1.0 - fd, 1.6) * 0.9);
   }
@@ -535,6 +583,7 @@ vec3 r3dShade(R3DSurf s) {
     float hfog = uL21Fog.y * exp(-max(0.0, hz) / max(0.01, uL21Fog.z)) * (1.0 - exp(-dist * 0.12));
     c = mix(c, uFog.rgb, clamp(hfog, 0.0, 0.6));
   }
+  if (uL21Sm.x > 0.0 && !body) c = l21Smoke(c, s.pos);
   if (uL21WvN > 0 && !body) c = l21Wave(c, s.pos.xy);
   return max(c, vec3(0.0));
 }
@@ -557,6 +606,11 @@ vec3 r3dShade(R3DSurf s) {
     if (u.uL21SVP) g.uniformMatrix4fv(u.uL21SVP, false, smap.vp);
     if (u.uL21SOn) g.uniform1f(u.uL21SOn, smap.on ? 1 : 0);
     v4(g, u.uL21Win, P.win[0], P.win[1], P.win[2], 0);
+    if (u.uL21LN) {
+      g.uniform1i(u.uL21LN, LP.n); g.activeTexture(g.TEXTURE13); g.bindTexture(g.TEXTURE_2D, LP.tex || lampDummy(g)); g.uniform1i(u.uL21LMap, 13);
+      if (LP.n) { g.uniform4fv(u.uL21LA, LP.a); g.uniform4fv(u.uL21LC, LP.c); g.uniform4fv(u.uL21LS, LP.s); g.uniform4fv(u.uL21LH, LP.h); g.uniformMatrix4fv(u.uL21LVP, false, LP.vp); }
+      g.uniform4fv(u.uL21Sm, LP.smoke); g.uniform4fv(u.uL21SmC, LP.smokeC);
+    }
     if (u.uL21WvN) { g.uniform1i(u.uL21WvN, P.wvN); if (P.wvN) { g.uniform4fv(u.uL21Wv, P.wv); g.uniform4fv(u.uL21WvT, P.wvT); } }
   }
 
@@ -1215,6 +1269,69 @@ void main() {
     },
   };
 
+  // ------------------------------------------------------------------------------------------------ a room's own lamps
+  // (Phase 235) LIGHT21.lamps(map id, fn): fn(F) -> { lamps: [{ x, y, z (heights), rgb, k, floor: true | false, cast: true, dir: 1 | -1, wide: 0..1 }], holes:
+  // { n, r } | null, smoke: { k, t, lean, top, rgb, fire } | null, reach } while that map is drawn indoors. A lamp with `floor` burns under a pierced
+  // floor and throws up; the rest are points. Of those that may cast, the strongest does, one at a time: the shadow fades out before it changes
+  // hands. Who throws one: every figure (js/sprites21.js), the room's furniture (js/lived160.js), and whatever LIGHT21.caster(fn(gl, vp, F)) draws.
+  // The map is 256 wide (512 on Cinematic). None on Low or Original (GFX.p21_shadows), and none while frames are slow: under 24 a second for two seconds,
+  // until they are over 34 for four. LIGHT21.lampShadows(true | false | 'auto').
+  const LP = { n: 0, a: new Float32Array(24), c: new Float32Array(24), s: new Float32Array([-1, 0, 0, 0]), h: new Float32Array(4), vp: new Float32Array(16), smoke: new Float32Array(4), smokeC: new Float32Array(4),
+    tex: null, fb: null, size: 0, dummy: null, by: new Map(), casters: [], mode: 'auto', who: -1, fade: 0, slow: 0, quick: 0, off: false, ms: 0, drawn: 0, list: null };
+  function lampDepth(gl, size) {
+    const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE13); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, size, size);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    return t;
+  }
+  function lampDummy(gl) { return LP.dummy || (LP.dummy = lampDepth(gl, 1)); }
+  // may a lamp cast now? (frames are counted on the game's own clock of drawn frames)
+  function lampMay(dt) {
+    if (LP.mode === false || !flag('p21_shadows')) return false; if (LP.mode === true) return true;
+    try { if (typeof PRESETS !== 'undefined' && PRESETS.current() === 'low') return false; } catch (e) { /* as it is */ }
+    if (dt > 0 && dt < 0.5) { if (dt > 1 / 24) { LP.slow += dt; LP.quick = 0; } else { LP.slow = Math.max(0, LP.slow - dt * 2); if (dt < 1 / 34) LP.quick += dt; } }
+    if (LP.slow > 2) { LP.off = true; LP.slow = 0; LP.quick = 0; } else if (LP.off && LP.quick > 4) LP.off = false;
+    return !LP.off;
+  }
+  function lampFrame(F) {
+    LP.n = 0; LP.s[0] = -1; LP.s[1] = 0; LP.smoke[0] = 0; LP.list = null;
+    const fn = F.map && !F.outdoor ? LP.by.get(F.map.id) : null; if (!fn) { LP.who = -1; LP.fade = 0; return; }
+    let q = null; try { q = fn(F); } catch (e) { warnOnce('lamps', e); } if (!q) return;
+    const L = q.lamps || [], n = Math.min(6, L.length); LP.n = n; LP.list = q;
+    for (let i = 0; i < n; i++) { const l = L[i]; LP.a.set([l.x, l.y, l.z * ZK, l.k], i * 4); LP.c.set([l.rgb[0], l.rgb[1], l.rgb[2], l.floor ? 2 : 1 + 0.4 * (l.wide || 0)], i * 4); }
+    LP.h.set(q.holes ? [q.holes.n, q.holes.r, 0, 0] : [0, 0, 0, 0]);
+    if (q.smoke && q.smoke.k > 0) { const m = q.smoke; LP.smoke.set([m.k, m.t || 0, m.lean || 0, (m.top || 2) * ZK]); LP.smokeC.set([m.rgb[0], m.rgb[1], m.rgb[2], m.fire || 0]); }
+    // who casts
+    const dt = Math.min(0.2, Math.max(0, F.dt || 0)); let best = -1, bk = 0.02;
+    if (lampMay(F.dt || 0)) for (let i = 0; i < n; i++) if (L[i].cast && L[i].k * (i === LP.who ? 1.25 : 1) > bk) { bk = L[i].k * (i === LP.who ? 1.25 : 1); best = i; }
+    if (LP.who < 0) LP.who = best;
+    if (best !== LP.who) { LP.fade -= dt * 3; if (LP.fade <= 0) { LP.fade = 0; LP.who = best; } } else if (best >= 0) LP.fade = Math.min(1, LP.fade + dt * 3);
+    if (LP.who >= n) LP.who = -1;
+  }
+  function lampVP(l, reach, top) {
+    const s = l.dir || (l.floor ? 1 : -1), z = l.z * ZK, near = l.floor ? Math.max(0.1, -z * 0.96) : 0.08, far = s > 0 ? (top || 4) * ZK - z + 0.2 : z + 0.1, T = (reach || 8) / (l.floor ? Math.max(0.3, -z) : Math.max(0.4, z)), A = (far + near) / (far - near), B = -2 * far * near / (far - near), m = LP.vp;
+    m.fill(0); m[0] = 1 / T; m[12] = -l.x / T; m[5] = 1 / T; m[13] = -l.y / T;
+    m[11] = s * ZK; m[15] = -s * z; m[10] = A * m[11]; m[14] = A * m[15] + B; LP.s[3] = -B / 2; return m;
+  }
+  const lampPass = {
+    name: 'l21-lamps', order: 6,
+    init() { LP.tex = null; LP.fb = null; LP.size = 0; LP.dummy = null; },
+    draw(gl, F) {
+      if (LP.who < 0 || LP.fade <= 0 || !LP.n) return;
+      const t0 = now(), S2 = typeof SPRITES21 !== 'undefined' ? SPRITES21 : null, q = LP.list, l = q.lamps[LP.who], size = flag('cineLight') ? 512 : 256;
+      if (LP.size !== size) {
+        if (LP.tex) gl.deleteTexture(LP.tex); LP.tex = lampDepth(gl, size); LP.size = size; if (!LP.fb) LP.fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, LP.fb);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, LP.tex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE);
+      }
+      const vp = lampVP(l, q.reach, q.top); LP.s[0] = LP.who; LP.s[1] = LP.fade; LP.s[2] = 1 / size;
+      gl.activeTexture(gl.TEXTURE13); gl.bindTexture(gl.TEXTURE_2D, lampDummy(gl));   // (never read while it is drawn into)
+      gl.bindFramebuffer(gl.FRAMEBUFFER, LP.fb); gl.viewport(0, 0, size, size); gl.colorMask(false, false, false, false);
+      gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT);
+      try { if (S2 && S2.drawCasters) S2.drawCasters({ vp, dir: [1, 0], at: [l.x, l.y] }); } catch (e) { warnOnce('lamp figures', e); }
+      for (const f of LP.casters) { try { f(gl, vp, F); } catch (e) { warnOnce('lamp caster', e); } }
+      gl.colorMask(true, true, true, true); gl.bindVertexArray(null); LP.drawn++; LP.ms += (now() - t0 - LP.ms) * 0.1;
+    },
+  };
+
   // ------------------------------------------------------------------------------------------------ the Kestrel
   // js/sky.js's flyover schedule (once a cycle over the Spectral Woods and the Deep Woods), drawn on the dome
   const ship = { tex: null, gl: null, w: 1, h: 1, az: 0, te: 0, a: 0, flip: 0 };
@@ -1510,15 +1627,17 @@ void main() {
       R3D.setChunk('shade', SHADE, { uniforms: (g, pr) => shadeUniforms(g, pr) });
     } catch (e) { stats.failed = 'shade: ' + (e && e.message); warnOnce('shade chunk (CORE shading stays)', e); return false; }
     try { R3D.addPass(shadowPass); } catch (e) { warnOnce('shadow pass', e); }
+    try { R3D.addPass(lampPass); } catch (e) { warnOnce('lamp pass', e); }
     try { R3D.addPass(skyPass); } catch (e) { stats.failed = 'sky: ' + (e && e.message); warnOnce('sky pass', e); }
     try { R3D.addPass(postPass); } catch (e) { stats.failed = 'post: ' + (e && e.message); warnOnce('post pass', e); }
-    R3D.on('frame', (F) => { const t0 = now(); try { frameParams(F); } catch (e) { warnOnce('frame', e); } stats.frames++; stats.ms = now() - t0; stats.shadows = P.shadowOn; stats.clouds = P.cl[0]; stats.panoLayers = P.panoOn ? pano.n : 0; });
+    R3D.on('frame', (F) => { const t0 = now(); try { frameParams(F); lampFrame(F); } catch (e) { warnOnce('frame', e); } stats.frames++; stats.ms = now() - t0; stats.shadows = P.shadowOn; stats.clouds = P.cl[0]; stats.panoLayers = P.panoOn ? pano.n : 0; });
     R3D.on('restored', (gl) => { if (gl) initGL(gl); });
     stats.installed = true;
     return true;
   }
   install();
 
-  return { stats, ported, P, available: true, photoGrades, keyAt, frameParams, heights: () => hgt, shelter: () => shel, pano: () => pano, shaderSource: () => ({ SHADE, SKY_FS, COMP_FS }) };
+  return { lamps(id, fn) { if (fn) LP.by.set(id, fn); else LP.by.delete(id); }, caster(fn) { LP.casters.push(fn); return fn; }, lampShadows(v) { if (v !== undefined) { LP.mode = v; LP.off = false; LP.slow = 0; } return LP.mode; }, lampState: LP, lampFrame,
+    stats, ported, P, available: true, photoGrades, keyAt, frameParams, heights: () => hgt, shelter: () => shel, pano: () => pano, shaderSource: () => ({ SHADE, SKY_FS, COMP_FS }) };
 })();
 if (typeof window !== 'undefined') window.LIGHT21 = LIGHT21;
