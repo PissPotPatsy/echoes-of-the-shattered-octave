@@ -162,8 +162,9 @@ The last two could not wait: `boots125` holds those captions to the page word fo
 
 - **Manuscript line numbers** in `boots125.js` (all its captions), `callings126.js`, `callings127.js` and their tests. Other files' numbers for Book One are still the old ones.
 - **Comments that quote a book** in the files of the catch-up list, brought to the present words.
-- **Tests** that quoted old wording: `thread70`, `boots125`, `herald66`, `r5grove31`, `canon32`, `prologue17`, `rope45`, `blacksquare96`. None was loosened. Changed lines without French are named in `test/waiting229.js`.
+- **Tests** that quoted old wording: `thread70`, `boots125`, `callings126`, `callings127`, `herald66`, `r5grove31`, `canon32`, `prologue17`, `rope45`, `blacksquare96`, `meadow49`. None was loosened. Changed lines without French are named in `test/waiting229.js`.
 - **The Basilica's bell** rings at noon and the fourth hour (it was the third), in the words and in the hour it sounds.
+- **The harbourmaster of the Tiers** has no name now, as in the book (`heights92.js`; her id stays `p92_ysolde`).
 - **The library** was built again from `tools/library/books`.
 
 ## Looked at and left
