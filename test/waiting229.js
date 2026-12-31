@@ -36,6 +36,7 @@ const WAITING = {
   ],
   'js/canopy146.js': [
     "something is speaking, low and thin and wavering.",
+    "The basin round the roots. Two feet of lit water.",
   ],
   'js/coda.js': [
     "DEFEND THE SINGERS is three words long",
@@ -50,6 +51,8 @@ const WAITING = {
   'js/couriers.js': [
     "said it herself, in the Ashfall of 416, if",
     "I am told that he stopped, and said his name, once, and went back to the pump.",
+    "Hew Callan has been told the year. He took it the way a man takes a blow he saw coming, and then he asked for a pen.",
+    "I have two things left in the inventory: the taste of the Veil's bread, and a name.",
   ],
   'js/cutter68.js': [
     "standing over the Malting, and nothing went up out of the willows at the noise, because there was nothing in the Spectral Woods to go up.",
@@ -65,6 +68,9 @@ const WAITING = {
   ],
   'js/game.js': [
     "Then he leans, and the handle goes down, and he goes back to it.",
+    "Hew Callan is at the pump, up and down, up and down. He does not stop again.",
+    "saying his own name, with Mags Harker's hand in his.",
+    "who had his name for as long as it took to say it, is still at the pump.",
     "Leave him to it.",
   ],
   'js/grafters67.js': [
@@ -151,6 +157,7 @@ const WAITING = {
     "An oak-limb as thick as your thigh, across the road in the snow. It is only wood.",
     "\"Nullday night. Last night. At the dead hour. All at once.\"",
     "have called it that since Ashfall, and the name has stuck.",
+    "\"Lark. Come round where I can see you.\"",
     "The sixth milestone.",
     "The seventh milestone.",
     "The eighth milestone.",
