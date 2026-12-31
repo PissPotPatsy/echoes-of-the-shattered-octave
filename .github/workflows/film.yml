@@ -1,0 +1,66 @@
+name: Films and pictures
+
+# Runs tools/dev/film-job.sh on a runner for a branch pushed as film/<anything>, and keeps what it writes in $OUT for five days.
+# The game is served at $PREVIEW_URL. Each line of .github/film-jobs.txt is one job on its own runner.
+on:
+  push:
+    branches: ['film/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: film-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.l.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          sparse-checkout: .github
+      - id: l
+        run: echo "jobs=$(grep -v '^#' .github/film-jobs.txt | grep . | python3 -c 'import sys,json;print(json.dumps([{"n":i,"cmd":l.strip()} for i,l in enumerate(sys.stdin)]))')" >> "$GITHUB_OUTPUT"
+  film:
+    needs: list
+    name: Film ${{ matrix.job.n }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJson(needs.list.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          sparse-checkout: |
+            /*
+            !/screenshots/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+      - name: A browser
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y > /dev/null && npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+          pip install --quiet pillow numpy
+          echo "PLAYWRIGHT_MODULE=$RUNNER_TEMP/pw/node_modules/playwright" >> "$GITHUB_ENV"
+      - name: Film
+        env:
+          CMD: ${{ matrix.job.cmd }}
+          OUT: ${{ github.workspace }}/film-out
+          PREVIEW_URL: http://127.0.0.1:4500
+        run: |
+          mkdir -p "$OUT"; python3 -m http.server 4500 --bind 127.0.0.1 > /dev/null 2>&1 &
+          sleep 1; bash -c "$CMD" 2>&1 | tee "$OUT/log-${{ matrix.job.n }}.txt" | tail -40
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: film-${{ matrix.job.n }}
+          path: film-out
+          retention-days: 5
+          include-hidden-files: false
