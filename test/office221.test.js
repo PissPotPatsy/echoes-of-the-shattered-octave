@@ -76,9 +76,10 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
     });
 
     // ---- Bosun Teller
-    await step('Teller fights to a count: three light and a heavy fourth, evenly spaced', async () => {
+    await step('Teller fights to a count: three light on the beat, and a heavy fourth a beat and a half after them', async () => {
       const r = await Q(() => { __put('bosun', 1); const at = [], dmg = []; let hp = G.player.hp; for (let i = 0; i < 60 * 5 && at.length < 4; i++) { Engine.cam.x = 12.5; Engine.cam.y = __e.y + 1; update(1 / 60); if (G.player.hp < hp) { at.push(i / 60); dmg.push(hp - G.player.hp); hp = G.player.hp; } } return { at, dmg }; });
-      const gap = r.at.slice(1).map((t, i) => t - r.at[i]); assert.equal(r.at.length, 4, JSON.stringify(r)); for (const g of gap) assert.ok(Math.abs(g - 0.72) < 0.07, 'on the beat: ' + JSON.stringify(gap));
+      const gap = r.at.slice(1).map((t, i) => t - r.at[i]); assert.equal(r.at.length, 4, JSON.stringify(r)); gap.forEach((g, i) => assert.ok(Math.abs(g - (i < 2 ? 0.72 : 1.08)) < 0.07, 'on the beat: ' + JSON.stringify(gap)));   // (Phase 230: the fourth was on the beat too, 0.6 s from his arm going up; every heavy blow now gives 0.9)
+
       assert.ok(Math.max(...r.dmg.slice(0, 3)) <= 4 && r.dmg[3] >= 10, JSON.stringify(r));
     });
     await step('parry the fourth and he loses his count and starts again at one; parrying a light one does not stop him', async () => {

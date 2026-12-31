@@ -211,7 +211,7 @@ const UNENDED226 = (() => {
   const PART = {
     // for the one who is gone
     gone(e, o, dt, real, P) {
-      facing(e, heading(e)); if (!o.H) { o.H = []; o.L = {}; o.F = {}; } let open = 0; for (const h of o.H) { const was = h.t; h.t += dt; if (h.t >= B.ring) { open++; if (was < B.ring) st.opened++; } } for (; open > B.most; open--) o.H.shift();
+      facing(e, heading(e)); if (!o.H) { o.H = []; o.L = {}; o.F = {}; } let open = 0; for (const h of o.H) { const was = h.t; h.t += real; if (h.t >= B.ring) { open++; if (was < B.ring) st.opened++; } } for (; open > B.most; open--) o.H.shift();
       if (P.i !== 0 || o.t >= o.dur) { e.m226 = null; return; }
       const on = () => { if (e.m226 !== o || G.dead || !within(e)) return; if (o.t < B.draw) first(e, o); else leaves(o, dt); fallsIn(o); }; on(); also(e, on);
     },

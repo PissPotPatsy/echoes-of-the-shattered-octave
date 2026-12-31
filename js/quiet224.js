@@ -39,7 +39,7 @@ const QUIET224 = (() => {
   const K = OFFICE221.kit, { blow, heading, level, guestTurn, isGuest, say, tellG, unguarded, toView, ground, SY, sfx, clamp } = K;
   const B = {
     TL: { look: 8, arc: 0.5, group: 9, near: 2.2, backs: 0.4, run: 2.3, wide: 2.5, inner: 1.8, many: 2, spot: 1.0, next: 1.4, place: 1.2, sign: 1, again: 1, sure: 1.3, cue: 6, tired: 3, creep: 1.6,
-      crouch: 0.6, reap: 0.45, at: 0.4, behind: 1.75, slack: 0.3, limp: 2.2, slow: 0.5, away: 0.7, post: 0.9,
+      crouch: 0.72, reap: 0.45, at: 0.4, behind: 1.75, slack: 0.3, limp: 2.2, slow: 0.5, away: 0.7, post: 0.9,
       stare: 2.5, long: 6, bold: 4, press: 1.1, pressT: 1.2, stuck: 0.25, cut: 0.85, cutAt: 0.5, cutDmg: [3, 6], reapDmg: [8, 14], spread: 3, word: 8, stand: 1, shadow: 2.2 },
     DE: { pace: 0.7, first: 0.6, reach: 6, lift: 0.9, up: 6, lower: 0.7, every: 5, offer: 1.2, near: 1.15, over: 1.25, cover: 0.4, bare: 6, keep: 0.5, drain: 3, stoop: 1.4, gone: 6, quick: 1.35, fade: 0.3, lost: 8 },
   };
