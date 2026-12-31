@@ -104,6 +104,9 @@ async function newGame(page, who) {
     const on = (page, fn, arg, ms) => page.waitForFunction(fn, arg === undefined ? null : arg, { timeout: ms || 15000, polling: 30 }).then(() => true, () => false);
     const S = (fn) => H.evaluate(fn);
 
+    // ---- how fast he goes with his guard down (away from the host; guarding, later, back the way he came)
+    const free = await U.evaluate(async () => { const t = (ms) => new Promise((r) => setTimeout(r, ms)); Engine.cam.dir = 0; G.keys.s = true; await t(700); const x0 = Engine.cam.x, y0 = Engine.cam.y, q0 = performance.now(); await t(900); const v = Math.hypot(Engine.cam.x - x0, Engine.cam.y - y0) / (performance.now() - q0); G.keys.s = false; await t(500); return v; });
+    ok(free > 0, 'he walks');
     // ---- held
     ok(await key('keydown') && await on(H, () => PARTNER19.S.guard && PARTNER19.S.guardOn), 'the guest holds F, and on the host the partner\'s guard is up');
     await H.waitForTimeout(1500);
@@ -113,9 +116,8 @@ async function newGame(page, who) {
     ok(b.front === 11 && b.back === 22 && b.bolt === 22 && b.shield === 7, 'a held guard halves a blow from in front, takes two thirds with a shield, and does nothing from behind or for what no guard stops (' + JSON.stringify(b) + ')');
     ok(b.cost >= 8 && b.cost <= 9, 'and it tires him as it tires the host (' + b.cost + ')');
     // ---- he walks slowly, and both pages agree how slowly
-    const walk = await U.evaluate(async () => { const t = (ms) => new Promise((r) => setTimeout(r, ms)); const go = async () => { G.keys.s = true; await t(700); const x0 = Engine.cam.x, y0 = Engine.cam.y, q0 = performance.now(); await t(900); const v = Math.hypot(Engine.cam.x - x0, Engine.cam.y - y0) / (performance.now() - q0); G.keys.s = false; await t(500); return v; }; Engine.cam.dir = 0; const v = await go(); return { v }; });
+    const walk = await U.evaluate(async () => { const t = (ms) => new Promise((r) => setTimeout(r, ms)); const go = async () => { G.keys.s = true; await t(700); const x0 = Engine.cam.x, y0 = Engine.cam.y, q0 = performance.now(); await t(900); const v = Math.hypot(Engine.cam.x - x0, Engine.cam.y - y0) / (performance.now() - q0); G.keys.s = false; await t(500); return v; }; Engine.cam.dir = Math.PI; const v = await go(); return { v }; });
     await key('keyup'); ok(await on(H, () => !PARTNER19.S.guard), 'he lets go, and it comes down on the host');
-    const free = await U.evaluate(async () => { const t = (ms) => new Promise((r) => setTimeout(r, ms)); Engine.cam.dir = Math.PI; G.keys.s = true; await t(700); const x0 = Engine.cam.x, y0 = Engine.cam.y, q0 = performance.now(); await t(900); const v = Math.hypot(Engine.cam.x - x0, Engine.cam.y - y0) / (performance.now() - q0); G.keys.s = false; await t(500); return v; });
     ok(walk.v > 0 && walk.v / free > 0.35 && walk.v / free < 0.75, 'guarding, he walks at about 55% of his pace (' + (walk.v / free).toFixed(2) + ')');
     const apart = await U.evaluate(() => ({ x: Engine.cam.x, y: Engine.cam.y })), there = await S(() => ({ x: PARTNER19.S.x, y: PARTNER19.S.y }));
     ok(Math.hypot(apart.x - there.x, apart.y - there.y) < 0.6, 'and the two pages have him in the same place (' + Math.hypot(apart.x - there.x, apart.y - there.y).toFixed(2) + ')');
