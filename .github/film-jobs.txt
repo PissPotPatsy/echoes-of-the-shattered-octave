@@ -1,0 +1,10 @@
+BUDGET=3000 node tools/dev/_job/film.js out corridor-song
+BUDGET=3000 node tools/dev/_job/film.js out ring-stopped
+BUDGET=3000 node tools/dev/_job/film.js out lyra-fight
+BUDGET=3000 node tools/dev/_job/film.js out ship-slate,ship-rail
+BUDGET=3000 node tools/dev/_job/film.js out kaelen-legion
+BUDGET=3000 node tools/dev/_job/film.js out kaelen-eye
+BUDGET=3000 node tools/dev/_job/film.js out stray-hunts
+BUDGET=3000 node tools/dev/_job/film.js out s06-clearing,s13-bar,s21-hollow-hob,s24-bow
+BUDGET=3000 node tools/dev/_job/film.js out s07-choir,s14-rope-lyra,s22-well
+BUDGET=3000 node tools/dev/_job/film.js out s02-lanes-waits,s02-lanes,s05-grove-lyra,s17-rite
