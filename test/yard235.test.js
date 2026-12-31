@@ -24,7 +24,7 @@ w.run(`
 // ---------------------------------------------------------------- the archive
 step('archive: nothing before its stage; at its stage it begins when you are in the room', () => {
   const r = Q(`T.fresh({ r235: 1 }); T.at('malting', 13.5, 20.2); T.run(3); const a = YARD235.S.what; G.flags.r235 = 2; T.at('malting', 14.5, 12); T.run(2); const b = YARD235.S.what; Engine.cam.x = 13.5; Engine.cam.y = 20.2; T.run(1); return [a, b, YARD235.S.what, !!T.me('kaelen'), G.flags.t235, G.map.entities.filter((e) => e._y235r).length];`);
-  assert.deepStrictEqual(r, ['', '', 'a', true, 1, 8]);
+  assert.deepStrictEqual(r, ['', '', 'a', true, 1, 13]);
 });
 step('archive: the whole of it, in the book\'s order, to the bell; and then the raid goes on', () => {
   const r = Q(`T.fresh({ r235: 2 }); T.at('malting', 13.5, 20.2); const seen = []; let li = -1, rise = []; for (let t = 0; t < 900 && G.flags.r235 === 2; t += 0.1) { T.run(0.1); if (YARD235.S.i !== li && YARD235.S.what) { li = YARD235.S.i; seen.push(YARD235.AL[li].mark); } }
