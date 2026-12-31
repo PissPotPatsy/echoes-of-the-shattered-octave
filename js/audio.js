@@ -58,6 +58,32 @@ const Audio_ = (() => {
     if (held) g.setValueAtTime(0, t); else { g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + STILL.down); }
     g.setValueAtTime(0, Math.max(back, held ? t : t + STILL.down)); g.linearRampToValueAtTime(1, back + STILL.up);
   }
+  // (Phase 237) One side of the hearing gone: ears('left') and nothing at all sounds there; what was on that side still comes round the head to the
+  // other ear, duller and under half as loud. ears(null) gives it back over some seconds. Everything goes through it, last of all: the effects,
+  // the voices, the score, the background, and the streamed cues too, whose elements are led into the graph the first time a side is lost
+  // (they stay in it; not on a page opened from a file, where a browser gives a led element silence). js/ear237.js says when.
+  const EAR = { off: 0.09, back: 2.6, round: 0.42, dull: 1300 };
+  let earIn = null, earN = null, earSide = null; const led = new Set();
+  function ears(side) {
+    side = side === 'left' || side === 'right' ? side : null; if (side === earSide && (earN || !side)) return; earSide = side; if (!ctx || !stillGain) return;
+    if (!earN) {
+      if (!side) return;
+      earN = {}; const S = ctx.createChannelSplitter(2), M = ctx.createChannelMerger(2), g = (v) => { const n = ctx.createGain(); n.gain.value = v; return n; }, dull = () => { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = EAR.dull; f.Q.value = 0.4; return f; };
+      earIn = ctx.createGain(); earIn.channelCount = 2; earIn.channelCountMode = 'explicit'; earIn.channelInterpretation = 'speakers';   // (what has one channel is in both ears)
+      Object.assign(earN, { S, M, l: g(1), r: g(1), toR: g(0), toL: g(0) }); const fl = dull(), fr = dull();
+      earIn.connect(S); S.connect(earN.l, 0); S.connect(earN.r, 1); S.connect(fl, 0); S.connect(fr, 1); fl.connect(earN.toR); fr.connect(earN.toL);
+      earN.l.connect(M, 0, 0); earN.toL.connect(M, 0, 0); earN.r.connect(M, 0, 1); earN.toR.connect(M, 0, 1); M.connect(ctx.destination);
+      stillGain.disconnect(); stillGain.connect(earIn);
+    }
+    const t = ctx.currentTime, k = side ? EAR.off : EAR.back / 3, to = (n, v) => { const p = n.gain; p.cancelScheduledValues(t); p.setTargetAtTime(v, t, k); if (!v) p.setValueAtTime(0, t + k * 7); };
+    to(earN.l, side === 'left' ? 0 : 1); to(earN.r, side === 'right' ? 0 : 1); to(earN.toR, side === 'left' ? EAR.round : 0); to(earN.toL, side === 'right' ? EAR.round : 0);
+    music.lead();
+  }
+  // a streamed cue's element into the same ears; once for each, and only when it must be
+  function lead(el) {
+    if (!earIn || led.has(el) || !/^https?:$/.test(String((typeof location !== 'undefined' && location.protocol) || ''))) return;
+    try { ctx.createMediaElementSource(el).connect(earIn); led.add(el); } catch (e) { led.add(el); /* it stays as it was */ }
+  }
   let droneOsc = null, droneHz = 174, hush = null;
   let ctx = null, master = null, droneGain = null, wind = null, windGain = null, muted = false, lampOsc = null, lampGain = null, sfxBus = null, echoSend = null, echoDelay = null, echoTone = null, echoFb = null;
   function init() {
@@ -72,6 +98,7 @@ const Audio_ = (() => {
     // (Phase 227) and last of all the stillness: still() below, the one thing that takes every sound there is
     stillGain = ctx.createGain(); stillGain.gain.value = 1;
     master.connect(hush); hush.connect(muffler); muffler.connect(stillGain); stillGain.connect(ctx.destination);
+    if (earSide) { const s0 = earSide; earSide = null; ears(s0); }   // (asked for before there was any sound: a save made that night)
     // sfx bus with a reverb-ish echo send (caves and cathedrals ring)
     sfxBus = ctx.createGain(); sfxBus.gain.value = 1; sfxBus.connect(master);
     echoSend = ctx.createGain(); echoSend.gain.value = 0.06;
@@ -302,9 +329,10 @@ const Audio_ = (() => {
       a.preservesPitch = false; a.mozPreservesPitch = false; a.webkitPreservesPitch = false; return a;
     }
     function get(id) {
-      if (!els[id]) els[id] = { a: mk(id), b: TRACKS[id].loop ? mk(id) : null, cur: 0, vol: 0, playing: false, gap: 0, xf: 0, pending: false };
+      if (!els[id]) { els[id] = { a: mk(id), b: TRACKS[id].loop ? mk(id) : null, cur: 0, vol: 0, playing: false, gap: 0, xf: 0, pending: false }; if (earSide) leadAll(els[id]); }
       return els[id];
     }
+    const leadAll = (e) => { lead(e.a); if (e.b) lead(e.b); };   // (Phase 237)
     function start(e, el, from) {
       if (from != null) { try { el.currentTime = from; } catch (err) { /* not loaded yet */ } }
       e.pending = true;
@@ -340,8 +368,8 @@ const Audio_ = (() => {
     }
     const debug = () => Object.fromEntries(Object.entries(els).map(([id, e]) => [id, { playing: e.playing, vol: +e.vol.toFixed(2), t: +((e.cur ? e.b : e.a).currentTime).toFixed(1), cur: e.cur, paused: (e.cur ? e.b : e.a).paused, gap: +e.gap.toFixed(1), rate: (e.cur ? e.b : e.a).playbackRate }]));
     const seek = (id, t) => { const e = els[id]; if (e) (e.cur ? e.b : e.a).currentTime = t; };
-    return { request, preload, tick, debug, seek, get enabled() { return enabled; }, set enabled(v) { enabled = !!v; }, get current() { return want; }, get wantVolume() { return wantVol; }, get unlocked() { return unlocked; } };
+    return { request, preload, tick, debug, seek, lead: () => { for (const id in els) leadAll(els[id]); }, get enabled() { return enabled; }, set enabled(v) { enabled = !!v; }, get current() { return want; }, get wantVolume() { return wantVol; }, get unlocked() { return unlocked; } };
   })();
 
-  return { init, resume, setScene, setNote, get note() { return droneHz; }, sfx, toggleMute, setRecorder, RECORDED, music, muffle, get muffled() { return muffleAmt; }, get ctx() { return ctx; }, withRoute, get master() { return master; }, get hushNode() { return hush; }, still, get stilled() { return stilled(); }, get stillNode() { return stillGain; }, get stillLevel() { return stillK; }, get sfxBus() { return sfxBus; }, hum, get hums() { const o = {}; for (const k in hums) o[k] = hums[k].level; return o; }, get ready() { return !!ctx; }, get muted() { return muted; } };
+  return { ears, get ear() { return earSide; }, get earNodes() { return earN; }, init, resume, setScene, setNote, get note() { return droneHz; }, sfx, toggleMute, setRecorder, RECORDED, music, muffle, get muffled() { return muffleAmt; }, get ctx() { return ctx; }, withRoute, get master() { return master; }, get hushNode() { return hush; }, still, get stilled() { return stilled(); }, get stillNode() { return stillGain; }, get stillLevel() { return stillK; }, get sfxBus() { return sfxBus; }, hum, get hums() { const o = {}; for (const k in hums) o[k] = hums[k].level; return o; }, get ready() { return !!ctx; }, get muted() { return muted; } };
 })();

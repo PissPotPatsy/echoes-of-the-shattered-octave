@@ -1,0 +1,5 @@
+node tools/dev/_job/shots237.js $OUT boar=0,60,4
+node tools/dev/_job/shots237.js $OUT boar=0,40,5:x~8;y~9;dir~-0.9;word~1;as~b
+node tools/dev/_job/shots237.js $OUT ring=0,96,3
+node tools/dev/_job/shots237.js $OUT ringno=26,84,4
+node tools/dev/_job/shots237.js $OUT phone=1 boar=8,8,1 ring=40,90,10
