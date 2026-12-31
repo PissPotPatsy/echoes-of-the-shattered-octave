@@ -1,0 +1,13 @@
+node tools/dev/_job/shots235b.js "$OUT" 1-bolts 3-smoke
+node tools/dev/_job/shots235b.js "$OUT" 4-tackle 4-hands
+node tools/dev/_job/shots235b.js "$OUT" 5-lame 5-shot
+node tools/dev/_job/shots235b.js "$OUT" 6-in 6-rows
+node tools/dev/_job/shots235b.js "$OUT" 6-small 7-count
+node tools/dev/_job/shots235b.js "$OUT" 7-far 8-runs
+node tools/dev/_job/shots235b.js "$OUT" 8-hung 9-strokes
+node tools/dev/_job/shots235b.js "$OUT" 9-under 9-step
+node tools/dev/_job/shots235b.js "$OUT" 9-out 11-ward
+FILM=40,0.1 node tools/dev/_job/shots235b.js "$OUT" 8-runs
+FILM=40,0.15 node tools/dev/_job/shots235b.js "$OUT" 6-in
+FILM=34,0.15 node tools/dev/_job/shots235b.js "$OUT" 7-count
+PAGES_ONLY=1 SHOTS="$OUT" node test/coopraid235.test.js > "$OUT/coop.txt" 2>&1; true
