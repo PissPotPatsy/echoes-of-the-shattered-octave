@@ -183,7 +183,7 @@ const GRAFT67 = (function () {
     // the Hollow
     mouth: { rooke: [14.2, 2.4], lyra: [13.0, 2.6] },
     hob: { rooke: [8.4, 9.9], lyra: [6.6, 9.9], saw: [8.6, 10.8], saw2: [9.4, 10.4], wife: [6.4, 10.6], at: [7.5, 9.45] },
-    blue: { rooke: [15.0, 3.6], lyra: [15.0, 5.0], saw: [14.0, 3.2], saw2: [13.6, 4.0] },
+    blue: { rooke: [15.0, 39.8], lyra: [15.0, 41.3], saw: [16.0, 39.5], saw2: [16.4, 40.3] },   // at the new blue door, half way down the long lane (Phase 236)
     lissa: { you: [9.2, 10.6, 2.33], rooke: [11.0, 10.8], saw: [12.0, 10.4], saw2: [12.4, 11.2], lyra: [8.6, 11.2] },
     // the Carders' house (js/hollow30.js)
     carders: { pim: [1.9, 2.4], nell: [1.2, 3.4], rooke: [2.6, 3.4], lyra: [4.4, 5.2], saw: [5.3, 4.6] },
@@ -243,7 +243,7 @@ const GRAFT67 = (function () {
     else if (s === 2) {
       rooke(m, AT.hob.rooke, Math.PI, false); lyraFig(m, AT.hob.lyra, 0); sawboys(m, AT.hob.saw, AT.hob.saw2, Math.PI);
       fig(m, 'wife', 'townswoman', AT.hob.wife, Object.assign({ facing: -Math.PI / 2 }, look(TX.lookWife, TX.lookWifeText)));
-    } else if (s === 3) { rooke(m, AT.blue.rooke, 0, false); lyraFig(m, AT.blue.lyra, 0); sawboys(m, AT.blue.saw, AT.blue.saw2, 0); }
+    } else if (s === 3) { rooke(m, AT.blue.rooke, Math.PI, false); lyraFig(m, AT.blue.lyra, Math.PI); sawboys(m, AT.blue.saw, AT.blue.saw2, Math.PI); }
     else if (s === 6) { rooke(m, AT.lissa.rooke, 0, true); lyraFig(m, AT.lissa.lyra, Math.PI * 0.75); sawboys(m, AT.lissa.saw, AT.lissa.saw2, 0); }
     else { drop(m); freeG0(m); }   // 4 and 5: they are up at Orla Hale's
   }
