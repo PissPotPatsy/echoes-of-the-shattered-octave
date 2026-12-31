@@ -150,8 +150,8 @@ const WARDEN225 = (() => {
   }
   // fn deals a blow: whichever of them it lands on, with something heavy, is cracked
   function dealt(w, fn) {
-    if (!heavy(w) || isGuest() || !G.ents) return fn(); const L = []; for (const e of G.ents) if (alive(e)) L.push(e, e.hp);
-    try { return fn(); } finally { for (let i = 0; i < L.length; i += 2) if (L[i].hp < L[i + 1] - 1e-9 && !L[i].dead) { try { struck(L[i]); } catch (err) { warnOnce('struck', err); } } }
+    if (!heavy(w) || isGuest() || !G.ents) return fn(); const m = BLOW230.mark();
+    try { return fn(); } finally { for (const [e, n] of BLOW230.foes(m)) if (n > 0 && alive(e)) { try { struck(e); } catch (err) { warnOnce('struck', err); } } }
   }
 
   function step(e, dt, dist, see) {

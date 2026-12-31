@@ -1286,9 +1286,9 @@ const PARTNER19 = (function () {
     attack = function () {
       if (!S.active) return _at.apply(this, arguments);
       if (S.hostDown) return undefined;
-      const before = []; for (const e of G.ents) if (e && e.kind === 'enemy' && !e.dead) before.push(e, e.hp);
+      const before = BLOW230.mark();
       const r = _at.apply(this, arguments);
-      for (let i = 0; i < before.length; i += 2) { const lost = before[i + 1] - before[i].hp; if (lost > 0) threat(before[i], 0, lost); }
+      for (const [e, n] of BLOW230.foes(before)) if (n > 0) threat(e, 0, n);
       return r;
     };
     const _cs = castSong;

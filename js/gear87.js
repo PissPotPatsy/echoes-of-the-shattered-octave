@@ -248,17 +248,16 @@ const GEAR87 = (function () {
     if (typeof attack === 'function') {
       const _at = attack;
       attack = function () {
-        const before = new Map(); const t0 = G.attack && G.attack.t;
-        try { for (const e of G.ents) if (e && e.kind === 'enemy' && !e.dead) before.set(e, e.hp); } catch (er) { /* none */ }
+        const t0 = G.attack && G.attack.t, before = BLOW230.mark();
         const r = _at.apply(this, arguments);
         try {
           const wid = G.player.weapons[G.player.weapon], w = WEAPONS[wid] || {};
-          for (const [e, hp] of before) {
-            if (e.dead || !(e.hp < hp)) continue;
+          for (const [e, n] of BLOW230.foes(before)) {
+            if (e.dead || !(n > 0)) continue;
             let k = 0;
             if (e.type === 'golem' && special('golem')) k += 0.3;
             if (FLINT.includes(wid) && special('flint')) k += 0.15;
-            if (k) { hurtEnemy(e, Math.max(1, Math.round((hp - e.hp) * k)), { by: 'host', kind: 'gear', id: wid }); if (e.hp <= 0 && !e.dead && typeof killEnemy === 'function') killEnemy(e, false); }
+            if (k) { hurtEnemy(e, Math.max(1, Math.round(n * k)), { by: 'host', kind: 'gear', id: wid }); if (e.hp <= 0 && !e.dead && typeof killEnemy === 'function') killEnemy(e, false); }
           }
           if (w.ranged && special('deck') && G.attack && !(t0 > 0) && G.attack.t > 0) { G.attack.t *= 0.67; G.attack.dur = G.attack.t; }
         } catch (er) { warnOnce('strike', er); }

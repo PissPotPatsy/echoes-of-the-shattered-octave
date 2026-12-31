@@ -254,10 +254,10 @@ const GEAR114D = (function () {
       }
       let swapped = null;
       if (id === 'p114g_rcarbine' && foeWithin(1.6)) { swapped = WEAPONS[id]; WEAPONS[id] = BAYONET; msg(TX.bayonet, '', 1200); }
-      const before = new Map(); for (const e of G.ents) if (e.kind === 'enemy' && !e.dead) before.set(e, e.hp);
+      const before = BLOW230.mark();
       let r;
       try { r = _a.apply(this, arguments); } finally { if (swapped) WEAPONS[id] = swapped; }
-      try { for (const [e, h] of before) if (e.hp < h) { afterHit(e, h - e.hp, swapped ? 'bayonet' : id); break; } } catch (e) { warnOnce('hit', e); }
+      try { for (const [e, n] of BLOW230.foes(before)) if (n > 0) { afterHit(e, n, swapped ? 'bayonet' : id); break; } } catch (e) { warnOnce('hit', e); }
       return r;
     }; }
     // a Lead Brother's Hood: Songs make half the noise; the Listening-Jar: Songs cost a third less Voice

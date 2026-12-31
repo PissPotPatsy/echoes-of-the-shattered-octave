@@ -511,15 +511,12 @@ const GEAR201 = (function () {
       // copper strikes no spark: in the magazines its shot is not the Watch's forbidden shot (js/rift100.js)
       let typed = null; const live = w && w.noSpark && typeof WEAPONS !== 'undefined' ? WEAPONS[id] : null;
       if (live && /^p100_halls$/.test(String(G.mapId || ''))) { typed = live.type; live.type = 'copper'; }
-      const before = new Map(); for (const e of G.ents) if (e.kind === 'enemy' && !e.dead) before.set(e, [e.hp, e.state]);
-      const cw = typeof currentWeapon === 'function' ? currentWeapon() : null;
+      const before = BLOW230.mark();
       let r;
       try { r = _a.apply(this, arguments); } finally { st.noiseK = 1; if (sure && p.attrs) p.attrs.Agility = agi; if (typed != null) live.type = typed; }
       try {
-        for (const [e, was] of before) if (e.hp < was[0]) {
-          // what the game's own blow from behind made of it (Phase 200), read as the foe stood before the blow woke it
-          let bm = 1; if (typeof behindMult === 'function' && cw) { const now = e.state; e.state = was[1]; try { bm = Number(behindMult(e, cw)) || 1; } finally { e.state = now; } }
-          afterHit(e, was[0] - e.hp, id, w, bm); break;
+        const L = BLOW230.since(before); for (const [e, n] of BLOW230.foes(before)) if (n > 0) {
+          const b = L.find((q) => q.e === e && q.how.behind); afterHit(e, n, id, w, b ? b.how.behind : 1); break;   // (what the game's own blow from behind made of it, Phase 200, is written on the blow)
         }
       } catch (e) { warnOnce('hit', e); }
       return r;

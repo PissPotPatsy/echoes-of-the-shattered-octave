@@ -131,15 +131,15 @@ const STRIKE200 = (function () {
   }
   function strike() {
     const pd = st.pend; st.pend = null;
-    const before = new Map(); for (const e of G.ents) if (e.kind === 'enemy' && !e.dead) before.set(e, e.hp);
+    const before = BLOW230.mark();
     G.attack.t = 0; st.inStrike = true;
     try { attack(pd.dir); } finally { st.inStrike = false; }
     if (!(G.attack.t > 0)) return;                                           // refused after all (nothing swung)
     st.strikes++;
     G.attack.t = G.attack.dur * (1 - pd.need / U / pd.speed);               // the same motion goes on from where the wind-up left it
     let landed = false; const m = weaponMass();
-    for (const [e, hp] of before) {
-      if (!(e.hp < hp)) continue; landed = true;
+    for (const [e, n] of BLOW230.foes(before)) {
+      if (!(n > 0)) continue; landed = true;
       if (e.dead || e.hp <= 0) continue;
       const heft = heftOf(e); if (heft === Infinity) continue;
       const want = Math.min(B.KNOCK_MAX, B.KNOCK * m / heft);

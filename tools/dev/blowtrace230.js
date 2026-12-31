@@ -21,7 +21,7 @@ const CODE = `(() => {
   const one = (name, f) => { let r; try { r = f(); } catch (e) { r = 'ERR ' + e.stack.split('\\n').slice(0, 3).join('|'); } out[name] = r; };
   STRIKE200.setOn(false);
   // states of the fights: the slack, the gap, the hot ghast
-  const setup = { slack: ['p94_nineteen', (e) => { e.m226 = { k: 'slack', t: 0, dur: 99 }; }], gap: ['dirge', (e) => { e.m225 = { k: 'answered', t: 0, dur: 99 }; }], hot: ['slagghast', (e) => { e.m228h = 1; }], dark: ['slagghast', (e) => { e.m228h = 0; }] };
+  const setup = { slack: ['p94_nineteen', (e) => { e.m226 = { k: 'slack', t: 0, dur: 99 }; }], gap: ['dirge', (e) => { e.m225 = { k: 'broke', t: 0, dur: 99 }; }], thin: ['quiet', (e) => { __seed(8); update(1 / 60); e.x = 12.5; e.y = 10.55; }], comes: ['wearer', (e) => { update(1 / 60); e.m226 = { k: 'go', t: 0, dur: 99, a: 0 }; e.x = 12.5; e.y = 10.55; }], hot: ['slagghast', (e) => { e.m228h = 1; }], dark: ['slagghast', (e) => { e.m228h = 0; }] };
   for (const s in setup) for (const how of ['sword', 'mate', 'song', 'bash', 'fire', 'fall', 'glass']) one('state ' + s + ' ' + how, () => {
     __seed(12); __stage('clearing', 12.5, 11.5, -Math.PI / 2); arm(how === 'glass' ? 'glass' : 'sword'); G.player.hp = G.player.hpMax = 400; const e = seen(__spawn(setup[s][0], 12.5, 10.55, true)); setup[s][1](e); const rows = [];
     for (let i = 0; i < 3 && !e.dead; i++) { const k = mark(); __seed(200 + i); deal(how, e); rows.push(row(e, k)); } return rows; });

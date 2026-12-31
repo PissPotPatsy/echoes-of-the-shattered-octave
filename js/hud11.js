@@ -289,15 +289,9 @@ const HUD11 = (() => {
   }
 
   // ---- reading what happened ------------------------------------------------------------------------------------------------------
-  function snapEnemies() {
-    const a = [];
-    for (const e of G.ents) if (e && e.kind === 'enemy' && !e.dead) a.push(e, e.hp);
-    return a;
-  }
-  function afterDealt(before, crit, blow) {
-    for (let i = 0; i < before.length; i += 2) {
-      const e = before[i]; let d = before[i + 1] - e.hp;
-      if (!(d > 0)) continue;
+  function afterDealt(mark, crit, blow) {   // (Phase 230) every foe struck since the mark, and what it lost: js/blow230.js
+    for (const [e, lost] of BLOW230.foes(mark)) {
+      let d = lost; if (!(d > 0)) continue;
       if (blow && e.def && e.def.own && typeof FIGHTS225 !== 'undefined') d = FIGHTS225.told(e, d);   // (Phase 226) a blow part of which goes through it: the number is what it takes
       if (GFX.enemyBars) recent.set(e, T + BAR_RECENT);
       if (GFX.dmgNumbers) addNumber(crit && crit(d) ? 'crit' : 'hit', d, e);
@@ -347,7 +341,7 @@ const HUD11 = (() => {
       const _at = attack;
       attack = function () {
         if (!(GFX.dmgNumbers || GFX.enemyBars) || !G.ents) return _at.apply(this, arguments);
-        const before = snapEnemies();
+        const before = BLOW230.mark();
         let top = 0;
         try { const w = currentWeapon(); top = w.dmg[1] + Math.floor(G.player.attrs.Strength / 25); if (!(w.dmg[1] > w.dmg[0])) top = 0; } catch (e) { top = 0; }
         const r = _at.apply(this, arguments);
@@ -359,7 +353,7 @@ const HUD11 = (() => {
       const _es = executeCustomSong;
       executeCustomSong = function () {
         if (!(GFX.dmgNumbers || GFX.enemyBars) || !G.ents) return _es.apply(this, arguments);
-        const before = snapEnemies();
+        const before = BLOW230.mark();
         const r = _es.apply(this, arguments);
         try { afterDealt(before, null); } catch (e) { console.warn('hud11 song failed', e); }
         return r;

@@ -124,14 +124,11 @@ const FLOURISH11 = (() => {
     if (typeof attack === 'function') {
       const _attack = attack;
       attack = function () {
-        let before = null, w = null;
-        try { w = currentWeapon(); before = G.ents.filter(e => e.kind === 'enemy' && !e.dead).map(e => [e, e.hp]); } catch (e) { before = null; }
+        let before = 0, w = null;
+        try { w = currentWeapon(); before = BLOW230.mark(); } catch (e) { w = null; }
         const r = _attack.apply(this, arguments);
         try {
-          if (before) for (const [e, hp] of before) {
-            const dmg = hp - e.hp;
-            if (dmg > 0 && isCrit(w, dmg)) { hitStop(HS.CRIT_MS, 'crit'); break; }
-          }
+          if (w) for (const dmg of BLOW230.foes(before).values()) if (dmg > 0 && isCrit(w, dmg)) { hitStop(HS.CRIT_MS, 'crit'); break; }
         } catch (e) { console.warn('flourish11 crit read failed', e); }
         return r;
       };

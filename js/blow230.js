@@ -9,7 +9,7 @@
 //                           how: { by: 'host' | 'guest' | 'mate' | 'world', kind: 'swing' | 'shot' | 'bash' | 'song' | 'gear' | 'fire' | 'fall',
 //                                  w, id, dir, x, y, behind }
 //    BLOW230.mark()         where we are in the list; BLOW230.since(mark): the blows after it, { e, n, how, hp0, state0 }, oldest first
-//    BLOW230.lost(mark, e)  what one foe has lost since
+//    BLOW230.lost(mark, e)  what one foe has lost since; BLOW230.foes(mark): every foe struck since, with that, as a Map
 //    BLOW230.listen(fn)     told of each blow as it lands (presentation only)
 //
 //  It does not kill, wake, flash, sound or speak: whoever deals the blow does those, in its own order (killEnemy throws the dice for what
@@ -30,7 +30,8 @@ const BLOW230 = (() => {
   const mark = () => seq;
   const since = (m) => list.filter((b) => b.i > m);
   const lost = (m, e) => { let n = 0; for (const b of list) if (b.i > m && b.e === e) n += b.n; return n; };
-  return { hurt, mark, since, lost, listen(fn) { ears.push(fn); } };
+  const foes = (m) => { const M = new Map(); for (const b of list) if (b.i > m) M.set(b.e, (M.get(b.e) || 0) + b.n); return M; };
+  return { hurt, mark, since, lost, foes, listen(fn) { ears.push(fn); } };
 })();
 function hurtEnemy(e, n, how) { return BLOW230.hurt(e, n, how); }
 if (typeof window !== 'undefined') window.BLOW230 = BLOW230;
