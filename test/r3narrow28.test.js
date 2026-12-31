@@ -142,8 +142,8 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       aim.dead = side.dead = aim.hidden = side.hidden = true;
       // the tending breath
       const p = G.player; p.hpMax = 100; p.hp = 30; const e = partyEnt(); if (e) e.healT = 0;
-      T.step(3); out.breath = p.hp - 30;
-      G.flags.lyra_voice = true; p.hp = 30; if (e) e.healT = 0; T.step(3); out.sung = p.hp - 30;
+      for (let i = 0; i < 240 && p.hp < 31; i++) T.step(1); out.breath = p.hp - 30;   // (Phase 229: she comes to you for it, so it is a moment)
+      G.flags.lyra_voice = true; p.hp = 30; if (e) e.healT = 0; for (let i = 0; i < 240 && p.hp < 31; i++) T.step(1); out.sung = p.hp - 30;
       partyDismiss(true); G.flags = keep; T.tough();
       return out;
     });

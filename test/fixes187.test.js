@@ -13,6 +13,7 @@
 //   nits: the writ's shake does not carry into a new visit; the errand card never opens in another session (and still opens
 //   in its own, by the game's clock); the Cordon's look-labels follow the watches.
 'use strict';
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -38,7 +39,7 @@ check(ear && haveFr.has(hash(norm(ear.summary))), 'item 8: the summary has its F
 const V8 = read('story/World Bibles/Vol VIII - The Game Layer.md');
 check(!/fires its chord at every in-game hour/.test(V8) && !/; the hour chord;/.test(V8) && !/Choir-Hall sound the hour/.test(V8), 'Vol VIII no longer describes an hourly chord');
 const S179 = [...org.matchAll(/\bS\('((?:[^'\\]|\\.)*)'\)/g)].map((m) => m[1].replace(/\\'/g, "'"));
-check(S179.every((t) => p179.get(t)), 'every line of js/organum179.js has its French in p179-organum.tsv (' + S179.length + ')');
+check(S179.every((t) => p179.get(t) || waits(t)), 'every line of js/organum179.js has its French in p179-organum.tsv (' + S179.length + ')');
 const x17 = read('js/extras17.js'), p17 = tsv('tools/i18n/p17-extras.tsv');
 const x17TX = [...x17.matchAll(/^\s+(\w+): '((?:[^'\\]|\\.)*)',$/gm)].map((m) => m[2].replace(/\\'/g, "'")).filter((t) => /resum|save/i.test(t));
 check(x17TX.every((t) => p17.get(t)), 'extras17\'s lines about its save have their French');
