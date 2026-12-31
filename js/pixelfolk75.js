@@ -400,7 +400,7 @@ const PIXELFOLK = (() => {
         const tw = P.twC || 0, S = B.s;
         legs(J, { trousers: under, boots, paintShin: (t) => { if (t > 0.45) P_ramp = boots; } }, B, P);
         capsule(add(J.neck, [0, 0, -7]), add(J.root, [0, 0, 1]), er(12.8, 9.2, tw), er(10.6, 8.8, tw), { ramp: dress, len: 44, twist: tw, grain: 0.05,
-          paint: (t, az) => { const a = abs(az); if (t < 0.5 + 0.12 * cos(az * 2)) { P_ramp = shawl; if (abs(sin(az * 3 + t * 9)) > 0.86) P_off = -1; if (a < 0.16 + t * 0.5 && t > 0.12) { P_ramp = dress; if (a < 0.05) P_off = -1; } return; } if (t > 0.8 && t < 0.86) { P_ramp = cord; return; } if (a < 0.05) P_off = -1; } });
+          paint: (t, az) => { const a = abs(az); if (t < 0.5 + 0.12 * cos(az * 2)) { P_ramp = shawl; if (abs(sin(az * 3 + t * 9)) > 0.86) P_off = -1; if (a < 0.16 + t * 0.5 && t > 0.12) { P_ramp = dress; if (a < 0.05) P_off = -1; } return; } if (t > 0.8 && t < 0.86) { P_ramp = under; return; } if (a < 0.05) P_off = -1; } });
         capsule(add(J.shL, [-2.5, 0, 0]), add(J.shR, [2.5, 0, 0]), 7.4, 7.4, { ramp: shawl, grain: 0.07 });
         const feet = mix(J.ankleL, J.ankleR, 0.5), hem = [lerp(J.root[0], feet[0], 0.6), lerp(J.root[1], feet[1], 0.6), 9], sw = abs(P.swing || 0);
         capsule(J.waist, hem, er(11, 9, tw), er(20 + sw, 16 + sw * 7, tw), { ramp: dress, len: 76, flat0: true, flat1: true, twist: P.twP || 0, grain: 0.06,
