@@ -85,6 +85,7 @@ const TELLS230 = (() => {
   // T(kind, hit, o): this act is a warning, and the blow falls `hit` seconds after it began. o.pre: seconds the warning had run already when
   // this act began (a wind-up of two pictures is one warning; o.of: the act it began with). o.every: and again each so many seconds.
   // o.mark: 'own' when the fight marks the ground itself; o.zone(e, o): the ground it falls on. o.lock: a shot's line stands still this long.
+  // o.sung: the fight sounds this act itself as it begins (a line sung, a capstan's creak), and nothing is laid over it.
   // 0: no blow comes of this act (it is walking, resting, or has struck already).
   const T = (kind, hit, o) => Object.assign({ kind, hit }, o || {});
   const heading = (e) => (Number.isFinite(e.m222f) ? e.m222f : Number.isFinite(e.facing) ? e.facing : Number.isFinite(e.gaze) ? e.gaze : 0);
@@ -121,14 +122,14 @@ const TELLS230 = (() => {
       A.deacon = { lift: T('song', d.lift, { far: d.reach }), up: 0, lower: 0, offer: T('grab', of, { hold: 'head' }), cover: T('grab', of, { pre: d.offer, of: 'offer', hold: 'head' }), bare: 0, stoop: 0 };
     }
     const own = (k, m, fn) => { const X = M(m); if (X) A[k] = fn(X.B, X.DUR); };
-    own('dirge', () => DIRGE225, (B) => ({ line: T('song', B.line, { far: B.near, every: B.line }), gap: 0, broke: 0, naming: T('song', B.say * (B.sayings - 1), { far: B.names }), answered: 0 }));
-    own('drowned', () => DROWNED225, (B) => ({ loop: 0, stop: 0, scream: T('song', B.scream, { far: 4 }), thrown: T('light', B.at), cast: 0, wrist: 0, out: 0 }));
+    own('dirge', () => DIRGE225, (B) => ({ line: T('song', B.line, { far: B.near, every: B.line, sung: 1 }), gap: 0, broke: 0, naming: T('song', B.say * (B.sayings - 1), { far: B.names, sung: 1 }), answered: 0 }));
+    own('drowned', () => DROWNED225, (B) => ({ loop: 0, stop: 0, scream: T('song', B.scream, { far: 4, sung: 1 }), thrown: T('light', B.at), cast: 0, wrist: 0, out: 0 }));
     own('warden', () => WARDEN225, (B) => ({ still: 0, step: 0, lift: T('heavy', B.lift + B.drive), drive: T('heavy', B.lift + B.drive, { pre: B.lift, of: 'lift' }), ring: T('song', B.hum, { far: B.far }), chip: 0 }));
     own('wearer', () => WEARER226, (B) => ({ circle: 0, listen: 0, take: T('heavy', B.tell + B.go * 0.25), learn: 0, whistle: T('song', B.whistle, { far: B.back }), burst: 0, call: 0 }));
-    own('weaver', () => WEAVER226, (B) => ({ draw: T('grab', B.draw + B.knots), tie: T('grab', B.draw + B.knots, { pre: B.draw, of: 'draw' }), read: 0, shake: 0, grope: T('grab', B.holds) }));
+    own('weaver', () => WEAVER226, (B) => ({ draw: T('grab', B.draw + B.knots, { sung: 1 }), tie: T('grab', B.draw + B.knots, { pre: B.draw, of: 'draw' }), read: 0, shake: 0, grope: T('grab', B.holds, { sung: 1 }) }));
     own('unended', () => UNENDED226, (B) => { const up = B.bow + B.sink + B.below + B.up, cov = B.dip + B.dark; return { gone: T('unguarded', B.draw, { mark: 'own' }), left: 0, name: T('heavy', B.lead + B.shut, { every: B.say, mark: 'own' }), lower: T('heavy', up, { mark: 'own' }), rise: T('heavy', up, { pre: up - B.up, of: 'lower', mark: 'own' }), cover: T('unguarded', cov, { mark: 'own' }), wait: 0, away: 0 }; });
     own('quiet', () => QUIET226, (B) => ({ settle: T('grab', B.settle, { hold: 'body' }), lean: 0, pinned: 0, turn: 0, swell: 0, shrunk: 0 }));
-    own('nineteen', () => NINETEEN226, (B) => ({ tramp: 0, lean: T('unguarded', B.lean + B.snap, { mark: 'own' }), heave: T('unguarded', B.lean + B.snap, { pre: B.lean, of: 'lean', mark: 'own' }), slack: 0, reach: T('grab', B.at) }));   // (the chains are the mark)
+    own('nineteen', () => NINETEEN226, (B) => ({ tramp: 0, lean: T('unguarded', B.lean + B.snap, { mark: 'own', sung: 1 }), heave: T('unguarded', B.lean + B.snap, { pre: B.lean, of: 'lean', mark: 'own' }), slack: 0, reach: T('grab', B.at) }));   // (the chains are the mark)
     own('stray', () => STRAY226, (B) => ({ stand: 0, beat: T('heavy', B.tell), about: T('heavy', B.tell), mark: 0, break: 0, gap: 0, wrong: 0, relieved: 0, again: T('heavy', B.tell, { cap: 'about' }) }));   // (wrong: the harm is done as the words are said, js/rift100.js)
     own('slagghast', () => SLAG228, () => ({ offer: 0, keep: 0, count: T('heavy', 3, { mark: 'own' }), blow: 0, shift: 0, sit: 0, cold: 0 }));
     return A;
@@ -504,19 +505,19 @@ void main() {
   // Each voice is a few takes drawn out over the warning: g the take's group, r its speed (from, to), lp what is let through (from, to; Hz),
   // hp, k how loud beside the same take at its own work, rev turned about (it swells, and stops), n so many small ones, at: which share of it it begins at
   const VOICE = {
-    cloth: [{ g: 'step.grass', r: [0.5, 0.62], lp: [900, 2600], k: 2.4, rev: 1 }, { g: 'creak.wood', r: [0.6, 0.72], lp: [700, 1300], k: 0.8, at: 0.25 }],
+    cloth: [{ g: 'step.grass', r: [0.5, 0.62], lp: [900, 2600], k: 3, rev: 1 }, { g: 'creak.wood', r: [0.6, 0.72], lp: [700, 1300], k: 0.8, at: 0.25 }],
     wool: [{ g: 'step.grass', r: [0.36, 0.46], lp: [500, 1500], k: 2.6, rev: 1, n: 2 }, { g: 'foley.timber_groan', r: [0.5, 0.56], lp: [300, 600], k: 0.8 }],
-    iron: [{ g: 'foley.whet', r: [0.66, 0.92], lp: [2200, 7000], hp: 500, k: 0.95, rev: 1 }, { g: 'hit.blunt_metal', r: [0.5, 0.56], lp: [900, 2400], k: 0.55, rev: 1 }],
+    iron: [{ g: 'foley.whet', r: [0.66, 0.92], lp: [2200, 7000], hp: 500, k: 0.6, rev: 1 }, { g: 'hit.blunt_metal', r: [0.5, 0.56], lp: [900, 2400], k: 0.4, rev: 1 }],
     chain: [{ g: 'foley.chain_creak', r: [0.85, 1.15], lp: [2400, 6500], k: 1.5 }, { g: 'foley.chain_snap', r: [0.7, 0.8], lp: [1500, 4200], k: 0.6, rev: 1 }],
-    steam: [{ g: 'foley.quench', r: [0.75, 1.05], lp: [1400, 7500], hp: 300, k: 0.95, rev: 1 }, { g: 'foley.bellows', r: [0.6, 0.7], lp: [900, 1800], k: 1.0 }],
+    steam: [{ g: 'foley.quench', r: [0.75, 1.05], lp: [1400, 7500], hp: 300, k: 0.7, rev: 1 }, { g: 'foley.bellows', r: [0.6, 0.7], lp: [900, 1800], k: 1.0 }],
     glass: [{ g: 'foley.bellows', r: [0.8, 1.15], lp: [900, 4200], k: 1.2 }, { g: 'shatter.glass', r: [0.6, 0.74], lp: [5200, 9000], hp: 1500, k: 0.3, rev: 1 }],
-    voice: [{ g: 'foley.gull', r: [0.38, 0.62], lp: [900, 2000], hp: 220, k: 2.2 }, { g: 'creak.wood', r: [0.75, 1.1], lp: [1200, 2200], k: 0.6, at: 0.3 }],
+    voice: [{ g: 'foley.gull', r: [0.38, 0.62], lp: [900, 2000], hp: 220, k: 4 }, { g: 'creak.wood', r: [0.75, 1.1], lp: [1200, 2200], k: 0.6, at: 0.3 }],
     stone: [{ g: 'foley.timber_groan', r: [0.42, 0.5], lp: [420, 900], k: 1.5 }, { g: 'step.stone', r: [0.34, 0.42], lp: [900, 2200], k: 1.7, n: 3 }],
     wood: [{ g: 'foley.timber_tick', r: [1.0, 1.3], lp: [2400, 5200], k: 1.2, n: 3 }, { g: 'creak.wood', r: [1.0, 1.2], lp: [2600, 5200], k: 0.7 }],
     rope: [{ g: 'foley.line', r: [0.6, 0.85], lp: [1800, 5200], k: 1.0, rev: 1 }, { g: 'creak.wood', r: [0.9, 1.25], lp: [1500, 3200], k: 0.8 }],
     wings: [{ g: 'swing.light', r: [1.5, 1.8], lp: [3500, 6000], hp: 900, k: 0.6, n: 6 }],
-    claw: [{ g: 'foley.timber_tick', r: [1.5, 1.9], lp: [3800, 6500], hp: 700, k: 1.1, n: 5 }, { g: 'foley.gull', r: [0.5, 0.7], lp: [900, 1700], hp: 250, k: 0.9, at: 0.35 }],
-    mud: [{ g: 'foley.brew', r: [0.6, 0.72], lp: [600, 1400], k: 1.6 }, { g: 'foley.splash', r: [0.5, 0.6], lp: [700, 1800], k: 0.7, rev: 1 }],
+    claw: [{ g: 'foley.timber_tick', r: [1.5, 1.9], lp: [3800, 6500], hp: 700, k: 1.1, n: 5 }, { g: 'foley.gull', r: [0.5, 0.7], lp: [900, 1700], hp: 250, k: 2.2, at: 0.35 }],
+    mud: [{ g: 'foley.brew', r: [0.6, 0.72], lp: [600, 1400], k: 1.1 }, { g: 'foley.splash', r: [0.5, 0.6], lp: [700, 1800], k: 0.7, rev: 1 }],
     hush: [{ g: 'foley.bellows', r: [0.5, 0.36], lp: [1500, 160], k: 1.4 }],
   };
   // and under a blow no guard stops, a low roll in the ground
@@ -581,7 +582,7 @@ void main() {
   const said = [];                                                  // the last captions, for the tests and nobody else
   function begins(e, t, d) {
     const quiet = t.silent, no = quiet || deaf(e), mat = made(e, t); if (no) st.hushed++;
-    let n = 0; if (!no && !t.mute) n = sound(e, t, mat); if (t.mute) return;
+    let n = 0; if (!no && !t.mute && !(t.q && t.q.sung)) n = sound(e, t, mat); if (t.mute) return;
     if (d > 9 && t.kind === 'light') return; const s = side(e).at, w = words(e, t, !no); if (!w) return; const text = '[' + w + (TX.side[s] || '') + ']';
     said.push({ text, key: t.key, mat, layers: n, at: s }); if (said.length > 40) said.shift(); if (typeof ACCESS === 'object' && ACCESS.captionWords && ACCESS.captionWords(text, t.kind === 'light' ? 2600 : 3200)) st.captions++;
   }
@@ -595,9 +596,10 @@ void main() {
       was.set(e, { id: t.id }); if (t.u > 0.75) continue;           // (first seen too late to be a warning: a door opened on it)
       if (t.kind === 'light' && ++lights > 2) continue; begins(e, t, d);
     }
+    for (const e of G.ents) if (e.kind === 'enemy') { const o = !e.dead && !e.hidden && !now.has(e) && isOpen(e); if (!o) lies.delete(e); else if (!lies.has(e)) { lies.add(e); if (hyp(e.x - c.x, e.y - c.y) < 7 && typeof ACCESS === 'object' && ACCESS.captionWords) ACCESS.captionWords('[' + TX.open + (TX.side[side(e).at] || '') + ']'); } }
     for (const e of Array.from(was.keys())) if (!now.has(e)) { const q = was.get(e); if (e.dead || e.stun > 0 || e.state !== 'chase') cutOff(e, q.id); was.delete(e); }
   }
-  const warmed = new Set();
+  const warmed = new Set(), lies = new Set();                       // (lies: the foes that stand open now)
 
   // ---------------------------------------------------------------- wired
   function wire() {
@@ -608,7 +610,7 @@ void main() {
         try { if (typeof Engine !== 'undefined' && Engine.ctx && G.map && G.state !== 'title') { if (!three() && !G.dead) flat(Engine.ctx); drawEdges(Engine.ctx); } } catch (e) { warnOnce('drawn over the view', e); } return _dh.apply(this, arguments);
       };
     }
-    for (const k of ['loadMap', 'restoreGame']) { const _f = k === 'loadMap' ? loadMap : restoreGame, w = function () { for (const e of was.keys()) cutOff(e); was.clear(); return _f.apply(this, arguments); }; if (k === 'loadMap') loadMap = w; else restoreGame = w; }
+    for (const k of ['loadMap', 'restoreGame']) { const _f = k === 'loadMap' ? loadMap : restoreGame, w = function () { for (const e of was.keys()) cutOff(e); was.clear(); lies.clear(); return _f.apply(this, arguments); }; if (k === 'loadMap') loadMap = w; else restoreGame = w; }
   }
   const api = {
     LEAST, KINDS, TX, PLAIN, NOBLOW, MADE, VOICE, tell, answers, family, made, words, edge, zone, lineOf, side, edges, gather, recipe, tick, deaf, said, was,
