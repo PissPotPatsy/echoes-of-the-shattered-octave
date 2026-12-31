@@ -174,7 +174,7 @@ function install(how) {
     const pl = f.plan; if (pl) { if (pl.e !== e || e.dead || e.stun > 0.05 || i > pl.hit + 5) { f.plan = null; guardKey(false); } else { guardKey(i >= pl.at); f.back = 0; return; } }
     if (seen && !open) {
       const go = see.act.go; if (go === 'in') { come(0.75); if (d < 1.3) swing(); return; }
-      if (t >= (see.act.from || 0)) { if (go === 'side' || go === 'out' || d < hers + 0.5) { f.go = go; f.run = go === 'out'; step1(f); return; } if (!w.ranged) return; }
+      if (t >= (see.act.from || 0)) { if (go === 'side' || go === 'out' || d < hers + 0.5) { f.go = go; f.run = false; step1(f); return; } if (!w.ranged) return; }
     }
     if (open) { f.back = 0; come(stand); swing(); return; }
     // strike, and step back out of its reach; then in again
@@ -207,6 +207,9 @@ function install(how) {
     const r = { k: [f.s.foe, f.s.calling, f.s.hand, f.s.seed, f.s.gear || 'all'].join('|'), won: down && !f.fell ? 1 : 0, left: f.fell ? 0 : +(p.hp / p.hpMax).toFixed(3), lost: +(f.lost / p.hpMax).toFixed(3), hp: +f.lost.toFixed(1), s: +(f.i / 60).toFixed(1), down: down ? 1 : 0, died: f.diedAt == null ? null : +(f.diedAt / 60).toFixed(1), landed: f.landed, missed: strikes - f.landed, hits: f.hits, blocked: g.blocked - f.b0, parried: g.parried - f.p0, foe: +(f.foes.reduce((n, e) => n + Math.max(0, e.hp), 0) / f.h0.reduce((a, b) => a + b, 0)).toFixed(2), sum: f.sum };
     if (f.trace) { r.trace = f.trace; r.all = f.all; } return r;
   }
+  // a foe's step and a blow of his own are thrown for afresh, each from its own number: something else on the map that happens to throw a die in
+  // the same sixtieth (a mote, a far sound, by a timer older than the fight) does not change what the fight throws
+  { const _e = enemyUpdate, _a = attack; enemyUpdate = function (e) { if (F) throwAt(F.s.seed * 131 + 17 + F.foes.indexOf(e), F.i); return _e.apply(this, arguments); }; attack = function () { if (F) throwAt(F.s.seed * 131 + 7, F.i); return _a.apply(this, arguments); }; }
   sys.up = update;
   if (real) {   // the game's own frame calls update with whatever time has passed; it is given to the fight in sixtieths
     let acc = 0; update = function (dt) { if (!F || !B.done) return undefined; acc += dt; while (acc >= DT - 1e-9 && F) { acc -= DT; if (tick()) { const d = B.done; B.done = null; acc = 0; d(result()); } } return undefined; };
