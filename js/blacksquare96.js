@@ -6,7 +6,7 @@
 //  bell-ropes come down through a hole in the vault", and said the name was Book Two's. It is not: "the Bell Yard" is a
 //  street of joiners and wheelwrights in Whisper-Grove (Book One; built in js/grove31.js). Book Two's bell-gallery is in the
 //  Bleach, under the white dome, past the iron door; the bell is not in it but "in the black tower" ("Below them, in the
-//  black tower, a bell began to ring the third hour"), below the line. The one open ground the book gives by the Basilica
+//  black tower, a bell began to ring the fourth hour, and the procession"), below the line. The one open ground the book gives by the Basilica
 //  on the shade side is the black square: "Through the black square in front of the Basilica's west end, where the shade lay
 //  thick as wool and the great black doors stood shut under their black lancet windows." "Every shutter on the square was
 //  open a crack." "He went up the black steps to the black doors". So that is what is built. (The file keeps the old word
@@ -18,7 +18,7 @@
 //    the steps      three black steps up to the great black doors, under three black lancet windows (shut: p96c_never)
 //    the tower      the black tower at the north-east corner; its bell high on its south face; its door barred inside
 //    the dome       above the black roof, over the line: the great dome over the crossing, white, "like a bone"; seen only
-//  THE WONDER: the bell. It rings at noon and at the third hour (Book Two: "At noon a bell rang"; "the third hour"), three
+//  THE WONDER: the bell. It rings at noon and at the fourth hour (Book Two: "At noon a bell rang"; "the fourth hour"), three
 //  strokes [PROPOSED], a deep slow bronze note made in code, and under it the Tiers go silent, level on level, from the wall
 //  down (Book Two: "she heard the Tiers go silent beneath it, level on level"), and stay silent a long time after. While the
 //  silence holds, the watchers behind the shutters do not answer, and in the Tiers the folk stand still and do not talk.
@@ -58,7 +58,7 @@ const BLACKSQUARE96 = (function () {
     tower: S('The door of the black tower'),
     towerShut: S('The tower door. It is barred inside.'),
     bell: S('The Basilica\'s bell, high in the black tower. Its note is deep and slow, and bronze.'),
-    board: S('A board on the tower\'s foot, the words cut in and blacked: "The Basilica\'s bell is rung at noon, and at the third hour. When it rings, be still."'),
+    board: S('A board on the tower\'s foot, the words cut in and blacked: "The Basilica\'s bell is rung at noon, and at the fourth hour. When it rings, be still."'),
     // the shutters (Book Two: "Every shutter on the square was open a crack. He could feel them watching."; "The Tiers slept in the morning; they lived at night.")
     shutter: S('A shutter, open a crack. Somebody is behind it.'),
     shutterDay: S('A shutter, open a crack. Somebody sleeps behind it.'),
@@ -72,7 +72,7 @@ const BLACKSQUARE96 = (function () {
   // the three who answer, each its own words in turn (the first lines are the design's; the rest [PROPOSED])
   const WATCH = {
     0: [S('Light keep you true. Speak low.'), S('Up here we keep to the shade, and the shade keeps to us.'), S('Go back down quietly. Quiet is how we know each other.')],
-    2: [S('When the bell goes, we stop. All of us. All the way down.'), S('It rings at noon, and at the third hour. We hear it in our sleep.'), S('After it has done, nobody is the first to speak. You wait for somebody else to.')],
+    2: [S('When the bell goes, we stop. All of us. All the way down.'), S('It rings at noon, and at the fourth hour. We hear it in our sleep.'), S('After it has done, nobody is the first to speak. You wait for somebody else to.')],
     5: [S('Nobody knocks at those doors.'), S('The black steps are the Church\'s. We sweep up to the bottom one and no further.'), S('If the Church wants you, it will find you. You do not knock.')],
   };
 
@@ -90,7 +90,7 @@ const BLACKSQUARE96 = (function () {
 
   // ---------------------------------------------------------------- the bell, on the place's own clock
   const STROKES = 3, GAP = 6, SPEED = 20, HOLD = 40, BELL_HZ = 65, WALL_ROWS = 6;   // [PROPOSED] three strokes six seconds apart; 20 rows a second; 40 s after the last
-  const HOURS = [0.125, 0.5];                                                     // the third hour (Vol VII: morning hours count from midnight), and noon
+  const HOURS = [1 / 6, 0.5];                                                     // the fourth hour (Vol VII: morning hours count from midnight), and noon
   const PARTIALS = [[0.5, 0.5, 6.0], [1, 0.6, 5.0], [1.19, 0.34, 4.0], [1.5, 0.2, 3.0], [2, 0.42, 3.4], [2.74, 0.14, 2.0], [3.76, 0.08, 1.4]];   // hum, prime, tierce, quint, nominal and two inharmonic
   let clock = 0, tollAt = -1e9, struck = STROKES, strokesAll = 0, heardThis = false, tiersSaid = false, lastTod = null, tollsHeard = 0;
   const span = () => (STROKES - 1) * GAP + HOLD;
@@ -295,7 +295,7 @@ const BLACKSQUARE96 = (function () {
     clock += Math.max(0, Number(dt) || 0);
     if (typeof G === 'undefined' || !G.map) return;
     const inSq = here(), inT = on(TIERS);
-    // the hours: noon and the third hour ring it, while you are where it is heard (a long rest steps over it)
+    // the hours: noon and the fourth hour ring it, while you are where it is heard (a long rest steps over it)
     if ((inSq || inT) && G.state === 'play') {
       const t = tod01();
       if (lastTod != null) { const d = t - lastTod; if (d > 0 && d < 0.02) for (const hr of HOURS) if (lastTod < hr && t >= hr) toll(); }

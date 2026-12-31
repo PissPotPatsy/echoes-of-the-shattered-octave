@@ -8,6 +8,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const ROOT = path.join(__dirname, '..');
 const src = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -190,8 +191,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const tsv = src('tools/i18n/p45-rope.tsv').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'));
     const pairs = new Map(tsv.map((r) => [r[0], r[1]]));
     const texts = await page.evaluate(() => ROPE45.TEXTS.slice());
-    const WAITING = ['The Drift-Kestrel comes down to a hundred feet', 'You go up the knots between two loads of child', 'The winch drum, bolted through the deck-beams.', 'The Kestrel is settling. You can feel it throu', 'Vane at the wheel, holding her over the gate, ', 'From the rail, Vane, counting them onto the de', 'At fifteen', 'The jitter comes out of the crown of the neare', 'They get the three up. The old man on the deck', 'Lyra Ashgrove comes up with the last four befo', 'Aldric puts Lyra on the knot himself, and Liss', 'Mags puts the line down for the last load. Fiv', 'One. Twenty-two people on the deck. Nine of th', 'You do not let go of the drum, and nobody cuts', 'Vane cuts the line.<br><br>She comes up like a', 'You saw his hand go up. You were looking. The ', 'Vane cut the line on ten. Aldric Vance was at ', 'The old man on the rope', 'You worked the winch drum with Mags while Vane'];   // the book's words changed on 30 Dec 2026 (Phase 229); no French for now (the owner, 16 Dec 2026)
-    const noFr = texts.filter((t) => (!pairs.has(t) || !(fr.s[hash(norm(t))] || fr.p.some((p) => p[0] === norm(t)))) && !WAITING.some((w) => t.startsWith(w)));
+    const noFr = texts.filter((t) => !waits(t) && (!pairs.has(t) || !(fr.s[hash(norm(t))] || fr.p.some((p) => p[0] === norm(t)))));
     check(texts.length >= 70 && noFr.length === 0 && tsv.every((r) => r.length === 2), 'every registered string has a French pair in p45-rope.tsv and locales/story/fr.json (' + noFr.length + ' missing' + (noFr.length ? ': ' + noFr[0].slice(0, 60) : '') + ')');
     check(!tsv.some((r) => /\b(Le Hush|les Hollows|Cantor\b|the Hedge|the Narrow|Hearthday|Greening)\b/.test(r[1])) && texts.some((t) => /Pennick/.test(t)) && !texts.some((t) => /\bthe engineer\b/i.test(t)), 'the French follows the glossary; the engineer is Pennick, as ch. 12 names him');
 

@@ -196,11 +196,11 @@ const W183_ = (() => {
     // ---- Book Four, Frostmonth (G.day = 54 + day of month)
     { id: 'b4-16fm', days: [70, 70], hours: [0, 24], where: ['rift'], set: { snow: 0.34, rain: 0, kind: 'snow', temp: -3 }, src: 'B4 P1 l.18 ("the first snow of the winter")' },
     { id: 'b4-fortis', days: [71, 72], hours: [6, 24], where: ['peaks'], set: { rain: 0.25, snow: 0.25, kind: 'sleet', temp: 1.5, fog: 0.3, cloud: 0.95 }, src: 'B4 P1 l.148-160 ("Fortis came up out of the sleet"), l.380, l.454' },
-    { id: 'b4-17fm', days: [71, 72], hours: [20, 24], where: ['reach'], set: { snow: 0.32, rain: 0, kind: 'snow', temp: -2, cloud: 0.9 }, src: 'B4 P1 l.1653 ("The snow had begun on the first night"), B4 P2 l.18' },
+    { id: 'b4-17fm', days: [71, 72], hours: [20, 24], where: ['reach'], set: { snow: 0.32, rain: 0, kind: 'snow', temp: -2, cloud: 0.9 }, src: 'B4 P1 l.1597 ("It had snowed again on the first night"), B4 P2 l.18' },
     // the prologue's day: the snow lies, the sky is overcast and WINTER17 draws the falling snow (as the old hold('overcast') did)
     { id: 'b4-19fm', days: [73, 73], hours: [0, 24], where: ['reach'], set: { snow: 0.1, rain: 0, kind: 'snow', temp: -3, cloud: 0.85, lying: 0.85, fog: 0 }, src: 'B4 P1 l.1649-1659, l.1717 ("with the snow falling on her"), l.1725' },
     { id: 'b4-19fm-grove', days: [73, 73], hours: [0, 24], where: ['woods'], set: { fog: 0.72, snow: 0, rain: 0, temp: -5, lying: 0.6, wind: 0.04 }, src: 'B4 P1 l.1092-1104 ("It had snowed in the Woods"; "The mist had frozen")' },
-    { id: 'b4-20fm-coast', days: [74, 74], hours: [4, 14], where: ['coast'], set: { wind: 0.5, dir: 270, rain: 0, snow: 0, fog: 0 }, src: 'B4 P1 l.626 ("the last of the high westerly"), l.684, l.850-880' },
+    { id: 'b4-20fm-coast', days: [74, 74], hours: [4, 14], where: ['coast'], set: { wind: 0.5, dir: 270, rain: 0, snow: 0, fog: 0 }, src: 'B4 P1 l.658 (the last of the way against the high westerly), l.684, l.850-880' },
     { id: 'b4-21fm', days: [75, 75], hours: [13, 17.5], where: ['reach'], set: { snow: 0.36, rain: 0, kind: 'snow', temp: -2, cloud: 0.9, lying: 0.85 }, src: 'B4 P1 l.2585 ("the grey afternoon, with the snow coming down")' },
     { id: 'b4-22fm', days: [76, 76], hours: [19, 30], where: ['heights'], set: { cloud: 0.05, snow: 0, rain: 0, temp: -12 }, src: 'B4 P2 l.471 ("frost on the cobbles and the stars out over the gulf")' },
   ];

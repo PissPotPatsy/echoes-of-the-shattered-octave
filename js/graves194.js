@@ -2,10 +2,10 @@
 //  graves194 — Phase 194: the graveyard's other details (the owner, 13 Dec 2026, on Phase 177's open questions: "All six").
 //
 //  CANON (Book One, the full manuscript; Book Four, Part One Ch1-4):
-//    MS 308   "You stepped around the churchyard, where the graves had begun to heave in the spring. Not opening; only
+//    MS 318   "You stepped around the churchyard, where the graves had begun to heave in the first spring of the bore. Not opening; only
 //             *swelling*, the turf rising in long soft mounds over the dead as if they were growing down there. The sexton
-//             had started salting every new grave by the barrow-load, and binding the jaws of the dead with linen, and
-//             setting a flat stone on each tongue, so that no corpse in Oakhaven could ring."
+//             salted every new grave by the barrow-load, and bound the jaws of the dead with linen, and
+//             set a flat stone on each tongue, so that no corpse in Oakhaven could ring."
 //    MS 1087  (Rootday afternoon) "The sexton, about a burial on Massday."
 //    MS 1947-1951 (Massday, the first hour) Hetty brings Davin Hale's boots; "There would be no burial. There was nothing to
 //             bury. There would be the boots, and the song, and a stone in the churchyard with a name on it and nothing

@@ -5,6 +5,7 @@
 // off; the twinkle (steady with its switch off, flaring at night with it on); the 3D view's map; the Chorister; the pool;
 // the cues; the foot built without drawing from Math.random; no page errors.
 'use strict';
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
@@ -30,7 +31,7 @@ const sw = read('sw.js');
 check(imgs.every((f) => sw.includes('"' + f + '"')), 'the service worker precaches the baked maps');
 const T = [...src.matchAll(/S\('((?:[^'\\]|\\.)*)'\)/g)].map((m) => m[1].replace(/\\'/g, "'").replace(/\\n/g, '\\n'));
 const fr = new Map(read('tools/i18n/p146-canopy.tsv').split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.split('\t')));
-check(T.length >= 25 && T.every((t) => fr.has(t) && fr.get(t)), 'every line has its French (' + T.length + ' lines)');
+check(T.length >= 25 && T.every((t) => waits(t) || (fr.has(t) && fr.get(t))), 'every line has its French (' + T.length + ' lines)');
 check(/'canopyTwinkle'/.test(read('js/presets.js').split('const LOW_OFF')[1].split('\n')[0] + read('js/presets.js').split('const LOW_OFF')[1].split('\n')[1]), 'the twinkle is in LOW_OFF (off in Low; Original keeps unknown effects off)');
 check(/canopy: \{ gap: \[16, 34\] \}, undercanopy: \{ gap: \[10, 22\] \}/.test(read('js/audio.js')) && fs.existsSync(path.join(ROOT, 'music/canopy.mp3')) && fs.existsSync(path.join(ROOT, 'music/undercanopy.mp3')), 'the two cues are tracks, and their recordings are there');
 check(/whispergrove: \['grove', 'canopy'\]/.test(read('js/score.js')), 'in the Extended score the Grove\'s piece still takes its turns with the new cue');

@@ -398,7 +398,7 @@ const CALLINGS126 = (function () {
       try { if (typeof TAMSIN52 === 'object' && TAMSIN52.stage() === 0) { TAMSIN52.meet(e); return true; } } catch (err) { warnOnce('tamsin', err); }
       return false;
     }
-    if (!isBell(e)) {   // a proctor: the press comes off his belt first (MS 4335-4345; SB 160)
+    if (!isBell(e)) {   // a proctor: the press comes off his belt first (MS 4455-4465; SB 160)
       G.glassLock = 8; try { Audio_.sfx.press(); } catch (err) { /* silent */ }
       card(TX.byBell, TX.pressed, [{ t: TX.back, f: null }]);
       return true;
@@ -464,7 +464,7 @@ const CALLINGS126 = (function () {
         rec.x = x; rec.y = y; rec.r = r;
         return true;
       },
-      // the brass hand-press at the belt; the ampoule glints, and quickens inside thirty feet (MS 4335-4339)
+      // the brass hand-press at the belt; the ampoule glints, and quickens inside thirty feet (MS 4455-4459)
       press(g, t, fade, rec) {
         const s = t.s, w = s.x1 - s.x0, x = (s.x0 + s.x1) / 2 + w * 0.18, y = s.y0 + (s.y1 - s.y0) * 0.58;
         const near = Math.sqrt(t.d2) < 3, gl = g.pulse(hashStr(keyOf(t.e)), near ? 6 : 1.6);

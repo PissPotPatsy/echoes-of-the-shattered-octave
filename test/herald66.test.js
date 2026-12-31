@@ -8,6 +8,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const ROOT = path.join(__dirname, '..');
 const src = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -212,15 +213,14 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
     // ---- the old flow is replaced, not duplicated; voices; French
     const coda = src('js/coda.js');
-    check(/HERALD66\.fromTalk\(\)/.test(coda) && /herald66\.js\?v=1/.test(src('index.html')), 'coda.js hands the herald to herald66 (the old card is its fallback); index.html loads it');
+    check(/HERALD66\.fromTalk\(\)/.test(coda) && /herald66\.js\?v=\d+"/.test(src('index.html')), 'coda.js hands the herald to herald66 (the old card is its fallback); index.html loads it');
     const vo = await page.evaluate(() => ({ missing: Object.values(HERALD66.VO).flat().filter((id) => !VOICE_ACT.LINES[id]) }));
     check(vo.missing.length === 0, 'the chapter is voiced: every card has its recorded lines (' + (vo.missing.slice(0, 3).join(', ') || 'all there') + ')');
     const fr = JSON.parse(src('locales/story/fr.json'));
     const tsv = src('tools/i18n/p66-herald.tsv').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'));
     const pairs = new Map(tsv.map((r) => [r[0], r[1]]));
     const texts = await page.evaluate(() => HERALD66.TEXTS.slice());
-    const WAITING = ['At midsummer it had been one finger from the p', 'Four and a half fingers from the point of the ', 'He wrote the number on the deck-beam under the', 'At dawn Kaelen measured his tideline on the ke', 'Charcoal on the deck-beam, under the last of t', 'Charcoal on the deck-beam, under the last of t', 'He stood in the middle of the clearing in a wh', 'He stood in the middle of the clearing in a wh', '"Sixteen days ago you were going to go down a ', 'The others came up, because of course they did', '"He also told us something else," said Sable.<', '"You didn\'t ask me," said Kaelen afterward, by the bow.<br>', 'Then he came up and set a course west-south-we', 'He had added the eight from the carriage file,', 'He sat with his back against the third crate w', 'Nan Ambry', 'Eli Purley. Sam Purley.', 'Joan Loveday. Esau Lidgett. Harrow, at the gat'];   // the book's words changed on 30 Dec 2026 (Phase 229); no French for now (the owner, 16 Dec 2026)
-    const noFr = texts.filter((t) => (!pairs.has(t) || !(fr.s[hash(norm(t))] || fr.p.some((p) => p[0] === norm(t)))) && !WAITING.some((w) => t.startsWith(w)));
+    const noFr = texts.filter((t) => !waits(t) && (!pairs.has(t) || !(fr.s[hash(norm(t))] || fr.p.some((p) => p[0] === norm(t)))));
     check(texts.length >= 100 && noFr.length === 0 && tsv.every((r) => r.length === 2), 'every registered string has a French pair in p66-herald.tsv and locales/story/fr.json (' + noFr.length + ' missing' + (noFr.length ? ': ' + noFr[0].slice(0, 60) : '') + ')');
     const frShown = await page.evaluate(async () => {
       await ACCESS.setLocale('fr'); const X = HERALD66.TX;

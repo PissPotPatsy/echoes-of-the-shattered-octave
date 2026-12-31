@@ -3,8 +3,8 @@
 //
 //  WHAT THE BOOK MADE OF THE PLAN. Phase 89 drew the Anchorage as shafts in Mount Lumina with a cavern under the city. Book
 //  Two says otherwise, and the book wins: Sol-Luminary is "a great inverted cone" hung from the Spire's flank over a gulf of
-//  nothing; "The nine were the city's bones. They came down from rings in the Spire's flank at their long slants and took
-//  hold of the city's rim"; each chain comes through the iron ring in its anchor-house floor "and going on down through the
+//  nothing; "The nine were the city's bones"; they come down from rings in the Spire's flank at a long slant and take
+//  hold of the city's rim; each chain comes through the iron ring in its anchor-house floor "and going on down through the
 //  floor into the city's frame"; the anchor-houses stand on the rim, at the top, in the Bleach. There is no rock under the
 //  city. So the Anchorage is the inside of the city's frame: the Chain-Yards (Vol II: "where the sky-chains are maintained
 //  by crews on three-month contracts and a 1-in-9 mortality rate"), worked from underneath since the Fracture took the rim.

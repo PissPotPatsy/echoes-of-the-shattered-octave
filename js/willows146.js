@@ -9,16 +9,16 @@
 //    monthly by crews who have learned not to speak near the residents", Vol I). A salvage crew of three who speak only by
 //    signs [PROPOSED, approved 13 Nov]. At night, from the north, the Chorister's names (Phase 81: "the wonder ... made
 //    audible").
-//  THE PLAZA OF THE WILLOWS (Book Four ch. 4; Vol V §3): "a sunken square of white marble, a foot under water in the
-//    spring", two hundred Hollows walking their loops through it. The four whose loops the book gives, at their
+//  THE PLAZA OF THE WILLOWS (Book Four ch. 4; Vol V §3): "a sunken square of white marble, two feet under
+//    water", two hundred Hollows walking their loops through it. The four whose loops the book gives, at their
 //    Harvestmonth lengths: the woman in the doorway on the north side, grey dress, apparent forty ("— and I'll fetch the
 //    other one": nine words in 416, four in Harvestmonth 419); a man by the fountain ("Mind the step, Wenna, it's wet.",
 //    six); a woman with a basket ("Two loaves and the small one, please.", seven); a boy of about twelve with his back to
 //    the fountain ("four, and then we go", Vol II, Phase 81). The Plaza of the Fountains "beyond it", seen through an arch,
 //    not entered. What is not shown: the Choir-That-Eats; this is the Plaza before, in Harvestmonth.
 //  SABLE'S CENSUS. The plan's "junior Veil scribe" is not built: the Series Bible makes Sable the last Veil-sworn scribe,
-//    and Book Four has Sable herself taking the Plaza's census in Harvestmonth 419 ("two hundred and four loops for the
-//    Plaza of the Willows alone. Each one entered in her small clear hand with the date and the number of words"). So the
+//    and Book Four has Sable herself taking the Plaza's census in Leaffall 419 ("two hundred and four loops for the
+//    Plaza of the Willows alone ... each entered in her small clear hand with the date and the number of words"). So the
 //    small task is hers: ask her about the Plaza of the Willows, and she asks you to count three loops for her, standing
 //    still and quiet by each. Then tell her.
 //  Flags: p146_census (0 not asked, 1 asked, 2 counted, 3 told her), p146_counted (bits 0-2: the doorway, the step, the

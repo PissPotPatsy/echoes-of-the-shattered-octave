@@ -4,7 +4,7 @@
 //
 //  The Conservatory Reading Room (js/libraries26.js, Ilse Brennan's library, door at Oakhaven (48,39)) gets a door in its east
 //  wall into the rest of the school, open in Parts One and Two:
-//    * THE REED-HALL (canon: Book Four). High dark beams; a fire of dry wind-reed stalks; the kitchen at one end. On the
+//    * THE REED-HALL (canon: Book Four). High dark beams; a fire of dry water-reed; the kitchen at one end. On the
 //      slate board, in the small upright hand, the line Ilse wrote the first morning she came back to teach in 408: "A
 //      Cantor's instrument is the breath. The voice is only the most common way of spending it." [PROPOSED: never wiped.]
 //      Over the door, the reed-rack: four hundred pegs and forty reeds; the head of school has not replaced the dead
@@ -49,15 +49,15 @@ const CONSERVATORY59 = (function () {
     toOrch: S('The reed orchard'),
     toHallBack: S('The reed-hall'),
     shut: S('The door into the rest of the Conservatory is shut, and nobody answers.'),
-    enterHall: S('A long hall with high dark beams, and a fire of dry wind-reed stalks burning low in the middle of it. Somebody is practising a note, very quietly, at the far end.'),
+    enterHall: S('A long hall with high dark beams, and a fire of dry water-reed burning low in the middle of it. Somebody is practising a note, very quietly, at the far end.'),
     enterOrch: S('Rows of wind-reed, taller than you, whistling under their breath in a wind you can hardly feel.'),
     // the reed-hall
     slate: S('The slate board'),
     slateLook: S('A wide slate on the north wall, and on it, in a small upright hand, one line that nobody has wiped in eleven years:<br><br><i>A Cantor\'s instrument is the breath. The voice is only the most common way of spending it.</i><br><br>Ilse Brennan wrote it the first morning she came back to teach, in 408, after the throat-fever winter: nine nights singing to the dying in the Hollow, and on the tenth morning she opened her mouth and nothing came.'),
     rack: S('The reed-rack over the door'),
     rackLook: S('A long board over the door, with four hundred pegs in it, one for every student the Conservatory had when it was full. Forty of the pegs have a reed in them, cut fresh, each with a name burned small into the stalk. The rest are empty.<br><br>The head of school has not replaced the dead students\' reeds, and will not discuss it.'),
-    fire: S('A fire of wind-reed stalks'),
-    fireLook: S('Dry wind-reed stalks, burning low and clean. They whistle very faintly as they go.'),
+    fire: S('A fire of water-reed'),
+    fireLook: S('Dry water-reed, burning low and clean.'),
     kitchen: S('The reed-hall kitchen'),
     kitchenLook: S('A copper, a long table scrubbed white, and forty bowls on a shelf.'),
     slates: S('A box of old slates'),

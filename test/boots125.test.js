@@ -9,6 +9,7 @@
 // (design, for the builder).md).
 'use strict';
 const fs = require('node:fs');
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const URL_ = process.env.PREVIEW_URL || 'http://127.0.0.1:4228';
@@ -164,8 +165,8 @@ function verbatim(t, lines) {
         const r0 = G.flags.r43; G.flags.r43 = 6; RITE43.stageVault(G.map);
         out.upAt6 = T.ent('lyra').sprite === 'lyra' && T.ent('stool').hidden === false;
         G.flags.r43 = r0; RITE43.stageVault(G.map); out.upAt6 = out.upAt6 && T.ent('lyra').sprite === 'lyra_seated'; }
-      // 5e (Phase 134): at the "glass" beat the glass hand alone, laid flat at her neck (MS 3076); Kaelen on his knees,
-      // no standing legs drawn under the view (MS 3044)
+      // 5e (Phase 134): at the "glass" beat the glass hand alone, laid flat at her neck (MS 3106); Kaelen on his knees,
+      // no standing legs drawn under the view (MS 3074)
       { const st = BOOTS125.stats, was = GFX.heroHands; GFX.heroHands = true;
         out.toGlass = T.beat('glass');
         const feet0 = BODY21.stats.drawn.feet;
@@ -177,7 +178,7 @@ function verbatim(t, lines) {
       // 5: the pinch held too long
       out.toPinch = T.beat('pinch');
       out.hint = T.heard(/Hold to pinch\. Let go to drive the needle\./);
-      // 5c (4 Dec): the needle in a pinch of the right hand; the glass thumb held ready, then pinching (MS 3076, 3086)
+      // 5c (4 Dec): the needle in a pinch of the right hand; the glass thumb held ready, then pinching (MS 3106, 3116)
       { const st = BOOTS125.stats, was = GFX.heroHands; GFX.heroHands = true;
         st.pinch = 0; st.ready = 0; st.fist = 0; render(); out.pinchFlat = [st.pinch, st.ready, st.fist];
         BOOTS125.input('use', true); T.step(1, 0.05);
@@ -215,16 +216,16 @@ function verbatim(t, lines) {
       out.holdCard = /The Hold began at noon\./.test((T.last() || {}).b || '');
       return out;
     });
-    const NEEDLE_LINES = [3044, 3046, 3068, 3070, 3072, 3074, 3076, 3078, 3084, 3086, 3088, 3090, 3092, 3094, 3096, 3098, 3104, 3106, 3108, 3110];
-    const missN = NEEDLE_LINES.filter((n) => n !== 3044 && n !== 3046 && !(needle.log || []).includes(n));
+    const NEEDLE_LINES = [3074, 3076, 3098, 3100, 3102, 3104, 3106, 3108, 3114, 3116, 3118, 3120, 3122, 3124, 3126, 3128, 3134, 3136, 3138, 3140];
+    const missN = NEEDLE_LINES.filter((n) => n !== 3074 && n !== 3076 && !(needle.log || []).includes(n));
     check(needle.hudHero, '4b. in Kaelen\'s boots the HUD names Kaelen Vance, not the traveller, level and purse (' + needle.hudSeen + ')');
     check(needle.card && needle.active && needle.glassArm && needle.hidden && needle.callingBefore, '4. from the lullaby card the player is in Kaelen\'s boots: "In his boots", the glass arm, the rite43 Kaelen hidden, the Glass-Hand\'s calling line before');
-    check(missN.length === 0 && needle.fortunate && needle.stage4 && needle.back && !needle.fuse, '4. the captions are MS 3044-3110 (missing ' + missN.join(',') + '); "I. Am. Fortunate."; Crane comes down and goes back up; stage 4; nothing of the fuse here');
+    check(missN.length === 0 && needle.fortunate && needle.stage4 && needle.back && !needle.fuse, '4. the captions are MS 3074-3140 (missing ' + missN.join(',') + '); "I. Am. Fortunate."; Crane comes down and goes back up; stage 4; nothing of the fuse here');
     check(!!needle.sees && needle.sees.length === 0, '4. no card or message has Crane seeing (' + (needle.sees || []).join(' | ') + ')');
     check(needle.toPinch && needle.hint && needle.slip1 && needle.again && needle.pinched, '5. holding the pinch two seconds is a grey slip, "slow would look wrong"; after "Again" the same beat, r43 still 3');
-    check(needle.seated && needle.upAt6, '5d. Lyra on the stool (MS 3086): her seated picture at the stool\'s place, the vault\'s chair put away, shorter at the same scale, the stool\'s seat either side of her, the same twice (' + needle.seatedSeen + ')');
-    check(needle.toGlass && String(needle.flatHand) === '1,1,0,0' && needle.kneel && needle.toCollar && String(needle.collarHands) === '0,1,1,0', '5e. at the glass beat the glass hand flat at her neck (MS 3076) and the needle already in the right (MS 3044); at the collar the glass thumb ready; no fist; Kaelen kneels: no standing legs drawn (' + needle.flatHand + ' / ' + needle.collarHands + ', ' + needle.kneel + ')');
-    check(String(needle.pinchFlat) === '1,1,0' && String(needle.pinchHeld) === '2,0,0' && needle.pinchLow && needle.pinchOrig, '5c. the needle held in a pinch of the right hand; the glass thumb held off the finger, then pinching while Use is held (MS 3076, 3086); no fist (' + needle.pinchFlat + ' / ' + needle.pinchHeld + ', lowered ' + needle.pinchLow + ', Original ' + needle.pinchOrig + ')');
+    check(needle.seated && needle.upAt6, '5d. Lyra on the stool (MS 3116): her seated picture at the stool\'s place, the vault\'s chair put away, shorter at the same scale, the stool\'s seat either side of her, the same twice (' + needle.seatedSeen + ')');
+    check(needle.toGlass && String(needle.flatHand) === '1,1,0,0' && needle.kneel && needle.toCollar && String(needle.collarHands) === '0,1,1,0', '5e. at the glass beat the glass hand flat at her neck (MS 3106) and the needle already in the right (MS 3074); at the collar the glass thumb ready; no fist; Kaelen kneels: no standing legs drawn (' + needle.flatHand + ' / ' + needle.collarHands + ', ' + needle.kneel + ')');
+    check(String(needle.pinchFlat) === '1,1,0' && String(needle.pinchHeld) === '2,0,0' && needle.pinchLow && needle.pinchOrig, '5c. the needle held in a pinch of the right hand; the glass thumb held off the finger, then pinching while Use is held (MS 3106, 3116); no fist (' + needle.pinchFlat + ' / ' + needle.pinchHeld + ', lowered ' + needle.pinchLow + ', Original ' + needle.pinchOrig + ')');
     check(needle.toPegs && needle.toLook && needle.crouched && needle.slip2 && needle.slip3 && needle.plays && needle.done, '5. a move while Crane crouches a foot away is a slip, "Kaelen did not move."; after two slips the beat plays itself');
     check(needle.callingAfter && needle.slips >= 3 && needle.holdCard, '12. the Glass-Hand\'s line after the needle; p125b_slips counted; the Hold card follows');
 
@@ -292,7 +293,7 @@ function verbatim(t, lines) {
     check(hold.flat && hold.slip && hold.again && hold.toStopped && hold.heard && hold.cantorNone, '6. releasing the note before the cue is a slip, "the last thing a Cantor does is stop", and the note again; the Root hears her, "Mark it", the lullaby stops');
     check(JSON.stringify(hold.curve) === '[174,116,174,116]' && hold.fifth && hold.cue && hold.through && hold.result, '6. part two: through the lock on 174, then "SING IT DOWN" and the fifth, 174 116 174 116 (' + JSON.stringify(hold.curve) + '); the book\'s result card');
     check(!!hold.hours && hold.hours.length === 0, '6. no text says or implies that hours have passed (' + (hold.hours || []).join(' | ') + ')');
-    check(hold.toBolts && hold.boltsCard && hold.callingB, '7. Kaelen\'s boots after "The lullaby stopped."; the four hours as what lies ahead (3126) and the fuse (3156-3160) here; the Glass-Hand\'s bolts line');
+    check(hold.toBolts && hold.boltsCard && hold.callingB, '7. Kaelen\'s boots after "The lullaby stopped."; the four hours as what lies ahead (3156) and the fuse (3186-3190) here; the Glass-Hand\'s bolts line');
     check(hold.walkWait && hold.kneelHint && hold.noStepAway, '7. "Slippage on the lock", "Spanner"; the walk to the drum, then "Kneel at the plate."; no "step away from the drum" before the coil');
     check(hold.toPlate && Math.abs((hold.boltSecs || 0) - 51) <= 1 && hold.calls === 5 && hold.noBoltCount, '7. the plate comes off at 51 s of game time (' + (hold.boltSecs || 0).toFixed(1) + '); Tobiah calls five times (' + hold.calls + '); no timer or bolt count on screen');
     check(hold.toChoice && hold.oneChoice && hold.notSeated && hold.seated && hold.callingB2, '7. the only choice at "Sir, what\'s that?" is "You\'ll want to hold onto something."; it seats the coil');
@@ -345,7 +346,7 @@ function verbatim(t, lines) {
       function norm(s) { return String(s).replace(/<\/?i>/g, '').replace(/\s+/g, ' ').trim(); }
     });
     check(rope.card && rope.active && rope.vaneHidden && rope.to5 && rope.takeHint, '9. Vane\'s boots from the count; "Take the axe." at Five');
-    check(rope.noTake && rope.back5 && rope.axe, '9. no take by the end of Five is a slip (3752), back to Five; taking it puts the axe in currentWeapon()');
+    check(rope.noTake && rope.back5 && rope.axe, '9. no take by the end of Five is a slip (3868), back to Five; taking it puts the axe in currentWeapon()');
     check(rope.to7 && rope.early && rope.back7 && rope.to10 && rope.late && rope.back9, '9. a cut before Ten is a slip; no cut by Ten + 2.5 s is a slip back to Nine with "\'Do it,\' said Kaelen."');
     check(rope.to10b && rope.cut && rope.nothing && rope.order, '9. One to Ten in order with the book\'s lines; Vane cut the line; after the cut the Song key shows "Nothing came up at all."');
     check(rope.toAfter && rope.after && rope.weaponBack && rope.ledger && rope.r45 && rope.noHoldDrum, '9. the book\'s after card; Aldric in the ledger once; r45 reaches 7; holdDrum is gone');
@@ -386,9 +387,9 @@ function verbatim(t, lines) {
       return out;
     });
     check(names.tags && names.three && names.card && names.active && names.toCorwin && names.hint, '10. Sable\'s boots after "Go on, then"; "Keep your eyes on him."');
-    check(names.restN > 0 && names.fistN === 0, '10c. "She put her good hand flat on the lid" (MS 4518): an open hand laid flat is drawn, and no fist (' + names.restN + ' open, ' + names.fistN + ' fists)');
+    check(names.restN > 0 && names.fistN === 0, '10c. "She put her good hand flat on the lid" (MS 4638): an open hand laid flat is drawn, and no fist (' + names.restN + ' open, ' + names.fistN + ' fists)');
     check(names.slip && names.again, '10. looking 15 degrees down during an entry is a slip, "she did not look at it", and the same entry again');
-    check(names.toEnd && names.inOrder && names.whole && names.iknow, '10. the three entries are MS 4556, 4560 and 4564 whole, in that order; "Your engineer told me."');
+    check(names.toEnd && names.inOrder && names.whole && names.iknow, '10. the three entries are MS 4676, 4680 and 4684 whole, in that order; "Your engineer told me."');
     check(names.filed && names.frag && names.callingNone, '10. the filed card follows; no fragment is spent');
 
     // ---------------------------------------------------------------- 10b: Codex on #165 (two P2s)
@@ -427,7 +428,7 @@ function verbatim(t, lines) {
       loadMap('deepwoods'); G.state = 'play'; G.player.hp = G.player.hpMax = 999;
       window.__msgs.length = 0; window.__ev.length = 0; window.__hz.length = 0;
       let q = NPCS.lyra_dw.quest(G); q = NPCS.lyra_dw.quest(G);
-      const plan = q.choices[0].f(G); out.plan = /She looks at Kaelen\./.test(plan) && !/She looks at you/.test(plan) && f.ring_set;   // (the plan card is the game's present-tense retelling of MS 6022-6036; 6028 has 'She looked at Kaelen.')
+      const plan = q.choices[0].f(G); out.plan = /She looks at Kaelen\./.test(plan) && !/She looks at you/.test(plan) && f.ring_set;   // (the plan card is the game's present-tense retelling of MS 6274-6288; 6280 has 'She looked at Kaelen.')
       const t = G.map.triggers.find((o) => o.id === 'ring');
       Engine.cam.x = RING.cx; Engine.cam.y = RING.cy + 0.5; t.inside = false; checkTriggers();
       const c = T.last(); out.card = !!c && /In her boots/.test(c.t) && /She walked out past the last lamp at the second hour/.test(c.b) && c.c[0].t === 'Sing.';
@@ -477,13 +478,14 @@ function verbatim(t, lines) {
       await ACCESS.setLocale('fr');
       for (const id in WANT) for (const m of MOM) { const l = BOOTS125.callingLines(id, m); if (l) for (const s of l) if (STORY_I18N.translate(s) == null) out.fr.push(s.slice(0, 50)); }
       const miss = BOOTS125.TEXTS.filter((s) => typeof s === 'string' && s.length > 1 && STORY_I18N.translate(s) == null);
-      out.miss = miss.slice(0, 5); out.nMiss = miss.length; out.n = BOOTS125.TEXTS.length;
+      out.miss = miss; out.n = BOOTS125.TEXTS.length;
       await ACCESS.setLocale('en');
       return out;
     });
     check(!!calling.rows && Object.values(calling.rows).length === 6 && Object.values(calling.rows).every(Boolean), '12. each calling has its before and after lines at its own moments and none at the others (' + JSON.stringify(calling.rows) + ')');
-    check(!!calling.fr && calling.fr.length === 0 && calling.nMiss === 0, '12, 23. every calling line and every BOOTS125 text has French (' + calling.nMiss + ' of ' + calling.n + ' missing: ' + JSON.stringify(calling.miss) + ')');
-    const notInTsv = ((await page.evaluate(() => BOOTS125.TEXTS.slice())) || []).filter((s) => !tsvPairs.has(s));
+    calling.miss = (calling.miss || []).filter((t) => !waits(t)); calling.nMiss = calling.miss.length;
+    check(!!calling.fr && calling.fr.length === 0 && calling.nMiss === 0, '12, 23. every calling line and every BOOTS125 text has French (' + calling.nMiss + ' of ' + calling.n + ' missing: ' + JSON.stringify(calling.miss.slice(0, 5)) + ')');
+    const notInTsv = ((await page.evaluate(() => BOOTS125.TEXTS.slice())) || []).filter((s) => !tsvPairs.has(s) && !waits(s));
     check(notInTsv.length === 0, '23. every string in BOOTS125.TEXTS is in a TSV (' + notInTsv.length + ' not: ' + notInTsv.slice(0, 2).map((s) => s.slice(0, 50)).join(' | ') + ')');
 
     // ---------------------------------------------------------------- 13-17: old saves

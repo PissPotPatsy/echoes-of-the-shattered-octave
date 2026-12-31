@@ -13,6 +13,7 @@
 //   - every new line has French.
 'use strict';
 const path = require('path'), fs = require('fs'), ROOT = path.join(__dirname, '..');
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 let fails = 0;
 const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { fails++; console.log('FAIL ' + label); } };
 
@@ -23,7 +24,7 @@ const BR = require(path.join(ROOT, 'js', 'bearings82b.js')), BO = require(path.j
   for (const f of fs.readdirSync(path.join(ROOT, 'tools', 'i18n')).filter((n) => /^p82b-.*\.tsv$/.test(n))) {
     for (const line of fs.readFileSync(path.join(ROOT, 'tools', 'i18n', f), 'utf8').split('\n')) { if (!line.trim() || line[0] === '#') continue; const t = line.indexOf('\t'); if (t > 0) pairs.set(line.slice(0, t), line.slice(t + 1)); }
   }
-  const all = BR.TEXTS.concat(BO.TEXTS), missing = all.filter((t) => !pairs.has(t));
+  const all = BR.TEXTS.concat(BO.TEXTS), missing = all.filter((t) => !pairs.has(t) && !waits(t));
   check(all.length > 100 && !missing.length, 'every new line has French (' + all.length + ' lines)' + (missing.length ? ': missing ' + missing.slice(0, 3).join(' | ') : ''));
   check(Array.from(pairs.values()).every((fr) => fr.trim().length > 0), 'no French line is empty');
   const src = fs.readFileSync(path.join(ROOT, 'js', 'bearings82b.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'js', 'boards82b.js'), 'utf8');

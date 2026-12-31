@@ -6,7 +6,7 @@
 //  not beaten and not simply passed; the sleeper under the Shelf is another thing and is never shown).
 //
 //  CANON. "He had drunk in the taverns of Redoubt Zero, where the dead don't rot." (Book One, 1367, Vane.) "Whisper-Grove
-//  to the garrison at Redoubt Zero. Thirteen hundred-odd crates' worth, and I signed for every one" (Book One, 3888): a
+//  to the garrison at Redoubt Zero. Thirteen hundred-odd people, and I signed for every one" (Book One, 4006): a
 //  garrison supplied by air, with crates of cores ("four hundred murmuring people stacked in straw", 3882). "Forward
 //  position. Closest permanent structure to the Maw. Ninety-day rotations, strictly enforced." (Vol II, 418; "Vaelen
 //  stayed longer" is struck by Vol III, 20.) "Redoubt Zero guards the southern lip" (Series Bible, 229). The Maw: looking

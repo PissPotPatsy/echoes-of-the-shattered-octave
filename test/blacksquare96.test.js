@@ -1,6 +1,7 @@
 // Phase 96: the black square in front of the Basilica's west end (js/blacksquare96.js, global BLACKSQUARE96).
 // Run: PREVIEW_URL=http://127.0.0.1:4183 node test/blacksquare96.test.js
 'use strict';
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const URL0 = process.env.PREVIEW_URL || 'http://127.0.0.1:4183';
 let fails = 0;
@@ -72,8 +73,8 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const s1 = A.strokes(), hh = A.tollsHeard(); G.tod = 0.4996; update(0.016); update(0.016); G.tod = 0.5002; update(0.016);
     for (let k = 0; k < 140; k++) update(0.1);
     out.noon = A.strokes() - s1 === 3 && A.tollsHeard() - hh === 1 && G.flags.p96c_tolls === 2;
-    // and the third hour
-    const s2 = A.strokes(); G.tod = 0.1248; update(0.016); G.tod = 0.1252; update(0.016); for (let k = 0; k < 140; k++) update(0.1);
+    // and the fourth hour
+    const s2 = A.strokes(); G.tod = 1 / 6 - 0.0002; update(0.016); G.tod = 1 / 6 + 0.0002; update(0.016); for (let k = 0; k < 140; k++) update(0.1);
     out.third = A.strokes() - s2 === 3;
     // a long rest steps over noon without ringing; the count stops at nine
     const s3 = A.strokes(); G.tod = 0.40; update(0.016); G.tod = 0.60; update(0.016); out.rest = A.strokes() === s3;
@@ -105,12 +106,12 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   check(r.wave, 'the silence goes down level on level: row 7 at once, row 200 after about ten seconds');
   check(r.hush && r.answerAgain, 'while the silence holds the shutters do not answer; after it, they do');
   check(r.lift, 'the silence lifts forty seconds after the last stroke, everywhere');
-  check(r.noon && r.third, 'noon and the third hour each ring it once, by the hour crossing');
+  check(r.noon && r.third, 'noon and the fourth hour each ring it once, by the hour crossing');
   check(r.rest && r.cap, 'a long rest steps over the hour without ringing; the count stops at nine');
   check(r.tiersLine && r.still && r.noTalk && r.walkAgain, 'in the Tiers: one line a toll; the folk stand still under the silence and do not talk, then walk again');
   check(r.art && r.dome, 'the art is made in code, and the dome over the line is white');
   const texts = await page.evaluate(() => BLACKSQUARE96.TEXTS);
-  let fr = null; try { const { hash, norm } = require('../tools/i18n/lib'); const d = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'locales', 'story', 'fr.json'), 'utf8')); fr = texts.filter((t) => !/\{\d/.test(t) && d.s[hash(norm(t))] == null); } catch (e) { fr = ['(could not read fr.json: ' + e.message + ')']; }
+  let fr = null; try { const { hash, norm } = require('../tools/i18n/lib'); const d = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'locales', 'story', 'fr.json'), 'utf8')); fr = texts.filter((t) => !waits(t) && !/\{\d/.test(t) && d.s[hash(norm(t))] == null); } catch (e) { fr = ['(could not read fr.json: ' + e.message + ')']; }
   check(fr.length === 0, 'every new line has its French' + (fr.length ? ': ' + fr.slice(0, 3).join(' | ') : ''));
   const bad = texts.filter((t) => /Seraphina|Severin|Lyra|Kaelen|Ignatius|Solenne|Calloway|Under-Choir|Vane|herald|proclaim|Restoration|Rite|Vessel|angel|Cantor/i.test(t) || /—/.test(t));
   check(bad.length === 0, 'no book character is named; no herald, no proclamation, no Rite; no em dashes' + (bad.length ? ': ' + bad.slice(0, 3).join(' | ') : ''));

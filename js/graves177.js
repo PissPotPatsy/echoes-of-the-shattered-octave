@@ -4,8 +4,8 @@
 //  them all look different from one another."
 //
 //  CANON (Book One, the manuscript):
-//    MS 308   "You stepped around the churchyard, where the graves had begun to heave in the spring ... The sexton had
-//             started salting every new grave by the barrow-load, and binding the jaws of the dead with linen, and setting
+//    MS 318   "You stepped around the churchyard, where the graves had begun to heave in the first spring of the bore ...
+//             The sexton salted every new grave by the barrow-load, and bound the jaws of the dead with linen, and set
 //             a flat stone on each tongue, so that no corpse in Oakhaven could ring."
 //    MS 849   Aldric: "I buried the Wetherby twins, and the Hale girl, and the miller's three, and eleven more that winter
 //             ... in ground so hard the sexton had to burn fires on it to get the spade in."

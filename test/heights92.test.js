@@ -1,6 +1,7 @@
 // PREVIEW_URL=http://127.0.0.1:4175 PLAYWRIGHT_MODULE=/path/to/playwright node test/heights92.test.js
 // Phase 92: the Dawning Heights, part one (js/heights92.js): the Umbral Tiers from the Keel Docks to the iron door.
 'use strict';
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 let fails = 0;
 const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { fails++; console.log('FAIL ' + label); } };
 (async () => {
@@ -138,7 +139,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   check(r.foes && r.standing, 'bleach-hounds and the Lamplighter are painted; everyone stands on a walkway ' + JSON.stringify(r.off));
   // every new line has its French (tools/i18n/p91-souls.tsv, merged into locales/story/fr.json)
   const texts = await page.evaluate(() => HEIGHTS92.TEXTS);
-  let fr = null; try { const { hash, norm } = require('../tools/i18n/lib'); const d = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'locales', 'story', 'fr.json'), 'utf8')); fr = texts.filter((t) => !/\{\d/.test(t) && d.s[hash(norm(t))] == null); } catch (e) { fr = ['(could not read fr.json: ' + e.message + ')']; }
+  let fr = null; try { const { hash, norm } = require('../tools/i18n/lib'); const d = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'locales', 'story', 'fr.json'), 'utf8')); fr = texts.filter((t) => !waits(t) && !/\{\d/.test(t) && d.s[hash(norm(t))] == null); } catch (e) { fr = ['(could not read fr.json: ' + e.message + ')']; }
   check(fr.length === 0, 'every new line has its French' + (fr.length ? ': ' + fr.slice(0, 3).join(' | ') : ''));
   check(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));
   await browser.close();

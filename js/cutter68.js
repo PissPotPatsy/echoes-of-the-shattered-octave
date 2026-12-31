@@ -60,7 +60,7 @@ const CUTTER68 = (function () {
   const TX = {
     // 1 eleven minutes
     loadTitle: S('Eleven minutes'),
-    load: S('They loaded in eleven minutes with a column of smoke standing over the Malting and every bird in the Spectral Woods going up out of the willows at once.'),
+    load: S('They loaded in eleven minutes with a column of smoke standing over the Malting, and nothing went up out of the willows at the noise, because there was nothing in the Spectral Woods to go up.'),
     figBA: S('Pennick did his figures on the ladder, shouting them upward, which was how Vane learned that his ship was now carrying four hundred and thirty-two cores, twenty-one Oakhaven survivors, five crew, one archivist, one press at four hundredweight, one woman who could not stop screaming, and one thing that was walking up the mast-ladder at that moment and putting a hundred and sixty pounds on each rung.'),
     figB: S('Pennick did his figures on the ladder, shouting them upward, which was how Vane learned that his ship was now carrying four hundred and thirty-two cores, twenty-one Oakhaven survivors, five crew, one archivist, one press at four hundredweight, and one woman who could not stop screaming.'),
     figA: S('Pennick did his figures on the ladder, shouting them upward, which was how Vane learned that his ship was now carrying four hundred and thirty-two cores, twenty-one Oakhaven survivors, five crew, one archivist, one press at four hundredweight, and one thing that was walking up the mast-ladder at that moment and putting a hundred and sixty pounds on each rung.'),
@@ -139,11 +139,11 @@ const CUTTER68 = (function () {
     plaza: S('They came the way they had come through the plaza — grey oilcloth, silver mesh, felted rods, no shouting at all — and they came down a rope at forty feet over a moving ship, which told Vane something he would have preferred not to know about the Office\'s training.'),
     crouch: S('The first one hit the deck in a crouch, perfectly balanced.'),
     aegis: S('The Aegis Sentinel picked him up off it and threw him over the side.'),
-    aegis2: S('It was not a fight. There was no exchange. Nine feet of Office ironwork took an Office proctor by the arm and the belt and threw him out over the rail into four hundred feet of nothing without breaking stride, and the man made no sound going down, because he had been trained not to.'),
+    aegis2: S('It was not a fight. There was no exchange. Nine feet of Office ironwork took an Office proctor by the arm and the belt and threw him out over the rail into the mist between the willows without breaking stride, and the man made no sound going down, because he had been trained not to, and then there was the sound of the road.'),
     aegis3: S('The second one it caught mid-drop and put through the deckhouse wall.'),
     aegis4: S('The third and fourth had the sense to go for the rope rather than the deck, and one of them got his rod into the back of the Aegis\'s knee-strut hard enough to bend something, and the machine turned round with the deliberation of a man noticing weather and caught him by the mesh of his mask.'),
     aegis5: S('<i>DEFEND THE SINGERS</i>, said the stencil on its chest, four feet from the proctor\'s face.'),
-    aegis6: S('Vane looked away. He had the wheel. That was his excuse, and he kept it.'),
+    aegis6: S('Vane looked away. He had the wheel. That was his excuse, and he kept it.<br><br>He looked back too soon. The hand was closing on the mesh, not hard, as a child closes its hand on a moth that it means to keep. When it opened, the mask dropped out on to the deck, and it was about the size of a walnut. The machine bent its head and studied its palm. That was the right hand. The left, with the red cloak in it, was straight up over its head, as high as it would go. It had put it up there so that it should not get wet.'),
     aegisGo: S('The line'),
     fightGo: S('Meet them at the rail'),
     fightHint: S('The second one is coming down the line behind him. Meet them at the rail.'),
@@ -153,7 +153,7 @@ const CUTTER68 = (function () {
     echoFightGo: S('The rail'),
     // 6 don't cut it
     lineTitle: S('Don\'t cut it'),
-    line: S('"The line!" Tobiah was at the shrouds with an axe he had no idea how to use. "Captain, the hook — if we cut it we drop—"<br><br>"Don\'t cut it."<br><br>"<i>What?</i>"'),
+    line: S('"The line!" Tobiah was at the shrouds with an axe he had no idea how to use. "Captain, the hook — if we cut it we drop—"<br><br><i>One</i>, thought Vane, from habit, and found that there was no two. He was not going to count this one.<br><br>"Don\'t cut it."<br><br>"<i>What?</i>"'),
     line2: S('"<i>Don\'t cut it!</i>" Vane put the wheel hard over. "Mags! Starboard! Take her <i>starboard</i> — into the trees — I want that cutter\'s bow where we are now in four seconds—"'),
     line3: S('Mags could not hear him and did not need to. She had been watching his hands on the wheel for nine years.'),
     lineGo: S('Hold on'),

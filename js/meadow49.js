@@ -65,7 +65,7 @@ const MEADOW49 = (function () {
     letGone: S('You stay. Lyra goes past you down the lane at a run, without a voice to call with.'),
     // 2 the crossing
     crossTitle: S('The Flume crossing'),
-    cross: S('Where the tannery lane meets the bank, the Hedge comes right down to the water, and the runoff goes out under it through a stone culvert with an iron grate. Its bars rusted through at the bottom two winters ago. The grate is pushed aside. A small bucket lies on its side in the mud, a trickle of water running out of it into the reeds.'),
+    cross: S('Where the tannery lane meets the bank, the Hedge comes right down to the water, and the runoff goes out under it through a stone culvert with an iron grate. Its bars rusted through at the bottom two winters ago. The rusted bars are bent aside, not much wider than a boy. A small bucket lies on its side in the mud beside them, a trickle of water running out of it into the reeds.'),
     crossLeft: S('Tam is on his stool with his blanket over his knees, and his face has gone grey. "I didn\'t see," he says. "I was listening. I\'d stopped. Just for a bit. I was only..."'),
     crossTold: S('Tam is already down at the grate on his knees, his blanket in the mud. "He went past me," he says. "I heard him from the bench and I came, and I was too slow. You told me it isn\'t her. I know it isn\'t her."'),
     crossVoice: S('From the far side of the Hedge, very clearly, a woman begins to sing in the Narrow, low and sweet and patient, the Root and down: Lyra\'s voice, her old voice, the whole one. "Come on, love. Come here. Let me sing to your hands." And a small voice, further off than it should be: "Lyra? I can\'t see you." Lyra pulls her wrist out of Tam\'s hand, very gently, and goes down on her knees in the tannery mud, and into the culvert.'),
@@ -90,7 +90,7 @@ const MEADOW49 = (function () {
     jitter: S('The jitter comes out of the tree-line, low and fast, a sound like rain coming across a field.'),
     caught: S('Lyra has him. She turns for the culvert with his arms round her neck and his stiff small root-hands clasped behind her, and runs.'),
     // 6 Tam's walk
-    tam: S('From the gap beside the culvert, somebody begins to sing The Miller\'s Daughter, at the top of a voice he has been saving. Old Tam comes out of the culvert on his hands and knees and stands up with his blanket round his shoulders, and walks away from you along the Hedge, his face turned up to the dark, going up for the high note.'),
+    tam: S('From the Hedge, from the mouth of the culvert, somebody begins to sing The Miller\'s Daughter, at the top of a voice he has been saving. Old Tam comes out of the culvert on his hands and knees and stands up with his blanket round his shoulders, and walks away from you along the Hedge, his face turned up to the dark, going up for the high note.'),
     veer: S('The hounds go past you. Not at you; past you, like a gust of wind that has changed its mind, the whole pack of them veering away across the meadow after the old man\'s song.'),
     gone: S('He misses the high note. Then there is nothing out there but the jitter, and the mist, and the song, still going, in his voice, a quarter-tone flat, moving away along the Hedge.'),
     back: S('Lyra is through. Go back under the Hedge.'),
