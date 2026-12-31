@@ -7,6 +7,7 @@ Written at the end of the 8–13 December session for the next one. The owner pl
 - **Everything is merged to `main`.** The last game change is pull request #95 (Phase 195); this file's pull request follows it. No working branch holds unmerged work.
 - **The repository** is `PissPotPatsy/echoes-of-the-shattered-octave` (moved from the locked-out `dribblejerp-KlunkDunker` account on 4 Dec). The game is published from `main` at `https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/`.
 - **The game:** `index.html` (284 script tags), `js/` (283 files), `test/` (293 suites), `locales/`, `img/`, `voices/`.
+- **The books' reading app (30 Dec):** `reader/`, published at `https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/`. It has its own page and its own offline copy, and shares nothing with the game. After any change to a manuscript run `python3 story/tools/build_reader.py` (it also remakes the downloads), then `node test/reader.test.js`. It hides the names of chapters the author has not opened: keep it so.
 - **The story:** `story/Books/` (the four books; the repo holds the only copies of Book One, Book Two Ch1-3, Book Four Part Two and the Series Bible), `story/World Bibles/` (Vol VIII is the game's own layer, newest entries first), and `story/Game Layer/` (one record per phase).
 - **The claude.ai Project "Shattered Octave"** holds a copy of every record (`claude/Game - …`) and the owner's rulings. The latest: `claude/Game - Rulings of 12 Dec 2026.md`, which covers 12 and 13 Dec.
 

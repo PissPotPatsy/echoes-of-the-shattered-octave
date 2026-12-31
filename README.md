@@ -20,6 +20,39 @@ Explore Oakhaven and the land past the Hedge, then sail the Drift-Kestrel to Whi
 
 > **What is still to be done, and where the books and the World Bible are kept:** [`HANDOVER.md`](HANDOVER.md).
 
+## Read the books
+
+<p align="center">
+  <a href="https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/"><img src="screenshots/readme/btn-read.png" alt="Read the books" height="64"></a>
+  &nbsp;
+  <a href="https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/downloads/shattered-octave-reader.html"><img src="screenshots/readme/btn-download.png" alt="Download the app as one file" height="64"></a>
+</p>
+
+<p align="center"><a href="https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/"><img src="screenshots/readme/reader-shelf.jpg" alt="The reading app's shelf: five coloured plates, one for each book, each with its own figure in sand" width="880"></a></p>
+
+All five books in one reading app: **[pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/)**. Each book is a metal plate, and the sand on it settles into its figure as you read. Scroll or turn pages, change the type and colours, search, highlight, keep notes, or have it read aloud. It keeps your place.
+
+**Put it on your phone or Chromebook.** Open the link in Chrome and press **Install the app**. If the button isn't there:
+
+- Android: Chrome's ⋮ menu, then *Add to Home screen*, then *Install*.
+- Chromebook: Chrome's ⋮ menu, then *Cast, save and share*, then *Install page as app*.
+
+After that it opens from its own icon, with no internet. Your place is kept on each device; to carry it to another, use *Settings*, *Save my place and notes to a file*, and load that file there.
+
+**Download the books**
+
+| Book | E-book, for any reading app |
+| --- | --- |
+| One, *The Silenced Province* | [Download](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/downloads/shattered-octave-book-1.epub) |
+| Two, *The Great Discord* | [Download](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/downloads/shattered-octave-book-2.epub) |
+| Three, *The Hall of Carriage* | [Download](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/downloads/shattered-octave-book-3.epub) |
+| Four, *The Relief Shift* | [Download](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/downloads/shattered-octave-book-4.epub) |
+| Five, *The Resonant Accord* | [Download](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/downloads/shattered-octave-book-5.epub) |
+
+The one-file app is a web page with everything inside it: save it, then open it in Chrome. The app lives in [`reader/`](reader/). When a book changes, run `python3 story/tools/build_reader.py` and commit the result.
+
+<p align="center"><img src="screenshots/readme/reader-phone.jpg" alt="The reading app on a phone: the shelf, a chapter's opening plate, and a page of text" width="720"></p>
+
 ## See it move
 
 <table>
