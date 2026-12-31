@@ -376,7 +376,7 @@ const RAID235 = (() => {
         put('kaelen', rope[0], k === 'frame' ? 'haul' : 'down', k === 'frame' ? A('hinge') : [rope[0][0], 17]); tob('hold'); put('vane', vaneAt, k === 'shot' && t < 2.4 ? 'shoot' : 'stand', A('hinge'), 3);
       } else {
         put('lame', A('hinge'), 'dead', L, 1.2);
-        const kept = s > NUM.forty || (s === NUM.forty && (k === 'water' || (k === 'rake' && t > 9))); kidUp = kept;
+        const kept = s > NUM.forty || (s === NUM.forty && (k === 'water' || (k === 'rake' && t > 9))); kidUp = kept && !(s === NUM.done && !(Number(F().r235) >= NUM.done));
         if (s === NUM.forty) {
           tob('hold');
           if (k === 'in') put('kaelen', rope[0], t < 11 ? 'down' : 'push', L);
@@ -393,7 +393,7 @@ const RAID235 = (() => {
           tob(k === 'count' ? 'pressed' : 'hold'); put('second', off.t > 0 ? [A('behind')[0] + 0.3, A('behind')[1] - 0.35] : A('behind'), k === 'count' && !(off.t > 0) ? 'press' : 'behind', ring, 1.6, k === 'sir'); put('kaelen', k === 'sir' ? [8.9, 9.3] : [9.6, 11.6], 'stand', ring, 1.1);
         } else if (s === NUM.rope) {
           tob(k === 'still' ? 'hands' : 'letgo'); put('kaelen', [8.9, 8.2], 'stand', BLOCK(), 1.6); hang(put, k === 'runs' ? t : 9);
-        } else if (late) {
+        } else if (s === NUM.cart) {
           const bl = BLOCK(), out = ['out', 'ready'].includes(k), after = ['name', 'step', 'strap', 'out', 'ready'].includes(k);
           if (!(out && (k === 'ready' || t > 5))) put('tobiah', out ? A('door') : k === 'under' ? ring : after ? [11.4, 9.8] : ring, k === 'under' ? 'haul' : 'hands', k === 'name' ? [9.2, 9.6] : L, 1.7);
           const st = AXE.filter((a) => t >= a).length;
