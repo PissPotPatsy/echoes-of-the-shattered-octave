@@ -323,5 +323,6 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe && typeof PAINT
   }
 
   const FIGS225A = { gestures: NAMES.length, loops: STANDING, names: NAMES.slice() };   // for the rules: gesture0 to gesture21, loop0 to loop17, by these names
+  MOVES221.KIT225 = { drawHands, handRig, keep, relay, legCut, wider, rests, poser, legs, hash, noise };   // (Phase 235) lent to js/figs235.js
   MOVES221.FIGS225A = FIGS225A; if (typeof window !== 'undefined') window.FIGS225A = FIGS225A;
 })();
