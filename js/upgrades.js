@@ -5,9 +5,9 @@
 //  - Spellmaking for Songs (combine notes, intervals, dynamics)
 //  - Coloured dynamic lighting, lantern toggle & distant landmarks
 //  - Difficulty, Accessibility, Subtitles, CRT/Dither/Pixel & Key Rebinding
-//  - Directional Melee modifiers, Blocking & Parrying, Weak Points,
-//    Stealth Backstabs, Throwing Knives, Status Effects, Morale & Surrender,
+//  - Blocking & Parrying, Stealth Backstabs, Throwing Knives, Status Effects,
 //    Boss Phases, Elite Enemies & Trial of the Narrow Arena
+//    (Phase 230: weak places are js/blow230.js's; what perks, traits and light-glass do in a fight is js/paid230.js's)
 // ============================================================
 'use strict';
 
@@ -217,8 +217,7 @@ function renderSpellmaker() {
 }
 
 // ============================================================
-//  2. COMBAT UPGRADES: Directional Melee, Blocking/Parrying,
-//     Weak Points, Status Effects, Stealth Backstabs, Morale & Phases
+//  2. COMBAT UPGRADES: Blocking/Parrying, Status Effects, Stealth Backstabs & Phases
 // ============================================================
 
 // Add Throwing Knives & Rare Named Weapons to WEAPONS & ITEMS
@@ -254,7 +253,7 @@ Object.assign(ITEMS, {
   pebble: { name: 'Skipping Stone', sprite: 'loot', desc: 'A loose throwing stone. Clatters where it lands, drawing idle listeners. O opens the throw panel.', use: 'distraction', value: 1 },
   empty_bottle: { name: 'Empty Glass Bottle', sprite: 'loot', desc: 'An empty bottle, not a Vox-Bottle. Shatters farther away and draws more listeners. O opens the throw panel.', use: 'distraction', value: 1 },
   bandage: { name: 'Clean Linen Bandage', sprite: 'loot', desc: 'Stops bleeding and restores 6 health.', use: 'bandage', n: 6, value: 4 },
-  whetstone: { name: 'Quarry Whetstone', sprite: 'loot', desc: 'Restores 35% condition to your readied weapon.', use: 'whetstone', n: 35, value: 7 },
+  whetstone: { name: 'Quarry Whetstone', sprite: 'loot', desc: 'Drawn along a blade, it makes it strike 1 harder for a day.', use: 'whetstone', n: 1, value: 7 },
   shard: { name: 'Light-Glass Shard', sprite: 'coil', desc: 'A raw green-gold shard harvested from a root-vein. Used to enchant weapons at a forge or Song-book.', use: 'enchant', value: 24 },
   herb_willow: { name: 'Silver Willow-Bark', sprite: 'loot', desc: 'Foraged bark. Steeped with reed-pith, it brews a tonic.', herb: true, value: 3 },
   herb_reed: { name: 'Sweet Reed-Pith', sprite: 'loot', desc: 'Pith from the Flume banks. Soothes the voice and steadies the Narrow.', herb: true, value: 3 },
@@ -304,15 +303,14 @@ const BACKGROUNDS = [
 ];
 
 const CLASS_ADVANTAGES = [
-  { id: 'pitch', name: 'Pitch-Perfect', cost: 1, desc: 'Songs cost 20% less Voice and never misfire.' },
+  { id: 'pitch', name: 'Pitch-Perfect', cost: 1, desc: 'Songs cost 20% less Voice.' },
   { id: 'hedgestep', name: 'Hedge-Step', cost: 1, desc: 'Movement generates 25% less noise in the Narrow.' },
   { id: 'ironlungs', name: 'Iron Lungs', cost: 1, desc: '+25 Max Fatigue and double breath underwater.' },
   { id: 'backstabber', name: 'Shadow of the Culvert', cost: 1, desc: 'Stealth strikes from behind deal 4× damage instead of 3×.' },
-  { id: 'smith', name: 'Bore-Smith\'s Hand', cost: 1, desc: 'Weapons wear down 50% slower and gain +2 damage.' },
 ];
 
 const CLASS_DISADVANTAGES = [
-  { id: 'glass_sens', name: 'Glass-Sensitive', bonus: 1, desc: 'Proctor hand-presses and bronze chords lock you 3s longer.' },
+  { id: 'glass_sens', name: 'Glass-Sensitive', bonus: 1, desc: 'Proctor hand-presses and bronze chords lock a glass arm 3s longer.' },
   { id: 'heavy_foot', name: 'Heavy Footfalls', bonus: 1, desc: 'Running adds +0.8 more noise.' },
   { id: 'frail_voice', name: 'Scarred Throat', bonus: 1, desc: '-8 Max Voice.' },
   { id: 'wanted', name: 'On the Registrar\'s List', bonus: 1, desc: 'Office Proctors spot you from further away (-20 Office standing).' },
@@ -323,8 +321,8 @@ const PERK_LIST = [
   { id: 'silentstep', name: 'Keeper of the Narrow', desc: 'Your resting noise floor stays safely at 2.0; Unwriting takes twice as long.' },
   { id: 'parry', name: 'Riposte of Fortis', desc: 'Parry window is 40% wider and a successful parry restores 8 Fatigue and stuns for 2.5s.' },
   { id: 'resonant_lung', name: 'Cantor\'s Lung', desc: '+15 Max Voice and Voice regenerates twice as fast.' },
-  { id: 'glass_drinker', name: 'Heartglass Temper', desc: 'Glass kills heal +8 HP and reduce your glassing tideline by 2%.' },
-  { id: 'surgeon', name: 'Grafter\'s Anatomy', desc: 'Tonics and bandages heal +50% more and critical hits cause Bleeding.' },
+  { id: 'glass_drinker', name: 'Heartglass Temper', desc: 'When your glass ends one of the Cacophony it heals 8 HP, not 4, and your tideline goes down by 2, not up.' },
+  { id: 'surgeon', name: 'Grafter\'s Anatomy', desc: 'Tonics and bandages heal 50% more.' },
 ];
 
 const FACTIONS = {
@@ -383,8 +381,9 @@ function ensurePlayerUpgrades(p) {
   if (p.background != null) p.background = cleanText(p.background, 48);
   if (!p.factions || typeof p.factions !== 'object') p.factions = { hedge: 10, synod: 0, office: -5, captains: 5 };
   for (const fk of ['hedge', 'synod', 'office', 'captains']) p.factions[fk] = isFinite(+p.factions[fk]) ? clamp(Math.round(+p.factions[fk]), -100, 100) : 0;
-  if (!p.weapCond || typeof p.weapCond !== 'object') p.weapCond = {};
-  if (!p.weapEnch || typeof p.weapEnch !== 'object') p.weapEnch = {};
+  // (an imported save is untrusted: only a setting the forge can make, in its own words; only an edge a whetstone can give)
+  const set = {}; if (p.weapEnch && typeof p.weapEnch === 'object') for (const k of Object.keys(p.weapEnch)) { const e = p.weapEnch[k] && ENCHANTMENTS.find((q) => q.id === p.weapEnch[k].id); if (e && Object.prototype.hasOwnProperty.call(WEAPONS, k)) set[k] = e; } p.weapEnch = set;
+  if (p.edge && !(typeof p.edge === 'object' && typeof p.edge.w === 'string' && Object.prototype.hasOwnProperty.call(WEAPONS, p.edge.w) && Number.isFinite(p.edge.until))) p.edge = null;
   if (!p.customSongs || typeof p.customSongs !== 'object') p.customSongs = {};
   if (p.tknives == null || !isFinite(+p.tknives)) p.tknives = 3; else p.tknives = clamp(p.tknives | 0, 0, 999);
   if (!Array.isArray(p.houseStorage)) p.houseStorage = [];
@@ -442,15 +441,6 @@ function unlockAchievement(id, name, desc) {
   msg(`Achievement unlocked: ${name}`, 'good', 4000);
 }
 
-// Directional Melee & Enhanced Attack Logic
-const DIR_MODS = {
-  'thrust': { dmg: 1.0, hit: 0.12, ap: 0.5, label: 'thrust' },
-  'slash left': { dmg: 1.12, hit: 0.04, cleave: true, label: 'slash left' },
-  'slash right': { dmg: 1.12, hit: 0.04, cleave: true, label: 'slash right' },
-  'chop down': { dmg: 1.32, hit: -0.08, stagger: 0.35, label: 'overhead chop' },
-  'cut up': { dmg: 1.18, hit: 0.0, weak: 0.25, label: 'rising cut' },
-};
-
 function recordBestiary(type, killed) {
   if (!type || !ENEMIES[type]) return;
   if (!UPG.bestiary[type]) {
@@ -499,18 +489,10 @@ function maxCarryWeight(p = G.player) {
   return Math.round(35 + p.attrs.Strength * 0.85 + (p.perks && p.perks.ironlungs ? 15 : 0));
 }
 
-function getWeaponCond(wKey) {
-  const p = G.player; if (!p) return 100;
-  ensurePlayerUpgrades(p);
-  if (WEAPONS[wKey] && WEAPONS[wKey].innate) return 100;
-  if (p.weapCond[wKey] == null) p.weapCond[wKey] = 100;
-  return p.weapCond[wKey];
-}
-
 const ENCHANTMENTS = [
-  { id: 'mending', name: '174 Hz · Root-Harmonic', hz: 174, desc: '+3 damage vs Cacophony; each strike restores 1 HP.' },
-  { id: 'sun', name: '528 Hz · Sun-Glass Edge', hz: 528, desc: '+4 harmonic damage and illuminates dark corridors.' },
-  { id: 'unname', name: '741 Hz · Scribe\'s Chill', hz: 741, desc: '+4 damage vs Legion/Office cores and 25% chance to stun.' },
+  { id: 'mending', name: '174 Hz · Root-Harmonic', hz: 174, desc: '+2 damage vs Cacophony; a blow that lands restores 1 HP, once a second at most.' },
+  { id: 'sun', name: '528 Hz · Sun-Glass Edge', hz: 528, desc: '+2 damage, and in your hand it lights the dark as a lantern does.' },
+  { id: 'unname', name: '741 Hz · Scribe\'s Chill', hz: 741, desc: '+2 damage vs the Legion and the Office\'s men; every fourth blow stops one for a second.' },
 ];
 
 const ALCHEMY_RECIPES = [
@@ -520,24 +502,29 @@ const ALCHEMY_RECIPES = [
   { id: 'whistle', name: 'Hush-Whistle (Wards the Hush)', req: [['herb_reed', 1], ['herb_moss', 1]], out: 'whistle', desc: 'A tuned reed that keeps siphoned air from unwriting you.' },
 ];
 
+// (Phase 230) stone on the blade: it strikes a little harder for a day (js/paid230.js)
+function useWhetstone(wKey) {
+  if (!G.has('whetstone')) return false;
+  if (!PAID230.hone(G.player, wKey)) { msg(PAID230.TX.blunt, 'warn', 2200); return false; }
+  G.take('whetstone'); if (!(typeof FORGE211 !== 'undefined' && FORGE211.whet())) Audio_.sfx.swing();   // (Phase 211)
+  msg(PAID230.TX.honed.replace('{0}', WEAPONS[wKey].name), 'good', 2500); return true;
+}
+
 function renderCrafting(mode) {
   const p = G.player; ensurePlayerUpgrades(p);
   const wKey = p.weapons[p.weapon] || 'sword';
   const W = WEAPONS[wKey];
-  const cond = getWeaponCond(wKey);
-  const ench = p.weapEnch[wKey];
-  const repairCost = Math.max(2, Math.round((100 - cond) * 0.25));
+  const ench = p.weapEnch[wKey], keen = PAID230.edge(p, wKey), blade = PAID230.edged(wKey);
   const shards = G.count('shard');
   const html = `<h2>Forge, Enchanting & Brewing</h2><button class="dfbtn small close" id="x">Close</button>
   <div class="row">
     <div class="col">
-      <h3>Smithing & Weapon Care</h3>
+      <h3>Weapon Care</h3>
       <div class="slot" style="display:block;padding:.7cqh .9cqw">
         <b style="color:var(--gold)">${W.name}</b> ${ench ? `<span class="tag">${ench.name}</span>` : ''}<br>
-        <span>Condition: <b>${Math.round(cond)}%</b> · Weight: ${ITEM_WEIGHTS['w_' + wKey] || 2} st</span><br>
+        <span>${blade ? (keen > 0 ? `Edge: <b>fresh</b>, 1 harder for ${Math.ceil(keen)} hour${Math.ceil(keen) === 1 ? '' : 's'} yet` : 'Edge: as it was') : 'It has no edge to whet'} · Weight: ${ITEM_WEIGHTS['w_' + wKey] || 2} st</span><br>
         <div class="btns">
-          <button class="dfbtn small" id="cr-rep" ${cond >= 100 || p.gold < repairCost ? 'disabled' : ''}>Forge Repair (${repairCost} sov)</button>
-          <button class="dfbtn small" id="cr-whet" ${cond >= 100 || !G.has('whetstone') ? 'disabled' : ''}>Use Whetstone (${G.count('whetstone')})</button>
+          <button class="dfbtn small" id="cr-whet" ${!blade || !G.has('whetstone') ? 'disabled' : ''}>Use Whetstone (${G.count('whetstone')})</button>
         </div>
       </div>
       <h3>Light-Glass Enchanting (${shards} Shard${shards === 1 ? '' : 's'})</h3>
@@ -556,30 +543,15 @@ function renderCrafting(mode) {
   openModal(html, 'craft');
   $('#x').onclick = () => { closeModal(); G.state = 'play'; };
   $('#cr-inv').onclick = () => renderInventory();
-  const repBtn = $('#cr-rep');
-  if (repBtn) repBtn.onclick = () => {
-    if (p.gold < repairCost) return;
-    p.gold -= repairCost; p.weapCond[wKey] = 100;
-    // (Phase 211) the anvil and the quench (js/forge211.js); until they are decoded, Phase 207's hammer on the blade
-    if (!(typeof FORGE211 !== 'undefined' && FORGE211.repair())) Audio_.sfx.hit({ metal: true }, { blunt: true });
-    gainSkill('Glasswork', 1);
-    msg(`You temper and hone the ${W.name} back to 100%.`, 'good', 2500);
-    renderCrafting(mode);
-  };
   const whetBtn = $('#cr-whet');
-  if (whetBtn) whetBtn.onclick = () => {
-    if (!G.has('whetstone')) return;
-    G.take('whetstone'); p.weapCond[wKey] = Math.min(100, cond + 35);
-    if (!(typeof FORGE211 !== 'undefined' && FORGE211.whet())) Audio_.sfx.swing();   // (Phase 211) stone on the blade
-    msg(`You draw the quarry whetstone along the ${W.name}.`, 'good', 2200);
-    renderCrafting(mode);
-  };
+  if (whetBtn) whetBtn.onclick = () => { if (useWhetstone(wKey)) renderCrafting(mode); };
   document.querySelectorAll('[data-ench]').forEach(b => b.onclick = () => {
     if (shards < 1 || W.innate) return;
     const e = ENCHANTMENTS[+b.dataset.ench];
     G.take('shard');
     p.weapEnch[wKey] = e;
-    Audio_.sfx.glasshit(); gainSkill('Glasswork', 3);
+    Audio_.sfx.glasshit(); if (typeof FORGE211 !== 'undefined') FORGE211.repair();   // (Phase 211) the anvil and the quench: it is set in the metal
+    gainSkill('Glasswork', 3);
     unlockAchievement('enchanter', 'Light-Glass Artificer', 'Imbued a weapon with a Light-glass shard.');
     msg(`You set a Light-glass shard into the ${W.name}, tuning it to ${e.name}.`, 'good', 3500);
     renderCrafting(mode);
@@ -1368,11 +1340,7 @@ function renderKeyRebindMenu() {
       return;
     }
     if (it && it.use === 'whetstone') {
-      const wKey = p.weapons[p.weapon] || 'sword';
-      p.weapCond[wKey] = Math.min(100, getWeaponCond(wKey) + 35);
-      G.take(slot.id);
-      Audio_.sfx.swing();
-      msg(`You hone your ${WEAPONS[wKey].name} (+35% condition).`, 'good', 2500);
+      useWhetstone(p.weapons[p.weapon] || 'sword');
       renderInventory();
       return;
     }

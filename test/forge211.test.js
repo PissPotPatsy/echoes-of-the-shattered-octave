@@ -54,13 +54,13 @@ check(/0\.1 \* k \* a \* gain/.test(fol), 'the Reach\'s timber rings twice as lo
         const f0 = FOLEY209.stats().played, o0 = FORGE211.stats().opened;
         useDeco(anvil); out.panel = G.openPanel; out.opened = FORGE211.stats().opened - o0;
         await wait(1200); out.bellows = FOLEY209.stats().played - f0;
-        // repair a worn blade: the anvil, then the quench as its ring dies
-        const p = G.player; ensurePlayerUpgrades(p); const wKey = p.weapons[p.weapon] || 'sword'; p.weapCond[wKey] = 40; p.gold = 200;
+        // (Phase 230: nothing wears a weapon, so nothing is repaired) a shard set in a blade: the anvil, then the quench as its ring dies
+        const p = G.player; ensurePlayerUpgrades(p); p.weapons = ['sword']; p.weapon = 0; G.give('shard', 1);
         renderCrafting(); out.reopened = FORGE211.stats().opened - o0;     // re-drawn, not opened: no second bellows
-        const f1 = FOLEY209.stats().played; document.querySelector('#cr-rep').click();
+        const f1 = FOLEY209.stats().played; document.querySelector('[data-ench="1"]').click(); out.noRepair = !document.querySelector('#cr-rep');
         const after = FOLEY209.stats().played - f1; await wait(4200); out.repair = [after, FOLEY209.stats().played - f1];
         // the whetstone
-        p.weapCond[wKey] = 40; G.give('whetstone', 1); renderCrafting();
+        G.give('whetstone', 1); renderCrafting();
         const f2 = FOLEY209.stats().played; document.querySelector('#cr-whet').click(); out.whet = FOLEY209.stats().played - f2;
         // a brew: the pot bubbling, then poured
         G.give('herb_willow', 2); G.give('herb_reed', 2); renderCrafting();

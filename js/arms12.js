@@ -186,10 +186,13 @@ const ARMS12 = (() => {
   }
 
   // ---- the shield bash ----------------------------------------------------------------------------------------------------
+  // (Phase 230) its own health (as it is for one: js/partner19.js measures it for two) and its own size: the six keepers are made from common
+  // beasts and given both (js/roads86.js and the rest), and were staggered like the whelps they were made from
+  const bulk = (e) => ({ hp: Math.max(((e && e.def) || {}).hp || 0, Math.round(((e && e.hpMax) || 0) / ((e && e.p19s) || 1))), scale: Math.max(((e && e.def) || {}).scale || 1, (e && e._tall) || 0, (e && e.scale) || 0) });
   function classify(e) {
     const d = (e && e.def) || {};
     if (d.boss || d.wildsBoss || d.coda || e.boss) return 'boss';
-    if ((d.scale || 1) >= BAL.heavy.scale || (d.hp || 0) >= BAL.heavy.hp || d.armored || e.type === 'golem') return 'heavy';
+    const b = bulk(e); if (b.scale >= BAL.heavy.scale || b.hp >= BAL.heavy.hp || d.armored || e.type === 'golem') return 'heavy';
     return 'light';
   }
   function findTarget() {
@@ -501,7 +504,7 @@ const ARMS12 = (() => {
   try { wire(); } catch (e) { console.warn('arms12 wiring failed', e); }
   try { wireInput(); } catch (e) { console.warn('arms12 input failed', e); }
 
-  return { grip, BAL, S, st, OFF_IDS, NEW_WEAPONS, STOCK, setSwitch, bash, classify, planKnock, setOff, stowOff, offId, offEligible, dualActive,
+  return { grip, bulk, BAL, S, st, OFF_IDS, NEW_WEAPONS, STOCK, setSwitch, bash, classify, planKnock, setOff, stowOff, offId, offEligible, dualActive,
     enforce, effective, withMods, shieldUsable, appendRows, decorateInventory, stock, load, save };
 })();
 if (typeof window !== 'undefined') window.ARMS12 = ARMS12;

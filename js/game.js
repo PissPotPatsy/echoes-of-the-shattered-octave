@@ -320,12 +320,16 @@ function updateNarrow(dt, moving, running) {
   const p = G.player;
   const an = armorNoise();
   let floor = moving ? (running ? 4.2 + an * 1.3 : 2.4 + an) : 1.0;
+  // (Phase 230) Heavy Footfalls; Hedge-Step, but never so little that the Hush leans in; Keeper of the Narrow (js/paid230.js)
+  if (moving && running && PAID230.trait(p, 'heavy_foot')) floor += PAID230.B.LOUD;
+  if (moving && p.advantages && p.advantages.hedgestep) floor = Math.max(Math.min(floor, 1.6), floor * 0.75);
+  const keeper = !!(p.perks && p.perks.silentstep); if (!moving && keeper) floor = 2;
   if (G.murmurT > 0) { floor = Math.max(floor, 2.6); G.murmurT -= dt; }
   if (G.whistleT > 0) { floor = Math.max(floor, 2.2); G.whistleT -= dt; }
   // decay toward floor
   if (G.noise > floor) G.noise = Math.max(floor, G.noise - dt * 1.4); else G.noise = Math.min(floor, G.noise + dt * 3);
   // the Hush
-  if (G.map.siphoned && G.noise < 1.5 && G.whistleT <= 0 && !(G.boreHold > 0) && !G.escapeTimer) { G.stillT += dt; } else { G.stillT = Math.max(0, G.stillT - dt * 2); }
+  if (G.map.siphoned && G.noise < 1.5 && G.whistleT <= 0 && !(G.boreHold > 0) && !G.escapeTimer) { G.stillT += keeper ? dt / 2 : dt; } else { G.stillT = Math.max(0, G.stillT - dt * 2); }
   const was = G.unwriting; G.unwriting = G.stillT > 7;
   if (G.unwriting && !was) msg('You are too still. Something leans in. Your fingertips are going cold. Move, or murmur (N).', 'bad');
   if (G.unwriting) { p.hp -= dt * 0.8; $('#view').classList.add('unwrite'); if (p.hp <= 0) die('unwrite'); }
@@ -675,7 +679,7 @@ function killEnemy(e, byGlass) {
   else if (e.def.machine === 'golem' && typeof MACHINES222 !== 'undefined' && MACHINES222) msg(MACHINES222.lastWords(e), 'good', 4000);   // (Phase 222) "the whole machine sat down in a screaming cloud of white vapor and did not get up" (Book One, l.3256)
   else if (e.def.faith) faithDown(e);
   else msg(`${theName(e.def.name, true)} is destroyed.`, 'good', 3000);
-  if (byGlass && e.def.cacophony) { const p = G.player; p.hp = Math.min(p.hpMax, p.hp + 4); p.glass = Math.min(100, p.glass + 3); fx('glass', 400); msg('The glass drinks what it broke. The ring is fuller. The tideline climbs.', 'warn'); if (p.glass >= 100) die('heartglass'); }
+  if (byGlass && e.def.cacophony) { const p = G.player; const temper = !!(p.perks && p.perks.glass_drinker); p.hp = Math.min(p.hpMax, p.hp + (temper ? 8 : 4)); p.glass = temper ? Math.max(0, p.glass - 2) : Math.min(99, p.glass + 3); fx('glass', 400); msg(temper ? 'The glass drinks what it broke, and lies quieter for it. The tideline goes down a little.' : 'The glass drinks what it broke. The ring is fuller. The tideline climbs.', temper ? 'good' : 'warn'); }   // (Phase 230, rulings of 30 Dec, 15: hounds never turn a Glass-Hand to the end. Only the story may)
   dropLoot(e);
   if (e.type === 'aegis') aegisDestroyed(e);
   if (e.type === 'weaver' || e.type === 'pressman') wgBossDown(e);
@@ -813,7 +817,7 @@ function attack(dirLabel) {
   if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.struck(e, w, c.x, c.y)) return;   // (Phase 221) Brennick turns a blow from the front
   const R = BLOW230.swing({ p, w, e, by: 'host', dir: dirLabel, x: c.x, y: c.y }); if (!R) { msg(`You miss ${theName(d.name, false)}.`, '', 1500); return; }   // (Phase 230) the one rule for both players: js/blow230.js
   const dmg = R.n, behind = R.behind; if (R.dull) msg(DULL, 'warn');
-  if (w.type === 'glass') p.glass = Math.min(100, p.glass + 0.4);
+  if (w.type === 'glass') p.glass = Math.min(99, p.glass + 0.4);
   if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(e, w); Audio_.sfx.bell(); } else Audio_.sfx.hit(e, w);   // (Phase 207) what was struck, and with what
   Audio_.sfx.enemy(d, 'hurt');
   if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
@@ -1557,7 +1561,7 @@ function pickUp(e, theftConfirmed = false) {
 function useItem(slot) {
   const it = ITEMS[slot.id], p = G.player;
   if (it.use === 'distraction') { closeModal(); G.state = 'play'; throwDistraction(slot.id); return; }
-  if (it.use === 'heal') { p.hp = Math.min(p.hpMax, p.hp + it.n); G.take(slot.id); if (needsOn()) { p.hunger = clamp(p.hunger + 35, 0, 100); msg('Honey, raw egg and willow-bark. You feel a little less like dying, and less empty.', 'good'); } else msg('Honey, raw egg and willow-bark. You feel a little less like dying.', 'good'); }
+  if (it.use === 'heal') { p.hp = Math.min(p.hpMax, p.hp + Math.round(it.n * (p.perks && p.perks.surgeon ? 1.5 : 1))); G.take(slot.id); if (needsOn()) { p.hunger = clamp(p.hunger + 35, 0, 100); msg('Honey, raw egg and willow-bark. You feel a little less like dying, and less empty.', 'good'); } else msg('Honey, raw egg and willow-bark. You feel a little less like dying.', 'good'); }
   else if (it.use === 'voice') { p.voice = Math.min(p.voiceMax, p.voice + it.n); G.take(slot.id); if (needsOn()) { p.hunger = clamp(p.hunger + 35, 0, 100); msg('The honey eases your throat, and the hollow under your ribs.', 'good'); } else msg('The honey eases your throat.', 'good'); }
   else if (it.use === 'ammo') { const k = it.ammo || 'pellets'; p[k] = (p[k] || 0) + it.n; G.take(slot.id); msg(k === 'bolts' ? 'You fill your quiver.' : 'You load three pellets.', 'good'); }
   else if (it.armor) { if (isWorn(slot.id)) removeArmor(it.slot); else equipArmor(slot.id); }
@@ -1981,7 +1985,7 @@ function renderLedger() {
 function renderSongs() {
   const p = G.player;
   openModal(`<h2>Song-book</h2><button class="dfbtn small close" id="x">Close</button><p class="muted">Voice ${Math.round(p.voice)} / ${p.voiceMax}. Every song is sound, and sound is the predator's sense. Cast with F1–F${p.songs.length}.</p>
-  <table>${p.songs.map((s, i) => `<tr><td class="n">F${i + 1}</td><td><b style="color:var(--gold)">${SONGS[s].name}</b> <span class="muted">${SONGS[s].hz ? SONGS[s].hz + ' Hz' : 'under the breath'}</span><br><span class="muted">${SONGS[s].desc}</span></td><td class="n">${SONGS[s].cost} voice<br>${'♪'.repeat(Math.ceil(SONGS[s].noise))}<br><button class="dfbtn small" data-s="${s}">Sing</button></td></tr>`).join('')}</table>`, 'songs');
+  <table>${p.songs.map((s, i) => `<tr><td class="n">F${i + 1}</td><td><b style="color:var(--gold)">${SONGS[s].name}</b> <span class="muted">${SONGS[s].hz ? SONGS[s].hz + ' Hz' : 'under the breath'}</span><br><span class="muted">${SONGS[s].desc}</span></td><td class="n">${PAID230.songCost(SONGS[s])} voice<br>${'♪'.repeat(Math.ceil(SONGS[s].noise))}<br><button class="dfbtn small" data-s="${s}">Sing</button></td></tr>`).join('')}</table>`, 'songs');
   $('#x').onclick = () => { closeModal(); G.state = 'play'; };
   document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { closeModal(); G.state = 'play'; castSong(b.dataset.s); });
 }
@@ -2433,7 +2437,7 @@ function update(dt) {
   if (G.webT > 0) G.webT -= dt;
   if (G.hurtT > 0) G.hurtT -= dt;
   if (G.songFx > 0) G.songFx -= dt;
-  p.voice = Math.min(p.voiceMax, p.voice + dt * 0.08);
+  p.voice = Math.min(p.voiceMax, p.voice + dt * (p.perks && p.perks.resonant_lung ? 0.16 : 0.08));   // (Phase 230: Cantor's Lung)
   updateNarrow(dt, moving, running);
   tickTraps(); if (G.dead) return;
   tickCatacombsPuzzles();

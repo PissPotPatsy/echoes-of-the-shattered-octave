@@ -82,7 +82,7 @@ const STRIKE200 = (function () {
     try { const p = G.player, m = typeof FEEL88 === 'object' ? FEEL88.massOf(p.weapons[p.weapon]) : 1; return m || 0.6; } catch (e) { return 1; }   // a fist or the glass arm: 0.6
   }
   function classOf(e) { try { return typeof ARMS12 === 'object' ? ARMS12.classify(e) : 'light'; } catch (err) { return 'light'; } }
-  function heftOf(e) { const c = classOf(e); return c === 'boss' ? Infinity : c === 'heavy' ? 2.4 : clamp(((e.def && e.def.hp) || 20) / 30, 0.6, 1.6); }
+  function heftOf(e) { const c = classOf(e); return c === 'boss' ? Infinity : c === 'heavy' ? 2.4 : clamp((ARMS12.bulk(e).hp || 20) / 30, 0.6, 1.6); }
   // how long this foe draws back before its blow, in seconds (a whole number of thirtieths)
   function windOf(e) {
     if (!S.on) return B.OLD_POSE;

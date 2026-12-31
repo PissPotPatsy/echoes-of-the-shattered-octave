@@ -88,5 +88,75 @@ step('a blow while a proctor has the press out knocks it out of his hand: yours,
   const r = Q(`const go = (how) => { const e = __field('sword', 'proctor', { hp: 5000 }); damagePlayer; e.p219d = true; e.s200 = 'wind'; const o = BLOW230.open(e), m = __msgs.length; let lost = 0; if (how === 'mate') partyHit(e, 8, false); else if (how === 'song') hurtEnemy(e, 8, { by: 'host', kind: 'song' }); else lost = __swing(e, [0.999, 0.5]).lost; return [o, PRESS219.drawn(e), e.s200, __msgs.slice(m).filter((t) => /out of his hand/.test(t)).length, e.p219off > G.time]; }; return { sword: go('sword'), mate: go('mate'), song: go('song') };`);
   assert.deepEqual(r.sword, [1.5, false, null, 1, true]); assert.deepEqual(r.mate, [1.5, false, null, 1, true]); assert.deepEqual(r.song.slice(0, 3), [1.5, true, 'wind'], 'a Song is no blow');
 });
+// ---------------------------------------------------------------- what is paid for does what it says
+const hit = (id, type, before, dice) => `(() => { const e = __field('${id}', '${type}', { hp: 5000 }); ${before || ''}; return __swing(e, ${JSON.stringify(dice || [0, 0.5])}); })()`;
+step('Bell-Breaker: a quarter more against Legionnaires, Wardens, Golems and the armoured, and against nobody else', () => {
+  for (const [t, more] of [['legionnaire', 1], ['golem', 1], ['warden', 1], ['bosun', 1], ['hound', 0], ['drowned', 0], ['marine', 0]]) { const r = Q(`return [${hit('axe', t)}, ${hit('axe', t, 'G.player.perks.bellbreaker = true')}];`); const a = r[0].lost, b = r[1].lost; assert.equal(b, more ? a + Math.max(1, Math.round(a * 0.25)) : a, t + ' ' + a + ' ' + b); assert.deepEqual(r[1].nums.map((q) => q[1]), [b]); }
+});
+step('Keeper of the Narrow: at rest you are never too still, and the unwriting takes twice as long', () => {
+  const r = Q(`const go = (on, noise) => { __field('sword', 'hound').dead = true; G.player.perks = on ? { silentstep: true } : {}; G.noise = 2; for (let i = 0; i < 120; i++) updateNarrow(1 / 30, false, false); const rest = G.noise; const was = G.map.siphoned; G.map.siphoned = true; G.stillT = 0; for (let i = 0; i < 60; i++) { G.noise = 0; updateNarrow(1 / 60, false, false); G.noise = 0; } G.map.siphoned = was; const t = G.stillT; G.stillT = 0; return [+rest.toFixed(2), +t.toFixed(2)]; }; return [go(false), go(true)];`);
+  assert.equal(r[0][0], 1); assert.equal(r[1][0], 2); assert.ok(Math.abs(r[1][1] / r[0][1] - 0.5) < 0.05, JSON.stringify(r));
+});
+step('Cantor\'s Lung: the voice comes back twice as fast', () => { const r = Q(`const go = (k) => { __field('sword', 'hound').dead = true; const p = G.player; p.perks = k ? { resonant_lung: true } : {}; p.voice = 10; __seed(3); for (let i = 0; i < 300; i++) update(1 / 60); return p.voice - 10; }; return [go(0), go(1)];`); assert.ok(r[0] > 0.3 && Math.abs(r[1] / r[0] - 2) < 0.02, JSON.stringify(r)); });
+step('Heartglass Temper: a glass kill heals 8 and brings the tideline down 2; without it, 4 and up 3', () => {
+  const r = Q(`const go = (k) => { const e = __field('glass', 'hound'); const p = G.player; p.perks = k ? { glass_drinker: true } : {}; p.hp = 100; p.glass = 50; e.hp = 1; const m = __msgs.length; __swing(e); return [p.hp - 100, +(p.glass - 50).toFixed(1), __msgs.slice(m).filter((t) => /tideline/.test(t))]; }; return [go(0), go(1)];`);
+  assert.deepEqual(r[0].slice(0, 2), [4, 3.4]); assert.deepEqual(r[1].slice(0, 2), [8, -1.6]); assert.ok(/climbs/.test(r[0][2][0]) && !/climbs/.test(r[1][2][0]), JSON.stringify(r));
+});
+step('hounds never turn a Glass-Hand to the end: the glass stops at 99', () => {
+  const r = Q(`const p0 = G.dead; let dead = 0; for (let i = 0; i < 40; i++) { const e = __field('glass', 'hound'); G.player.glass = 60 + i; e.hp = 1; __swing(e); if (G.dead) dead++; G.dead = false; } const e = __field('glass', 'golem', { hp: 5000 }); G.player.glass = 99; for (let i = 0; i < 5; i++) __swing(e); return [dead, G.player.glass];`); assert.deepEqual(r, [0, 99]);
+});
+step('Grafter\'s Anatomy: a tonic mends half as much again, as a bandage does, and nothing is promised of bleeding', () => {
+  const r = Q(`const go = (k) => { __field('sword', 'hound'); const p = G.player; p.perks = k ? { surgeon: true } : {}; p.hp = 10; G.give('tonic', 1); useItem(p.inv.find((s) => s.id === 'tonic')); return p.hp - 10; }; return [go(0), go(1), PERK_LIST.find((q) => q.id === 'surgeon').desc];`); assert.equal(r[1], Math.round(r[0] * 1.5)); assert.ok(!/ritical|leeding/.test(r[2]), r[2]);
+});
+// (sung away from where the hounds of the tests above burst: nothing carries there, js/narrow28.js)
+step('Pitch-Perfect: a Song costs a fifth less Voice, and can be sung on that', () => {
+  const r = Q(`const go = (k, v) => { __field('sword', 'hound').dead = true; const p = G.player; p.advantages = k ? { pitch: true } : {}; p.songs = ['tending']; p.voice = v; G.song.t = 0; Engine.cam.x = 6.5; Engine.cam.y = 16.5; castSong('tending'); return +(v - p.voice).toFixed(3); }; const c = SONGS.tending.cost; return [c, go(0, 50), go(1, 50), go(0, c * 0.85), go(1, c * 0.85), go(1, c * 0.7)];`);
+  const c = r[0]; assert.deepEqual(r.slice(1), [c, +(c * 0.8).toFixed(3), 0, +(c * 0.8).toFixed(3), 0]);
+});
+step('Hedge-Step: a quarter less noise on the move, and never so little that the Hush leans in', () => {
+  const r = Q(`const go = (k, run, feet) => { __field('sword', 'hound', { armor: feet ? { feet } : {} }).dead = true; G.player.advantages = k ? { hedgestep: true } : {}; G.noise = 0; for (let i = 0; i < 300; i++) updateNarrow(1 / 30, true, run); return +G.noise.toFixed(3); }; return [go(0, false), go(1, false), go(0, true), go(1, true), go(1, false, 'a_softboots')];`);
+  assert.ok(Math.abs(r[1] - r[0] * 0.75) < 0.01, JSON.stringify(r)); assert.ok(Math.abs(r[3] - r[2] * 0.75) < 0.01, JSON.stringify(r)); assert.ok(r[4] >= 1.5, JSON.stringify(r));
+});
+step('the three settings of light-glass, in small numbers', () => {
+  const r = Q(`const go = (id, t, n) => { const e = __field('sword', t, { hp: 5000 }), p = G.player; if (id) p.weapEnch = { sword: { id } }; else p.weapEnch = {}; p.hp = 100; const L = [], S = []; for (let i = 0; i < (n || 1); i++) { e.stun = 0; if (e.o221) e.o221 = null; const h = p.hp; const q = __swing(e); L.push(q.lost); S.push([q.stun || 0, p.hp - h]); } return { L, S, lit: GEAR114D.poleLit() }; };
+    return { bare: go(null, 'hound'), mend: go('mending', 'hound', 2), mendMan: go('mending', 'legionnaire'), man: go(null, 'legionnaire'), sun: go('sun', 'hound'), un: go('unname', 'legionnaire', 8), unHound: go('unname', 'hound') };`);
+  assert.equal(r.mend.L[0], r.bare.L[0] + 2); assert.deepEqual(r.mend.S.map((q) => q[1]), [1, 0], 'one health, once a second at most'); assert.equal(r.mendMan.L[0], r.man.L[0]);
+  assert.equal(r.sun.L[0], r.bare.L[0] + 2); assert.ok(r.sun.lit && !r.bare.lit); assert.equal(r.un.L[0], r.man.L[0] + 2); assert.deepEqual(r.un.S.map((q) => q[0]), [0, 0, 0, 1, 0, 0, 0, 1], 'every fourth'); assert.equal(r.unHound.L[0], r.bare.L[0]);
+});
+step('an edge: a whetstone, or Jabez, makes a blade strike one harder for a day; a mace has none; and nothing speaks of condition', () => {
+  const r = Q(`const go = (id, f) => { const e = __field(id, 'hound', { hp: 5000 }); G.player.edge = null; const n = f ? f() : 0; return [__swing(e).lost, n]; }; G.player.inv = [];
+    const stone = () => { G.give('whetstone', 1); useItem(G.player.inv.find((s) => s.id === 'whetstone')); return G.count('whetstone'); };
+    const out = { bare: go('sword'), stone: go('sword', stone), mace: go('mace'), maceStone: go('mace', stone) }; G.player.inv = []; const e = __field('sword', 'hound', { hp: 5000 }); stone(); G.day += 1; G.tod += 0.01; out.late = __swing(e).lost; G.day -= 1; G.tod -= 0.01; out.desc = [ITEMS.whetstone.desc, KESTREL16 ? 1 : 0].join(); return out;`);
+  assert.equal(r.stone[0], r.bare[0] + 1); assert.equal(r.stone[1], 0); assert.equal(r.maceStone[0], r.mace[0]); assert.equal(r.maceStone[1], 1, 'and the stone is kept'); assert.equal(r.late, r.bare[0]); assert.ok(!/condition/i.test(r.desc), r.desc);
+});
+step('what a new character takes on himself is true: a glass arm locks three seconds longer, and running is louder; an old one is not made weaker', () => {
+  const r = Q(`const go = (mark) => { __field('glass', 'hound').dead = true; const p = G.player; p.disadvantages = { glass_sens: true, heavy_foot: true }; if (mark) p.new230 = 1; else delete p.new230; G.glassLock = 0; __seed(2); update(1 / 60); G.glassLock = 8; update(1 / 60); const lock = G.glassLock; for (let i = 0; i < 5; i++) update(1 / 60); const lock2 = G.glassLock; G.glassLock = 0; G.noise = 0; for (let i = 0; i < 300; i++) updateNarrow(1 / 30, true, true); return [+lock.toFixed(1), +(lock - lock2).toFixed(2), +G.noise.toFixed(2)]; }; const a = go(false), b = go(true); delete G.player.new230; return [a, b];`);
+  assert.equal(r[0][0], 8); assert.equal(r[1][0], 11); assert.equal(r[1][1], 0.08, 'once'); assert.ok(Math.abs(r[1][2] - r[0][2] - 0.8) < 0.01, JSON.stringify(r));
+  const n = Q(`CREATE.adv = {}; CREATE.dis = { heavy_foot: true }; const p = newPlayer(); CREATE.dis = {}; return [p.new230, p.paid230, CLASS_ADVANTAGES.some((a) => a.id === 'smith')];`); assert.deepEqual(n, [1, 1, false]);
+});
+step('an old save: the points come back once, and it is said once, plainly', () => {
+  const old = JSON.stringify(require('./fixtures/save-before-230.json'));
+  const r = Q(`const d = ${old}; const say = () => __msgs.filter((t) => /perk point/.test(t)); __msgs.length = 0; restoreGame(JSON.parse(JSON.stringify(d))); const p = G.player, a = { pts: p.perkPoints, smith: !!p.advantages.smith, step: !!p.advantages.hedgestep, surgeon: !!p.perks.surgeon, cond: 'weapCond' in p, ench: p.weapEnch.sword && p.weapEnch.sword.id, said: say(), stones: G.count('whetstone'), neu: p.new230 };
+    const again = snapshotGame(); __msgs.length = 0; restoreGame(again); const b = [G.player.perkPoints, say().length]; restoreGame(snapshotGame()); const c = G.player.perkPoints; __msgs.length = 0; restoreGame(JSON.parse(JSON.stringify(d))); const e = [G.player.perkPoints, say().length]; return { a, b, c, e };`);
+  assert.equal(r.a.pts, 3, 'one for the smith, one for the bleeding'); assert.deepEqual([r.a.smith, r.a.step, r.a.surgeon, r.a.cond, r.a.ench, r.a.stones], [false, true, true, false, 'mending', 2]); assert.equal(r.a.said.length, 1); assert.ok(r.a.neu == null); console.log('     ' + r.a.said[0]);
+  assert.deepEqual(r.b, [3, 0]); assert.equal(r.c, 3); assert.deepEqual(r.e, [3, 1], 'the old file itself is still the old file');
+});
+step('an old save with nothing to give back is told nothing, and a save cannot put its own words in the forge', () => {
+  const old = JSON.stringify(require('./fixtures/save-before-230.json'));
+  const r = Q(`const d = ${old}; d.player.advantages = {}; d.player.perks = {}; d.player.weapEnch = { sword: { id: 'sun', name: '<img src=x>' }, axe: { id: 'nonsense' } }; d.player.edge = { w: '<b>', until: 1e12 }; __msgs.length = 0; restoreGame(d); return [G.player.perkPoints, __msgs.filter((t) => /perk point/.test(t)).length, G.player.weapEnch.sword.name, 'axe' in G.player.weapEnch, G.player.edge || null];`);
+  assert.deepEqual(r, [1, 0, '528 Hz · Sun-Glass Edge', false, null]);
+});
+step('your co-op partner brings what he has paid for, and a card cannot claim what he could not have', () => {
+  const r = Q(`const p = __field('sword', 'golem', { hp: 5000 }) && G.player; p.perks = { bellbreaker: true, parry: true }; p.advantages = { backstabber: true }; p.weapEnch = { sword: ENCHANTMENTS[1] }; p.weapons = ['sword']; p.edge = null; PAID230.hone(p, 'sword'); p.level = 4; const c = PARTNER19.guest.card(); const card = JSON.parse(JSON.stringify(c));
+    const swing = (card) => { const e = __field('sword', 'bosun', { hp: 5000 }); if (PARTNER19.active()) PARTNER19.leave('silent'); const j = PARTNER19.join(card, { seed: 5 }); if (!j.ok) return j; const S = PARTNER19.S; S.x = 12.5; S.y = 11.5; S.dir = -Math.PI / 2; S.feet = 0; Engine.cam.x = 15.5; Engine.cam.y = 14.5; e.hp = e.hpMax = 5000; delete e.p19s; const n = __theirs(e, [0, 0.5]).lost, q = { perks: Object.keys(S.pp.perks), adv: Object.keys(S.pp.advantages), ench: Object.keys(S.pp.weapEnch) }; PARTNER19.leave('silent'); return [n, q]; };
+    const plain = Object.assign({}, card, { paid: undefined }), lies = Object.assign({}, card, { level: 1, paid: { k: ['bellbreaker', 'parry', 'surgeon', 'resonant_lung', 'nonsense', '__proto__'], a: ['pitch', 'hedgestep', 'backstabber', 'smith'], s: { sword: 'nonsense', maul: 'sun' }, e: ['maul', 1e9] } });
+    return { mine: swing(card), plain: swing(plain), lies: swing(lies), junk: swing(Object.assign({}, card, { paid: 'x' }))[0] };`);
+  assert.deepEqual(r.mine[1], { perks: ['bellbreaker', 'parry'], adv: ['backstabber'], ench: ['sword'] }); const n = r.plain[0]; assert.equal(r.mine[0], n + Math.max(1, Math.round(n * 0.25)) + 2 + 1, JSON.stringify(r)); assert.deepEqual(r.lies[1], { perks: ['bellbreaker', 'parry'], adv: ['pitch', 'hedgestep'], ench: [] }); assert.equal(r.junk, n);
+});
+// ---------------------------------------------------------------- how heavy a foe is, is its own
+step('a keeper is as heavy as its own health and size, not as the beast it was made from; and scaling for two changes nobody', () => {
+  const r = Q(`const go = (hpMax, scale) => { const e = __field('sword', 'hound'); STRIKE200.setOn(true); if (hpMax) { e.hpMax = e.hp = hpMax; e.scale = scale; } return [STRIKE200.heftOf(e), STRIKE200.windOf(e), ARMS12.classify(e)]; }; const plain = go(), hiss = go(120, 1.8), e = __field('sword', 'legionnaire'), a = STRIKE200.heftOf(e); __partner('sword'); const p19 = [e.hpMax, STRIKE200.heftOf(e)]; PARTNER19.leave('silent'); const def = __field('sword', 'hound'); def.def = Object.assign({}, def.def, { hp: 60 }); return { plain, hiss, a, p19, golem: STRIKE200.heftOf(__field('sword', 'golem')), modded: ARMS12.classify(Object.assign(def, { hpMax: 60 })) };`);
+  assert.deepEqual(r.plain, [0.6, 0.3, 'light']); assert.deepEqual(r.hiss, [2.4, 0.6, 'heavy']); assert.equal(r.p19[1], r.a); assert.ok(r.p19[0] > 34); assert.equal(r.golem, 2.4); assert.equal(r.modded, 'heavy');
+});
 //NEXT
 console.log(passed + ' passed, ' + failed + ' failed' + (w.warns.length ? '; warnings: ' + [...new Set(w.warns)].slice(0, 5).join(' / ') : '')); process.exitCode = failed || w.warns.length ? 1 : 0;
