@@ -1,0 +1,5 @@
+node tools/dev/_job/shots235a.js $OUT perf=1 "a-forty=11.7,12.6,-2.45,0.1:fire~1;smoke~0.12;h~5;along~0.5;forty~40;crew~2"
+node tools/dev/_job/shots235a.js $OUT "b-smoke=9.6,14.2,-1.85,0.06:fire~1;smoke~0.75;draught~0;h~5;along~0.5;forty~40;crew~2" "c-press=5.0,12.75,-0.82,0.14:fire~1;smoke~0.5;h~3;crew~1;run~160"
+node tools/dev/_job/shots235a.js $OUT "d-before=5.0,15.2,-1.0,-0.02:h~0;bolts~3" "e-door=7.3,7.6,-1.5,0.02:h~0" "f-bed=8.6,9.0,2.2,-0.25:bolts~5"
+node tools/dev/_job/shots235a.js $OUT "g-lantern=11.4,14.6,-2.33,0.02:h~5;forty~40;crew~2" "h-holes=6.6,12.8,-1.4,-0.75:fire~0.9;h~2"
+node tools/dev/_job/shots235a.js $OUT phone=1 perf=1 "phone-forty=3.3,14.3,-0.72,0.06:fire~1;smoke~0.4;h~5;along~0.5;forty~40;crew~2" "phone-way=8.0,13.6,-1.57,0.0:fire~0.8;smoke~1;draught~0;h~5;along~0.5;forty~20"
