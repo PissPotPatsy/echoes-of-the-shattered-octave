@@ -8,7 +8,7 @@
 //      bronze, the Consortium's green and black", the Queen's seal "where the Cantor's chair used to stand"; the
 //      Governor's audiences and petitions (MS 682 to 684); Legionnaires walk Kaelen in (678). Added: two banners, two
 //      Legionnaires at the door, and petitioners waiting on a bench by day.
-//    THE BAKER'S. "The baker's wife, floured to the elbow ... her husband pulled her inside" (MS 652): the game had the
+//    THE BAKER'S. "The baker's wife, floured to the elbow ... her husband pulled her inside" (MS 664): the game had the
 //      wife and not the husband. He is at the oven; loaves on the boards, flour in a barrel.
 //    THE TANNERY. "The tannery reek covered the smell of green sap" (326); its runoff goes out "through a stone culvert"
 //      (2051). Two hands at the pumps; barrels and baskets.

@@ -188,7 +188,7 @@ const ASH50 = (function () {
       const px = (x, y, r, g, b) => { if (x >= 0 && y >= 0 && x < w && y < h) d[y * w + x] = (255 << 24) | ((b | 0) << 16) | ((g | 0) << 8) | (r | 0); };
       draw(px, w, h); Engine.addSprite(name, Object.assign({ w, h, data: d, hs, cx: 0.5, dy: 0 }, o || {}));
     };
-    // "Roots. Fine white ones, thousands of them, standing up out of the seams between the planks like hair on a cold arm" (Book One, l.4038).
+    // "Roots. Fine white ones, thousands of them, standing up out of the seams between the planks like hair on a cold arm" (Book One, l.4036).
     // (Phase 229) Drawn thread by thread, thick in the middle and thin at the edges: the old one, dots on a grid, was a blue checkered cloth by night
     mk('p50_roots', 128, 34, 0.3, (px, w, h) => {
       const hs = (i, k) => { let v = Math.imul(i * 97 + k * 31 + 7, 2654435761) >>> 0; v ^= v >>> 15; return (Math.imul(v, 2246822519) >>> 0) / 4294967296; };
@@ -332,7 +332,7 @@ const ASH50 = (function () {
     if (dawn) fig(m, 'tobiah', 'tobiah', AT.tobiah, { facing: -PI / 2, scale: 0.94 });
     else fig(m, 'tobiah', 'tobiah', [17.8, 6.6], { facing: -PI / 2, scale: 0.94 });
     if (fourth) {
-      // "sitting with his back against the deckhouse and his boots stretched out in front of him" (l.4038): sat down, not stood (Phase 229), and the mat about his feet
+      // "sitting with his back against the deckhouse and his boots stretched out in front of him" (l.4036): sat down, not stood (Phase 229), and the mat about his feet
       let sat = 'townsman'; try { sat = LIVED160.seatedSprite('townsman') || sat; } catch (e) { /* no seated picture: he stands */ }
       fig(m, 'hob', sat, AT.hob, { facing: PI, scale: 1.0, glow: 0.12, yOff: sat === 'townsman' ? 0 : 0.2 });
       fig(m, 'roots', 'p50_roots', [AT.hob[0] - 0.36, AT.hob[1] + 0.05], { solid: false, scale: 1.25, radius: 0.5, glow: 0.05 });

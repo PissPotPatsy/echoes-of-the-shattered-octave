@@ -8,7 +8,7 @@
 //  CATALOGUE CLERK (archivist)
 //    Sees: "the serial stamped in the bronze beside it in the Office's blocky numerals" (MS 4948) beside every Legionnaire's
 //      grille, legible within three paces; the first name lit above a bell once the name is in your book; a proctor's plate
-//      blank, struck through, because proctors surrender "the name and the family" (MS 4411).
+//      blank, struck through, because proctors surrender "the name and the family" (MS 4531).
 //    Does: "Copy it off the bronze": the name into the ledger without breaking the bell. The bell hears you do it, and the
 //      Factor reads it back at her morning walk (js/audit54.js BITS.stamp). Never at a proctor, a boss (the Aegis's serial
 //      is Sable's, MS 4948), a staged figure, Tamsin Reed (js/tamsin52.js keeps her card), a bell that is hunting you, or in

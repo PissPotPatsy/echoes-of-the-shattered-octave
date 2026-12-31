@@ -225,7 +225,7 @@ const FIGS229B = (() => {
         return { slate: { n: n + 1, lin: true, keys }, show: mv(8, [[0, Object.assign(wr(0.99), { chalk: 0 })], [0.16, TURN], [0.3, SH], [1, Object.assign({}, SH, { headPitch: -0.03 })]]), wipe: { n: 10, lin: true, keys: Array.from({ length: 11 }, (_, i) => [i / 10, S(WP(i / 10))]) } };
       };
       const own = place(Object.assign({}, STAND, { shut: 0 }), { y: 19, z: -21, p: 0.95, h: 0.42, sz: -14, pl: [0.7, -0.4, -0.6] }), C4 = coat ? 5 : 0, lap = place(SEAT, { y: 24, z: -31 + C4, p: 1.12 - C4 * 0.04, h: 0.5, sz: -21 + C4 * 0.6, pl: [0.8, -0.3, -0.5] }), knees = place(SIT, { y: 27, z: -9 + C4, p: 0.8, h: 0.34, sz: 3 + C4, up: 1 - C4 * 0.4, pl: [0.8, -0.2, -0.5] });
-      // down on her knees, both hands forward to somebody small (l.360, 927); holding two of them, "the quietest thing in the room" (l.1606); flat (l.4491)
+      // down on her knees, both hands forward to somebody small (l.360, 927); holding two of them, "the quietest thing in the room" (l.1608); flat (l.4491)
       const KN = legs(0.5, 1.98, 0.34, 1.9, 0.5, 0.5), KNEEL = Object.assign({ lean: 0.2, headPitch: 0.36, wpn: R(-5, 27, -17, [-0.75, -0.3, -0.58]), armL: L(6, 27, -16, [0.75, -0.3, -0.58]), R1: 0, roR: -0.8, roL: 0.8, beR: 0.3, beL: 0.3 }, KN), HUSH = Object.assign({ lean: 0.4, headPitch: 0.62, wpn: R(5, 18, -24, [-0.8, 0.2, -0.56]), armL: L(-4, 20, -18, [0.8, 0.2, -0.56]), roR: -1.2, roL: 1.2, fd: 1 }, legs(1.0, 2.5, 0.9, 2.45, 0.5, 0.5));
       const KDN = Object.assign({}, KNEEL, { lean: 0.3, headPitch: 0.3, wpn: R(-9, 16, -38), armL: L(9, 16, -38) }, legs(0.62, 1.3, 0.1, 1.0));
       // "She dropped flat into the water" (l.4491): knees, hands, and down along it

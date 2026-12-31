@@ -8,7 +8,7 @@
 //    Kaelen's blow   one in a fixed order: into it and through ("into the nearest hound's flank and through it", l.1602); down from above
 //                    ("a pale blue fist came down through the middle of it", l.1618); a backhand for the next [PROPOSED]. On anything large, the
 //                    knee first ("went under it and hit the thing in the knee-joint", l.3290). As often and as hard as before (js/party.js)
-//    drinks it       a machine, or a Legionnaire's bell, that has one blow left in it: the hand laid flat, and the sound goes into the arm (l.1891,
+//    drinks it       [PROPOSED: as often as it comes, and the column on the beam does not move] a machine, or a Legionnaire's bell, that has one blow left in it: the hand laid flat, and the sound goes into the arm (l.1891,
 //                    3304). It is what he does when he "could not get at the knee", and he knows what it costs (l.3300)
 //    looks at it     after the last of them, the arm hanging bright, he looks down at it (l.1654). After hounds and their kind it is dark first, "with no more
 //                    light in it than a bottle, like something that has fed and lain down" (l.1630)

@@ -13,7 +13,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
   const robe = (J, o) => MOVES221.robe(J, o).map((P) => (P[0] === 'torso' || (P[0] === 'skirt' && o.plainBack) ? [P[0], P[1], P[2], Object.assign({}, P[3], { back: 'cloth' })] : P));
   const DOWN = [0, 0.06, -1];
 
-  // ---------------------------------------------------------------- the Steam Golem: "grapples for hands and a single dim glass eye" (Book One, l.3248)
+  // ---------------------------------------------------------------- the Steam Golem: "grapples for hands and a single dim glass eye" (Book One, l.3284)
   {
     const J = { root: [53, 104], neck: [53, 48], shR: [17, 53], shL: [90, 53], elbowR: [12, 76], elbowL: [93, 76], handR: [9, 97], handL: [97, 97], hipR: [32, 106], hipL: [75, 106], kneeR: [29, 127], kneeL: [77, 127], ankleR: [29, 148], ankleL: [76, 148] };
     make({ key: 'golem', sprite: 'golem', w: 104, cx: 53, J, hipZ: 54, grip: [9, 97, 9, 118], hair: 0, faces: true, sits: true, barrel: { head: 0.95, torso: 0.92, skirt: 0.85 }, step: 0.85, stride: 0.2,
@@ -40,7 +40,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
         const UP = { wpn: R(14, 34, 20), armL: L(-14, 34, 20), lean: -0.1, fwd: -2, headPitch: -0.2, ...legs(0.22, -0.2) };
         const FLUNG = { wpn: R(2, 41, 2), armL: L(-2, 41, 2), lean: 0.24, fwd: 6, headPitch: 0.1, ...legs(0.42, -0.34) };
         const SAG = { wpn: R(-12, 12, -34), armL: L(14, 2, -36), lean: 0.1, sway: -7, sink: 2, headPitch: 0.3, headYaw: 0.3, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: 0.45, k: 0.95, f: 0 } };
-        // "the line let go and the whole machine sat down" (l.3256): legs out before it, grapples on the ground, the eye down
+        // "the line let go and the whole machine sat down" (l.3292): legs out before it, grapples on the ground, the eye down
         const SAT = { wpn: R(-10, 14, -36), armL: L(10, 14, -36), lean: 0.1, sink: 3, headPitch: 0.55, legL: { a: 1.32, k: 0.06, f: 0, b: 0.3 }, legR: { a: 1.26, k: 0.1, f: 0, b: 0.3 } };
         return {
           wind: F.pose(14, [[0, G({})], [0.55, S(BACK)], [0.8, S(BACK)], [1, S(Object.assign({}, BACK, { twC: 0.9, turn: -0.18 }))]]),
@@ -88,7 +88,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
         const RANG = Object.assign({}, OPEN, { lean: 0.07, fwd: 3, headPitch: 0.1, wpn: R(-28, -22, -40), armL: L(28, -22, -40) });
         const SAG = { wpn: R(-10, 16, -46), armL: L(16, 10, -44), lean: 0.24, sway: 7, sink: 4, headPitch: 0.35, headYaw: -0.3, legL: { a: 0.55, k: 1.25, f: 0 }, legR: { a: 0.2, k: 0.35, f: 0 } };
         return {
-          // "the thing stood up out of its alcove in three separate motions" (l.4708)
+          // "the thing stood up out of its alcove in three separate motions" (l.4828)
           rise: F.pose(20, [[0, S(FOLD)], [0.1, S(FOLD)], [0.26, S(HALF)], [0.4, S(HALF)], [0.56, S(MOST)], [0.72, S(MOST)], [0.9, G({})], [1, G({})]]),
           stepIn: F.pose(6, [[0, G({})], [1, S(DRAWN)]]), arm: F.pose(9, [[0, S(DRAWN)], [0.3, S(FLAT)], [0.62, S(ACROSS)], [1, S(ACROSS)]], { cut: [0.05, 0.6] }),
           settle: F.pose(10, [[0, S(ACROSS)], [0.3, S(ACROSS)], [1, G({})]]),

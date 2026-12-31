@@ -455,7 +455,7 @@ const GRAVES194 = (function () {
       tris += slabMesh(B, MAT, s0, hx, hy, g.sa, g.sb, g.st, g.stAng, tex(rockTex(g.rock)), g.seed);
       tris += pebbleMesh(B, MAT, hx + g.pebOff[0], hy + g.pebOff[1], s0 + g.st * 1.08, g.peb, g.peb * 1.05, tex(rockTex(g.pebRock)), g.seed + 3);
     }
-    // the sexton's salt "in white drifts along the paths" (MS 3418): low ridges of salt along both edges of the salted path
+    // the sexton's salt "in white drifts along the paths" (MS 3476): low ridges of salt along both edges of the salted path
     // and a few across it, in every stage (at the Greening "it had not mattered at all")
     for (const d of PATH_DRIFTS) tris += moundMesh(B, MAT, { g0: gAt(d.x, d.y), x: d.x, y: d.y, L: d.L, W: d.W, H: d.H, ang: d.ang, layer: layerDrift, seed: d.seed, nu: 8, nv: 5, sink: 0.012, round: 0.6, side: 11 });   // ragged-edged (alpha-tested)
     // Davin Hale's stone, from its day: upright, no mound, no stone on it, the turf in front left flat

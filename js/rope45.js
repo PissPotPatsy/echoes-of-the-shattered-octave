@@ -66,7 +66,7 @@ const ROPE45 = (function () {
     next();
   }
 
-  // ================================================================ the words (Book One ch. 12, ll. 3752–3928)
+  // ================================================================ the words (Book One ch. 12, ll. 3697–3931)
   const TX = {
     // 1 the line
     lineTitle: S('The line'),
