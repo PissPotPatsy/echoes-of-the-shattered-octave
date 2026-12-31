@@ -24,6 +24,8 @@ The voice model (Kokoro) is not on this machine, and making these again needs a 
 | `sable.manifest.annet` | `boots125.js`, text changed | "Daughter of Hesper and Tam" | "Daughter of Lamorna and Tam" (B1 l.4684). **Text changed, clip not played** |
 | `sable.manifest.mirren3` | `boots125.js`, text changed | "Fourth consignment." | "This consignment. The eleventh." (B1 l.4680). **Text changed, clip not played** |
 
+**After the merge of 30 December** (`p229-kaelen-and-lyra`), the scenes `rope45.js` and `herald66.js` were settled the other way: the new words are shown, and the stale clip is not played. That covers `engineer.rope.down`, `lyra.h66.nineteen`, `vane.h66.ninedays`, `sable.h66.cure` and `lyra.h66.lastnight`. All thirteen still want recording again.
+
 The last two could not wait: `boots125` holds those captions to the page word for word. Their stale clips are taken out of the scene, and the other clips of the same speeches still play. The harbourmaster's recordings never say her name.
 
 ## Every line changed
