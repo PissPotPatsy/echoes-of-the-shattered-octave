@@ -485,11 +485,20 @@ html.ac-hc #ac-captions div { background: #000; color: #fff; border-color: #fff;
     const text = t('cap.' + name); if (!text) return;
     const now = performance.now(), last = capSeen.get(name) || -1e9;
     if (now - last < 900) return;              // a chord of calls is one caption
-    capSeen.set(name, now);
-    const b = captionBox(); if (!b) return;
+    capSeen.set(name, now); write(text, 3200);
+  }
+  function write(text, ms) {
+    const b = captionBox(); if (!b) return false;
     const d = document.createElement('div'); d.textContent = text; b.appendChild(d);
     while (b.children.length > 4) b.removeChild(b.firstChild);
-    setTimeout(() => { if (d.parentNode) d.remove(); }, 3200);
+    d._gone = setTimeout(() => { if (d.parentNode) d.remove(); }, ms); return true;
+  }
+  // (Phase 230) a caption in somebody else's words: the warnings before a blow (js/tells230.js). One that is written there still is left standing
+  // a while longer, and not written again under itself: a foe strikes every second or two, and a screen reader would say each
+  function captionWords(text, ms) {
+    if (!S.cap || !text) return false; const b = captionBox(); if (!b) return false;
+    for (const d of b.children) if (d.textContent === text) { clearTimeout(d._gone); d._gone = setTimeout(() => { if (d.parentNode) d.remove(); }, ms || 3200); return true; }
+    return write(text, ms || 3200);
   }
 
   // ---------------------------------------------------------------- effect wrappers (reduce motion / no flashes)
@@ -613,7 +622,7 @@ html.ac-hc #ac-captions div { background: #000; color: #fff; border-color: #fff;
     settings: S, KEY, EN, LOCALES, TS_SCALE, TS_NAMES, MATRIX, catalogs,
     t, pseudo, pseudoCatalog, register, setLocale, translateTree, translateAll, lookupEnglish, sanitize,
     get locale() { return loc; }, missing,
-    setTextSize, setHighContrast, setCaptions, setReduceMotion, setNoFlash, syncClasses, rebuildTextSize, caption, calmEntity,
+    setTextSize, setHighContrast, setCaptions, setReduceMotion, setNoFlash, syncClasses, rebuildTextSize, caption, captionWords, calmEntity,
     appendBlock, refreshRows, save, load, touched,
   };
 })();

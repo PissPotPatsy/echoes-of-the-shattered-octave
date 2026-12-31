@@ -81,6 +81,8 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
         const HALF = { wpn: R(-6, 18, -46), armL: L(6, 18, -46), lean: 0.55, headPitch: 0.55, sink: 3, legL: { a: 0.75, k: 1.15, f: 0 }, legR: { a: 0.7, k: 1.15, f: 0 } };
         const MOST = { wpn: R(-8, 14, -49), armL: L(8, 14, -49), lean: 0.42, headPitch: 0.5, sink: 0, legL: { a: 0.2, k: 0.25, f: 0 }, legR: { a: -0.1, k: 0.2, f: 0 } };
         const DRAWN = { wpn: R(-12, 14, -48), armL: L(36, -22, -14, [0.5, -0.6, -0.5]), twC: -0.7, turn: 0.1, lean: 0.06, fwd: 4, headPitch: 0.08, legL: { a: -0.35, k: 0.3, f: -0.2 }, legR: { a: 0.6, k: 0.5, f: 0 } };
+        // (Phase 230) its weight gone back on to the hind leg, both arms low and the near one begun to come round: what it does before it steps
+        const SET = { wpn: R(-12, 6, -49), armL: L(22, -14, -36, [0.6, -0.5, -0.5]), twC: -0.42, lean: -0.1, fwd: -5, sink: 4, headPitch: 0.2, legL: { a: 0.35, k: 0.3, f: 0 }, legR: { a: -0.3, k: 0.55, f: 0 } };
         const FLAT = { wpn: R(-14, 2, -50), armL: L(4, 52, -6, [0.8, 0.1, -0.4]), twC: 0, lean: 0.1, fwd: 7, headPitch: 0.1, legL: { a: -0.4, k: 0.2, f: -0.25 }, legR: { a: 0.55, k: 0.45, f: 0 } };
         const ACROSS = { wpn: R(-14, -12, -48), armL: L(-42, 24, -8, [0.3, 0.7, -0.5]), twC: 0.9, turn: -0.15, lean: 0.12, fwd: 8, headPitch: 0.1, legL: { a: -0.4, k: 0.2, f: -0.25 }, legR: { a: 0.55, k: 0.45, f: 0 } };
         // the chest brought round and opened: arms back and wide out of its way
@@ -90,7 +92,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.robe) (() => {
         return {
           // "the thing stood up out of its alcove in three separate motions" (l.4708)
           rise: F.pose(20, [[0, S(FOLD)], [0.1, S(FOLD)], [0.26, S(HALF)], [0.4, S(HALF)], [0.56, S(MOST)], [0.72, S(MOST)], [0.9, G({})], [1, G({})]]),
-          stepIn: F.pose(6, [[0, G({})], [1, S(DRAWN)]]), arm: F.pose(9, [[0, S(DRAWN)], [0.3, S(FLAT)], [0.62, S(ACROSS)], [1, S(ACROSS)]], { cut: [0.05, 0.6] }),
+          brace: F.pose(6, [[0, G({})], [0.55, S(SET)], [1, S(SET)]]), stepIn: F.pose(6, [[0, S(SET)], [1, S(DRAWN)]]), arm: F.pose(9, [[0, S(DRAWN)], [0.3, S(FLAT)], [0.62, S(ACROSS)], [1, S(ACROSS)]], { cut: [0.05, 0.6] }),
           settle: F.pose(10, [[0, S(ACROSS)], [0.3, S(ACROSS)], [1, G({})]]),
           louvres: F.pose(10, [[0, G({})], [0.45, S(OPEN)], [1, S(Object.assign({}, OPEN, { lean: -0.17 }))]]), chord: F.pose(6, [[0, S(OPEN)], [0.25, S(RANG)], [1, S(RANG)]]), shut: F.pose(10, [[0, S(RANG)], [0.55, S(Object.assign({}, OPEN, { lean: 0 }))], [1, G({})]]),
           buckle: F.pose(10, [[0, G({})], [0.22, S(SAG)], [0.65, S(SAG)], [1, G({})]]),

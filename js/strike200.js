@@ -43,7 +43,7 @@ const STRIKE200 = (function () {
   const U = 7200, STEP = 240;                              // ticks a second; every threshold is a multiple of STEP
   const B = {
     F_MELEE: 0.4, F_RANGED: 0.2,                           // how far into the swing the blow lands
-    WIND: { light: 9, mid: 14, heavy: 18, golem: 22 },    // thirtieths of a second a foe draws back, by its weight
+    WIND: { light: 9, mid: 14, heavy: 27, golem: 27, grab: 27 },   // thirtieths of a second a foe draws back, by its weight (Phase 230: a heavy blow and a grabbing hand give 0.9 s; they gave 0.6 and 0.47)
     OLD_POSE: 0.38,                                        // the wind-up pose's old fixed lead (js/anim.js)
     WHIFF: 10,                                             // extra thirtieths a foe is open after it finds air
     PARRY_STUN: 0.9,                                       // a parried foe staggers this long
@@ -83,11 +83,17 @@ const STRIKE200 = (function () {
   }
   function classOf(e) { try { return typeof ARMS12 === 'object' ? ARMS12.classify(e) : 'light'; } catch (err) { return 'light'; } }
   function heftOf(e) { const c = classOf(e); return c === 'boss' ? Infinity : c === 'heavy' ? 2.4 : clamp(((e.def && e.def.hp) || 20) / 30, 0.6, 1.6); }
+  // (Phase 230) is the plain blow it has coming a hand that takes hold? A Legionnaire's seize (js/seize205.js), a Proctor's press drawn (js/press219.js)
+  function grabs(e) {
+    try { if (typeof SEIZE205 === 'object' && SEIZE205 && SEIZE205.S.on && SEIZE205.isLeg(e) && !SEIZE205.provoked(e)) return true; } catch (err) { /* no such hold */ }
+    try { return typeof PRESS219 === 'object' && !!PRESS219 && PRESS219.S.on && PRESS219.isPro(e) && PRESS219.drawn(e); } catch (err) { return false; }
+  }
   // how long this foe draws back before its blow, in seconds (a whole number of thirtieths)
   function windOf(e) {
     if (!S.on) return B.OLD_POSE;
     const d = (e && e.def) || {};
     if (e && e.type === 'golem') return B.WIND.golem / 30;
+    if (grabs(e)) return B.WIND.grab / 30;
     const c = classOf(e);
     return (c === 'boss' || c === 'heavy' ? B.WIND.heavy : d.cacophony ? B.WIND.light : B.WIND.mid) / 30;
   }
@@ -271,6 +277,6 @@ const STRIKE200 = (function () {
 
   load();
   try { wireAttack(); wireUpdate(); wireEnemies(); wireHurt(); wireLoads(); } catch (e) { warnOnce('wiring', e); }
-  return { S, B, st, TX, U, STEP, setOn, reset, windOf, heftOf, weaponMass, holdAllowed };
+  return { S, B, st, TX, U, STEP, setOn, reset, windOf, grabs, heftOf, weaponMass, holdAllowed };
 })();
 if (typeof window !== 'undefined') window.STRIKE200 = STRIKE200;

@@ -99,10 +99,10 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       const r = await Q(() => { __stage(); const e = __foe('tongueless', 0.5, 5.5); let run = 0, near = 9, sp = 0, px = e.x, py = e.y; const t = __until(() => { if (__k() === 'run') { run++; sp = Math.max(sp, Math.hypot(e.x - px, e.y - py) * 60); if (__off() < 2) near = Math.min(near, __d()); } px = e.x; py = e.y; return __k() === 'crouch'; }, 12); return { t, run, near, sp, off: __off(), d: __d(), snd: e.m222f }; });
       assert.ok(r.t > 1 && r.run > 60 && r.near > 1.75 && r.sp > 3 && r.sp < 3.6, JSON.stringify(r)); assert.ok(r.off > 2.4 && r.d < 1.25, JSON.stringify(r));
     });
-    await step('behind you he crouches for 0.6 s and reaps at your legs: it hurts, and you limp at half speed for 2.2 s', async () => {
+    await step('behind you he crouches for 0.72 s, 0.9 in all to the blow (Phase 230), and reaps at your legs: it hurts, and you limp at half speed for 2.2 s', async () => {
       const r = await Q(() => { const o = {}; __stage(); __foe('tongueless', -1, 0); o.c = __until(() => __k() === 'crouch', 2); o.t = __until(() => __k() === 'reap', 2); const h = G.player.hp; o.hit = __until(() => G.player.hp < h, 1); o.lost = h - G.player.hp; o.limp = QUIET224.limping(); o.said = __said.slice();
         G.ents.length = 0; const go = (s) => { G.keys = { w: true }; const y = Engine.cam.y; __run(s); G.keys = {}; return y - Engine.cam.y; }; __run(0.1); o.slow = go(1); __run(1.4); o.after = QUIET224.limping(); o.fast = go(1); return o; });
-      assert.ok(r.c >= 0 && r.t > 0.58 && r.t < 0.7 && r.hit > 0.1 && r.hit < 0.3, JSON.stringify(r)); assert.ok(r.lost >= 8 && r.lost <= 14 && r.limp && !r.after, JSON.stringify(r)); assert.ok(Math.abs(r.slow / r.fast - 0.5) < 0.06, JSON.stringify(r)); assert.ok(said(r, /sickle/));
+      assert.ok(r.c >= 0 && r.t > 0.7 && r.t < 0.8 && r.t + r.hit >= 0.88 && r.hit > 0.1 && r.hit < 0.3, JSON.stringify(r)); assert.ok(r.lost >= 8 && r.lost <= 14 && r.limp && !r.after, JSON.stringify(r)); assert.ok(Math.abs(r.slow / r.fast - 0.5) < 0.06, JSON.stringify(r)); assert.ok(said(r, /sickle/));
     });
     await step('turn round and he breaks off at once, and does not reap', async () => {
       const r = await Q(() => { const o = {}; __stage(); __foe('tongueless', -1, 0); __until(() => __k() === 'crouch', 2); __run(0.4); Engine.cam.dir += Math.PI; __run(0.05); o.k = __k(); __run(1); o.k2 = __k(); o.lost = 400 - G.player.hp; o.d = __d(); return o; });
@@ -189,7 +189,7 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       const r = await Q((n) => __table(['plain', 'careful', 'tree', 'idle'], n), 8); const mean = (L, i) => L.reduce((a, q) => a + q[i], 0) / L.length;
       for (const k in r) console.log('  ' + k.padEnd(16) + ' s ' + mean(r[k], 0).toFixed(0).padStart(3) + '  down ' + mean(r[k], 1).toFixed(1) + '  lost ' + mean(r[k], 2).toFixed(0).padStart(3) + '   ' + r[k].map((q) => q.join('/')).join(' '));
       const lost = (k) => mean(r[k], 2); for (const k of ['plain', 'careful', 'plain+deacon', 'careful+deacon']) assert.ok(r[k].every((q) => q[1] === 4) && mean(r[k], 0) < 60, k + ' puts all four down, and in good time');
-      assert.ok(lost('plain') >= 18 && lost('plain') <= 75 && r.plain.every((q) => q[2] >= 10), 'who looks at one alone is hurt for it: ' + lost('plain'));   // before Phase 224 the same eight fights cost him 29
+      assert.ok(lost('plain') >= 18 && lost('plain') <= 75 && r.plain.every((q) => q[2] >= 8), 'who looks at one alone is hurt for it: ' + lost('plain'));   // before Phase 224 the same eight fights cost him 29. (Phase 230: at least one sickle finds him in every fight: 8 is the least of one, and it was 10 while he had 0.12 s less to see it coming)
       assert.ok(lost('careful') <= 10 && lost('tree') <= 5 && lost('tree+deacon') <= 5, 'who looks behind him, or keeps his back, hardly at all: ' + lost('careful') + ' ' + lost('tree'));
       assert.ok(lost('plain+deacon') > lost('plain') * 1.3 && lost('careful+deacon') < lost('plain+deacon') * 0.7, 'the Deacon makes it worse, and care still tells');
       assert.ok(lost('idle') > 200, 'who does nothing dies: ' + lost('idle'));

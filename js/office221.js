@@ -38,8 +38,8 @@
 
 const OFFICE221 = (() => {
   const B = {
-    HOOK: { near: 2.6, far: 7.5, wait: 1.2, stand: 1.5, again: 5, whirl: 0.9, speed: 13, reach: 8, catch: 0.42, haul: 2.2, take: 6, dmg: 2, stretch: 0.9, draw: 1.2, max: 5, tie: 12 },
-    CHOP: { dur: 0.75, at: 0.62, back: 0.35, rest: 0.75, quick: 0.5, lost: 1.1 },
+    HOOK: { near: 2.6, far: 7.5, wait: 1.2, stand: 1.5, again: 5, whirl: 0.9, lock: 0.2, speed: 13, reach: 8, catch: 0.42, haul: 2.2, take: 6, dmg: 2, stretch: 0.9, draw: 1.2, max: 5, tie: 12 },
+    CHOP: { dur: 1.2, at: 0.75, pic: 0.62, back: 0.35, rest: 0.45, quick: 1.2, lost: 1.1 },   // (Phase 230: 0.9 s from the arm going back to the blow; it was 0.47, and 0.31 for a man just hauled in. at: where in it the blow falls; pic: where in the picture. He rests the less for it)
     BEAT: 0.72, RAP: [2, 4], FOUR: [10, 16], RECOUNT: 2.4, COUNT_REST: 1.0,
     BOW: { near: 2.4, far: 8.5, aim: 1.1, lock: 0.25, shoot: 0.5, load: 3.0, wide: 0.36, dmg: [5, 9], shoveUp: 0.4, shove: 0.5, push: 1.3, pdmg: [1, 3] },
     BELL: { near: 1.9, lift: 1.0, fall: 0.6, at: 0.3, out: 1.2, r: 3, spread: 0.5, last: 4.5, rise: 0.7, rest: 0.7, spill: 1.7, under: 0.8, dmg: [6, 11] },
@@ -89,7 +89,7 @@ const OFFICE221 = (() => {
     captain: ['turnAside', 'answer', 'open', 'press', 'spent', 'signal'],
     pressman: ['windStamp', 'stamp', 'write', 'pick'],
   };
-  const DUR = { drop: 0.55, whirl: B.HOOK.whirl, throwHook: 0.4, haul: 1, drawIn: 1, lost: B.CHOP.lost, chop: B.CHOP.dur, chopBack: B.CHOP.back, rap1: B.BEAT, rap2: B.BEAT, rap3: 0.48, fourUp: 0.46, fourHit: 0.6, recount: B.RECOUNT,
+  const DUR = { drop: 0.55, whirl: B.HOOK.whirl, throwHook: 0.4, haul: 1, drawIn: 1, lost: B.CHOP.lost, chop: B.CHOP.dur, chopBack: B.CHOP.back, rap1: B.BEAT, rap2: B.BEAT, rap3: 0.48, fourUp: 0.82,   /* (Phase 230: the fourth comes a beat and a half after the third, 0.96 s from the arm going up; it was one beat, 0.6 s) */ fourHit: 0.6, recount: B.RECOUNT,
     aim: B.BOW.aim, shoot: B.BOW.shoot, load: B.BOW.load, shoveUp: B.BOW.shoveUp, shove: B.BOW.shove, lift: B.BELL.lift, fall: B.BELL.fall, rise: B.BELL.rise, spill: B.BELL.spill,
     turnAside: B.CAP.turn, answer: B.CAP.answer, open: B.CAP.open, press: B.CAP.press, spent: B.CAP.spent, signal: B.CAP.signal, windStamp: B.MAL.wind, stamp: B.MAL.stamp, write: B.MAL.write, pick: B.MAL.pick };
   const MOVE = { drawIn: 'haul' };                             // an act shown by another's picture
@@ -101,7 +101,8 @@ const OFFICE221 = (() => {
     if (!kindOf(e)) return null;
     let k, u; const f = e._o221f;
     if (isGuest() && f) { k = f.k; u = (ANIM.T - f.T0) / DUR[k]; } else { const o = e.o221; if (!o || e.stun > 0) return null; k = o.k; u = o.t / o.dur; }
-    return { mv: MOVE[k] || k, u: clamp(u, 0, 1) };
+    u = clamp(u, 0, 1); if (k === 'chop') { const a = B.CHOP.at, p = B.CHOP.pic; u = u < a ? p * u / a : p + (1 - p) * (u - a) / (1 - a); }   // (the picture brings the cudgel down where the blow falls)
+    return { mv: MOVE[k] || k, u };
   }
   const code = (e) => { const L = LISTS[kindOf(e)], o = e.o221; return L && o && !(e.stun > 0) ? L.indexOf(o.k) + 1 : 0; };
   function heard(e, n) { const L = LISTS[kindOf(e)]; if (!L) return; const k = L[n - 1] || null, f = e._o221f; if (!k) e._o221f = null; else if (!f || f.k !== k) e._o221f = { k, T0: ANIM.T }; }
@@ -155,7 +156,8 @@ const OFFICE221 = (() => {
     whirl(e, o, dt, dist, see) {
       if ((o.n = (o.n || 0)) < Math.floor(o.t / 0.3)) { o.n++; sfx('swing', {}); }
       if (!see || dist > B.HOOK.reach) { e.hookT = 1.5; rest(e, 0.2); return; }
-      if (o.t >= o.dur) { S.st.throws++; act(e, 'throwHook', { a: heading(e), x: e.x, y: e.y, s: 0.3 }); sfx('swing', { twoHanded: true }); }
+      if (o.t < o.dur - B.HOOK.lock || o.a == null) o.a = heading(e);   // (Phase 230: the line he will throw along stops moving a moment before he lets go)
+      if (o.t >= o.dur) { S.st.throws++; act(e, 'throwHook', { a: o.a, x: e.x, y: e.y, s: 0.3 }); sfx('swing', { twoHanded: true }); }
     },
     throwHook(e, o, dt) {   // the hook is in the air: along the line he saw you on when he let go
       const c = Engine.cam;
@@ -179,11 +181,11 @@ const OFFICE221 = (() => {
       o.L = Math.max(0.9, Math.min(o.L, dist + 0.25) - H.haul * dt);
       if (dist > o.L) drag(Math.atan2(e.y - c.y, e.x - c.x), Math.min(dist - o.L, H.take * dt));
       const now = Math.hypot(c.x - e.x, c.y - e.y);
-      if (now <= Math.max(1.05, e.def.reach)) { letGo(e); act(e, 'chop', { dur: B.CHOP.quick }); return; }
+      if (now <= Math.max(1.05, e.def.reach)) { letGo(e); act(e, 'chop', { dur: B.CHOP.quick, quick: true }); return; }
       if (o.t > H.max) { letGo(e); act(e, 'lost'); }
     },
     lost(e, o) { if (o.t >= o.dur) rest(e, 0.2); },
-    chop(e, o) { if (!o.hit && o.t >= o.dur * B.CHOP.at) { o.hit = true; const R = o.dur < 0.6 ? 0.35 : 0; blow(e, e.def.reach + R, e.def.dmg[0], e.def.dmg[1]); } if (e.o221 === o && o.t >= o.dur) act(e, 'chopBack'); },
+    chop(e, o) { if (!o.hit && o.t >= o.dur * B.CHOP.at) { o.hit = true; const R = o.quick ? 0.35 : 0; blow(e, e.def.reach + R, e.def.dmg[0], e.def.dmg[1]); } if (e.o221 === o && o.t >= o.dur) act(e, 'chopBack'); },
     chopBack(e, o) { if (o.t >= o.dur) rest(e, B.CHOP.rest); },
   };
   // something that stands (a post, a trunk, a crate) on the line between you

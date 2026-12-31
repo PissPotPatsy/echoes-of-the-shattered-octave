@@ -10,8 +10,8 @@
 //                  its grapples on you, lifts you, and throws you. Its weak place is the knee, "where the steam-line crosses the
 //                  joint" (l.3256): two good blows from the side or behind (no knife's, no bare fist's), or one of a glass fist from anywhere, as Kaelen's,
 //                  and it sits down in a cloud of steam and does not get up.
-//    The Aegis     "It did not swing at her. It stepped" (l.4718): one quick step, and the arm across, flat and fast, with no
-//                  other warning. The plates of its chest lift "like the ribs of a fan" (l.4730), slowly, and then the chord:
+//    The Aegis     "It did not swing at her. It stepped" (l.4718): it sets its weight (Phase 230: half a second, the only
+//                  warning), then one quick step, and the arm across, flat and fast. The plates of its chest lift "like the ribs of a fan" (l.4730), slowly, and then the chord:
 //                  whoever can hear it, before it, is on the floor. Behind it you are not. Then it makes for the risers, not for
 //                  whoever struck it (l.4742), and whoever stands on the risers it goes for first, and does not rest between
 //                  blows. A good blow at the back of the knee (l.5572) lames it, once. Hymn 9 ends the fight (js/grove.js), and
@@ -35,7 +35,7 @@ const MACHINES222 = (() => {
     GOLEM: { turn: 0.95, slow: 0.45, ahead: 0.9, near: 1.7, reach: 2.05, arc: 1.2, wind: 1.1, lock: 0.3, swing: 0.55, at: 0.4, back: 1.4, throwTo: 2.6, budge: 1.0,
       close: 1.25, front: 0.65, open: 0.85, grab: 0.4, grabAt: 0.5, grip: 1.45, hold: 0.9, hurl: 0.55, hurlAt: 0.4, hurlTo: 3.2, pinch: [2, 4], share: 0.75,
       side: 1.0, knees: 2, buckle: 1.0 },
-    AEGIS: { turn: 1.5, ahead: 0.7, rise: 2.4, near: 2.5, front: 0.45, stepIn: 0.3, stride: 1.15, arm: 0.42, at: 0.3, reach: 1.75, arc: 0.95, throwTo: 3, budge: 0.8, settle: 0.95, keen: 0.3,
+    AEGIS: { turn: 1.5, ahead: 0.7, rise: 2.4, near: 2.5, front: 0.45, brace: 0.5, stepIn: 0.3, stride: 1.15, arm: 0.42, at: 0.3, reach: 1.75, arc: 0.95, throwTo: 3, budge: 0.8, settle: 0.95, keen: 0.3,
       first: 3.5, every: 8, louvres: 1.4, chord: 0.5, chordAt: 0.25, shut: 1.3, hear: 6, before: 1.75, to: 1.6, behind: 1.9, buckle: 1.4, lame: 0.5, keener: 1.45, kneel: 3.4 },
     FLOOR: { down: 0.3, up: 0.6, t: 1.9, dip: 0.56 },
     GOOD: 9,                                                      // the most a blade's blow can do, for it to count as a good one
@@ -59,9 +59,9 @@ const MACHINES222 = (() => {
   const GO = B.GOLEM, AE = B.AEGIS;
 
   // ---------------------------------------------------------------- what it is doing
-  const LISTS = { golem: ['wind', 'swing', 'back', 'open', 'grab', 'hold', 'hurl', 'buckle'], aegis: ['rise', 'stepIn', 'arm', 'settle', 'louvres', 'chord', 'shut', 'buckle', 'toRisers'] };
+  const LISTS = { golem: ['wind', 'swing', 'back', 'open', 'grab', 'hold', 'hurl', 'buckle'], aegis: ['rise', 'stepIn', 'arm', 'settle', 'louvres', 'chord', 'shut', 'buckle', 'toRisers', 'brace'] };
   const DUR = { golem: { wind: GO.wind, swing: GO.swing, back: GO.back, open: GO.open, grab: GO.grab, hold: GO.hold, hurl: GO.hurl, buckle: GO.buckle },
-    aegis: { rise: AE.rise, stepIn: AE.stepIn, arm: AE.arm, settle: AE.settle, louvres: AE.louvres, chord: AE.chord, shut: AE.shut, buckle: AE.buckle, toRisers: AE.to } };
+    aegis: { rise: AE.rise, brace: AE.brace, stepIn: AE.stepIn, arm: AE.arm, settle: AE.settle, louvres: AE.louvres, chord: AE.chord, shut: AE.shut, buckle: AE.buckle, toRisers: AE.to } };
   const kindOf = (e) => (e && e.kind === 'enemy' && e.def && LISTS[e.def.machine] ? e.def.machine : null);
   const act = (e, k, o) => { e.m222 = Object.assign({ k, t: 0, dur: DUR[kindOf(e)][k] }, o || {}); return true; };
   const rest = (e, s) => { e.m222 = null; e.m222w = s || 0; };
@@ -183,6 +183,8 @@ const MACHINES222 = (() => {
   const onRisers = (x, y) => { const R = risersOf(G.map); return !!R && x > R.x0 && x < R.x1 && y > R.y0 && y < R.y1; };
   const CHOIR = {
     rise(e, o) { for (const [i, t] of [[1, 0.02], [2, 0.36], [3, 0.7]]) if (o.t >= o.dur * t && (o.n || 0) < i) { o.n = i; sfx('hit', { metal: true }, { blunt: true }); } if (o.t >= o.dur) { e.m222c = AE.first; rest(e, 0.1); } },
+    // (Phase 230) it sets its weight on the hind leg first, and does not turn from there on: half a second, and 0.93 s in all to the blow (it was 0.43)
+    brace(e, o) { if (o.t >= o.dur) act(e, 'stepIn'); },
     // the step goes the way it faced as it began; so does the arm
     stepIn(e, o, dt) { const s = AE.stride / o.dur * (e.m222l ? 0.6 : 1) * dt; if (away(e) > 0.95) moveWithSlide(e, Math.cos(e.m222f) * s, Math.sin(e.m222f) * s, e); if (o.t >= o.dur) { S.st.steps++; sfx('swing', { twoHanded: true }); act(e, 'arm'); } },
     arm(e, o) {
@@ -229,7 +231,7 @@ const MACHINES222 = (() => {
     if (e.m222c == null) e.m222c = AE.first;
     if (!see) return false;
     if (e.m222c <= 0 && dist < AE.hear - 1.5 && a < 0.9) { say(TX.louvres, 'warn', 2600); sfx('hit', { metal: true }); return act(e, 'louvres'); }
-    if (dist < AE.near && a < AE.front && level(e)) return act(e, 'stepIn');
+    if (dist < AE.near && a < AE.front && level(e)) return act(e, 'brace');
     return dist < 0.95 || comeOn(e, (e.m222l ? AE.lame : 1) * (on ? AE.keener : 1), dt, AE.ahead);
   }
 
