@@ -1,0 +1,2 @@
+node tools/dev/_job/phone2.js $PWD hold,stand 'before=0' 24 > $OUT/p0.txt 2>&1; cat $OUT/p0.txt
+node tools/dev/bench230.js run foes=legionnaire,hound,golem,marine,proctor,mites,hushwarden hands=held gear=all seeds=8 minutes=18 out=$OUT/hb.jsonl
