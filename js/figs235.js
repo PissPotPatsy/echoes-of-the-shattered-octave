@@ -287,7 +287,7 @@ const FIGS235 = (() => {
   // nobody has painted that face, so taken up by the rope he is a shape with the fire behind him (DARK).
   const PROCTOR = (() => {
     const M4 = typeof MOVES214 !== 'undefined' ? MOVES214 : null; if (!M4) return null; const ID = 'proctor235', LR = M4.LEN_R, LL = M4.LEN_L;
-    const rig = Object.assign({}, M4.RIG, { pose: ID, touch(m) { M4.RIG.touch(m); const n = m.parts.findIndex((P) => P.name === 'skirt'); for (let x = 0; x < m.W0; x++) for (let y = m.H - 1, k = 0; y > 0 && k < 5; y--) { const i = y * m.W + x; if (m.owner[i] === n) { m.data[i] = rgb(24, 24, 27); k++; } } }, bones(T, P, k) { if (P.gone >= 0.5) delete T.weapon; if (P.leg >= 0.5) { delete T.thighL; delete T.shinL; } if (P.press >= 0.5 && P.lost >= 0.5) delete T.press; if (P.seat) T.pelvis = Object.assign({}, T.pelvis, { R: k.mm(k.rx(P.seat), T.pelvis.R) }); whole(T, P, k); } });
+    const rig = Object.assign({}, M4.RIG, { pose: ID, touch(m) { M4.RIG.touch(m); const n = m.parts.findIndex((P) => P.name === 'skirt'); for (let x = 0; x < m.W0; x++) for (let y = m.H - 1, k = 0; y > 0 && k < 5; y--) { const i = y * m.W + x; if (m.owner[i] === n) { const v = 40 + 34 * hash(x >> 2, 3, 7) + 12 * hash(x, k, 8); m.data[i] = rgb(v, v, v * 1.03); k++; } } }, bones(T, P, k) { if (P.gone >= 0.5) delete T.weapon; if (P.leg >= 0.5) { delete T.thighL; delete T.shinL; } if (P.press >= 0.5 && P.lost >= 0.5) delete T.press; if (P.seat) T.pelvis = Object.assign({}, T.pelvis, { R: k.mm(k.rx(P.seat), T.pelvis.R) }); whole(T, P, k); } });
     const R = (M, d, slide, pole) => ({ wpn: { M, d: N3(d || [-0.107, 0, 0.994]), both: 0, grip: 0, slide: slide || 0, lenR: LR, pole: N3(pole || [-0.8, -0.3, -0.4]) } }), L = (to, pole) => ({ armL: { to, pole: N3(pole || [0.8, -0.3, -0.4]), len: LL } }), TINES = (x, y, z) => ({ press: 1, pdx: x, pdy: y, pdz: z });
     const S = (...o) => Object.assign({ base: 'stand' }, ...o), SH = 119, UPR = R([-18, 11, 98], [-0.1, -0.05, 0.99], 0), NONE = Object.assign({ gone: 1 }, R([-19, 4, 95])), ST = legs(0.08, 0.08, -0.08, 0.06), pose = (n, keys, x) => Object.assign({ n, keys }, x || {});
     // "He did not come in. He put his arm round the door-frame and struck his press on the iron of the hinge." The jamb is at his left
@@ -314,7 +314,7 @@ const FIGS235 = (() => {
     };
     const fig = E.register({ key: ID, sprite: 'f235_proctor', id: ID, MOVES, REST: null, NUM: ['bph', 'lean', 'fwd', 'sway', 'twC', 'twP', 'headPitch', 'headYaw', 'turn', 'sink', 'press', 'pdx', 'pdy', 'pdz', 'rest', 'gone', 'leg', 'lost', 'pit', 'rol', 'ph', 'yaw', 'seat'], dropModel: true, choose: () => null,
       poseFn: (q) => { const f = M4.poseFn(q); return (...a) => { const P = f(...a); for (const k of ['gone', 'leg', 'lost', 'seat', 'pit', 'rol', 'ph', 'yaw', 'press', 'pdx', 'pdy', 'pdz']) if (q[k] != null) P[k] = q[k]; return P; }; } });
-    fig.after = (s, m) => (/^(dragged|hung)$/.test(m) ? dark(s, m === 'hung' ? 0.45 : 0.6) : s);
+    fig.after = (s, m) => (/^(dragged|hung)$/.test(m) ? dark(s, m === 'hung' ? 0.7 : 0.75) : s);
     try { if (PIXELFOLK.BODIES) PIXELFOLK.BODIES[ID] = PIXELFOLK.BODIES.proctor214; PAINTFOLK.alias(ID, 'f235_proctor', rig, () => fig.on !== false, () => M4.asPainted() || Engine.sprites.proctor || null); } catch (e) { /* no rig */ }
     return { fig, MOVES, id: ID };
   })();
@@ -420,7 +420,8 @@ const FIGS235 = (() => {
     const w = who(e); if (!w) return null; if (w === 'bettis' && e.r235 && e.r235.act === 'carried') return NOBODY; const C = CAST[w]; if (!E.onF(C.fig)) return null; let s = ST.get(e); if (!s) ST.set(e, s = { T: -1, x: null, y: null, spd: 0, ph: 0, own: 0, act: '', pk: null });
     E.allowance(); step(e, s); const c = choose(e, s, C), o = octant(e), cam = Engine.cam, near = Math.hypot(e.x - cam.x, e.y - cam.y) < 3.6; s.shown = { mv: c.m, i: c.i, o }; let sp;
     if (C.crowd) { sp = crowd(c.m, c.i, o, w === 'oldman' ? 1 : own((e.r235 && e.r235.i) | 0).look, near, false); if (!sp) sp = s.pk || crowd(c.m, c.i, o, 0, false, true); s.pk = sp; return sp; }
-    let m = c.m; if (C.light) m = KAELEN.bare.named(m, stage() >= 5 && stage() <= 10 ? 0 : 1, 0);
+    let m = c.m; if (C.light && typeof PEOPLE229 !== 'undefined' && PEOPLE229) { const low = stage() >= 5 && stage() <= 10; if (s.low !== low) { s.low = low; PEOPLE229.light(e, low ? 0 : null, null); } }   // (and it throws no light on anybody)
+    if (C.light) m = KAELEN.bare.named(m, stage() >= 5 && stage() <= 10 ? 0 : 1, 0);
     sp = E.frameOrNear(C.fig, m, c.i, o) || s.pk || E.getFrame(C.fig, m, c.i, o, true); s.pk = sp; return sp ? E.sized(e, sp) : null;
   }
 
