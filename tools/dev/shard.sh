@@ -12,7 +12,7 @@ one() {
   echo "$t rc=$rc try=$k $(( $(date +%s) - s ))s" | tee -a "$O/sum"
 }
 export -f one
-xargs -P 2 -I{} bash -c 'one "$@"' _ {} < "$O/list"
+xargs -P 3 -I{} bash -c 'one "$@"' _ {} < "$O/list"
 echo "::group::result"; sort "$O/sum"; echo "::endgroup::"
 say() { sed 's/\x1b\[[0-9;]*m//g' "$1" | grep -E "FAIL|not ok|✗|Error|error|timeout" | head -4 | cut -c1-260 | tr '\n' '~' | sed 's/%/%25/g; s/~/%0A/g'; }
 while read -r t rc k _; do

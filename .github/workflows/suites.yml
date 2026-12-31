@@ -1,6 +1,6 @@
 name: All suites
 
-# Every browser suite in test/, spread over twenty runners. It runs only for a branch pushed as suites/<anything> (or by hand),
+# Every browser suite in test/, spread over up to eighteen runners, five suites or more to each. It runs only for a branch pushed as suites/<anything> (or by hand),
 # never for a pull request or for main, so it costs nobody a wait. To run some and not all, commit .github/suites-only.txt on
 # that branch: one name to a line, without .test.js. Each red suite is an annotation on its shard, with its first failing lines.
 on:
@@ -16,14 +16,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  list:
+    name: How many machines
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.l.outputs.shards }}
+      n: ${{ steps.l.outputs.n }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          sparse-checkout: |
+            .github
+            test
+      - id: l
+        run: |
+          if [ -s .github/suites-only.txt ]; then c=$(grep -v '^#' .github/suites-only.txt | grep -c .); else c=$(ls test/*.test.js | wc -l); fi
+          n=$(( (c + 4) / 5 )); [ $n -gt 18 ] && n=18; [ $n -lt 1 ] && n=1
+          echo "n=$n" >> "$GITHUB_OUTPUT"; echo "shards=[$(seq -s, 0 $((n - 1)))]" >> "$GITHUB_OUTPUT"
   suites:
+    needs: list
     name: Shard ${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        shard: ${{ fromJson(needs.list.outputs.shards) }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -42,5 +60,5 @@ jobs:
       - name: Suites
         env:
           SHARD: ${{ matrix.shard }}
-          SHARDS: 20
+          SHARDS: ${{ needs.list.outputs.n }}
         run: bash tools/dev/shard.sh
