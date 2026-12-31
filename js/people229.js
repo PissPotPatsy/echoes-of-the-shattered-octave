@@ -57,7 +57,7 @@ const PEOPLE229 = (() => {
   }
   const running = (a) => !!a && (a.loop || a.hold || clk - a.t0 < a.dur - 1e-6);
   const stop = (e, mv) => { const s = e && ST.get(e); if (s && s.act && (!mv || s.act.mv === mv)) { s.act = null; live.delete(e); } };
-  function now(e) { const s = e && ST.get(e), a = s && s.act; if (!a || !running(a)) return null; const t = clk - a.t0; return { mv: a.mv, u: a.loop ? (t / a.dur) % 1 : Math.min(1, t / a.dur), t }; }
+  function now(e) { const s = e && ST.get(e), a = s && s.act; if (!a || !running(a)) return null; const t = clk - a.t0; return { mv: a.mv, u: a.loop ? (t / a.dur) % 1 : Math.min(1, t / a.dur), t, dur: a.dur }; }
   const keep = (e, mv) => { if (is(e)) { const s = st(e); if (s.keep !== (mv || '')) { s.keep = mv || ''; s.kt = clk; } } };
   const kept = (e) => { const s = e && ST.get(e); return s ? s.keep : ''; };
   const face = (e, a) => { if (is(e)) st(e).face = Number.isFinite(a) ? a : null; };

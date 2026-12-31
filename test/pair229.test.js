@@ -129,7 +129,7 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       J(r); assert.deepEqual(r, [true, true, false, false, false]);
     });
     await step('something put in his road stops him short of it; it costs him five seconds and not twenty-five', async () => {
-      const r = await Q(() => { const e = __stage('kaelen', { at: [0, -1] }), f = __still(__foe('hound', 0, -6, { hp: 900 })); f.state = 'idle'; f.guard = true; partyAbility(); __run(0.1); __post(0, -4, 0.7); __run(0.6); return [900 - f.hp, +G.party.cd.toFixed(1), __mv(e), __d(e, f) > 1.5, __said.filter((t) => /stopped short/.test(t)).length]; });
+      const r = await Q(() => { const e = __stage('kaelen', { at: [0, -1] }), f = __still(__foe('hound', 0, -6, { hp: 900 })); f.state = 'idle'; f.guard = true; partyAbility(); __run(0.1); __post(0, -4, 0.7); __run(0.6); return [900 - f.hp, +G.party.cd.toFixed(1), __mv(e), __d(e, f) > 1.5, __said.filter((t) => /pulls up short/.test(t)).length]; });
       J(r); assert.ok(r[0] === 0 && r[1] < 5.1 && r[1] > 3.5 && r[2] === '' && r[3] && r[4] === 1, JSON.stringify(r));
     });
     await step('a foe that dies in the middle of his run: another by it has the blow; with none he pulls up, and it costs him little', async () => {
@@ -163,8 +163,8 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
     });
 
     // ---- Lyra
-    await step('Lyra hums as she goes, and is still when told; gives ground with her face to it, and never harms anything', async () => {
-      const r = await Q(() => { const e = __stage('lyra', { at: [0, 1.4] }); __run(0.2); const a = PP.kept(e); partyOrder('quiet'); __run(0.1); const b = PP.kept(e); partyOrder('follow'); const f = __foe('proctor', 0, 3, { hp: 900 }); f.def = Object.assign({}, f.def, { reach: 0.01, speed: 1.2 }); __until(() => __mv(e) === 'ground', 5); const y = e.y; __run(0.4); const o = [a, b, __mv(e), e.y < y, f.hp]; for (let i = 0; i < 600; i++) update(1 / 60); return o.concat(f.hp); });
+    await step('Lyra hums as she goes, once she has her voice, and is still when told; gives ground with her face to it, and never harms anything', async () => {
+      const r = await Q(() => { let e = __stage('lyra', { at: [0, 1.4] }); __run(0.2); const no = PP.kept(e); e = __stage('lyra', { at: [0, 1.4], voice: true }); __run(0.2); const a = no + PP.kept(e); partyOrder('quiet'); __run(0.1); const b = PP.kept(e); partyOrder('follow'); const f = __foe('proctor', 0, 3, { hp: 900 }); f.def = Object.assign({}, f.def, { reach: 0.01, speed: 1.2 }); __until(() => __mv(e) === 'ground', 5); const y = e.y; __run(0.4); const o = [a, b, __mv(e), e.y < y, f.hp]; for (let i = 0; i < 600; i++) update(1 / 60); return o.concat(f.hp); });
       J(r); assert.deepEqual(r, ['hum', '', 'ground', true, 900, 900]);
     });
     await step('she whistles, and then points at the one it stopped; with her voice she sings, and it costs her', async () => {

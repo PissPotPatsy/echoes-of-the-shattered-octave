@@ -672,7 +672,7 @@ function killEnemy(e, byGlass) {
     msg(`The bell goes still. Inside it, a voice says: "${e.name}." Three times. Then nothing.`, 'voice', 7000);
     if (!G.has('core') && e.name === 'Tamsin Reed') { G.give('core'); msg('You take the cracked lilac core.', 'good'); }
   } else if (e.def.cacophony) { msg(`${theName(e.def.name, true)} bursts, and everything it ever ate comes out at once.`, 'good', 4000); }
-  else if (e.def.machine === 'golem' && typeof MACHINES222 !== 'undefined' && MACHINES222) msg(MACHINES222.lastWords(e), 'good', 4000);   // (Phase 222) "the whole machine sat down in a screaming cloud of white vapor and did not get up" (Book One, l.3256)
+  else if (e.def.machine === 'golem' && typeof MACHINES222 !== 'undefined' && MACHINES222) msg(MACHINES222.lastWords(e), 'good', 4000);   // (Phase 222) "the whole machine sat down in a screaming cloud of white vapor and did not get up" (Book One, l.3292)
   else if (e.def.faith) faithDown(e);
   else msg(`${theName(e.def.name, true)} is destroyed.`, 'good', 3000);
   if (byGlass && e.def.cacophony) { const p = G.player; p.hp = Math.min(p.hpMax, p.hp + 4); p.glass = Math.min(100, p.glass + 3); fx('glass', 400); msg('The glass drinks what it broke. The ring is fuller. The tideline climbs.', 'warn'); if (p.glass >= 100) die('heartglass'); }

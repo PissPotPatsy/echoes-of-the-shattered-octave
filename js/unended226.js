@@ -9,7 +9,7 @@
 //
 //    It never stands and swings. While Lyra sings (45 s, js/coda.js) no blow counts, and it goes through its parts, nine seconds each:
 //      1  for the one who is gone   (Phase 228) wherever you have stood is gone: "The song is not for the dead. It is for the hole the dead left"
-//                                   (l.5890), "You sang it to make the hole the right shape" (l.6046). The place you stood opens behind
+//                                   (l.5890), "You sang it to make the hole the right shape" (l.6298). The place you stood opens behind
 //                                   you, the size of a grave's end. (The first of them opens a few steps before you, so that you see what
 //                                   is meant.) They stay open until the part ends, twelve at the most: after that the oldest closes. Step
 //                                   in one and cold hands hold you a moment. Keep walking, and never turn back.
@@ -17,7 +17,7 @@
 //                                   toward a voice" (l.6080). It sings her nothing. It never harms her; if it reaches her she breaks off
 //                                   for four seconds, three times at the most, and the coda is that much later. "HOLD IT OFF ME"
 //                                   (js/data.js): stand in its way, and it stops at you.
-//      3  the naming                "Third part. The naming" (l.6080). One name, sung four times, "which is what the naming is". (Phase 228) It
+//      3  the naming                "Third part. The naming" (l.6332). One name, sung four times, "which is what the naming is". (Phase 228) It
 //                                   does not come for you. It sings the name once to each corner of the choir, for whoever is buried there,
 //                                   and goes with it, from pillar to pillar and through the middle; its hands come together round each,
 //                                   and trail behind it on the way. See where it goes next, and stand where it has been: it goes to none of them twice.

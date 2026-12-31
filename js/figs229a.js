@@ -1,6 +1,6 @@
 // ============================================================
-//  figs229a — Phase 229: Kaelen Vance, moving, as a sheet for js/moves221.js; and Lyra in her old painting, through the same door
-//  (js/people229.js). Painting pixels: x right, y down.
+//  figs229a — Phase 229: Kaelen Vance, moving, as a sheet for js/moves221.js, through js/people229.js (Lyra is
+//  js/figs229b.js). Painting pixels: x right, y down.
 //
 //  "He did not fight like a soldier. He fought like a man breaking up a wall." (Book One, l.1602.) An engineer of thirty-four with a
 //  left arm of glass, which he carries: "The glass hand he kept against his chest. It was no good for fine work anymore. It could still
@@ -268,57 +268,6 @@ const FIGS229A = (() => {
   }
   const ribs = () => { try { const f = G.flags; return !!(f.greening || f.escaped || f.part3 || f.part4); } catch (e) { return false; } };
   if (typeof PEOPLE229 !== 'undefined' && PEOPLE229) PEOPLE229.figure('kaelen', { MOVES: bare.MOVES, of: (e, dress) => (dress === 'sleeve' || PEOPLE229.tearing(e) ? felt : bare), state: (e, F, mv0) => { const mv = mv0 !== 'walk' ? mv0 : PEOPLE229.kept(e) === 'hum' ? 'walkSeam' : ribs() ? 'walkRibs' : mv0; return F === felt ? mv : F.named(mv, near(PEOPLE229.lit(e)), Math.round(PEOPLE229.green(e) * 2)); } });
-
-  // ================================================================ Lyra, in the painting she has had, until the new one is in (js/figs229b.js)
-  // Her hands are painted over her body, so her arms cannot be cut from it and she never moves them: a painting for each thing that her
-  // hands do. `lyra` has them clasped (standing, walking: "her hands in its folds", l.2351); `lyra_a1` has one on her breast and her mouth
-  // open (the humming, the singing, the breath, l.4068); `lyra_a2`, both arms wide, is the doorway and nothing else: "with her back to the
-  // thing that wanted her and her arms out wide across the frame" (l.5684).
-  // her back: her hair, and the cloth from beside her hands carried across where they were
-  function herBack(m, cx) {
-    const { W, W0, H, K, data, al, owner, parts } = m, R = parts.find((P) => /^over-page/.test(P.name)).off, fold = (v, n) => { const t = ((v % (2 * n)) + 2 * n) % (2 * n); return t < n ? t : 2 * n - t; };
-    for (let y = 0; y < H; y++) for (let x = 0; x < W0; x++) { const i = y * W + x + R; owner[i] = -1; al[i] = 0; const X = (x + 0.5) / K, Y = (y + 0.5) / K; let c;
-      if (Y < 25 || (Y < 33 && Math.abs(X - cx) < 8)) { const k = 0.55 + 0.6 * hash(x >> 1, y >> 4, 3) + 0.15 * hash(x, y, 4) + (Y < 8 ? 0.15 : 0); c = rgb(94 * k, 48 * k, 30 * k); }
-      else { const d = X - cx, wide = Y < 95 ? 13.5 : 0, q = Math.abs(d) < wide ? cx - (wide + 0.5 + fold(d, 4.5)) : X, j = y * W + Math.floor(clamp(q, 0, W0 / K - 1) * K); c = al[j] ? data[j] : data[y * W + x]; if ((c & 255) > 120 && (c & 255) > 1.35 * (c >>> 8 & 255)) c = data[Math.max(0, y - 6) * W + Math.floor(clamp(cx - 16, 0, 90) * K)]; }
-      data[i] = c; }
-    for (const P of parts) if (!/^(shin|ghost-shin|ghost-thigh|over)/.test(P.name)) P.o = Object.assign({}, P.o, { rear: R });
-  }
-  function lyra(key, sprite, w, h, cx, o) {
-    const J2 = { root: [cx, 76], neck: [cx, 25], shR: [cx - 14, 34], shL: [cx + 14, 34], elbowR: [cx - 17, 56], elbowL: [cx + 17, 56], handR: [cx - 14, 76], handL: [cx + 14, 76], hipR: [cx - 6, 80], hipL: [cx + 6, 80], kneeR: [cx - 6.5, 114], kneeL: [cx + 6.5, 114], ankleR: [cx - 7, h - 8], ankleL: [cx + 8, h - 8] };
-    const F = MOVES221.make({ key, sprite, w, h, cx, hair: 7, J: J2, grip: [cx - 14, 76, cx - 14, 90], stride: 0.24, step: 0.9, deep: 0.8, depth: 15, hemAt: 146, num: HUM,
-      parts: [['head', 'head', [[o.hx || cx, 6, o.hx || cx, 16, 10]], { ymax: 23, cap: 10, back: 'hair' }], ['torso', 'torso', [[cx, 26, cx, 66, o.wide || 26]], { ymax: 93, cap: 13, back: 'edge' }], ['skirt', 'pelvis', [[cx, 74, cx, 146, 24]], { ymin: 66, ymax: h - 11, cap: 15, back: 'edge' }],
-        ['shinR', 'shinR', [[cx - 6, 130, cx - 7, h - 6, 6]], MOVES221.limbs({ ymin: h - 12, cap: 4 })], ['shinL', 'shinL', [[cx + 7, 130, cx + 8, h - 6, 6]], MOVES221.limbs({ ymin: h - 12, cap: 4 })]],
-      // (the first two are cloth behind the place where her shawl meets her skirt: when she leans it no longer opens there)
-      ghosts: [['pelvis', cx, 70, cx, 84, 13], ['torso', cx, 62, cx, 78, 13], ['thighR', cx - 5, 80, cx - 6, 114, 9], ['thighL', cx + 6, 80, cx + 7, 114, 9], ['shinR', cx - 6, 114, cx - 7, h - 10, 8], ['shinL', cx + 7, 114, cx + 8, h - 10, 8]],
-      over: [PAGE], touch: (m) => herBack(m, cx), rig: { armsFixed: true }, guard: (F2) => ({ wpn: F2.HOLD(F2.R0, F2.D0, 0, F2.PR), armL: F2.LEFT(F2.L0, F2.PL) }), walk: () => ({}), moves: o.moves }), fig = F.fig, base = fig.poseFn;
-    fig.poseFn = (q) => { const g = base(q); return (...a) => { const P = g(...a); if (q.base === 'walk' && q.lean) P.lean = q.lean; return P; }; }; return F;
-  }
-  const sway = (F, n, period, f) => { const keys = []; for (let i = 0; i <= n; i++) keys.push([i / n, F.S(f(sin(i / n * PI2), i / n))]); return { n, loop: true, lin: true, period, keys }; }, STAND = { legL: { a: 0.06, k: 0.06, f: 0 }, legR: { a: -0.04, k: 0.04, f: 0 } };
-  const own = lyra('lyraA229', 'lyra', 53, 160, 25, { moves: (F) => ({
-    stand: sway(F, 6, 4.6, (a) => Object.assign({ lean: 0.03 + 0.006 * a, headPitch: 0.08, headYaw: 0.05 * a, sway: 0.5 * a }, STAND)),
-    // "She walked at exactly the pace she had been walking before. She did not hurry and she did not slow"; "her eyes on the path" (l.458)
-    walk: (() => { const keys = []; for (let i = 0; i <= 8; i++) keys.push([i / 8, { base: 'walk', bph: i / 8, quiet: 1, headPitch: 0.2, lean: 0.045 }]); return { n: 8, loop: true, lin: true, period: 1.02, keys }; })(),
-    ground: F.pose(6, [[0, F.S(STAND)], [0.5, F.S({ lean: -0.14, fwd: -4, headPitch: 0.1, legL: { a: 0.3, k: 0.12, f: 0 }, legR: { a: -0.25, k: 0.25, f: 0 } })], [1, F.S({ lean: -0.08, headPitch: 0.06, legL: { a: 0.1, k: 0.08, f: 0 }, legR: { a: -0.1, k: 0.1, f: 0 } })]]),
-    hurt: F.pose(6, [[0, F.S(STAND)], [0.35, F.S({ lean: 0.3, headPitch: 0.5, sway: -3, legL: { a: 0.3, k: 0.55, f: 0 }, legR: { a: 0, k: 0.4, f: 0 } })], [1, F.S(Object.assign({ lean: 0.06, headPitch: 0.15 }, STAND))]]),
-    // "came over the rail like a dropped coat" (l.3816); "Her knees went" (l.4854)
-    down: F.pose(9, [[0, F.S(STAND)], [0.35, F.S({ lean: 0.24, headPitch: 0.6, sink: 26, legL: { a: 0.4, k: 0.8, f: 0 }, legR: { a: 0.2, k: 0.8, f: 0 } })], [0.7, F.S({ lean: 0.5, headPitch: 0.7, sway: -4, sink: 52, legL: { a: 0.4, k: 0.9, f: 0 }, legR: { a: 0.2, k: 0.9, f: 0 } })], [1, F.S({ lean: 0.72, headPitch: 0.75, sway: -7, sink: 60, legL: { a: 0.4, k: 0.9, f: 0 }, legR: { a: 0.2, k: 0.9, f: 0 } })]]),
-    kneel: F.pose(6, [[0, F.S(STAND)], [1, F.S({ lean: 0.12, headPitch: 0.3, sink: 42, legL: { a: 0.35, k: 0.8, f: 0 }, legR: { a: 0.2, k: 0.8, f: 0 } })]]),
-  }) });
-  for (const k of ['down', 'kneel']) own.MOVES[k].low = 'kneel'; own.MOVES.kneelDown = own.MOVES.kneel;
-  const breast = lyra('lyraB229', 'lyra_a1', 51, 159, 25, { moves: (F) => ({
-    hum: sway(F, 8, 3.6, (a) => Object.assign({ lean: 0.05 + 0.012 * a, headPitch: 0.24, sway: 0.7 * a }, STAND)),
-    // "She lifted her chin" (l.6332); "her whole body went into it" (l.4068)
-    sing: sway(F, 10, 4, (a) => Object.assign({ lean: -0.03 + 0.03 * a, headPitch: -0.14 - 0.05 * a, sway: 0.9 * a }, STAND)),
-    cost: F.pose(10, [[0, F.S(Object.assign({ lean: -0.03, headPitch: -0.14 }, STAND))], [0.4, F.S({ lean: 0.26, headPitch: 0.42, legL: { a: 0.2, k: 0.3, f: 0 }, legR: { a: 0, k: 0.22, f: 0 } })], [0.7, F.S({ lean: 0.22, headPitch: 0.3, legL: { a: 0.2, k: 0.26, f: 0 }, legR: { a: 0, k: 0.2, f: 0 } })], [1, F.S(Object.assign({ lean: -0.03, headPitch: -0.14 }, STAND))]]),
-    breathe: F.pose(10, [[0, F.S(STAND)], [0.35, F.S({ lean: 0.34, fwd: 4, headPitch: 0.36, legL: { a: 0.24, k: 0.2, f: 0 }, legR: { a: -0.12, k: 0.08, f: 0 } })], [0.8, F.S({ lean: 0.36, fwd: 4, headPitch: 0.4, legL: { a: 0.24, k: 0.2, f: 0 }, legR: { a: -0.12, k: 0.08, f: 0 } })], [1, F.S(STAND)]]),
-    whistle: F.pose(6, [[0, F.S(STAND)], [0.4, F.S({ lean: 0.2, fwd: 3, headPitch: -0.1, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: -0.12, k: 0.08, f: 0 } })], [1, F.S(STAND)]]),
-  }) });
-  const wide = lyra('lyraC229', 'lyra_a2', 99, 159, 50, { hx: 51, wide: 40, moves: (F) => ({ door: F.pose(2, [[0, F.S({ lean: 0.04, headPitch: 0.3 })], [1, F.S({ lean: 0.04, headPitch: 0.3 })]]) }) });
-  if (typeof PEOPLE229 !== 'undefined' && PEOPLE229) {
-    const by = {}, MV = {}; for (const F of [wide, breast, own]) for (const m of F === own ? ['stand', 'walk', 'ground', 'hurt', 'down', 'kneel', 'kneelDown'] : F === breast ? ['hum', 'sing', 'cost', 'breathe', 'whistle'] : ['door']) { by[m] = F; MV[m] = F.MOVES[m]; }
-    // (on the stool of the Rite she keeps the picture that js/seated134.js made for it)
-    PEOPLE229.figure('lyra', { MOVES: MV, of: (e, dress, mv) => (e.sprite === 'lyra_seated' ? null : by[mv] || own), as: { hush: 'kneel', drop: 'kneel' } });
-  }
-  return { J, paint, MARKS, STEPS, bare, felt, own, breast, wide };
+  return { J, paint, MARKS, STEPS, bare, felt };
 })();
 if (typeof window !== 'undefined') window.FIGS229A = FIGS229A;

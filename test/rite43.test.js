@@ -216,7 +216,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       out.t = R.count; while (R.count > 19) T.step(1, 0.1);   // let the Governor count down past twenty
       out.aldric = T.heard(/Aldric, from the tube: "Forty-one\. Forty\."/) && T.heard(/Aldric: "Thirty\."/) && T.heard(/Twenty\. Get to the cage, boy/);
       out.taken = f.r43_taken === 4 && [8, 9, 10, 11].every((i) => T.ent('pump' + i).hidden) && T.heard(/Lyra takes a man off the handles by the wrist/);
-      out.cage = f.r43_cage === true && T.heard(/the cage goes up: four of them, with the two sisters, and Tobiah, and Abel Garrity/) && T.ent('tobiah').hidden && T.ent('sis0').hidden;
+      out.cage = f.r43_cage === true && T.heard(/the cage goes up: four of them, with the two sisters, and Tobiah with his shoulder under a shift-man with a crushed foot/) && T.ent('tobiah').hidden && T.ent('sis0').hidden;
       out.crane = !T.ent('crane') && T.heard(/Crane comes down the ladder three rungs at a time/);
       out.hpSteady = G.player.hp === hp0; out.hp = [hp0, G.player.hp, G.player.hpMax];   // the Narrow's stillness never bites during the sixty seconds
       T.at(V.cx + 1, V.cy + 1); T.step(400, 0.1);

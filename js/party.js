@@ -16,10 +16,20 @@ const COMPANIONS = {
     name: 'Lyra Ashgrove', sprite: 'lyra', portrait: 'lyra', camp: 'lyra_dw', hp: 40, noise: 2.0,
     // canon: "Lyra cannot sing" until her voice comes back (lyra_voice); before that she whistles the falling fifth (R2)
     ability: { get name() { return (typeof G !== 'undefined' && G.flags && G.flags.lyra_voice) ? 'Calling-Song' : 'Whistled Fifth'; }, cd: 35 },
-    join: '"I\'ll hum," she says. "Under the breath, the way the night-hummers do at the crossings. The Hush won\'t get near you while I\'m humming. I can\'t do anything about the hounds."',
-    leave: 'Lyra goes back to the fire, humming.',
+    // (Phase 229) and she does not hum either: "not the tending note, not the Root note, not a rasp" (Book One, l.4068)
+    get join() { return partyMute('lyra') ? 'She writes it, and turns the slate round to you: I CAN\'T HUM. I CAN WHISTLE. I CAN\'T DO ANYTHING ABOUT THE HOUNDS. She gets up, and hangs the slate round her neck.' : '"I\'ll hum," she says. "Under the breath, the way the night-hummers do at the crossings. The Hush won\'t get near you while I\'m humming. I can\'t do anything about the hounds."'; },
+    get leave() { return partyMute('lyra') ? 'Lyra goes back to the fire, and sits down with her slate in her lap.' : 'Lyra goes back to the fire, humming.'; },
   },
 };
+// Lyra without her voice (Book One ch. 13 to 22): what she has to say she writes
+function partyMute(id) { return id === 'lyra' && !(typeof G !== 'undefined' && G && G.flags && G.flags.lyra_voice); }
+const PARTY_SLATE = { "I\'ll take first watch. I\'ll hum. Sleep.": 'I\'ll take first watch. Sleep.', 'She sings two bars of the burial office over it, quietly, out of habit.': 'She stands over it a moment with her head down.' };
+function partyWords(id, line) {
+  const n = COMPANIONS[id].name.split(' ')[0]; if (partyMute(id)) line = PARTY_SLATE[line] || line;
+  if (/^(He|She) /.test(line)) return line.replace(/^(He|She) /, n + ' ');
+  if (partyMute(id)) return `${n} turns her slate to you: ${line.replace(/^"|"$/g, '').toUpperCase()}`;
+  return line.startsWith('"') ? `${n}: ${line}` : `${n}: "${line}"`;
+}
 const PARTY_ORDERS = ['follow', 'wait', 'quiet'];
 const PARTY_ORDER_NAME = { follow: 'Following', wait: 'Waiting here', quiet: 'Keeping quiet' };
 const PARTY_MAPS = ['deepwoods', 'mausoleum', 'belfry'];
@@ -67,7 +77,7 @@ const PARTY_CHAT = {
     'Every willow here has a split about a hand above the root. Damp gets in. Give it ten years.',
     'The glass is louder out here. Like standing next to a bore that\'s still turning.',
     'My father sold the Root to keep the town fed. I keep trying to hate him for it. I keep doing the arithmetic instead.',
-    'Lyra taught me the Root note when we were nine. I still hum it when the arm\'s bad. Don\'t tell her.',
+    'Lyra taught me the Root note, on a stile. I was eleven, and hopeless at it. I still hum it when the arm\'s bad. Don\'t tell her.',
     'Hounds won\'t come near the glass. Neither will most people. It\'s restful.',
   ],
   lyra: [
@@ -85,8 +95,7 @@ const PARTY_BOSS = {
 };
 function partySay(line) {
   const P = G.party; if (!P || !P.id) return;
-  const n = COMPANIONS[P.id].name.split(' ')[0];
-  msg(/^(He|She) /.test(line) ? line.replace(/^(He|She) /, n + ' ') : line.startsWith('"') ? `${n}: ${line}` : `${n}: "${line}"`, 'voice', 5500);
+  msg(partyWords(P.id, line), 'voice', 5500);
 }
 function partyChat() {
   const P = G.party, pool = PARTY_CHAT[P.id];
@@ -210,7 +219,7 @@ function partyBark(key) {
   const P = G.party; if (!P || !P.id) return;
   const k = P.id + ':' + key; if (P.said[k]) return;
   const line = PARTY_BARKS[P.id][key]; if (!line) return;
-  P.said[k] = true; msg(`${COMPANIONS[P.id].name.split(' ')[0]}: "${line}"`, 'voice', 5500);
+  P.said[k] = true; msg(partyWords(P.id, line), 'voice', 5500);
 }
 function partyTick(dt) {
   const P = G.party, W = pair229(); if (W) W.frame(dt);
@@ -360,10 +369,10 @@ function partyHud() {
       const r = q ? q(g) : null;
       if ((r && r.choices && r.choices.length) || !partyAvailable(id) || !g.flags.part4) return r;
       const P = g.party || {};
-      if (P.downed && P.downed[id]) return { text: (r ? r.text + '<br><br>' : '') + (id === 'kaelen' ? '"Not yet." He doesn\'t get up. "Rest first. Then ask me again."' : '"Not yet," she says. "Let me sit a while. Rest, and ask me again."') };
-      return { text: r ? r.text : (id === 'kaelen' ? 'He is sitting by the fire with the glass hand turned to the light, listening to it.' : 'She is by the fire with her slate in her lap, humming under her breath, exactly in the middle of the Narrow.'), choices: [
+      if (P.downed && P.downed[id]) return { text: (r ? r.text + '<br><br>' : '') + (id === 'kaelen' ? '"Not yet." He doesn\'t get up. "Rest first. Then ask me again."' : (partyMute('lyra') ? 'She writes NOT YET, and under it, REST, AND ASK ME AGAIN.' : '"Not yet," she says. "Let me sit a while. Rest, and ask me again."')) };
+      return { text: r ? r.text : (id === 'kaelen' ? 'He is sitting by the fire with the glass hand turned to the light, listening to it.' : partyMute('lyra') ? 'She is by the fire with her slate in her lap, listening to the trees.' : 'She is by the fire with her slate in her lap, humming under her breath, exactly in the middle of the Narrow.'), choices: [
         { t: '"Come with me."', f: () => partyJoin(id) },
-        { t: '"Stay by the fire."', f: () => id === 'kaelen' ? '"Suits me."' : '"I\'ll keep it warm."' },
+        { t: '"Stay by the fire."', f: () => id === 'kaelen' ? '"Suits me."' : partyMute('lyra') ? 'She nods, and wipes the slate.' : '"I\'ll keep it warm."' },
       ] };
     };
   }

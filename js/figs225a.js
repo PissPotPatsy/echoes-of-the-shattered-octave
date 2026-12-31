@@ -8,11 +8,11 @@
 //  stand in water: the first eighteen, all on their feet), `gesture0` up for the Longest Night's, slower ("make as many as you can
 //  be doing something different such as in life": the owner, 25 Dec 2026, 17:52). FIGS225A tells how many there are and their names.
 //  The books' own:
-//    0 plate   "washing a plate that had no dirt on it" (Book One, l.4093)
-//    1 table   "he set it for four", then "stood behind it with his hands folded" (Book One, l.4095)
-//    2 lamp    "touching the taper to the wick and waiting, and moving on" (Book One, l.4239)
-//    3 coat    puts a coat over her arm, "setting something down and picking it up again" (Book One, l.5034)
-//    4 pump    "with a rhythm so perfect it looked like clockwork" (Book One, l.1777)
+//    0 plate   "washing a plate that had no dirt on it" (Book One, l.4213)
+//    1 table   "he set it for four", then "stood behind it with his hands folded" (Book One, l.4215)
+//    2 lamp    "touching the taper to the wick and waiting, and moving on" (Book One, l.4359)
+//    3 coat    puts a coat over her arm, "setting something down and picking it up again" (Book One, l.5154)
+//    4 pump    "with a rhythm so perfect it looked like clockwork" (Book One, l.1813)
 //    5 basket  a hand into a basket and out, "Taking two loaves and the small one" (Book Four, Part One, l.1166)
 //    6 argue   a hand lifted "to make a point in an argument", then the wait, "politely" (Book One, l.4093)
 //   18 count   sitting, the legs out: four on a knee, "And stopping. And beginning again." (Book Four, Part One, l.1176)

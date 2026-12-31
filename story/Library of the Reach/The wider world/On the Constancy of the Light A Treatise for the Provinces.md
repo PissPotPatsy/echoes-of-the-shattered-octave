@@ -42,7 +42,7 @@ It is spoken of in the Basilica that a greater offering is being prepared, a uni
 
 VI. A CONSOLATION FOR THE PROVINCES
 
-Let the lesser provinces take comfort. Your oaks may ring and your sands may sing. Your weights may wander and your seas may forget themselves. Here and there a law may falter; we hear of a valley where the rain stands still. But look up. Whatever else in the world may fail, the Light will not fail. The red of the Sol-Luminary rose is the reddest thing in creation, and it will be as red when your grandchildren's grandchildren come up the chains to see it.
+Let the lesser provinces take comfort. Your oaks may groan and your sands may sing. Your weights may wander and your seas may forget themselves. Here and there a law may falter; we hear of a valley where the rain stands still. But look up. Whatever else in the world may fail, the Light will not fail. The red of the Sol-Luminary rose is the reddest thing in creation, and it will be as red when your grandchildren's grandchildren come up the chains to see it.
 
 Of all things under heaven, this alone is certain: the Light does not tire.
 

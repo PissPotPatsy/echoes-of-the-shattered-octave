@@ -6,7 +6,7 @@
 //  arms thrown wide. So: nothing quick but the whistle, nothing for show. If a move looks trained or sung to a hall, it is wrong.
 //
 //  Her clothes are the day's (PEOPLE229.dress): `shawl`, her mother's, until the Rite; `shift`, "white wool, new" and "sandals of pale
-//  leather" (l.2942), with the blood on it once the needle has been in (l.3152, 3816: from the Greening, or the pumps); `coat`, from the ship
+//  leather" (l.2942), with the blood on it once the needle has been in ("Blood came at once", l.3118; l.3152, 3816: from the Hold on); `coat`, from the ship
 //  on, the same shift "stiff and black down the front" under "Vane's own coat" (l.3952). One set of moves for all of them.
 //
 //  She is made of the pieces in the sprite `lyra_parts` (tools/art/foes221/lyra229.py, out of the two paintings of 30 Dec 2026): each piece is
@@ -225,7 +225,7 @@ const FIGS229B = (() => {
         return { slate: { n: n + 1, lin: true, keys }, show: mv(8, [[0, Object.assign(wr(0.99), { chalk: 0 })], [0.16, TURN], [0.3, SH], [1, Object.assign({}, SH, { headPitch: -0.03 })]]), wipe: { n: 10, lin: true, keys: Array.from({ length: 11 }, (_, i) => [i / 10, S(WP(i / 10))]) } };
       };
       const own = place(Object.assign({}, STAND, { shut: 0 }), { y: 19, z: -21, p: 0.95, h: 0.42, sz: -14, pl: [0.7, -0.4, -0.6] }), C4 = coat ? 5 : 0, lap = place(SEAT, { y: 24, z: -31 + C4, p: 1.12 - C4 * 0.04, h: 0.5, sz: -21 + C4 * 0.6, pl: [0.8, -0.3, -0.5] }), knees = place(SIT, { y: 27, z: -9 + C4, p: 0.8, h: 0.34, sz: 3 + C4, up: 1 - C4 * 0.4, pl: [0.8, -0.2, -0.5] });
-      // down on her knees, both hands forward to somebody small (l.360, 927); holding two of them, "the quietest thing in the room" (l.1606); flat (l.4491)
+      // down on her knees, both hands forward to somebody small (l.360, 927); holding two of them, "the quietest thing in the room" (l.1608); flat (l.4491)
       const KN = legs(0.5, 1.98, 0.34, 1.9, 0.5, 0.5), KNEEL = Object.assign({ lean: 0.2, headPitch: 0.36, wpn: R(-5, 27, -17, [-0.75, -0.3, -0.58]), armL: L(6, 27, -16, [0.75, -0.3, -0.58]), R1: 0, roR: -0.8, roL: 0.8, beR: 0.3, beL: 0.3 }, KN), HUSH = Object.assign({ lean: 0.4, headPitch: 0.62, wpn: R(5, 18, -24, [-0.8, 0.2, -0.56]), armL: L(-4, 20, -18, [0.8, 0.2, -0.56]), roR: -1.2, roL: 1.2, fd: 1 }, legs(1.0, 2.5, 0.9, 2.45, 0.5, 0.5));
       const KDN = Object.assign({}, KNEEL, { lean: 0.3, headPitch: 0.3, wpn: R(-9, 16, -38), armL: L(9, 16, -38) }, legs(0.62, 1.3, 0.1, 1.0));
       // "She dropped flat into the water" (l.4491): knees, hands, and down along it
@@ -286,8 +286,16 @@ const FIGS229B = (() => {
 
   // ---------------------------------------------------------------- which of them, and in what state
   const P9 = typeof PEOPLE229 !== 'undefined' && PEOPLE229 ? PEOPLE229 : null, ME = new WeakMap(); let cur = null;
-  const bleeds = () => { try { return !!(G.flags.greening || (typeof RITE43 !== 'undefined' && RITE43 && RITE43.stage && RITE43.stage() >= 6)); } catch (e) { return false; } };
+  const bleeds = () => { try { return !!(G.flags.greening || (typeof RITE43 !== 'undefined' && RITE43 && RITE43.stage && RITE43.stage() >= 4)); } catch (e) { return false; } };
   const figureOf = (e, dress) => FIG[dress === 'shift' ? (bleeds() ? 'stained' : 'shift') : FIG[dress] ? dress : 'shawl'];
+  // a model of her is ten megabytes: when she changes, and nobody here wears the old dress still, the old one is let go
+  const WORE = new WeakMap();
+  function changed(e, F) {
+    const was = WORE.get(e); if (was === F) return; WORE.set(e, F); if (!was) { for (const d in FIG) if (FIG[d] !== F) letGo(FIG[d]); return; } letGo(was);
+  }
+  function letGo(F) {
+    try { if ((G.map ? G.map.entities : []).concat(G.ents || []).some((o) => o && WORE.get(o) === F && !o.hidden)) return; if (PAINTFOLK.forget && PAINTFOLK.stats().models) PAINTFOLK.forget(F.fig.id); } catch (err) { /* she keeps it */ }
+  }
   // how far she has gone, and how fast (as js/people229.js counts it for the walk)
   function gone(e) { let s = ME.get(e); if (!s) ME.set(e, s = { x: e.x, y: e.y, T: ANIM.T, ph: 0, v: 0 }); const dt = ANIM.T - s.T; if (dt > 0 || dt < 0) { const d = hyp(e.x - s.x, e.y - s.y); if (dt > 0 && d < 1.2) { s.v += (d / dt - s.v) * Math.min(1, dt * 12); s.ph += d; } s.x = e.x; s.y = e.y; s.T = ANIM.T; } return s; }
   const LOW = /^(slate|show|wipe|hum|talk|sing|cost)$/;
@@ -300,7 +308,7 @@ const FIGS229B = (() => {
   if (P9) {
     // (an act of the hands done sat is sat: js/people229.js asks each move how low it is, and here that is as she was)
     const MV = Object.assign({}, FIG.shawl.MOVES); for (const n in MV) if (LOW.test(n)) { MV[n] = Object.assign({}, MV[n]); Object.defineProperty(MV[n], 'low', { enumerable: true, get: () => { const k = cur ? P9.kept(cur) : ''; return k === 'hush' ? 'kneel' : /^(sit|seat|kneel)$/.test(k) ? k : ''; } }); }
-    P9.figure('lyra', { MOVES: MV, of: (e, dress) => { cur = e; return figureOf(e, dress); }, state, as: { carryRun: 'carryWalk', singWalk: 'singWalk0', costWalk: 'cost' } });
+    P9.figure('lyra', { MOVES: MV, of: (e, dress) => { cur = e; const F = figureOf(e, dress); changed(e, F); return F; }, state, as: { carryRun: 'carryWalk', singWalk: 'singWalk0', costWalk: 'cost' } });
   }
   // where the moving figure is not drawn (a test's still paintings, the first moment of a page) she is in her coat all the same: its still pictures
   if (P9 && typeof animDirectionalSprite === 'function') { const _d = animDirectionalSprite; animDirectionalSprite = function (e) { const r = _d.apply(this, arguments); try { if (r && r.sprite && e && e.sprite === 'lyra' && P9.dress(e) === 'coat') for (const x of ['', '_w1', '_w2', '_a1', '_a2']) if (r.sprite === Engine.sprites['lyra' + x] && Engine.sprites['lyra_coat' + x]) return Object.assign({}, r, { sprite: Engine.sprites['lyra_coat' + x] }); } catch (err) { /* the picture as it was */ } return r; }; }

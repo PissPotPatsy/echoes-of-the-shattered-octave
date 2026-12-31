@@ -194,7 +194,7 @@ const COMPANION_TALK = (function () {
         { t: `"Good."`, k: 'blunt', a: 1, r: `"It will do." The corner of his mouth moves. It is the closest thing to a smile you have seen on him.` },
       ],
     } : {
-      s: `"She taught me the Root note when we were nine. I hum it when the arm is bad. She knows, and has never said so, and that is her kindness, and I am wasting it."`,
+      s: `"She taught me the Root note, on a stile. I was eleven, and hopeless at it. I hum it when the arm is bad. She knows, and has never said so, and that is her kindness, and I am wasting it."`,
       o: [
         { t: `"She would want to hear it from you."`, k: 'kind', a: 1, r: `"That is what frightens me. That she would."` },
         { t: `"Then tell her. All of it."`, k: 'blunt', a: 0, r: `"Soon. I have the words. What I do not have yet is the nerve to say them aloud, where they stop being a record and start being mine."` },
@@ -510,6 +510,7 @@ const COMPANION_TALK = (function () {
       kaelen: `I'll take first watch, and I'll hum where she can hear it. Nobody asked me to. Sleep.`,
       lyra: `Sleep. I'll hum the Root for the arm, and the Miller's Daughter for me. Both verses.`,
     },
+    restSlate: `Sleep. I will sit up.`,   // (no voice yet: she cannot hum it)
     chat: {
       kaelen: `Your note has been steady since the Hedge. I stopped checking. In my trade that is a compliment.`,
       lyra: `Envy isn't the worst thing to carry in a throat. Hunger is. I'm only envious.`,
@@ -978,7 +979,7 @@ const COMPANION_TALK = (function () {
         try {
           const id = activeId(), P = G.party;
           if (set.on && id && unlocked(id, 'rest') && LINES.rest[id] && P.said && !P.said[id + ':talkrest']) {
-            P.said[id + ':talkrest'] = true; setTimeout(() => { try { sayFromCompanion(id, LINES.rest[id]); } catch (e) { /* ignore */ } }, 900);
+            P.said[id + ':talkrest'] = true; setTimeout(() => { try { sayFromCompanion(id, id === 'lyra' && lyraState('lyra') === 'silent' ? LINES.restSlate : LINES.rest[id]); } catch (e) { /* ignore */ } }, 900);
           }
         } catch (e) { console.warn('companion-talk: rest line failed', e); }
         return r;

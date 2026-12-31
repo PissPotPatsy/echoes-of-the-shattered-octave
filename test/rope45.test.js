@@ -180,6 +180,9 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       return out;
     });
     if (process.env.DEBUG) console.log('foot', JSON.stringify(foot));
+    // a save from before Phase 229, between the fifth load and the sixth there was then: it goes on, and does not stand there for ever
+    const old = await page.evaluate(() => [['deck', 2], ['foot', 1]].map(([way, stage]) => { T.reset(); const f = G.flags; Object.assign(f, { r45: stage, r45_way: way, r45_load: 5, r45_count: 15 }); delete f.r45_jitter; ROPE45.loaded(); return !!f.r45_jitter && f.r45_load === 5; }));
+    check(old.every(Boolean), 'an old save taken after the fifth of six loads goes on to the hounds (' + old + ')');
     check(foot.staged && foot.four && foot.eighteen, 'stay at the foot of the line: put them on the knots with Aldric; the count from the rail; at fifteen the old man\'s hands fall at your feet, and Kaelen\'s light on the rail');
     check(foot.up && foot.noEcho && foot.end, 'Aldric puts your hands on the knot under Lyra\'s, wordless; the count in Vane\'s boots; the end card says you loaded with him');
     check(foot.saved && foot.you, 'a save at the drum keeps you aboard, staged once; hold the jitter at the rail yourself and Kaelen still takes it out of the air, as the book has it');

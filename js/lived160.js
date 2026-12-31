@@ -662,7 +662,7 @@ const LIVED160 = (() => {
       out.push({ t: 'rug', x: 4.5, y: 3.5, ax: 0, len: 1.2, wid: 0.6, col: [0.36, 0.38, 0.44] });
       out.push({ t: 'basin', x: 1.6, y: 5.7, label: TX.basin });
     } else if (id === 'p29_bakery') {
-      // the loaves "rising past their tins" (MS 308): tins on the table; loaves on a rack; the peel by the oven
+      // the loaves "rising past their tins" (MS 318): tins on the table; loaves on a rack; the peel by the oven
       for (const [x, y] of [[3.2, 4.1], [3.6, 4.3], [3.9, 4.05]]) out.push({ t: 'item', k: 'tin', x, y, z: 0.42 });
       out.push(onWall(m, 5.5, 1.4, 0.13, { t: 'shelf', len: 1.0, fill: 'loaves' }));
       out.push({ t: 'basin', x: 1.5, y: 3.4, label: TX.basin });

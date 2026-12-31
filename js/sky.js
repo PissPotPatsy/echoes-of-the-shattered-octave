@@ -459,7 +459,7 @@ const SKY = (() => {
   // The ship is hand-drawn pixel art. She is the book's Drift-Kestrel (26 Nov 2026; she had been drawn since Phase 20
   // with two masts under square sails and red pennants): "small for a skyship, sixty feet perhaps, brass-ribbed and
   // oak-planked, with a patched grey envelope and four lift-tanks slung beneath her keel glowing the faint cobalt of
-  // drift-glass" (Book One, MS l. 674); "a swivel-gun mount on the foredeck" (l. 4177). So: one patched grey envelope
+  // drift-glass" (Book One, MS l. 674); "a swivel-gun mount on the foredeck" (l. 4297). So: one patched grey envelope
   // over an oak hull with brass ribs, rigged down to it; the gun mount forward; four cobalt tanks under the keel; a
   // lantern at bow and stern; no masts, no sails, no colours. Bow to the right; the art is mirrored when she flies
   // the other way. One art pixel is drawn as an S x S block.

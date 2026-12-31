@@ -24,6 +24,8 @@ The voice model (Kokoro) is not on this machine, and making these again needs a 
 | `sable.manifest.annet` | `boots125.js`, text changed | "Daughter of Hesper and Tam" | "Daughter of Lamorna and Tam" (B1 l.4684). **Text changed, clip not played** |
 | `sable.manifest.mirren3` | `boots125.js`, text changed | "Fourth consignment." | "This consignment. The eleventh." (B1 l.4680). **Text changed, clip not played** |
 
+**After the merge of 30 December** (`p229-kaelen-and-lyra`), the scenes `rope45.js` and `herald66.js` were settled the other way: the new words are shown, and the stale clip is not played. That covers `engineer.rope.down`, `lyra.h66.nineteen`, `vane.h66.ninedays`, `sable.h66.cure` and `lyra.h66.lastnight`. All thirteen still want recording again.
+
 The last two could not wait: `boots125` holds those captions to the page word for word. Their stale clips are taken out of the scene, and the other clips of the same speeches still play. The harbourmaster's recordings never say her name.
 
 ## Every line changed
@@ -61,17 +63,17 @@ The last two could not wait: `boots125` holds those captions to the page word fo
 | `js/coda.js` | over the pair of them holding a child's red cloak, and the lamps | over the pair of them with its left hand open and nothing in it, and the lamps | B1 l.6440: "over the pair of them with its left hand open and nothing in it" |
 | `js/rope45.js` | The Drift-Kestrel comes down to forty feet and holds there, | The Drift-Kestrel comes down to a hundred feet and holds there, | B1 l.3764: "down to a hundred feet and held her there" |
 | `js/rope45.js` | You go up the knots between two loads of children, forty feet with the green | You go up the knots between two loads of children, a hundred feet with the green | B1 l.3764: "down to a hundred feet and held her there" |
-| `js/rope45.js` | over the rail and down forty feet into the mud | over the rail and down into the mud | B1 l.3764: "down to a hundred feet and held her there" |
+| `js/rope45.js` | over the rail and down forty feet into the mud | over the rail and down a hundred feet into the mud | B1 l.3764: "down to a hundred feet and held her there" |
 | `js/rope45.js` | she is a hundred feet lower than she was ten minutes ago, and the iron-oaks on the common are not a hundred feet lower than | she is forty feet lower than she was ten minutes ago, and the iron-oaks on the common are not forty feet lower than | B1 l.3778: "she was forty feet lower than she had been ten minutes ago" |
-| `js/rope45.js` | Vane at the wheel, holding her at forty feet, counting them | Vane at the wheel, holding her there, counting them | B1 l.3764: "down to a hundred feet and held her there" |
-| `js/rope45.js` | From forty feet up, Vane, counting them onto the deck: | From up at the rail, Vane, counting them onto the deck: | B1 l.3764: "down to a hundred feet and held her there" |
-| `js/rope45.js` | His shape goes soft at the edges, then grainy, like a charcoal drawing with a thumb dragged across it, and the screaming thins into static in a breath and a half. | He has seen it coming, and he does what he was taught: he shuts his mouth and holds his breath, his cheeks round with it, like a boy's under water. But he is past seventy, and he is up a rope, and he can do nothing about his heart. It takes that. The front of his jacket jumps twice, out of time, and goes in. His face lasts a little longer than the rest of him, holding its breath. | B1 l.3794: "The front of his jacket jumped twice, out of time, and went in." |
+| `js/rope45.js` | Vane at the wheel, holding her at forty feet, counting them | Vane at the wheel, holding her over the gate, counting them | B1 l.3764: "down to a hundred feet and held her there" |
+| `js/rope45.js` | From forty feet up, Vane, counting them onto the deck: | From the rail, Vane, counting them onto the deck: | B1 l.3764: "down to a hundred feet and held her there" |
+| `js/rope45.js` | His shape goes soft at the edges, then grainy, like a charcoal drawing with a thumb dragged across it, and the screaming thins into static in a breath and a half. | He has seen it coming, and has done what he was taught: he has shut his mouth and is holding his breath, his cheeks round with it, like a boy's under water. But he is past seventy, and he is forty feet up a rope, and he can do nothing about his heart. It takes that. The front of his jacket jumps twice, out of time, and goes in. His face lasts a little longer than the rest of him, holding its breath. | B1 l.3794: "The front of his jacket jumped twice, out of time, and went in." |
 | `js/rope45.js` | a woman screaming somebody's name up at the ship. And at the bottom, last, | a woman screaming somebody's name up at the ship. It is *Tansy*. She stops, each time, to hear if it is answered. And at the bottom, last, | B1 l.3826: "It was Tansy. She stopped, each time, to hear if it was answered." |
 | `js/rope45.js` | One. Twenty-one people on the deck. | One. Twenty-two people on the deck. | B1 l.3852: "Twenty-two people on the deck. Nine of them children." |
 | `js/rope45.js` | and twenty-one people go into the green with you | and twenty-two people go into the green with you | B1 l.3852: "Twenty-two people on the deck. Nine of them children." |
 | `js/rope45.js` | the Kestrel sheds three hundred pounds and | the Kestrel sheds the better part of eight hundred pounds and | B1 l.3898: "shed the better part of eight hundred pounds" |
 | `js/rope45.js` | Twenty-one aboard, nine of them children | Twenty-two aboard, nine of them children | B1 l.3852: "Twenty-two people on the deck. Nine of them children." |
-| `js/rope45.js` | The old man on the rope at eighteen | Esau Lidgett, the old man on the rope | B1 l.6650: "Joan Loveday. Esau Lidgett. Harrow, at the gate." |
+| `js/rope45.js` | The old man on the rope at eighteen | The old man on the rope | He falls at fifteen (B1 l.3782). His name is only on Kaelen's list (l.6650); Vane does not know it |
 | `js/cutter68.js` | standing over the Malting and every bird in the Spectral Woods going up out of the willows at once. | standing over the Malting, and nothing went up out of the willows at the noise, because there was nothing in the Spectral Woods to go up. | B1 l.5744: "and nothing went up out of the willows at the noise, because there was nothing in the Spectral Woods to go up." |
 | `js/cutter68.js` | over the rail into four hundred feet of nothing without breaking stride, and the man made no sound going down, because he had been trained not to. | over the rail into the mist between the willows without breaking stride, and the man made no sound going down, because he had been trained not to, and then there was the sound of the road. | B1 l.5820: "and then there was the sound of the road." |
 | `js/cutter68.js` | That was his excuse, and he kept it. | That was his excuse, and he kept it. / He looked back too soon. The hand was closing on the mesh, not hard, as a child closes its hand on a moth that it means to keep. When it opened, the mask dropped out on to the deck, and it was about the size of a walnut. The machine bent its head and studied its palm. That was the right hand. The left, with the red cloak in it, was straight up over its head, as high as it would… | B1 l.5830: "It had put it up there so that it should not get wet." |
@@ -158,9 +160,31 @@ The last two could not wait: `boots125` holds those captions to the page word fo
 | `js/data.js` | ated eight months before the Fracture | ated fourteen months before the Fracture | B1 l.5260: "The cover-sheet was dated the ninth of Greenleaf, 411" |
 | `js/grove.js` | dated eight months before the Fracture | dated fourteen months before the Fracture | B1 l.5260: "fourteen months before the Fracture" |
 
+## After the lore review (30 December, night)
+
+| File | Before | Now | Book |
+|---|---|---|---|
+| `js/pair229.js`, `js/party.js`, `js/companion-talk.js` | Lyra hums and speaks aloud beside you before her voice is back | Until it is, she hums nothing, and her lines come on her slate: "I CAN'T HUM. I CAN WHISTLE." [PROPOSED words] | B1 l.4068: "not the Root note, not a rasp" |
+| `js/coda.js`, the ring | The thing comes in; its hand goes to her cheek; "There were two of her again" | The three cut passages are back: why it comes ("the place where its own voice ought to have been"), how there come to be two of her ("It left the lower line and came up on to hers"), and why the Aegis lets go ("only one of them had ever stood in a doorway in front of him with her arms out") | B1 l.6356, 6370, 6374 |
+| `js/coda.js`, the journal and the last card | it heard two singers, and had to choose | looked from one of them to the other | B1 l.6374 |
+| `js/ash50.js` | the Wendle twins died | the Tanner twins died | B1 l.524. **`test/r2canon27.test.js` forbade the right name; it was taught:** the twins of the bore-head are the Tanners, and the boys of the culvert are still not |
+| `js/ash50.js` | his back to the bow-locker | his back against the deckhouse, and his legs stretched out in front of him | B1 l.4036 |
+| `js/figs229b.js` | her shift white until the Greening | bloodied from the Hold on, after the needle | B1 l.3118, 3152 |
+| `js/rope45.js` | But he can do nothing about his heart. | But he is past seventy, and he is forty feet up a rope, and he can do nothing about his heart. | B1 l.3794 |
+| `js/rite43.js` | Abel Garrity without his foot | Tobiah with his shoulder under a shift-man with a crushed foot | B1 l.3362 |
+| `js/rite43.js` | Tam's widow's grandson | old Tam's grandson (`aldric_tube.rite.iknow` is not played until it is recorded again) | the ruling on Tam |
+| `js/party.js`, `js/companion-talk.js` | the Root note when we were nine | on a stile. I was eleven, and hopeless at it (`kaelen.companion.chat4` falls silent) | B1 l.5714: "The stile when she was ten and he was eleven and hopeless at the Root note" |
+| `js/life62-whispergrove.js` | under a foot of water | under two feet of water | B4 Part One |
+| `js/scenes229.js` | with her voice back she still writes at the camp; after the ring she kneels | she only sits, both times | B1 l.6420: "She sat down." |
+| `js/pair229.js` | there is none he can run; is stopped short of it | There is none. Kaelen pulls up short. | plain words |
+| `js/stray226.js` | It goes round the kegs by its posts. | It has not seen you. It walks round the kegs. | plain words |
+| `js/rift100.js` | It hears you, and does not stop for you. | It hears you. It goes on saying the words. | plain words |
+
+The library books changed with the bibles: The Honest Fire; The Fellers' Book; Ledger and Day-Book of a Timber Run (416 to 418); Fairweather's Companion; On the Constancy of the Light; Keep Talking; The Duty-Scribe's Day-Book; Stone, Then Glass (note); Meditations on the Keeping of Names (note); Tench's Almanack, The Wool Wall, The Oakhaven Works Prospectus (notes); A Shepherd's Ear; the Handbook of the Grafting Office.
+
 ## Changed with them, not on screen
 
-- **Manuscript line numbers** in `boots125.js` (all its captions), `callings126.js`, `callings127.js` and their tests. Other files' numbers for Book One are still the old ones.
+- **Manuscript line numbers** in `boots125.js` (all its captions), `callings126.js`, `callings127.js` and their tests. In 28 other files, the 59 numbers whose quoted words stand in exactly one place of the manuscript were moved by script; the rest are as they were.
 - **Comments that quote a book** in the files of the catch-up list, brought to the present words.
 - **Tests** that quoted old wording: `thread70`, `boots125`, `callings126`, `callings127`, `herald66`, `r5grove31`, `canon32`, `prologue17`, `rope45`, `blacksquare96`, `meadow49`. None was loosened. Changed lines without French are named in `test/waiting229.js`.
 - **The Basilica's bell** rings at noon and the fourth hour (it was the third), in the words and in the hour it sounds.

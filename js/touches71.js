@@ -6,7 +6,7 @@
 //       the hymn is now heard: Sable sings "Hold us in the little light — hold us in the little light until the morning
 //       comes—", flat and cracked and far too low, in the wrong key (voiced). [PROPOSED] Sung yourself off the board, the
 //       same words. The Wearer's lure at the Cloister porch (grove.js porchVoice, ch. 20) already sang them.
-//    k  "DISSONANT: SELF-INFLICTED. NO FURTHER ACTION." (ch. 5, l. 1622). The Synod clerk's line for Davin Hale, word for
+//    k  "DISSONANT: SELF-INFLICTED. NO FURTHER ACTION." (ch. 5, l. 1658). The Synod clerk's line for Davin Hale, word for
 //       word, in the Synod Gazette (js/rumours.js) once he is gone (davin_gone). [PROPOSED] The Gazette prints the
 //       district register, and the same formula for Old Tam after his walk in the meadow (p49_tam, js/meadow49.js; no
 //       surname, as the book has none: "Tam — (no surname. ASK.)", l. 4053) and for Ada Pellow after she goes into the

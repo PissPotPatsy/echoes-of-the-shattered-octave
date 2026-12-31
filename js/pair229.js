@@ -3,12 +3,12 @@
 //
 //  The owner, 30 Dec: "keep to the lore Bible". He breaks; she listens. "He did not fight like a soldier. He fought like a man breaking up
 //  a wall" (Book One, l.1602); "she was not a fighter and knew it" (l.4499), and she harms nobody here. (In the plaza she does, twice, and is
-//  sick after it: l.4483, 4497. That is the story's, and hers; it is not a way of fighting.) Lines are of the manuscript of 30 Dec 2026, the last edit.
+//  sick after it: l.4481, 4497. That is the story's, and hers; it is not a way of fighting.) Lines are of the manuscript of 30 Dec 2026, the last edit.
 //
 //    Kaelen's blow   one in a fixed order: into it and through ("into the nearest hound's flank and through it", l.1602); down from above
 //                    ("a pale blue fist came down through the middle of it", l.1618); a backhand for the next [PROPOSED]. On anything large, the
 //                    knee first ("went under it and hit the thing in the knee-joint", l.3290). As often and as hard as before (js/party.js)
-//    drinks it       a machine, or a Legionnaire's bell, that has one blow left in it: the hand laid flat, and the sound goes into the arm (l.1891,
+//    drinks it       [PROPOSED: as often as it comes, and the column on the beam does not move] a machine, or a Legionnaire's bell, that has one blow left in it: the hand laid flat, and the sound goes into the arm (l.1891,
 //                    3304). It is what he does when he "could not get at the knee", and he knows what it costs (l.3300)
 //    looks at it     after the last of them, the arm hanging bright, he looks down at it (l.1654). After hounds and their kind it is dark first, "with no more
 //                    light in it than a bottle, like something that has fed and lain down" (l.1630)
@@ -51,8 +51,8 @@ const PAIR229 = (() => {
       first: 3.7, short: 2.7, hand: [0.44, 0.16], out: 0.6, pulls: 0.45, cheek: 0.6, turns: 0.35, behind: 1, far: 1.35 },   // stopped by the Aegis: he starts sooner; how short of it he is held; where it stands, off his left arm; how long it is in coming; when he pulls; when the thing's hand comes up; how long it looks from one to the other; how far behind him its blow falls
   };
   const TX = {
-    noWay: 'Kaelen looks for a way to it, and there is none he can run.',
-    short: 'Kaelen is stopped short of it.',
+    noWay: 'Kaelen looks for a way to it. There is none.',
+    short: 'Kaelen pulls up short.',
     nobody: 'It is down before Kaelen gets there. He pulls up.',
     lock: 'The hand-press is struck, and Kaelen\'s arm locks from the fingers to the collarbone. He goes down on one knee.',
     locked: 'Kaelen\'s arm will not answer him.',
@@ -212,7 +212,7 @@ const PAIR229 = (() => {
     return null;
   }
   function lyra(e, s, foe, dt, o) {
-    const P = G.party, c = Engine.cam; pic('keep', e, P.order === 'quiet' ? null : 'hum');
+    const P = G.party, c = Engine.cam; pic('keep', e, P.order === 'quiet' || !G.flags.lyra_voice ? null : 'hum');   // ("Not a whisper. Not a rasp.", l.3954: until her voice is back she hums nothing)
     const d = foe ? hyp(foe.x - e.x, foe.y - e.y) : 99, close = d < 2.2, n = now(e), k = n && n.mv;
     s.dropT -= dt; if (s.dropT <= 0 && (!k || k === 'ground') && P.order !== 'quiet') for (const q of G.ents) if (foeOk(q) && q.s200 === 'wind' && STRIKE200.heftOf(q) >= 2 && hyp(q.x - e.x, q.y - e.y) < B.behind && Math.abs(normAng(Math.atan2(q.y - e.y, q.x - e.x) - (e.facing || 0))) > 1.9) { s.dropT = B.dropAgain; st.drops++; stop(e); act(e, 'drop', { dur: B.drop }); break; }
     if (s.hold > 0) { s.hold -= dt; if ((close && !(foe.stun > 0) && s.held !== 'breathe') || o.d > (s.held === 'breathe' ? 2.4 : 5)) { s.hold = 0; stop(e, s.held); if (s.held !== 'breathe') { stop(e, 'point'); stop(e, 'cost'); } } else return { face: s.held === 'breathe' ? Math.atan2(c.y - e.y, c.x - e.x) : s.aim && foeOk(s.aim) ? Math.atan2(s.aim.y - e.y, s.aim.x - e.x) : null }; }
@@ -315,26 +315,26 @@ const PAIR229 = (() => {
   const MV = ['', 'run', 'through', 'above', 'back', 'knee', 'drink', 'strike', 'between', 'look', 'hurt', 'lock', 'down', 'string', 'whistle', 'point', 'sing', 'cost', 'breathe', 'ground', 'drop'], KEEP = ['', 'hum', 'sit', 'kneel'], WEAR = ['', 'bare', 'sleeve', 'shawl', 'coat', 'shift'];
   const LOOP = { run: 0.5, ground: 0.9 }, q2 = (v) => Math.round(v * 100) / 100, seen = new WeakMap();
   const dur = (mv) => (B.BLOW[mv] ? B.BLOW[mv][0] : { run: 0.5, ground: 0.9, strike: B.RUN.hit[0], between: B.BET.dur, look: B.look, hurt: B.hurt, lock: B.lock, down: B.down, string: B.string[1], whistle: B.whistle[0], point: B.whistle[1], sing: B.sing[0], cost: B.sing[1], breathe: B.breathe, drop: B.drop }[mv] || 1);
-  // [who, x, y, the move, how far through it, what is kept, the clothes, the way he looks, how many acts he has begun, how bright]
+  // [who, x, y, the move, how far through it, what is kept, the clothes, the way he looks, how many acts he has begun, how bright, how long the act is]
   function sent() {
     const p = PE(); if (!p) return 0; const L = []; for (const e of G.ents) if ((e.companion || e.m229down || e.m229ring) && !e.hidden && p.is(e)) {
       const n = p.now(e), k = n ? n.mv : '', w = seen.get(e) || { k: '', n: 0, t: 0 }; if (w.k !== k || (n && n.t < w.t - 1e-6)) w.n = (w.n + 1) % 100; w.k = k; w.t = n ? n.t : 0; seen.set(e, w); const s = ST.get(e), f = s && s.faced ? NaN : e.facing;
       const o = k === 'ground' ? G.ents.filter((q) => foeOk(q) && q.state === 'chase').sort((a, b) => hyp(a.x - e.x, a.y - e.y) - hyp(b.x - e.x, b.y - e.y))[0] : null, a = o ? Math.atan2(o.y - e.y, o.x - e.x) : Number.isFinite(f) ? f : 0;
-      L.push([p.is(e) === 'kaelen' ? 0 : 1, q2(e.x), q2(e.y), Math.max(0, MV.indexOf(k)), n ? q2(n.u) : 0, Math.max(0, KEEP.indexOf(p.kept(e))), Math.max(0, WEAR.indexOf(p.dress(e))), q2(normAng(a)), w.n, p.is(e) === 'kaelen' ? q2(p.lit(e)) : 0]); if (L.length >= 4) break;
+      L.push([p.is(e) === 'kaelen' ? 0 : 1, q2(e.x), q2(e.y), Math.max(0, MV.indexOf(k)), n ? q2(n.u) : 0, Math.max(0, KEEP.indexOf(p.kept(e))), Math.max(0, WEAR.indexOf(p.dress(e))), q2(normAng(a)), w.n, p.is(e) === 'kaelen' ? q2(p.lit(e)) : 0, n ? q2(n.dur) : 0]); if (L.length >= 4) break;
     }
-    const a = R1 && R1.a; if (a && L.length < 4 && !a.hidden) L.push([2, q2(a.x), q2(a.y), Math.max(0, BR.indexOf(a.m203as)), q2(a.m203u), 0, 0, q2(normAng(a.facing)), 0, 0]);
+    const a = R1 && R1.a; if (a && L.length < 4 && !a.hidden) L.push([2, q2(a.x), q2(a.y), Math.max(0, BR.indexOf(a.m203as)), q2(a.m203u), 0, 0, q2(normAng(a.facing)), 0, 0, 0]);
     return L.length ? L : 0;
   }
   const BR = ['stepIn', 'arm', 'walk', 'settle'], cast = new Set();   // the Aegis at the ring, on the guest's page
   const mine = new Map();                                        // on a guest's page: figure -> what it was last told to do
   function told(v) {
-    const p = PE(); if (!p || !G.ents) return; const L = Array.isArray(v) ? v.slice(0, 4).filter((a) => Array.isArray(a) && a.length === 10 && a.every((n) => typeof n === 'number' && Number.isFinite(n))) : [], used = new Set();
+    const p = PE(); if (!p || !G.ents) return; const L = Array.isArray(v) ? v.slice(0, 4).filter((a) => Array.isArray(a) && a.length === 11 && a.every((n) => typeof n === 'number' && Number.isFinite(n))) : [], used = new Set();
     const bz = L.find((a) => a[0] === 2); let bq = null; if (bz) { let bd = 4; for (const q of G.ents) if (q._mirror19 && q.kind === 'deco' && q.sprite === 'aegis' && !q.hidden) { const d = hyp(q.x - bz[1], q.y - bz[2]); if (d < bd) { bd = d; bq = q; } } if (bq) { Object.assign(bq, { m203die: true, m203fig: 'aegis', facing: bz[7] }); show(bq, BR[bz[3]] || 'stepIn', clampN(bz[4], 0, 1)); cast.add(bq); } }
     for (const q of Array.from(cast)) if (q !== bq) { cast.delete(q); q.m203die = false; q.m203u = null; }
     for (const a of L) {
       if (a[0] === 2) continue; const who = a[0] === 0 ? 'kaelen' : 'lyra'; let e = null, bd = 4; for (const q of G.ents) if (q._mirror19 && !q.hidden && !used.has(q) && q.kind !== 'npc' && p.is(q) === who) { const d = hyp(q.x - a[1], q.y - a[2]); if (d < bd) { bd = d; e = q; } } if (!e) continue; used.add(e);
       const mv = MV[a[3]] || '', m = mine.get(e) || { k: '', n: -1 }; p.keep(e, KEEP[a[5]] || null); if (WEAR[a[6]]) p.wear(e, WEAR[a[6]]); p.face(e, a[7]); if (who === 'kaelen') p.light(e, clampN(a[9], 0, 1), null, 1);
-      if (!mv) { if (m.k) p.stop(e); } else if (m.k !== mv || m.n !== a[8]) { p.stop(e); const u = LOOP[mv] ? 0 : clampN(a[4], 0, 0.98); p.act(e, mv, { dur: Math.max(0.05, dur(mv) * (1 - u)), loop: !!LOOP[mv], hold: mv === 'down' || mv === 'strike' }); }   // (one already begun is taken up shortened)
+      if (!mv) { if (m.k) p.stop(e); } else if (m.k !== mv || m.n !== a[8]) { p.stop(e); const u = LOOP[mv] ? 0 : clampN(a[4], 0, 0.98); const d = LOOP[mv] ? dur(mv) : clampN(a[10], 0, 20) || dur(mv); p.act(e, mv, { dur: Math.max(0.05, d * (1 - u)), loop: !!LOOP[mv], hold: mv === 'down' || mv === 'strike' || d > dur(mv) * 1.5 }); }   // (one already begun is taken up shortened)
       m.k = mv; m.n = a[8]; mine.set(e, m);
     }
     for (const e of Array.from(mine.keys())) if (!used.has(e)) { mine.delete(e); p.stop(e); p.keep(e, null); p.face(e, null); }

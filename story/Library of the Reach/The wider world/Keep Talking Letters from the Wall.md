@@ -18,7 +18,7 @@ II.
 To be read to Meggy at the chapel.
 Null-Watch. Firstfruit, '15. The second hour of the night.
 
-Every morning at dawn the whole wall fires. Forty batteries along four miles of black stone, all at once, out over the edge. It is not shot. It is noise. It is the biggest no in the world, Meggy, said every morning, and they call it the Refusal, and I have stood at a gun for it sixty mornings now and my ears ring like the oaks at home.
+Every morning at dawn the whole wall fires. Forty batteries along four miles of black stone, all at once, out over the edge. It is not shot. It is noise. It is the biggest no in the world, Meggy, said every morning, and they call it the Refusal, and I have stood at a gun for it sixty mornings now and my ears have not stopped ringing since.
 
 The General does not speak. She lost her voice on this wall the first night of the Rift. She talks with her knuckles on her breastplate, and there is a man who speaks for her, and when she strikes four flat blows it means the Watch holds the wall and everybody straightens up without knowing why.
 

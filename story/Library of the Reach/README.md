@@ -15,7 +15,7 @@ Generated from the game's sources by `story/tools/export_library.js`; edit the s
 | [The Orchard Craft: A Short History of the Cantors of the Reach](Histories%20and%20chronicles/The%20Orchard%20Craft%20A%20Short%20History%20of%20the%20Cantors%20of%20the%20Reach.md) | Jessamy Yarrow, Cantor, of the Reedside Conservatory | 396 SR |
 | [A First History of Oakhaven, for the Orchard School](Histories%20and%20chronicles/A%20First%20History%20of%20Oakhaven,%20for%20the%20Orchard%20School.md) | Garra Thorne, teacher at the orchard school | 419 SR |
 | [Four Seconds at the Margin](Histories%20and%20chronicles/Four%20Seconds%20at%20the%20Margin.md) | Gerda Stahl, of Tier Three, Cinderhold; taken down and printed on Broadsheet Row | 418 SR |
-| [What Is Written: A Short Account of the Silent Veil, for Novices](Histories%20and%20chronicles/What%20Is%20Written%20A%20Short%20Account%20of%20the%20Silent%20Veil,%20for%20Novices.md) | Umber, scribe of the House | 410 SR |
+| [What Is Written: A Short Account of the Silent Veil, for Novices](Histories%20and%20chronicles/What%20Is%20Written%20A%20Short%20Account%20of%20the%20Silent%20Veil,%20for%20Novices.md) | Smalt, scribe of the House | 410 SR |
 | [Going Up: How the Free Captains Took to the Air](Histories%20and%20chronicles/Going%20Up%20How%20the%20Free%20Captains%20Took%20to%20the%20Air.md) | Piet Ollander, keeper of the mast-tower, Port Cantabile | 416 SR |
 ## Lives and letters
 
@@ -67,7 +67,7 @@ Generated from the game's sources by `story/tools/export_library.js`; edit the s
 | [Off the Slate: Sayings of the Cantor-Master](Sermons,%20catechisms%20and%20law/Off%20the%20Slate%20Sayings%20of%20the%20Cantor-Master.md) | Ilse Brennan, Cantor-Master of Reedside; copied before the rag by her pupil Hazel Thrup | 409–419 SR |
 | [A Digest of the Standing Law, for Magistrates of the Resonant Reach](Sermons,%20catechisms%20and%20law/A%20Digest%20of%20the%20Standing%20Law,%20for%20Magistrates%20of%20the%20Resonant%20Reach.md) | the Arbiterium of the Iron Synod; with marginal notes by Septimus Fallow, clerk to the bench at Oakhaven | 414 SR, annotated to Harvestmonth 419 |
 | [The Undertow, Extraordinary Number: To the Reach, Which Cannot Shout](Sermons,%20catechisms%20and%20law/The%20Undertow,%20Extraordinary%20Number%20To%20the%20Reach,%20Which%20Cannot%20Shout.md) | the Undertow, Broadsheet Row, Port Cantabile (unsigned) | 419 SR |
-| [The Rule of the House: Of the Keeping of Names](Sermons,%20catechisms%20and%20law/The%20Rule%20of%20the%20House%20Of%20the%20Keeping%20of%20Names.md) | the Silent Veil; copied fair by the scribe styled Umber | c. 290 SR (the Rule itself is far older) |
+| [The Rule of the House: Of the Keeping of Names](Sermons,%20catechisms%20and%20law/The%20Rule%20of%20the%20House%20Of%20the%20Keeping%20of%20Names.md) | the Silent Veil; copied fair by the scribe styled Smalt | c. 290 SR (the Rule itself is far older) |
 | [The Honest Fire: A Sermon Between the Beats](Sermons,%20catechisms%20and%20law/The%20Honest%20Fire%20A%20Sermon%20Between%20the%20Beats.md) | Furnace-Priest Kell | 418 SR |
 | [The Oakhaven Works: A Prospectus to Subscribers](Sermons,%20catechisms%20and%20law/The%20Oakhaven%20Works%20A%20Prospectus%20to%20Subscribers.md) | the Consortium of Bores, by order of the Seven Chairs (Lorimer Stannard, Secretary to the Subscription) | 417 SR |
 ## The wider world
@@ -82,7 +82,7 @@ Generated from the game's sources by `story/tools/export_library.js`; edit the s
 | [On the Constancy of the Light: A Treatise for the Provinces](The%20wider%20world/On%20the%20Constancy%20of%20the%20Light%20A%20Treatise%20for%20the%20Provinces.md) | Canon Placidus Sorell of the Basilica, Sol-Luminary; rendered into Low Common by Eustace Garner, curate | 410 SR |
 | [A Lantern on the Basin: A Widow's Journey to Whisper-Grove](The%20wider%20world/A%20Lantern%20on%20the%20Basin%20A%20Widow's%20Journey%20to%20Whisper-Grove.md) | Tabitha Fernly, of Greenroot Hamlet in the Reach | 415 SR |
 | [Instructions to Persons Visiting the Bastion](The%20wider%20world/Instructions%20to%20Persons%20Visiting%20the%20Bastion.md) | Keld Holm, Clerk of Visitors, for the Martial Compact of Fortis | 416 SR |
-| [Ledger and Day-Book of a Timber Run, Stillwater to Fortis](The%20wider%20world/Ledger%20and%20Day-Book%20of%20a%20Timber%20Run,%20Stillwater%20to%20Fortis.md) | Rowland Ruddock, timber factor, of Stillwater Landing | 416 SR |
+| [Ledger and Day-Book of a Timber Run, Stillwater to Fortis](The%20wider%20world/Ledger%20and%20Day-Book%20of%20a%20Timber%20Run,%20Stillwater%20to%20Fortis.md) | Rowland Ruddock, timber factor, of Stillwater Landing | 418 SR |
 ## Whisper-Grove, the Moot-house shelves
 
 | Title | Author | Year |
