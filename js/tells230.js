@@ -156,6 +156,7 @@ const TELLS230 = (() => {
   // each fight keeps its act on the foe, and on a guest's page what the host sent of it: { k, T0 }
   const FIELD = { office: ['o221', '_o221f'], machine: ['m222', '_m222g'], church: ['m223', '_m223g'], faith: ['m224', '_m224g'] };
   const OWN = { dirge: ['m225', '_m225g'], drowned: ['m225', '_m225g'], warden: ['m225', '_m225g'], slagghast: ['m228', '_m228g'] };
+  const fieldOf = (d) => { for (const k in FIELD) if (d[k]) return FIELD[k]; return d.own ? OWN[d.own] || ['m226', '_m226g'] : null; };
   function doing(e) {
     const d = e.def; let S = null, F = null;
     for (const k in FIELD) if (d[k]) { S = MOD[k](); F = FIELD[k]; break; }
@@ -217,13 +218,14 @@ const TELLS230 = (() => {
   // ---------------------------------------------------------------- where on him it is
   const fine = (v) => Number.isFinite(v);
   const groundZ = (x, y) => { try { return G.map.lvls || G.map.smooth ? G.map.groundAt(x, y) : 0; } catch (e) { return 0; } };
-  // along what he holds, in painting pixels from the fist: [from, to]. As long as his sheet has it, but where the fist or the forearm is the thing
-  const EDGE = { golem: [-34, 12], aegis: [-34, 14], teller: null, wearer: [-26, 10], drowned: [-26, 12], ln17_hollow: [-24, 12], requiem: [-24, 14], weaver: [-24, 14], quiet: [-10, 10], nineteen: [-22, 10], legionnaire: [6, 62], stray: [6, 62], proctor: [2, 34], dirge: [-10, 10], captain: [4, 64], marine: [2, 50], hushwarden: [4, 56], flambeau: [2, 46], warden: [-40, 58], slagghast: [2, 24], pressman: [4, 54] };
-  const BOTH = { drowned: 1, wearer: 1, requiem: 1 };             // both arms are the thing
+  // along what he holds, in painting pixels from the fist: [from, to]. Whoever is not here: as long as his sheet has it
+  const EDGE = { legionnaire: [6, 62], stray: [6, 62], proctor: [2, 34], captain: [4, 64], marine: [2, 50], hushwarden: [4, 56], flambeau: [2, 46], warden: [-40, 58], slagghast: [2, 24], pressman: [4, 54] };
+  // and those that strike with the arm itself: 1 the right, -1 the left, 2 both
+  const ARMS = { golem: 1, aegis: -1, nineteen: 1, dirge: 1, wearer: 2, drowned: 2, ln17_hollow: 2, requiem: 2, weaver: 2, quiet: 2 };
   // beasts still painted: the edge as shares of their drawn-back picture [x0, y0, x1, y1], one or two of them (y down)
   const BEAST = {
-    broodmother: [[0.1, 0.46, 0.13, 0.12], [0.9, 0.46, 0.87, 0.12]], p22_woolwight: [[0.4, 0.27, 0.18, 0.1], [0.56, 0.27, 0.72, 0.1]], p22_oldfleece: [[0.38, 0.27, 0.2, 0.09], [0.54, 0.27, 0.68, 0.09]],
-    p85_flintback: [[0.82, 0.3, 0.98, 0.1]], hound: [[0.76, 0.86, 0.96, 0.8]], weaverling: [[0.1, 0.4, 0.14, 0.14], [0.9, 0.4, 0.86, 0.14]],
+    broodmother: [[0.19, 0.13, 0.03, 0.42], [0.81, 0.13, 0.97, 0.42]], p22_woolwight: [[0.4, 0.27, 0.18, 0.1], [0.56, 0.27, 0.72, 0.1]], p22_oldfleece: [[0.38, 0.27, 0.2, 0.09], [0.54, 0.27, 0.68, 0.09]],
+    p85_flintback: [[0.82, 0.3, 0.98, 0.1]], hound: [[0.76, 0.86, 0.96, 0.8]], weaverling: [[0.2, 0.14, 0.03, 0.4], [0.8, 0.14, 0.97, 0.4]],
   };
   const ENG = () => M(() => MOVES203.engine);
   // -> { a: [[x, y, z] from, to], ... (map cells and game heights), hands: [[x, y, z], ...], mouth: [x, y, z], s: cells to a painting pixel, dim: 0..1 behind his own body } or null
@@ -235,10 +237,11 @@ const TELLS230 = (() => {
       const mv = F.MOVES[m.mv], t = mv.n <= 1 ? 0 : m.i / (mv.loop ? mv.n : mv.n - 1), q = E.poseAt(mv, t, F), sh = (M(() => MOVES221.FIGS[F.key]) || {}).sheet || {}, H = sh.h || 160, k = scale / H;
       const yaw = E.octantOf(e, c) * Math.PI / 4 + (q.turn || 0) + (mv.coil && !mv.spin ? mv.coil * E.ease(t) : 0), cy = Math.cos(yaw), sy = Math.sin(yaw), sink = (q.sink || 0) * 0;
       const at = (p) => { const lat = (p[0] * cy - p[1] * sy) * k * ZK; return [e.x + rx * lat, e.y + ry * lat, z0 + (p[2] - sink) * k, (p[0] * sy + p[1] * cy)]; };
-      const w = q.wpn, g = sh.grip, L = g ? hyp(g[2] - g[0], g[3] - g[1]) : 40, ed = EDGE[F.key] || [L * 0.12, L * 1.06], along = (s) => [w.M[0] + w.d[0] * (s - (w.slide || 0)), w.M[1] + w.d[1] * (s - (w.slide || 0)), w.M[2] + w.d[2] * (s - (w.slide || 0))];
-      if (w) { const A = at(along(ed[0])), B = at(along(ed[1])); out.lines.push([A, B]); out.hands.push(at(w.M)); out.head = B; }
-      if (q.armL && q.armL.to) { const h = at(q.armL.to); out.hands.push(h); if (BOTH[F.key]) { const J = sh.J, up = J ? [(J.shL[0] - sh.cx) * 0.8, 0, H - J.shL[1] - 6] : null; if (up) { const s = at(up); out.lines.push([[h[0] + (s[0] - h[0]) * 0.5, h[1] + (s[1] - h[1]) * 0.5, h[2] + (s[2] - h[2]) * 0.5, h[3]], h]); } } }
-      const J = sh.J; out.mouth = J ? at([(J.neck[0] - sh.cx), 4, H - J.neck[1] + 8]) : [e.x, e.y, z0 + 0.82 * scale, 1]; out.px = k; return out;
+      const w = q.wpn, g = sh.grip, L = g ? hyp(g[2] - g[0], g[3] - g[1]) : 40, ed = EDGE[F.key] || [L * 0.12, L * 1.06], along = (s) => { const v = s + (w.slide || 0); return [w.M[0] + w.d[0] * v, w.M[1] + w.d[1] * v, w.M[2] + w.d[2] * v]; };   // (slide: how far down it he holds it)
+      const J = sh.J, arm = (sho, h) => { const s = [(sho[0] - sh.cx) * 0.95, 0, H - sho[1] - 8], on = (u) => at([0, 1, 2].map((i) => s[i] + (h[i] - s[i]) * u)); return [on(0.52), on(1.08)]; };
+      if (w && ARMS[F.key] === -1 && J && q.armL) { const [A, B] = arm(J.shL, q.armL.to); out.lines.push([A, B]); out.hands.push(at(w.M)); out.head = B; } else if (w) { const [A, B] = ARMS[F.key] && J ? arm(J.shR, w.M) : [at(along(ed[0])), at(along(ed[1]))]; out.lines.push([A, B]); out.hands.push(at(w.M)); out.head = B; }
+      if (q.armL && q.armL.to) { const h = at(q.armL.to); out.hands.push(h); if (ARMS[F.key] > 1 && J) out.lines.push(arm(J.shL, q.armL.to)); }
+      out.mouth = J ? at([(J.neck[0] - sh.cx), 4, H - J.neck[1] + 8]) : [e.x, e.y, z0 + 0.82 * scale, 1]; out.px = k; return out;
     }
     const sp = e.animSprite && Engine.sprites[e.animSprite] || Engine.sprites[e.sprite] || {}, hs = sp.hs || 1, wH = scale * hs * (e.animSY || 1), wW = wH * (sp.w || 1) / (sp.h || 1) * ZK, cx = sp.cx == null ? 0.5 : sp.cx, base = z0 - (sp.dy || 0) * scale * hs, flip = !!e.animFlip;
     const pt = (u, v) => { const lat = ((flip ? 1 - u : u) - (flip ? 1 - cx : cx)) * wW; return [e.x + rx * lat, e.y + ry * lat, base + (1 - v) * wH, 1]; };
@@ -273,30 +276,36 @@ const TELLS230 = (() => {
     const c = Engine.cam;
     for (const e of G.ents) {
       if (e.kind !== 'enemy' || e.dead || e.hidden) continue; const d = hyp(e.x - c.x, e.y - c.y); if (d > NEAR) continue;
-      const t = tell(e); if (t) { try { paint(e, t, d, I, Z); } catch (err) { warnOnce('mark ' + t.key, err); } } else if (isOpen(e)) opened(e, I, Z);
+      const t = tell(e); if (t) { try { paint(e, t, d, I, Z); } catch (err) { warnOnce('mark ' + t.key, err); } } if (isOpen(e)) opened(e, I, Z);
     }
     return { I, Z };
   }
-  const isOpen = (e) => { try { return typeof BLOW230 === 'object' && !!BLOW230.open && !!BLOW230.open(e); } catch (err) { return false; } };
+  // (on a guest's page a foe carries only what the host sent of its act: the question is put to a likeness of it that has the act itself)
+  function isOpen(e) {
+    try {
+      if (typeof BLOW230 !== 'object' || !BLOW230.open) return false; if (!guestPage()) return !!BLOW230.open(e);
+      const D = doing(e); if (!D) return false; const F = fieldOf(e.def); if (!F) return false; const q = Object.create(e); q[F[0]] = { k: D.k, t: D.t, dur: Infinity }; return !!BLOW230.open(q);
+    } catch (err) { return false; }
+  }
   // (an open foe, js/blow230.js: a still pale ring lying at its feet, for as long as it lasts)
   function opened(e, I, Z) { Z.push({ shape: 'open', x: e.x, y: e.y, r: 0.42 + 0.22 * (e.scale || 1), u: 1, seed: seedOf(e), c: [0.95, 0.92, 0.82] }); }
   function paint(e, t, dist, I, Z) {
     if (t.kind === 'light') return;                                // (the arm alone)
-    const rm = still(), sd = seedOf(e), mat = made(e, t), col = COL[mat] || COL.cloth, u = t.u, inn = smooth(0, 0.35, u);
+    const rm = still(), sd = seedOf(e), mat = made(e, t), col = COL[mat] || COL.cloth, u = t.u, inn = smooth(0, 0.35, u), far = clamp(0.55 + dist * 0.32, 1, 2.3);
     if (t.kind === 'heavy') {
-      const P = edge(e), hold = 0.4 + 0.6 * smooth(0.05, 0.6, u), run = rm ? 1 : u, w = clamp(P.px * 6.5, 0.02, 0.06), k = P.scale;
+      const P = edge(e), hold = 0.4 + 0.6 * smooth(0.05, 0.6, u), run = rm ? 1 : u, w = clamp(P.px * 6.5, 0.02, 0.06) * far, k = P.scale;
       for (const [a, b] of P.lines) {
         const dim = a[3] < -10 && b[3] < -10 ? 0.55 : 1;           // (behind him: seen past him, and less)
         I.push({ k: 0, a, b, w, u: run, p: 0, q: sd, c: col, i: hold * dim, d: 0.5 });
         const x = a[0] + (b[0] - a[0]) * run, y = a[1] + (b[1] - a[1]) * run, z = a[2] + (b[2] - a[2]) * run;
-        I.push({ k: 3, a: [x, y, z], w: (0.05 + 0.05 * smooth(0.5, 1, u)) * (0.7 + 0.3 * k), u, p: 0, q: sd, c: col, i: 0.95 * hold * dim, d: 0 });
+        I.push({ k: 3, a: [x, y, z], w: (0.05 + 0.05 * smooth(0.5, 1, u)) * (0.7 + 0.3 * k) * far, u, p: 0, q: sd, c: col, i: 1.1 * hold * dim, d: 0 });
         // dust drawn in to it, as to a held breath
         if (!rm) for (let i = 0; i < 9; i++) { const f = (u * 1.7 + h1(i + sd * 50)) % 1, s = h1(i * 3.1 + sd * 90), r = (0.24 * (1 - f)) * k, th = PI2 * h1(i * 7.7 + sd * 20), bx = a[0] + (b[0] - a[0]) * s, by = a[1] + (b[1] - a[1]) * s, bz = a[2] + (b[2] - a[2]) * s, rx = -Math.sin(Engine.cam.dir), ry = Math.cos(Engine.cam.dir); I.push({ k: 2, a: [bx + rx * Math.cos(th) * r * 0.62, by + ry * Math.cos(th) * r * 0.62, bz + Math.sin(th) * r], w: 0.003 + 0.003 * h1(i * 5.3), u, p: 0, q: 0, c: col, i: 0.9 * hold * Math.sin(Math.PI * f) * dim, d: 0 }); }
       }
     } else if (t.kind === 'grab') {
-      const P = edge(e), hold = t.q && t.q.hold, L = hold === 'head' && P.head ? [P.head] : hold === 'body' ? [[e.x, e.y, groundZ(e.x, e.y) + 0.34 * P.scale, 1]] : P.hands, big = hold === 'body' ? 2.3 : hold === 'head' ? 1.4 : 1;
+      const P = edge(e), hold = t.q && t.q.hold, L = hold === 'head' && P.head ? [P.head] : hold === 'body' ? [[e.x, e.y, groundZ(e.x, e.y) + 0.34 * P.scale, 1]] : P.hands, big = hold === 'body' ? 2.3 : hold === 'head' ? 1.15 : 1;
       for (const h of L) {
-        const r = (0.105 - (rm ? 0.03 : 0.05 * smooth(0, 1, u))) * big * (0.7 + 0.4 * P.scale);
+        const r = (0.092 - (rm ? 0.03 : 0.05 * smooth(0, 1, u))) * big * (0.7 + 0.4 * P.scale) * Math.sqrt(far);
         I.push({ k: 1, a: h, w: r * 1.3, u, p: 0.075, q: sd, c: [0.98, 0.96, 0.9].map((v, i) => (v + col[i]) / 2), i: 0.95 * inn * (0.7 + 0.3 * u), d: 0.55 });
         I.push({ k: 1, a: h, w: r * 0.82, u, p: 0.05, q: sd + 0.37, c: col, i: 0.4 * inn, d: 0 });
       }
@@ -490,13 +499,13 @@ void main() {
     const L = edges(); if (!L.length) return; const v = view(), hc = (() => { try { return document.documentElement.classList.contains('ac-hc'); } catch (e) { return false; } })(); st.edges++;
     ctx.save(); ctx.beginPath(); ctx.rect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0); ctx.clip();
     for (const q of L) {
-      const h = v.y1 - v.y0, w = v.x1 - v.x0, low = q.at === 'behind', x = low ? (v.x0 + v.x1) / 2 : q.at === 'left' ? v.x0 : v.x1, y = low ? v.y1 : v.y0 + h * 0.52, sx = low ? w * 0.3 : 17, sy = low ? 12 : h * 0.36;
+      const h = v.y1 - v.y0, w = v.x1 - v.x0, low = q.at === 'behind', x = low ? (v.x0 + v.x1) / 2 : q.at === 'left' ? v.x0 : v.x1, y = low ? v.y1 : v.y0 + h * 0.52, sx = low ? w * 0.32 : 26, sy = low ? 18 : h * 0.4;
       ctx.save(); ctx.translate(x, y); ctx.scale(sx, sy);
       // the dark first, so that it is seen against a bright field; then, for all but the silent, the light in it
       let g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1); const dk = q.dark ? 0.85 : 0.42; g.addColorStop(0, 'rgba(6,5,8,' + (dk * q.k).toFixed(3) + ')'); g.addColorStop(0.55, 'rgba(6,5,8,' + (dk * 0.6 * q.k).toFixed(3) + ')'); g.addColorStop(1, 'rgba(6,5,8,0)'); ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2);
-      ctx.scale(0.72, 0.86); g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1); const al = (q.dark ? 0.24 : hc ? 1 : 0.8) * q.k; g.addColorStop(0, rgba(q.c, al)); g.addColorStop(0.3, rgba(q.c, al * 0.45)); g.addColorStop(1, rgba(q.c, 0)); ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
+      ctx.scale(0.72, 0.86); g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1); const al = (q.dark ? 0.24 : hc ? 1 : 0.9) * q.k; g.addColorStop(0, rgba(q.c, al)); g.addColorStop(0.28, rgba(q.c, al * 0.6)); g.addColorStop(0.6, rgba(q.c, al * 0.18)); g.addColorStop(1, rgba(q.c, 0)); ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
       // a few strokes of a dry brush across it, so that it is paint and not a lamp
-      ctx.lineCap = 'round'; for (let i = 0; i < 7; i++) { const r = h1(i + q.seed * 70) - 0.5, o = 1.2 + 6 * h1(i * 3.7 + q.seed * 40), l = (0.12 + 0.2 * h1(i * 1.9 + q.seed * 11)) * (1 - Math.abs(r)); ctx.strokeStyle = rgba(q.dark ? [0.7, 0.72, 0.78] : q.c, (q.dark ? 0.3 : 0.7) * q.k * (1 - Math.abs(r) * 1.4)); ctx.lineWidth = 0.35 + 0.8 * h1(i * 5.1 + q.seed * 9); ctx.beginPath(); if (low) { ctx.moveTo(x + r * sx * 1.5 - l * sx, y - o * 0.8); ctx.quadraticCurveTo(x + r * sx * 1.5, y - o * 0.8 - 1.2, x + r * sx * 1.5 + l * sx, y - o * 0.8); } else { const d = q.at === 'left' ? 1 : -1; ctx.moveTo(x + d * o, y + r * sy * 1.5 - l * sy); ctx.quadraticCurveTo(x + d * (o + 1.2), y + r * sy * 1.5, x + d * o, y + r * sy * 1.5 + l * sy); } ctx.stroke(); }
+      ctx.lineCap = 'round'; for (let i = 0; i < 7; i++) { const r = h1(i + q.seed * 70) - 0.5, o = 1.2 + 6 * h1(i * 3.7 + q.seed * 40), l = (0.12 + 0.2 * h1(i * 1.9 + q.seed * 11)) * (1 - Math.abs(r)); ctx.strokeStyle = rgba(q.dark ? [0.7, 0.72, 0.78] : q.c, (q.dark ? 0.26 : 0.42) * q.k * (1 - Math.abs(r) * 1.4)); ctx.lineWidth = 0.35 + 0.8 * h1(i * 5.1 + q.seed * 9); ctx.beginPath(); if (low) { ctx.moveTo(x + r * sx * 1.5 - l * sx, y - o * 0.8); ctx.quadraticCurveTo(x + r * sx * 1.5, y - o * 0.8 - 1.2, x + r * sx * 1.5 + l * sx, y - o * 0.8); } else { const d = q.at === 'left' ? 1 : -1; ctx.moveTo(x + d * o, y + r * sy * 1.5 - l * sy); ctx.quadraticCurveTo(x + d * (o + 1.2), y + r * sy * 1.5, x + d * o, y + r * sy * 1.5 + l * sy); } ctx.stroke(); }
     }
     ctx.restore();
   }
@@ -596,7 +605,7 @@ void main() {
       was.set(e, { id: t.id }); if (t.u > 0.75) continue;           // (first seen too late to be a warning: a door opened on it)
       if (t.kind === 'light' && ++lights > 2) continue; begins(e, t, d);
     }
-    for (const e of G.ents) if (e.kind === 'enemy') { const o = !e.dead && !e.hidden && !now.has(e) && isOpen(e); if (!o) lies.delete(e); else if (!lies.has(e)) { lies.add(e); if (hyp(e.x - c.x, e.y - c.y) < 7 && typeof ACCESS === 'object' && ACCESS.captionWords) ACCESS.captionWords('[' + TX.open + (TX.side[side(e).at] || '') + ']'); } }
+    for (const e of G.ents) if (e.kind === 'enemy') { const o = !e.dead && !e.hidden && isOpen(e); if (!o) lies.delete(e); else if (!lies.has(e)) { lies.add(e); if (hyp(e.x - c.x, e.y - c.y) < 7 && typeof ACCESS === 'object' && ACCESS.captionWords) ACCESS.captionWords('[' + TX.open + (TX.side[side(e).at] || '') + ']'); } }
     for (const e of Array.from(was.keys())) if (!now.has(e)) { const q = was.get(e); if (e.dead || e.stun > 0 || e.state !== 'chase') cutOff(e, q.id); was.delete(e); }
   }
   const warmed = new Set(), lies = new Set();                       // (lies: the foes that stand open now)

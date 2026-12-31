@@ -93,7 +93,7 @@ async function newGame(page, who) {
     });
     await host.page.evaluate(() => {
       window.__clear = () => { window.__keep && clearInterval(window.__keep); window.__keep = null; for (const e of G.ents) if (e.kind === 'enemy') { e.hidden = true; e.dead = true; } SEIZE205.reset(); PRESS219.reset(); const P = PARTNER19.S.pp; P.hp = P.hpMax = 99999; P.attrs.Agility = 0; G.player.hp = G.player.hpMax = 99999; };
-      window.__foe = (type, f) => { const S = PARTNER19.S, e = hydrate({ kind: 'enemy', type, x: S.x + Math.cos(S.dir) * f, y: S.y + Math.sin(S.dir) * f }); e.hp = e.hpMax = 9999; e.state = 'chase'; e.alertT = 9999; e._tgSeen = true; e.guard = false; e.p19t = 'guest'; e.p19r = 9999; G.ents.push(e); window.__keep = setInterval(() => { e.p19t = 'guest'; e.p19r = 9999; e.p19th = [0, 60]; e.alertT = 9999; }, 30); };
+      window.__foe = (type, f) => { const S = PARTNER19.S, e = hydrate({ kind: 'enemy', type, x: S.x + Math.cos(S.dir) * f, y: S.y + Math.sin(S.dir) * f }); e.hp = 9999; e.state = 'chase'; e.alertT = 9999; e._tgSeen = true; e.guard = false; e.p19t = 'guest'; e.p19r = 9999; G.ents.push(e); window.__keep = setInterval(() => { e.p19t = 'guest'; e.p19r = 9999; e.p19th = [0, 60]; e.alertT = 9999; }, 30); };
     });
     const place = async (gx, gdir, hx, hdir) => {
       await host.page.evaluate(() => __clear()); await host.page.evaluate(([gx, gdir, hx, hdir]) => { SYNC19.placeGuest(gx, 23.5, gdir); const S = PARTNER19.S; S.x = gx; S.y = 23.5; S.dir = gdir; Engine.cam.x = hx; Engine.cam.y = 23.5; Engine.cam.dir = hdir; }, [gx, gdir, hx, hdir]); await guest.page.waitForTimeout(500);
