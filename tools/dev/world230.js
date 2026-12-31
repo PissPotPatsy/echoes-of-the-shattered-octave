@@ -5,7 +5,7 @@
 //   w.run(code)    runs code as the page would, and returns what it comes to (send objects back as JSON)
 //   w.warns        what the page said on console.warn and console.error;  w.errs: scripts that did not load
 //   __seed(n) the dice, __rc how often they were thrown; __stage(map, x, y, dir) an empty floor; __spawn(type, x, y, chase); __msgs
-//   opts: cls (the calling, 0 to 5), test (what js/strike200.js reads for a test), skip (scripts left out), storage (localStorage's own)
+//   opts: init (code run before any script), cls (the calling, 0 to 5), test (what js/strike200.js reads for a test), skip (scripts left out), storage (localStorage's own)
 // js/megaliths153.js is left out: all it does at the start is paint (thirty seconds of it).
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -50,6 +50,7 @@ function world(root, opt = {}) {
   if (opt.test) store.set('echoes-strike200-test', JSON.stringify(opt.test));
   const c = vm.createContext(g); const run = (code, f) => vm.runInContext(code, c, { filename: f || 'eval' });
   run('(function(){ let s = 424242; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; const D0 = Date; Date.now = () => 1700000000000; })()');
+  if (opt.init) run(opt.init);
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), errs = [];
   const skip = ['megaliths153.js'].concat(opt.skip || []);
   for (const m of html.matchAll(/<script src="([^"?]+)[^"]*"/g)) { if (skip.includes(path.basename(m[1]))) continue; const f = path.join(root, m[1]); doc.currentScript = Object.assign(mkEl('script'), { src: 'http://127.0.0.1/' + m[1] }); try { run(fs.readFileSync(f, 'utf8'), f); } catch (e) { errs.push([m[1], e && (e.stack || e.message || String(e)).split('\n').slice(0, 4).join(' | ')]); } }

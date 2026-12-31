@@ -550,7 +550,7 @@ function renderCrafting(mode) {
     const e = ENCHANTMENTS[+b.dataset.ench];
     G.take('shard');
     p.weapEnch[wKey] = e;
-    Audio_.sfx.glasshit(); if (typeof FORGE211 !== 'undefined') FORGE211.repair();   // (Phase 211) the anvil and the quench: it is set in the metal
+    Audio_.sfx.glasshit(); if (!(typeof FORGE211 !== 'undefined' && FORGE211.repair())) Audio_.sfx.hit({ metal: true }, { blunt: true });   // (Phase 211) the anvil and the quench: it is set in the metal
     gainSkill('Glasswork', 3);
     unlockAchievement('enchanter', 'Light-Glass Artificer', 'Imbued a weapon with a Light-glass shard.');
     msg(`You set a Light-glass shard into the ${W.name}, tuning it to ${e.name}.`, 'good', 3500);

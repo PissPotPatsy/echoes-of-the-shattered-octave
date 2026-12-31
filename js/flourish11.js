@@ -117,6 +117,7 @@ const FLOURISH11 = (() => {
     return true;
   }
   function wireCombat() {
+    if (typeof loadMap === 'function') { const _l = loadMap; loadMap = function () { HS.left = 0; return _l.apply(this, arguments); }; }   // (Phase 230) a hold does not outlive the place it was in
     if (typeof attack === 'function') {
       const _attack = attack;
       attack = function () {
