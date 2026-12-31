@@ -430,7 +430,7 @@ const MOVES203 = (() => {
           const o = octantOf(e, Engine.cam), pre = e.m203pre, el = ANIM.T - e.m203T0;
           // (Phase 214) a figure may stand a moment before it falls (the Proctor stopped by his own name): that move first
           if (pre && el < pre.dur && F.MOVES[pre.mv]) { const n = F.MOVES[pre.mv].n, s = getFrame(F, pre.mv, Math.min(n - 1, Math.floor(el / pre.dur * n)), o, true); if (s) return { sprite: sized(e, s), flip: false }; }
-          const k = clamp((el - (pre ? pre.dur : 0)) / (F.DIE || DIE), 0, 1);
+          const k = Number.isFinite(e.m203u) && F.sits ? 0.7 * clamp(e.m203u, 0, 1) : clamp((el - (pre ? pre.dur : 0)) / (F.DIE || DIE), 0, 1);   // (Phase 229) m203u: somebody else says how far through its move it is (js/pair229.js, the Aegis at the ring)
           if (k >= 1 && e.corpse && e.loot && e.use !== 'm203corpse') { e.use = 'm203corpse'; e.nopick = false; e.label = F.LT.label; }
           // the death plays over eight tenths of the time, then the body topples (two tipped frames) and lies
           // (painted whatever the allowance: a death is a few pictures, once, and what shows must not hang on the paint queue)

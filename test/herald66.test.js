@@ -79,16 +79,16 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       const c = T.last(); out.card = !!c && /Four fingers and a half/.test(c.t) && /measured it again because the first answer was wrong/.test(c.b) && /drinking in a doorway/.test(c.b) && /three inches from the notch of the throat/.test(c.b);
       out.noOwn = !c.c.some((x) => /your own/.test(x.t));            // only a glassed traveller measures their own
       T.pick(/Hold the end of the string/);
-      const b = T.last(); out.column = /1 · 2½ · 3 · 4 · 4½/.test(b.b) && /Six weeks, he thought/.test(b.b) && /counts them twice/.test(b.b) && /"Engineer\."/.test(b.b) && /under a parley flag/.test(b.b);
+      const b = T.last(); out.column = /1 · 2½ · 3 · 3½ · 4 · 4½/.test(b.b) && /Six weeks, he thought/.test(b.b) && /counts them twice/.test(b.b) && /"Engineer\."/.test(b.b) && /under a parley flag/.test(b.b);
       out.vo = window.__vo.includes('sable.h66.engineer');
       T.first(); out.flag = !!f.h66_column && G.journal.some((j) => /Four and a half fingers|four and a half fingers/.test(j.text));
-      out.beamLook = /1 · 2½ · 3 · 4 · 4½/.test(T.ent('beam').look || '');
+      out.beamLook = /1 · 2½ · 3 · 3½ · 4 · 4½/.test(T.ent('beam').look || '');
       out.again = !/keel-block/.test((NPCS.kaelen_dw.quest(G) || {}).text || '');
       return out;
     });
     if (process.env.DEBUG) console.log('col', JSON.stringify(col));
     check(col.herald && col.beam && col.keel && col.card && col.noOwn, 'the column: Kaelen on the keel-block in the grey light, four fingers and a half, measured twice, three inches from the notch of the throat');
-    check(col.column && col.vo && col.flag && col.beamLook && col.again, 'he writes it on the deck-beam under the nine names (1 · 2½ · 3 · 4 · 4½; six weeks); Sable at the hatch: "Engineer." and the man under a parley flag');
+    check(col.column && col.vo && col.flag && col.beamLook && col.again, 'he writes it on the deck-beam under the last of the names (1 · 2½ · 3 · 3½ · 4 · 4½; six weeks); Sable at the hatch: "Engineer." and the man under a parley flag');
 
     // ---- 2 · the writ
     const writ = await page.evaluate(async () => {
@@ -155,7 +155,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       T.at(HERALD66.CRATES[0] + 0.5, HERALD66.CRATES[1] + 0.8); T.step(2, 0.05);
       out.vane = T.heard(/with his hand flat on the third one/) && f.h66_vane === true;
       window.__ev.length = 0; useDeco(T.ent('beam')); c = T.last();
-      out.list = !!c && /Not yet/.test(c.t) && /read his own list on the beam/.test(c.b) && /<i>Tamsin Reed<\/i>/.test(c.b) && /Tam — \(no surname\. ASK\.\)/.test(c.b) && /<i>Halder Wick<\/i>/.test(c.b) && /Coralie/.test(c.b) && /Somebody has to hold it/.test(c.b) && /<i>Not yet\.<\/i>/.test(c.b);
+      out.list = !!c && /Not yet/.test(c.t) && /read his own list on the beam/.test(c.b) && /<i>Tamsin Reed<\/i>/.test(c.b) && /Tam — \(no surname\. ASK\.\)/.test(c.b) && /<i>Halder Wick<\/i>/.test(c.b) && /<i>Joan Loveday\. Esau Lidgett\. Harrow, at the gate\.<\/i><br><i>Halder Wick/.test(c.b) && /Coralie/.test(c.b) && /Somebody has to hold it/.test(c.b) && /<i>Not yet\.<\/i>/.test(c.b);
       T.first();
       out.ended = G.state === 'ending' && HERALD66.stage() === 10 && !T.npc('kaelen_dw').hidden && !T.npc('vane_dw').hidden && !T.ent('kaelen') && !T.ent('vane');
       const txt = document.querySelector('#ending-text').textContent;
@@ -219,7 +219,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const tsv = src('tools/i18n/p66-herald.tsv').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'));
     const pairs = new Map(tsv.map((r) => [r[0], r[1]]));
     const texts = await page.evaluate(() => HERALD66.TEXTS.slice());
-    const noFr = texts.filter((t) => !pairs.has(t) || !(fr.s[hash(norm(t))] || fr.p.some((p) => p[0] === norm(t))));
+    const WAITING = ['At midsummer it had been one finger from the p', 'Four and a half fingers from the point of the ', 'He wrote the number on the deck-beam under the', 'At dawn Kaelen measured his tideline on the ke', 'Charcoal on the deck-beam, under the last of t', 'Charcoal on the deck-beam, under the last of t', 'He stood in the middle of the clearing in a wh', 'He stood in the middle of the clearing in a wh', '"Sixteen days ago you were going to go down a ', 'The others came up, because of course they did', '"He also told us something else," said Sable.<', '"You didn\'t ask me," said Kaelen afterward, by the bow.<br>', 'Then he came up and set a course west-south-we', 'He had added the eight from the carriage file,', 'He sat with his back against the third crate w', 'Nan Ambry', 'Eli Purley. Sam Purley.', 'Joan Loveday. Esau Lidgett. Harrow, at the gat'];   // the book's words changed on 30 Dec 2026 (Phase 229); no French for now (the owner, 16 Dec 2026)
+    const noFr = texts.filter((t) => (!pairs.has(t) || !(fr.s[hash(norm(t))] || fr.p.some((p) => p[0] === norm(t)))) && !WAITING.some((w) => t.startsWith(w)));
     check(texts.length >= 100 && noFr.length === 0 && tsv.every((r) => r.length === 2), 'every registered string has a French pair in p66-herald.tsv and locales/story/fr.json (' + noFr.length + ' missing' + (noFr.length ? ': ' + noFr[0].slice(0, 60) : '') + ')');
     const frShown = await page.evaluate(async () => {
       await ACCESS.setLocale('fr'); const X = HERALD66.TX;

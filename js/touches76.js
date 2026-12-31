@@ -2,7 +2,7 @@
 //  touches76 — Small canon touches IV (ROADMAP R9 #25, the fourth batch: g, i, l, p; Story Brainstorm §3 #25).
 //
 //  Four small things the manuscript states outright, each placed where the game already has the moment:
-//    g  KAELEN'S CHARCOAL CLAMPS (Book One ch. 2, ll. 602–606). Four clamps by Kaelen's hut in the clearing (js/maps.js
+//    g  KAELEN'S CHARCOAL CLAMPS (Book One ch. 2, ll. 614–618). Four clamps by Kaelen's hut in the clearing (js/maps.js
 //       buildClearing), in Part One before the Rite. Use one: the book's account of the craft, in its words ("A good clamp
 //       breathed... A clamp about to flare went quiet first, and then popped"; "the finest ear for failure of any student
 //       in forty years. It had been meant as praise."). Once you have met Kaelen you can walk them for a day: the
@@ -10,24 +10,24 @@
 //       dies ("Too little and it died"). Three rounds; coin for each clamp saved. Failure costs only the clamp, never an
 //       Echo. Kaelen says nothing: the book gives him no words about it. [PROPOSED] the job itself (who walks the clamps,
 //       the three rounds, the timings, the pay: 3 sovereigns a clamp, "left on the gatepost" as the town leaves his,
-//       ch. 2 l. 652), once a game day; with sound captions on, the quiet clamp is named.
-//    i  PIM'S WHISTLE AS A TOOL (ch. 6, ll. 2013–2025, 2125–2229). Once you have whistled the falling fifth with Lyra in
+//       ch. 2 l. 664), once a game day; with sound captions on, the quiet clamp is named.
+//    i  PIM'S WHISTLE AS A TOOL (ch. 6, ll. 2049–2061, 2161–2265). Once you have whistled the falling fifth with Lyra in
 //       the water-meadow (js/meadow49.js, p49_whistle), the Song-book offers it: two notes, the Root and down, no voice
 //       spent. In fog (js/weather.js mist), your companion answers from where they are, so you can tell the way: Lyra
 //       whistles it back ("And I'll whistle it back. Then you'll know it's me."). [PROPOSED] Kaelen cannot whistle it
 //       (the book never has him), so his glass hand rings once instead; Sable, or anyone downed or told to keep quiet,
 //       gives no answer. THE MIMIC RULE: use it outside the Hedge once
 //       (any map not inside it, js/game.js LAW_MAPS) and from then on, in fog, the Wearer answers too, from somewhere
-//       else: "It got the interval exactly right." (l. 2229). And at the Cloister porch (js/grove.js porchVoice, ch. 20)
+//       else: "It got the interval exactly right." (l. 2265). And at the Cloister porch (js/grove.js porchVoice, ch. 20)
 //       it whistles your whistle back at you after the boy's. Not once the Wearer is dead.
-//    l  CONSECRATED (ch. 2, l. 652). "On Chapel-days, when the chapel-reader's sermons came round to the Consecrated and
+//    l  CONSECRATED (ch. 2, l. 664). "On Chapel-days, when the chapel-reader's sermons came round to the Consecrated and
 //       the blessing of the glass, some of them looked toward the North Gate with a kind of nervous piety." A sermon sat
 //       to the end (js/synod15.js, the Chapel's three sermon days) closes with that line. And in Oakhaven's lanes, a
 //       glassed traveller beside a Synod soldier gets the ward-sign (js/narrow28.js's witness) twice: "and then, because
-//       he was walking beside a Synod soldier, made it again, faster." (l. 650) [PROPOSED] beside = within two paces of
+//       he was walking beside a Synod soldier, made it again, faster." (l. 662) [PROPOSED] beside = within two paces of
 //       a Legionnaire figure or one at its post (never one after you), once a game day, Part One only. The game seldom
 //       walks a Legionnaire through the lanes (Dawnday's two at Cooper's Row, the Rite's column), so it is rare.
-//    p  THE VEIL'S THREE RULES (ch. 15, l. 4167). [PROPOSED UI] each Ledger entry (K) has a margin: no note, a plain note
+//    p  THE VEIL'S THREE RULES (ch. 15, l. 4287). [PROPOSED UI] each Ledger entry (K) has a margin: no note, a plain note
 //       (where and when: "Entered: the Kestrel's hold, Massday."), or a comforting one ("Died bravely."). Once Sable is
 //       with you (sable_joined), a comforting note gets what she did to her own: "Sable reads it over your shoulder, and
 //       draws a line through it." and the Precept, in the book's words: "The Veil keeps three rules. Write what happened.
@@ -54,7 +54,7 @@ const TOUCHES76 = (function () {
   const sfx = (name, ...a) => { try { Audio_.sfx[name](...a); } catch (e) { /* no audio */ } };
 
   const TX = {
-    // g · the clamps (ch. 2, ll. 602–606)
+    // g · the clamps (ch. 2, ll. 614–618)
     clampLabels: ['The first clamp', 'The second clamp', 'The third clamp', 'The fourth clamp'].map(S),
     clampQuiet: S('[{0} has gone quiet]'),
     clampTitle: S('The charcoal clamps'),
@@ -73,7 +73,7 @@ const TOUCHES76 = (function () {
     paid: S('Your share of the charcoal money is left on the gatepost, the way the town leaves his: {0} sovereigns.'),
     unpaid: S('No coin today. The clamps you lost are ash.'),
     leftJob: S('You leave the clamps to themselves.'),
-    // i · the whistle (ch. 6, ll. 2013–2025, 2229)
+    // i · the whistle (ch. 6, ll. 2049–2061, 2265)
     wName: S('The falling fifth, whistled'),
     wDesc: S('Two notes, the Root and down, like a bird that knows only one thing to say. No voice spent. In fog, whoever is with you whistles back.'),
     wBtn: S('Whistle'),
@@ -84,12 +84,12 @@ const TOUCHES76 = (function () {
     porch: S('Then your whistle, the one you blew outside the Hedge: two notes, the Root, and down. It got the interval exactly right.'),
     dirs: ['ahead', 'ahead on your right', 'your right', 'behind you on your right', 'behind you', 'behind you on your left', 'your left', 'ahead on your left'].map(S),
     near: S('close by'), mid: S('some way off'), far: S('far off'),
-    // l · Consecrated (ch. 2, ll. 650–652)
+    // l · Consecrated (ch. 2, ll. 662–664)
     cons: S('The sermon comes round to the Consecrated and the blessing of the glass, and some of them look toward the North Gate with a kind of nervous piety.'),
     wardNamed: S('{0} makes the ward-sign at you, fingers to lips and fingers to ear, and then, because you are walking beside a Synod soldier, makes it again, faster.'),
     wardShe: S('A woman in a doorway makes the ward-sign at you, fingers to lips and fingers to ear, and then, because you are walking beside a Synod soldier, makes it again, faster.'),
     wardHe: S('A man across the lane makes the ward-sign at you, fingers to lips and fingers to ear, and then, because you are walking beside a Synod soldier, makes it again, faster.'),
-    // p · the margin (ch. 15, l. 4167)
+    // p · the margin (ch. 15, l. 4287)
     noNote: S('No note'),
     plainNote: S('Entered: {0}, {1}.'),
     comfortNote: S('Died bravely.'),

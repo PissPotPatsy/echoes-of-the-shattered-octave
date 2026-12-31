@@ -197,6 +197,8 @@ const FIGS229A = (() => {
     const BITE = Object.assign({}, FIST, LT(9, 25, shZ - 23, [0.9, 0.2, 0.1]), R(0.1, 0.5), { lean: 0.16, headPitch: 0.42, headYaw: -0.95, twC: 0.42, sway: 1 }, legs(0.16, 0.3, -0.12, 0.2)), RIP = Object.assign({}, FIST, LT(39, 26, shZ - 45, [0.5, -0.8, 0]), R(-0.35, 0.4, 0.3), { lean: 0.1, headPitch: -0.02, headYaw: 0.12, twC: -0.35, sway: -2 }, legs(0.24, 0.2, -0.24, 0.1));
     // "she put her hand in his — the glass one, the left, the cold one with the ringing in it ... and stood beside him looking east" (l.6612)
     const HAND = Object.assign({}, L(0.05, 0.06, 0.24), R(0.03, 0.18), { lean: 0.02, headPitch: 0.02, sway: 0.5 }, legs(0.05, 0.05, -0.02, 0.03));
+    // "Kaelen's good hand went up to the side of his own head, and stopped." (Book One, l.3884: his father's hair blown up, and the leaves beneath it)
+    const TEMPLE = Object.assign({}, CARRY, RT(-15, 7, shZ + 19, [-0.9, 0.1, -0.5]), { gx: 0.75, gy: 0.05, gz: 0.65, lean: 0.12, headPitch: 0.34, headYaw: -0.06, sway: 0.4 }, legs(0.12, 0.14, -0.05, 0.05));
     const ONEKNEE = Object.assign({}, L(0.25, 0.3, 0.2), RT(-20, 30, 74), { lean: 0.3, headPitch: 0.5, coatF: 0.1, coatB: 0.05 }, ONE);
     return {
       // he does not stand like a soldier: the weight on one leg, the shoulders a little down, the bright hand held to him
@@ -230,6 +232,7 @@ const FIGS229A = (() => {
       turf: pose(22, [[0, S(KNEELS)], [0.1, S(TURF(-22, 46, 72))], [0.2, S(TURF(-10, 52, 62))], [0.28, O(TURF(-10, 52, 69), { bit: 0 })], [0.35, O(TURF(-6, 52, 59), { bit: 0 })], [0.42, O(TURF(-14, 52, 69), { bit: 0 })], [0.5, O(TURF(-14, 52, 59), { bit: 0 })], [0.62, O(TURF(-11, 52, 58), { bit: 0, headYaw: 0.8, headPitch: -0.15 })], [0.88, O(TURF(-11, 52, 58), { bit: 0, headYaw: 0.85, headPitch: -0.1, lean: 1 })], [1, S(KNEELS)]], { low: 'kneel' }),
       seat: loop(6, 5.2, (u, a) => Object.assign({}, SEAT, { lean: 0.24 + 0.012 * a, headYaw: 0.04 * a }), { low: 'seat' }), seatDown: pose(6, [[0, S(REST)], [0.5, O(REST, { lean: 0.4, fwd: -6 }, legs(0.95, 1.2, 0.85, 1.05))], [1, S(SEAT)]], { secs: 0.6 }),
       belt: loop(8, 1.9, (u, a) => Object.assign({}, BELT, { lean: -0.1 - 0.025 * a, sway: -1 + 0.7 * a })),
+      temple: pose(9, [[0, S(REST)], [0.55, O(TEMPLE, RT(-19, 14, shZ + 8, [-0.9, 0, -0.5]))], [0.8, S(TEMPLE)], [1, S(TEMPLE)]]),
       wall: { n: 1, keys: [[0, S(WALL)], [1, S(WALL)]] },
       tear: pose(14, [[0, O(REST, FIST)], [0.24, S(BITE)], [0.46, O(BITE, { lean: 0.2, headPitch: 0.46 })], [0.6, S(RIP)], [0.8, S(RIP)], [1, O(HUNG, FIST, { headYaw: -0.1, headPitch: 0.12 })]]),
       hand: loop(6, 4.6, (u, a) => Object.assign({}, HAND, { fist: 1, lean: 0.02 + 0.006 * a }), { low: 'hand' }), handDown: pose(8, [[0, S(REST)], [0.55, S(HAND)], [0.8, S(HAND)], [0.86, O(HAND, { fist: 1 })], [1, O(HAND, { fist: 1 })]], { secs: 1.2 }),

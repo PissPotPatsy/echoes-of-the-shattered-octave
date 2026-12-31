@@ -6,7 +6,7 @@
 //    1  NELL at the blue door with a lamp: "He went for water. He said he heard you."
 //    2  THE CROSSING. Tam on his stool, grey-faced; the grate pushed aside, a small bucket on its side in the mud. If you
 //       told him the truth about the voice on the Flume (tam_told), he went down early and is the first one there; if you
-//       let him think it might be her (tam_left), he had stopped humming to listen, and didn't see Pim go (canon l. 2059).
+//       let him think it might be her (tam_left), he had stopped humming to listen, and didn't see Pim go (canon l. 2095).
 //       Lyra crawls into the culvert. You follow her through, outside the Hedge at the Listening Hour.
 //    3  THE MEADOW. No sound anywhere. Pim halfway across in his dead father's cut-down shirt, hands held out stiff. At
 //       the tree-line, Tobin Ashgrove's shape, made of the air, singing in Lyra's old whole voice: "Come on, love."

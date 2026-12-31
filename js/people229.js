@@ -47,7 +47,7 @@ const PEOPLE229 = (() => {
   const st = (e) => { let s = ST.get(e); if (!s) ST.set(e, s = { act: null, keep: '', wear: null, face: null, light: null, low: null, spd: 0, ph: 0, x: null, y: null, T: -1, mv: '', mt: 0, up: 0, pk: null, pf: null }); return s; };
   const DUR = {   // [PROPOSED] seconds, when the asker says none
     run: 0.5, through: 0.62, above: 0.7, back: 0.6, knee: 0.8, drink: 1.8, strike: 0.7, between: 0.45, look: 1.6, hurt: 0.5, string: 4, write: 3.2, turf: 5, lock: 3, down: 1.2,
-    cost: 1.6, whistle: 0.8, point: 1.1, breathe: 2.6, ground: 0.9, slate: 3, show: 2.4, wipe: 1.2, drop: 0.7, hush: 2, kneel: 1, sit: 1, tear: 0.9,
+    cost: 1.6, whistle: 0.8, point: 1.1, breathe: 2.6, ground: 0.9, slate: 3, show: 2.4, wipe: 1.2, drop: 0.7, temple: 1.1, hush: 2, kneel: 1, sit: 1, tear: 0.9,
   };
   function act(e, mv, o) {
     if (!is(e) || !mv) return false; const s = st(e); o = o || {};

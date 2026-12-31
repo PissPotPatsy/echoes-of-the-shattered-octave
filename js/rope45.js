@@ -3,7 +3,7 @@
 //
 //  The Note has stopped and the Drift-Kestrel has come down over the North Gate (js/greening44.js). The book tells this
 //  chapter from Vane's deck; the traveller arrives with the four hundred in the mud, so the scene starts there:
-//    1  THE LINE. Mags puts the line over at forty feet. The town does not rush it: Hetty on the mounting-block making a
+//    1  THE LINE. Mags puts the line over at a hundred feet. The town does not rush it: Hetty on the mounting-block making a
 //       queue with her forearms, Bettany pulling the children forward, Rooke doing triage with two lamps and no table.
 //       Mags, at the drum, jerks her head at you, once [PROPOSED]: go up and work the winch with her, or stay at the foot
 //       of the line with the Governor and load.
@@ -11,11 +11,11 @@
 //       deck: four, eight, eleven ("Captain—" "I can count."), thirteen, fifteen. The ship is settling; the oaks are not.
 //    1g THE FOOT OF THE LINE (in the mud) [PROPOSED]. Put people on the knots with Aldric Vance, who has been doing it
 //       for twenty minutes; hear the count from above.
-//    3  EIGHTEEN. The hounds come into the canopy (a woman singing about lambs and dusk, a man's tenor missing a high
+//    3  FIFTEEN. The hounds come into the canopy (a woman singing about lambs and dusk, a man's tenor missing a high
 //       note, a child laughing). The jitter drops onto the line and goes through the old man at the bottom; his hands
 //       stay on the knot, then fall (canon, whatever you do). On deck it comes over the rail: you can hold it there, but
 //       Kaelen comes over the port rail and takes it out of the air with his glass fist either way (canon). "Get them up!" Three up.
-//       Twenty-one.
+//       Eighteen; with Lyra's four, twenty-two.
 //    4  LYRA, AND THE LAST LOAD. Lyra comes up with the last four before the last (with Lissa Merrow roped under the arms
 //       and Tobiah with his charts: the books-check fix N1, so that ch. 13 holds), and cannot make a sound. "I know. I
 //       know. They're coming." From the foot of the line, Aldric puts your hands on that load's knot, wordless [PROPOSED]. The last load is five:
@@ -66,19 +66,19 @@ const ROPE45 = (function () {
     next();
   }
 
-  // ================================================================ the words (Book One ch. 12, ll. 3583–3814)
+  // ================================================================ the words (Book One ch. 12, ll. 3697–3931)
   const TX = {
     // 1 the line
     lineTitle: S('The line'),
-    line: S('The Drift-Kestrel comes down to forty feet and holds there, with the envelope taking a beating from the updraught off all that new wood, and Mags puts the line over, and four hundred people look up at it.<br><br>They do not rush it. Hetty Bram is on the mounting-block by the gatepost, pushing people into a queue with her forearms. Bettany is going down the line pulling children out and moving them forward. Rooke is doing triage on the ground with two lamps and no table. They take the children first: four at a time on the knotted line, the biggest child with the smallest tied against her chest with a shawl, and Mags on the winch drum taking them up hand over hand with her jaw set.<br><br>Up at the drum, Mags looks down the line at you and jerks her head, once: <i>up</i>.'),
+    line: S('The Drift-Kestrel comes down to a hundred feet and holds there, with the envelope taking a beating from the updraught off all that new wood, and Mags puts the line over, and four hundred people look up at it.<br><br>They do not rush it. Hetty Bram is on the mounting-block by the gatepost, pushing people into a queue with her forearms. Bettany is going down the line pulling children out and moving them forward. Rooke is doing triage on the ground with two lamps and no table. They take the children first: four at a time on the knotted line, the biggest child with the smallest tied against her chest with a shawl, and Mags on the winch drum taking them up hand over hand with her jaw set.<br><br>Up at the drum, Mags looks down the line at you and jerks her head, once: <i>up</i>.'),
     lineUp: S('Go up and work the drum with Mags'),
     lineStay: S('Stay at the foot of the line with the Governor'),
-    climb: S('You go up the knots between two loads of children, forty feet with the green coming in under you, and Mags takes you by the collar at the rail and puts your hands on the drum beside hers without a word. She cannot hear you. She does not need to.'),
+    climb: S('You go up the knots between two loads of children, a hundred feet with the green coming in under you, and Mags takes you by the collar at the rail and puts your hands on the drum beside hers without a word. She cannot hear you. She does not need to.'),
     jStart: S('The Kestrel came down over the North Gate and Mags put the line over. They are taking the children first, four to a line.'),
     // 2 the drum
     drumHint: S('Haul the drum with Mags: use it on the beat. Four to a load, knots at four feet.'),
     lookDrum: S('The winch drum'),
-    lookDrumText: S('The winch drum, bolted through the deck-beams. The line runs off it over the rail and down forty feet into the mud.'),
+    lookDrumText: S('The winch drum, bolted through the deck-beams. The line runs off it over the rail and down a hundred feet into the mud.'),
     haulGood: S('The drum turns over, and the line comes up a knot.'),
     haulSlip: S('Off the beat: the drum jerks and the load swings below you.'),
     four: S('Four.'),
@@ -86,14 +86,14 @@ const ROPE45 = (function () {
     eleven: S('Eleven.'),
     captain: S('"Captain—" says Pennick. "I can count."'),
     fifteen: S('Thirteen. Fifteen.'),
-    settling: S('The Kestrel is settling. You can feel it through the drum: she is a hundred feet lower than she was ten minutes ago, and the iron-oaks on the common are not a hundred feet lower than they were ten minutes ago. They are higher. The trees are coming up at you.'),
+    settling: S('The Kestrel is settling. You can feel it through the drum: she is forty feet lower than she was ten minutes ago, and the iron-oaks on the common are not forty feet lower than they were ten minutes ago. They are higher. The trees are coming up at you.'),
     hudDrum: S('THE DRUM'),
     hudCount: S('aboard'),
     hudSettle: S('SETTLING'),
     lookMags: S('Mags'),
     lookMagsText: S('Mags on the drum, hand over hand, jaw set. She cannot hear the count. She is watching Vane\'s mouth.'),
     lookVane: S('Captain Vane'),
-    lookVaneText: S('Vane at the wheel, holding her at forty feet, counting them onto the deck.'),
+    lookVaneText: S('Vane at the wheel, holding her over the gate, counting them onto the deck.'),
     lookEngineer: S('Pennick'),
     lookEngineerText: S('Pennick, with the slate, doing sums he does not like out loud.'),
     // 1g the foot of the line
@@ -102,13 +102,13 @@ const ROPE45 = (function () {
     lookAldricText: S('A big grey-headed old man in a chain of bronze oak-leaves, taking people by the elbows and putting them on the rope and sending them up, and stepping back for the next one. He has been doing it for twenty minutes.'),
     lookQueue: S('The next in the queue'),
     putOn: S('You take them by the elbows and put their boots on the knot, and the line goes up.'),
-    countAbove: S('From forty feet up, Vane, counting them onto the deck: "{0}"'),
+    countAbove: S('From the rail, Vane, counting them onto the deck: "{0}"'),
     hudFoot: S('THE FOOT OF THE LINE'),
-    // 3 eighteen
+    // 3 fifteen
     canopy: S('From the new green of the oaks to starboard, a woman\'s voice, singing something sweet and patient about lambs and dusk; then a man\'s cracked tenor going up and up for a high note and missing it; then, very clearly, a child laughing.'),
     vaneUp: S('"Up," Vane says. "Mags — up, get them—"'),
-    jitterTitle: S('At eighteen'),
-    jitter: S('The jitter comes out of the crown of the nearest oak and drops onto the line. There are four on the rope: a young man near the top, then two women, then an old man at the bottom with his boots hooked in a knot. It goes down the line the way a spider goes down silk, and it does not stop at the old man. It goes through him. His shape goes soft at the edges, then grainy, like a charcoal drawing with a thumb dragged across it, and the screaming thins into static in a breath and a half.<br><br>His hands stay on the rope. Just the hands, gripping the knot, for perhaps a second, before they come off and fall.<br><br>Then the thing comes up the line after the women.'),
+    jitterTitle: S('At fifteen'),
+    jitter: S('The jitter comes out of the crown of the nearest oak and drops onto the line. There are four on the rope: a young man near the top, then two women, then an old man at the bottom with his boots hooked in a knot. It goes down the line the way a spider goes down silk, and it does not stop at the old man. It goes through him. He has seen it coming, and has done what he was taught: he has shut his mouth and is holding his breath, his cheeks round with it, like a boy\'s under water. But he can do nothing about his heart. It takes that. The front of his jacket jumps twice, out of time, and goes in. His face lasts a little longer than the rest of him, holding its breath.<br><br>His hands stay on the rope. Just the hands, gripping the knot, for perhaps a second, before they come off and fall.<br><br>Then the thing comes up the line after the women.'),
     jitterDeck: S('It comes up the rope toward the rail and the drum, toward you.'),
     jitterFoot: S('From the mud you see the hands come off the knot. They fall at your feet.'),
     jitterGo: S('...'),
@@ -116,17 +116,17 @@ const ROPE45 = (function () {
     youStruck: S('You meet it at the rail and it reels back off you, and comes again. Then Kaelen Vance comes over the port rail with his left sleeve gone and his arm blazing like a lamp with a white-hot wick, and takes it out of the air with his glass fist. It bursts into a spray of bright falling notes and a laugh. "Get them up!" he shouts.'),
     kaelenStruck: S('Kaelen Vance comes over the port rail with his left sleeve gone and his arm blazing like a lamp with a white-hot wick, and puts himself between the winch and the line, and when the jitter comes over the rail he takes it out of the air with his glass fist. It bursts into a spray of bright falling notes and a laugh. "Get them up!" he shouts.'),
     kaelenFoot: S('Up on the rail, a light like a lamp with a white-hot wick: Kaelen, with his arm bare, and the thing bursts into a spray of bright falling notes. "Get them up!"'),
-    threeUp: S('They get the three up. The old man on the deck-boards is a pair of boots and a knitted cap and nothing else, and one of the women who came over the rail after him has blood on her, though there was no blood, because she bit through her own lip getting up the rope.<br><br>Twenty-one.<br><br>Pennick has Vane\'s arm in both hands, crying without knowing it. "Captain, we are at twenty-one souls and the crates and we are going down. Not slow. Look at the trees. Look at the trees, Captain—"'),
+    threeUp: S('They get the three up. The old man on the deck-boards is a pair of boots and a knitted cap and nothing else, and one of the women who came over the rail after him has blood on her, though there was no blood, because she bit through her own lip getting up the rope.<br><br>Eighteen.<br><br>Pennick has Vane\'s arm in both hands, crying without knowing it. "Captain, we are at eighteen souls and the crates and we are going down. Not slow. Look at the trees. Look at the trees, Captain—"'),
     threeGo: S('The last loads'),
     // 4 Lyra and the last load
     lyraTitle: S('The last four before the last'),
-    lyraDeck: S('Lyra Ashgrove comes up with the last four before the last, Lissa Merrow roped under the arms and Tobiah Marsh with his charts down his shirt among them. She comes over the rail like a dropped coat, and Hetty and Bettany get her under the arms, and she cannot stand. There is blood down the front of a shift that was white this morning and a hole under her jaw where a copper wire was. She gets a hand into Kaelen\'s collar and pulls his ear down to her mouth, and tries to say something, and nothing comes out at all. Not a rasp. Nothing.<br><br>"I know," Kaelen says. "I know. They\'re coming."'),
-    lyraFoot: S('Aldric puts Lyra on the knot himself, and Lissa Merrow roped under the arms, and Tobiah Marsh with his charts down his shirt. Then he takes you by the shoulder, not hard, the way you move a man out of a doorway, and puts your hands on the knot under hers. You go up the rope under her, forty feet, with her boots on your hands, and over the rail. Hetty and Bettany get her under the arms; she cannot stand, and she cannot make a sound.<br><br>"I know," Kaelen says. "I know. They\'re coming."'),
-    lastLoad: S('Mags puts the line down for the last load. Five go onto it. From the rail you see them from above: an old woman in a dye-works apron, the same one who was pulling children out of the queue; two carters who have been passing children up all afternoon; a woman screaming somebody\'s name up at the ship. And at the bottom, last, with his boots on the lowest knot and one arm through it and the other hand still on the shoulder of the man he has just pushed up ahead of himself, a big grey-headed old man in a Governor\'s chain of bronze oak-leaves.<br><br>"Take her up," Vane says.<br><br>Mags winds. The line comes up. And the Drift-Kestrel, sixty feet lower than she was at the start of it, does not go with it. She goes sideways. The wind comes round and pushes her, and the line and the five on it swing out and down, and the crown of an iron-oak that was a sapling at breakfast comes up through the arc like a hand closing. The rope goes into the branches. The rope snags.'),
+    lyraDeck: S('Lyra Ashgrove comes up with the last four before the last, Lissa Merrow roped under the arms and Tobiah Marsh with his charts down his shirt among them. She comes over the rail like a dropped coat, and Hetty and Bettany get her under the arms, and she cannot stand. There is blood down the front of a shift that was white this morning and a hole under her jaw where a copper wire was. She gets a hand into Kaelen\'s collar and pulls his ear down to her mouth, and tries to say something, and nothing comes out at all. Not a rasp. Nothing.<br><br>"I know," Kaelen says. "I know. They\'re coming."<br><br>Twenty-two.'),
+    lyraFoot: S('Aldric puts Lyra on the knot himself, and Lissa Merrow roped under the arms, and Tobiah Marsh with his charts down his shirt. Then he takes you by the shoulder, not hard, the way you move a man out of a doorway, and puts your hands on the knot under hers. You go up the rope under her with her boots on your hands, and over the rail. Hetty and Bettany get her under the arms; she cannot stand, and she cannot make a sound.<br><br>"I know," Kaelen says. "I know. They\'re coming."<br><br>Twenty-two.'),
+    lastLoad: S('Mags puts the line down for the last load. Five go onto it. From the rail you see them from above: an old woman in a dye-works apron, the same one who was pulling children out of the queue; two carters who have been passing children up all afternoon; a woman screaming somebody\'s name up at the ship. It is <i>Tansy</i>. She stops, each time, to hear if it is answered. And at the bottom, last, with his boots on the lowest knot and one arm through it and the other hand still on the shoulder of the man he has just pushed up ahead of himself, a big grey-headed old man in a Governor\'s chain of bronze oak-leaves.<br><br>"Take her up," Vane says.<br><br>Mags winds. The line comes up. And the Drift-Kestrel, sixty feet lower than she was at the start of it, does not go with it. She goes sideways. The wind comes round and pushes her, and the line and the five on it swing out and down, and the crown of an iron-oak that was a sapling at breakfast comes up through the arc like a hand closing. The rope goes into the branches. The rope snags.'),
     lastGo: S('Hold on'),
     // 5 the count
     countHint: S('Look where you will.'),
-    c1: S('One. Twenty-one people on the deck. Nine of them children.'),
+    c1: S('One. Twenty-two people on the deck. Nine of them children.'),
     c2: S('Two. The old woman on the line has her feet on the branches and is trying to get one of the carters off the rope and into the tree.'),
     c3: S('Three. Mags, at the winch, with the axe already in her fist, looking at Vane. She will not swing it without an order.'),
     c4: S('Four. The deck-beam under the drum goes off like a musket.'),
@@ -141,21 +141,21 @@ const ROPE45 = (function () {
     hudTen: S('THE COUNT'),
     // the Echo
     echoTitle: S('An Echo'),
-    echo: S('You do not let go of the drum, and nobody cuts.<br><br>The drum tears out of the deck with the beam still bolted to it, and the Kestrel goes into the crown after the rope, and the leaves close over the envelope, and twenty-one people go into the green with you, nine of them children.<br><br>Somewhere outside the colour of it, the Tide-Weaver: "I have watched you choose this four hundred and eleven times."<br><br>You are back at nine.'),
+    echo: S('You do not let go of the drum, and nobody cuts.<br><br>The drum tears out of the deck with the beam still bolted to it, and the Kestrel goes into the crown after the rope, and the leaves close over the envelope, and twenty-two people go into the green with you, nine of them children.<br><br>Somewhere outside the colour of it, the Tide-Weaver: "I have watched you choose this four hundred and eleven times."<br><br>You are back at nine.'),
     echoGo: S('Nine'),
     // 6 after
     afterTitle: S('Like a cork'),
-    after: S('Vane cuts the line.<br><br>She comes up like a cork. That is the obscene part. The instant the rope goes, the Kestrel sheds three hundred pounds and the tree\'s grip together, and she leaps a hundred and fifty feet into the green afternoon, and everyone on deck goes down on their knees with the surge of it. Below, five people fall forty feet into a canopy that did not exist this morning, and the canopy closes over them.<br><br>At eight hundred feet the town goes small, and the green keeps coming. In the trampled mud by the North Gate, three hundred and eighty people stand in the last clear ground in the world and watch the only ship go away. Some of them are waving. Not shaking fists. Waving, the way you wave a cart on past a hole in the road.<br><br>There is six feet of rope hanging from the winch drum, cut clean, swinging. Nobody coils it.'),
-    afterSaw: S('You saw his hand go up. You were looking.'),
+    after: S('Vane cuts the line.<br><br>She comes up like a cork. That is the obscene part. The instant the rope goes, the Kestrel sheds the better part of eight hundred pounds and the tree\'s grip together, and she leaps a hundred and fifty feet into the green afternoon, and everyone on deck goes down on their knees with the surge of it. Below, five people fall forty feet into a canopy that did not exist this morning, and the canopy closes over them.<br><br>At eight hundred feet the town goes small, and the green keeps coming. In the trampled mud by the North Gate, three hundred and eighty people stand in the last clear ground in the world and watch the only ship go away. Some of them are waving. Not shaking fists. Waving, the way you wave a cart on past a hole in the road.<br><br>There is six feet of rope hanging from the winch drum, cut clean, swinging. Nobody coils it.'),
+    afterSaw: S('You saw his hand go up. You were looking. The wind stood his long grey hair straight up, and there were leaves beneath it, small and bright, close against the skull. Beside you Kaelen\'s good hand went up to the side of his own head, and stopped.'),
     afterLooked: S('You were not looking at the line at eight. You will wonder, later, what his face was doing.'),
     afterPim: S('Pim Carder is at the hatch. He has seen all of it, and he is looking at Vane with his mouth a little open and his hands held out stiff in front of him. Vane opens his mouth to say something, and nothing comes up at all.'),
     afterGo: S('North-east, into the wind'),
-    jCut: S('Vane cut the line on ten. Aldric Vance was at the bottom of the last load, and he looked up and waved us on like a cart past a hole in the road. Kaelen said "Do it." Twenty-one aboard, nine of them children, and three hundred and eighty in the mud by the North Gate, waving. Six feet of cut rope hangs from the drum.'),
+    jCut: S('Vane cut the line on ten. Aldric Vance was at the bottom of the last load, and he looked up and waved us on like a cart past a hole in the road. Kaelen said "Do it." Twenty-two aboard, nine of them children, and three hundred and eighty in the mud by the North Gate, waving. Six feet of cut rope hangs from the drum.'),
     ledgerWhere: S('the last load, the North Gate'),
-    ledgerOld: S('The old man on the rope at eighteen'),
+    ledgerOld: S('The old man on the rope'),
     ropeLabel: S('Six feet of cut rope hanging from the winch drum. Nobody has coiled it.'),
     // the end card
-    endDeck: S('You worked the winch drum with Mags while Vane counted them onto the deck, four to a line, children first{0}. At eighteen the hounds came into the canopy and a jitter went through the old man at the bottom of the rope; his hands stayed on the knot a moment before they fell.'),
+    endDeck: S('You worked the winch drum with Mags while Vane counted them onto the deck, four to a line, children first{0}. At fifteen the hounds came into the canopy and a jitter went through the old man at the bottom of the rope; his hands stayed on the knot a moment before they fell.'),
     endDeckYou: S(', and you held the jitter at the rail until Kaelen took it out of the air'),
     endFoot: S('You stood at the foot of the line with Aldric Vance and put his town on the knots, four at a time, until he put your hands on the knot under Lyra\'s and sent you up.'),
     endCount: S('On the last load the Governor was at the bottom. The line snagged in a crown, the drum began to come out of the deck, and Vane counted to ten. Aldric Vance looked up and waved the cart on past a hole in the road. "Do it," said Kaelen. Six feet of cut rope hung from the drum for six days.'),
@@ -167,7 +167,7 @@ const ROPE45 = (function () {
     four: ['vane.rope.four'], eight: ['vane.rope.eight'], eleven: ['vane.rope.eleven'], captain: ['engineer.rope.captain', 'vane.rope.icancount'], fifteen: ['vane.rope.fifteen'],
     vaneUp: ['vane.rope.up'],
     youStruck: ['kaelen.rope.getthemup'], kaelenStruck: ['kaelen.rope.getthemup'], kaelenFoot: ['kaelen.rope.getthemup'],
-    threeUp: ['engineer.rope.down'],
+    // (threeUp: the recording 'engineer.rope.down' says twenty-one; the book has eighteen since 30 Dec 2026, so it waits to be recorded again)
     lyraDeck: ['kaelen.rope.iknow'], lyraFoot: ['kaelen.rope.iknow'],
     lastLoad: ['vane.rope.takeup'],
     drumOut: ['engineer.rope.drum'],
@@ -188,7 +188,7 @@ const ROPE45 = (function () {
     rail: L(9.0, 8.3), crowdFrom: [14.5, 2.0],
   };
   const FOOT = { line: [23.5, 6.6], aldric: [22.9, 7.2], queue: [[23.5, 8.0], [23.1, 8.8], [23.9, 9.6], [23.3, 10.4], [23.7, 11.2]] };
-  const COUNTS = [4, 8, 11, 13, 15, 18], SAYS = ['four', 'eight', 'eleven', 'captain', 'fifteen', null];
+  const COUNTS = [4, 8, 11, 13, 15], SAYS = ['four', 'eight', 'eleven', 'captain', 'fifteen'];
   const BEAT = 1.25, WINDOW = 0.22, HAULS = 3, MAGS_RATE = 0.16, FOOT_RATE = 0.22, JITTER_SECS = 8, TICK = 1.7;
 
   const stage = () => (hasG() && F().r45) | 0;
@@ -291,7 +291,7 @@ const ROPE45 = (function () {
     if (R.prog >= HAULS) { R.prog = 0; loaded(); }
   }
 
-  // ================================================================ 3 · eighteen
+  // ================================================================ 3 · fifteen: the hounds (the name stays)
   function eighteen() {
     const f = F(); if (f.r45_jitter) return;
     say(TX.canopy, 'voice', 8000); setTimeout(() => { try { say(TX.vaneUp, '', 4000); } catch (e) { /* cosmetic */ } }, 1800);
@@ -316,7 +316,7 @@ const ROPE45 = (function () {
     const dead = !!j && (j.dead || j.hidden || j.hp <= 0);   // gone from the map is not struck
     if (dead || R.jitterT <= 0) {
       if (j && !j.hidden) { j.dead = true; j.hidden = true; }   // whatever you do to it, Kaelen takes it out of the air (the book)
-      f.r45_jitter = dead && R.jitterT >= 0 ? 'you' : 'kaelen'; f.r45_kaelen = true; R.jitterT = 0;
+      f.r45_jitter = dead && R.jitterT >= 0 ? 'you' : 'kaelen'; f.r45_kaelen = true; R.jitterT = 0; f.r45_count = 18;
       if (G.mapId === DECK) stageDeck(G.map);
       card(TX.jitterTitle, f.r45_jitter === 'you' ? TX.youStruck : TX.kaelenStruck, [{ t: TX.threeGo, f: () => card(TX.jitterTitle, TX.threeUp, [{ t: TX.threeGo, f: () => lyraUp() }]) }]);
     }
@@ -324,7 +324,7 @@ const ROPE45 = (function () {
 
   // ================================================================ 4 · Lyra, and the last load
   function lyraUp() {
-    const f = F(); setStage(4); f.r45_kaelen = true;
+    const f = F(); setStage(4); f.r45_kaelen = true; f.r45_count = 22;
     if (f.r45_way === 'foot') {
       toDeck(4);
       card(TX.lyraTitle, TX.lyraFoot, [{ t: TX.threeGo, f: () => lastLoad() }]);
@@ -362,7 +362,7 @@ const ROPE45 = (function () {
       if (R.ci === 10) { R.ct = -1; setTimeout(() => { try { atTen(); } catch (e) { warnOnce('ten', e); } }, 400); }
     }
   }
-  // (Phase 125b) holding the drum at ten, and its Echo, are gone: in the book nothing lets the line stay (MS 3772-3774).
+  // (Phase 125b) holding the drum at ten, and its Echo, are gone: in the book nothing lets the line stay (MS 3890-3892).
   // TX.echo stays for the ending of a save that already has r45_echo.
   function atTen() {
     if (stage() !== 5) return;
