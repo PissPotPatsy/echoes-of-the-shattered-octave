@@ -152,12 +152,12 @@ def faces(I, m, t, d):
     """her face as it is when she sings, hums, is in pain, and looks down: the painted one, with the jaw let down, the mouth open, the lids shut"""
     SEEN[d] = {'': I}; E = [find(I, e, 1.6, 2) for e in t['eyes']]; X0, Y0 = t['mouth'][0], find(I, t['mouth'], 1, 4)[1]; chin = t['chin'] + (Y0 - t['mouth'][1]); y, x = grid(m.shape); print(d, 'eyes', np.round(E, 1).tolist(), 'mouth', round(X0, 1), round(Y0, 1))
     skin = cv2.GaussianBlur(I, (0, 0), 2)[int((Y0 + 5) * S), int(X0 * S)]; lips = cv2.GaussianBlur(I, (0, 0), 1.2)[int((Y0 + 1.4) * S), int(X0 * S)] * 0.92; dark = skin * f32([0.15, 0.15, 0.25]); r = poly(m.shape, [(X0 - 13.4, E[0][1] - 5), (X0 + 13.4, E[0][1] - 5), (X0 + 11.6, chin - 3), (X0 + 10, chin + 7), (X0 - 10, chin + 7), (X0 - 11.6, chin - 3)]) & m
-    for name, jaw, shut, om in (('sing', 2.8, 0.12, (3.0, 2.7)), ('hum', 0.6, 0.85, (2.3, 0.7)), ('pain', 1.2, 1, (3.0, 1.2)), ('down', 0, 0.6, None), ('whistle', 0.5, 0.3, (1.15, 0.95))):
+    for name, jaw, shut, om in (('sing', 1.9, 0.12, (2.2, 1.9)), ('hum', 0.6, 0.85, (2.3, 0.7)), ('pain', 1.2, 1, (3.0, 1.2)), ('down', 0, 0.6, None), ('whistle', 0.5, 0.3, (1.15, 0.95))):
         J = I.copy()
         if jaw: w = np.sqrt(np.clip(1 - ((x - X0) / 15) ** 2, 0, 1)); ny = np.where((y > Y0) & (y < chin + 7), y - jaw * w * np.where(y < chin, 1, np.clip(1 - (y - chin) / 7, 0, 1)), y); J = cv2.remap(J, f32(x * S), f32(ny * S), cv2.INTER_LINEAR)
         if om:   # not a hole: an opening with soft edges, the dark of it warm, taller than it is wide when she sings, the upper lip lifted off a line of teeth
-            hw, hh = om; cy = Y0 + hh * 0.72; q = np.sqrt((np.abs(x - X0) / hw) ** 2.2 + (np.abs(y - cy) / hh) ** 2.2); rim = (bell(q - 1.32, 0.34) * 0.5)[..., None]; J = J * (1 - rim) + lips * rim; a = np.clip((1.1 - q) / 0.35, 0, 1)[..., None]; deep = dark * (1 + 0.5 * np.clip((y - cy) / hh, 0, 1))[..., None] + skin * f32([0.2, 0.2, 0.34]) * (bell(y - cy - hh * 0.62, hh * 0.34) * bell(x - X0, hw * 0.8))[..., None]; J = J * (1 - a) + deep * a
-            if name == 'sing': te = (np.clip(1 - np.abs(x - X0) / (hw * 0.8), 0, 1) ** 0.4 * bell(y - cy + hh * 0.62, 0.55) * a[..., 0] * 0.95)[..., None]; J = J * (1 - te) + skin * f32([1.5, 1.32, 1.16]) * te
+            hw, hh = om; cy = Y0 + hh * 0.72; q = np.sqrt((np.abs(x - X0) / hw) ** 2.2 + (np.abs(y - cy) / hh) ** 2.2); rim = (bell(q - 1.32, 0.34) * 0.26)[..., None]; J = J * (1 - rim) + lips * rim; a = np.clip((1.1 - q) / 0.35, 0, 1)[..., None]; deep = dark * (1 + 0.5 * np.clip((y - cy) / hh, 0, 1))[..., None] + skin * f32([0.2, 0.2, 0.34]) * (bell(y - cy - hh * 0.62, hh * 0.34) * bell(x - X0, hw * 0.8))[..., None]; J = J * (1 - a) + deep * a
+            if name == 'sing': te = (np.clip(1 - np.abs(x - X0) / (hw * 0.8), 0, 1) ** 0.4 * bell(y - cy + hh * 0.62, 0.55) * a[..., 0] * 0.5)[..., None]; J = J * (1 - te) + skin * f32([1.5, 1.32, 1.16]) * te
             if name == 'whistle': pu = (bell(np.abs(x - X0) - 3.1, 0.7) * bell(y - Y0, 2.0) * 0.24)[..., None]; J = J * (1 - pu)
         for ex, ey in E if shut else []: a = (np.clip((1.25 - ((x - ex) / 5) ** 2 - ((y - ey) / 2.7) ** 2) / 0.45, 0, 1) * shut)[..., None]; lid = (I[int((ey - 5.6) * S), int(ex * S)] + I[int((ey + 5) * S), int(ex * S)]) / 2; J = J * (1 - a) + lid * (0.9 - 0.12 * (y - ey) / 2.7)[..., None] * a; J = J * (1 - 0.5 * (bell(y - ey - 1.5 + 0.05 * (x - ex) ** 2, 0.75) * (np.abs(x - ex) < 4.4) * shut))[..., None]
         put('f_' + name + d, J, r, rim=1); SEEN[d][name] = J
@@ -205,10 +205,15 @@ def white(rgb, m, wool):   # the same folds in the white of the shift: how light
     g = rgb @ f32([0.114, 0.587, 0.299]); a, b = np.percentile(g[m > 0], [3, 97]); t = np.clip((g - a) / (b - a), 0, 1.15); low = cv2.GaussianBlur(t, (0, 0), 7); return np.clip((0.44 + 0.56 * low + 0.28 * (t - low))[..., None] * wool * 1.02, 0, 250)
 
 
+def lifted(I, t):   # the side of her face that the painter left in shade, brought up a little: turned a quarter away, it is all one sees of it, and both her eyes must read
+    y, x = grid(I.shape); w = np.clip(1.25 - np.hypot((x - t['mouth'][0]) / 15.5, (y - 30) / 20), 0, 0.25)[..., None] * 4; w = w * np.clip((cv2.GaussianBlur(I[..., 2] - I[..., 0], (0, 0), 1.2 * S) - 12) / 22, 0, 1)[..., None]
+    g = I @ f32([0.114, 0.587, 0.299]); v = w[..., 0]; low = cv2.GaussianBlur(g * v, (0, 0), 3.4 * S) / np.maximum(cv2.GaussianBlur(v, (0, 0), 3.4 * S), 0.02); top = np.percentile(low[v > 0.6], 82); k = np.clip(top / np.maximum(low, 1), 1, 2.2)[..., None] ** 0.62; return f32(np.clip(I * (1 + (k - 1) * w), 0, 255))
+
+
 # ================================================================ the first painting: the shawl
 look = sys.argv[1] if len(sys.argv) > 1 else ''
 if look: os.makedirs(look, exist_ok=True)
-A, a = painting('lyra', look); t = TABLE['lyra']; sh = a.shape; y, x = grid(sh); W0 = sh[1] // S
+A, a = painting('lyra', look); t = TABLE['lyra']; A = lifted(A, t); sh = a.shape; y, x = grid(sh); W0 = sh[1] // S
 shawl = poly(sh, t['shawl']) & a; head = poly(sh, t['head']) & a; arm = {k: poly(sh, p) & a & (1 - shawl) for k, p in t['arms'].items()}; body = a & (1 - shawl) & (1 - head) & (1 - arm['R']) & (1 - arm['L'])
 put('headA', A, head); put('shawl', A, shawl, rim=0.8); EYES, LIPS = faces(A, head, t, 'A')
 hm = poly(sh, t['hair']) & head; hm |= poly(sh, t['nape']); put('crownA', *crown(A, t, 20.6, 19)); put('headAr', np.where(hm[..., None] > 0, hair(sh, t, dict(I=A)), cv2.GaussianBlur(A, (0, 0), 4) * 0.8), head | hm)
@@ -233,7 +238,7 @@ arms(A, arm, t, 'A', draped)
 Y1, X1 = grid((100 * S, 60 * S)); Y1 = Y1 + 40; X1 = X1 - 30; g = np.arctan2(Y1 - 84, X1 - 30); f = np.clip((X1 + 8) / 18, 0, 1); l = 0.9 + (0.17 * np.sin(g * 15 + 0.6 * np.sin(Y1 / 9)) + 0.07 * np.sin(g * 31 + 1)) * f + (0.1 * np.sin(X1 * 0.34 + (Y1 - 40) * 0.05 + 1) + 0.04 * np.sin(X1 * 0.8 + Y1 / 16)) * (1 - f) - 0.2 * np.clip((44 + 0.02 * X1 ** 2 - Y1) / 5, 0, 1) - 0.12 * np.clip((Y1 - 92) / 14, 0, 1); w1 = np.tile(wool, (1, 1, 1))[:100 * S, :60 * S]; put('shawlS', m1 * l[..., None] + w1 * 1.3, np.ones((100 * S, 60 * S), np.uint8), rim=1)
 
 # ================================================================ the second: the shift and the borrowed coat
-B, b = painting('lyra_coat', look); T = TABLE['lyra_coat']; c, l, st, _ = cv2.connectedComponentsWithStats(1 - b, connectivity=4); b = b | np.isin(l, [i for i in range(1, c) if st[i, 4] < 160 * S]).astype(np.uint8);   # (no pinholes down the edge of the opening)
+B, b = painting('lyra_coat', look); T = TABLE['lyra_coat']; B = lifted(B, T); c, l, st, _ = cv2.connectedComponentsWithStats(1 - b, connectivity=4); b = b | np.isin(l, [i for i in range(1, c) if st[i, 4] < 160 * S]).astype(np.uint8);   # (no pinholes down the edge of the opening)
 sb = b.shape; Y, X = grid(sb); mid = T['middle']
 mx, my, mr = T['mark']; q = ((np.hypot(X - mx, Y - my) < mr) * 255).astype(np.uint8); clean = f32(cv2.inpaint(B.clip(0, 255).astype(np.uint8), q, 7, cv2.INPAINT_TELEA)); wire = np.where(q[..., None] > 0, np.clip((B + 4) / (clean + 4), 0, 1), 1)   # (the mark under her jaw, by itself: what it takes from the skin)
 if T.get('face'): dx, dy, p = T['face']; M = f32([[1, 0, dx * S], [0, 1, dy * S]]); k = cv2.GaussianBlur(cv2.warpAffine(f32(poly(sh, p) & a), M, sb[1::-1]), (0, 0), 1.1 * S)[..., None]; k = np.clip(k * 1.5 - 0.25, 0, 1); clean = clean * (1 - k) + cv2.warpAffine(A, M, sb[1::-1], flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) * k
