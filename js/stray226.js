@@ -58,8 +58,8 @@ const STRAY226 = (() => {
   const S = { ear: null, post: -1, told: {}, clock: 0, stage: -1, u: 0, relief: null, st: { beats: 0, downs: 0, abouts: 0, rounds: 0, hits: 0, breaks: 0, marks: 0, held: 0, wrongs: 0, sparks: 0 } };
   const warned = {}, warnOnce = (k, e) => { if (!warned[k]) { warned[k] = true; try { console.warn('stray226: ' + k, e); } catch (_) { /* no console */ } } };
   const every = (k, s, fn) => { if (!(S.clock - S.told[k] < s)) { S.told[k] = S.clock; fn(); } };
-  // each of you is told what concerns him, on his own page: whoever is in there and ok(where he is, which he is)
-  const each = (k, s, cls, ms, ok) => places().forEach((c, i) => { if (inMag(c.x, c.y) && ok(c, i)) every(k + i, s, () => (i ? tellG(TX[k], cls) : say(TX[k], cls, ms))); }), inSight = (e) => (c) => hyp(c.x - e.x, c.y - e.y) < 6 && los(e.x, e.y, c.x, c.y);   // (inSight: near enough to see it do it)
+  // each of you is told what concerns him, on his own page: whoever is up and in there and ok(where he is, which he is: 0 the host, 1 the partner). Its step may be taken in the partner's turn, where say() is the partner's: so say2
+  const each = (k, s, cls, ms, ok) => places().forEach((c) => { if (inMag(c.x, c.y) && ok(c, c.who)) every(k + c.who, s, () => (c.who ? tellG(TX[k], cls) : K.say2(TX[k], cls, ms))); }), inSight = (e) => (c) => hyp(c.x - e.x, c.y - e.y) < 6 && los(e.x, e.y, c.x, c.y);   // (inSight: near enough to see it do it)
   const cam = () => Engine.cam, hyp = Math.hypot, PS = () => { const ps = K.PS(); return ps && !ps.paused && ps.map === G.mapId ? ps : null; };
   const kindOf = (e) => !!(e && e.kind === 'enemy' && e.def && e.def.own === 'stray'), alive = (e) => kindOf(e) && !e.dead && !e.hidden;
   const inMag = (x, y) => x >= Q.mag[0] + 0.3 && x < Q.mag[2] + 0.7 && y >= Q.mag[1] + 0.3 && y < Q.mag[3] + 0.7;
@@ -82,18 +82,21 @@ const STRAY226 = (() => {
 
   // ---------------------------------------------------------------- its beat
   const face = (e, a) => { e.m222f = normAng(a); e.gaze = e.m222f; };
-  const HV = { x: 0, y: 0 }, places = () => { if (!K.guestTurn()) { HV.x = cam().x; HV.y = cam().y; } const ps = PS(); return [HV].concat(ps && !ps.down ? [{ x: ps.x, y: ps.y }] : []); };   // (inside the partner's turn the camera is the partner's)
+  const HV = { x: 0, y: 0, who: 0 }, host = () => { if (!K.guestTurn()) { HV.x = cam().x; HV.y = cam().y; } return HV; };   // (inside the partner's turn the camera is the partner's)
+  const places = () => { const ps = PS(), L = G.dead || (ps && ps.hostDown) ? [] : [host()]; if (ps && !ps.down) L.push({ x: ps.x, y: ps.y, who: 1 }); return L; };   // (who is up: it does not look for the fallen, nor tell them anything)
+  const partnerIn = () => { const ps = PS(); return !!(ps && !ps.down && inMag(ps.x, ps.y)); };
   // a place as it stands to it: f ahead, r to its right
   const as = (e, x, y) => { const a = normAng(Math.atan2(y - e.y, x - e.x) - e.m222f), d = hyp(x - e.x, y - e.y); return { a, d, f: Math.cos(a) * d, r: Math.sin(a) * d }; };
   const roomy = (q) => q.f >= B.room.ahead[0] && q.f <= B.room.ahead[1] && -q.r >= B.room.left[0] && -q.r <= B.room.left[1];
   const inRoom = (e, x, y) => Number.isFinite(e.m222f) && roomy(as(e, x, y));
   const HITS = { down: (q) => !roomy(q) && q.f >= B.down.ahead[0] && q.f <= B.down.ahead[1] && Math.abs(q.r) <= B.down.wide, round: (q) => !roomy(q) && q.d <= B.round.reach && (q.a >= B.round.from || q.a <= B.round.past - Math.PI) };
+  const turn = () => (K.guestTurn() ? 1 : 0);
   function lands(e, k) {   // (true when there was somebody there)
-    if (G.dead || !level(e) || !HITS[k](as(e, cam().x, cam().y)) || !los(e.x, e.y, cam().x, cam().y)) return false; if (powder(e, cam().x, cam().y)) { S.st.held++; every('kegs', 6, () => say(TX.kegs, 'good', 2600)); return 'held'; }
+    if (G.dead || !level(e) || !HITS[k](as(e, cam().x, cam().y)) || !los(e.x, e.y, cam().x, cam().y)) return false; if (powder(e, cam().x, cam().y)) { S.st.held++; every('kegs' + turn(), 6, () => say(TX.kegs, 'good', 2600)); return 'held'; }
     if (blow(e, 9, B[k].dmg[0], B[k].dmg[1], { heavy: true, light: true, mute: true }) === 'hit') { S.st.hits++; say(TX[k === 'down' ? 'down' : 'under'], 'bad', 1900); if (k === 'down') K.shove(e, B.back); } return true;   // (light: a parry does not stagger it)
   }
   // whoever has fallen in beside it is told once that he may be there
-  function beside(e, o, dt) { const w = K.guestTurn() ? 'guest' : 'host', q = o.by || (o.by = {}); if (!inRoom(e, cam().x, cam().y)) { q[w] = 0; return; } q[w] = (q[w] || 0) + dt; if (q[w] >= B.room.first) every('room' + w, 90, () => say(TX.room, 'good', 3600)); }
+  function beside(e, o, dt) { const w = turn(), q = o.by || (o.by = {}); if (!inRoom(e, cam().x, cam().y)) { q[w] = 0; return; } q[w] = (q[w] || 0) + dt; if (q[w] >= B.room.first) every('room' + w, 90, () => say(TX.room, 'good', 3600)); }
   const nearKegs = (x, y, r) => { for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const cx = (x | 0) + i, cy = (y | 0) + j; if (keg(cx, cy) && hyp(clamp(x, cx, cx + 1) - x, clamp(y, cy, cy + 1) - y) < r) return true; } return false; };
   const clear = (x, y) => inMag(x, y) && !nearKegs(x, y, B.near - 0.35) && !G.map.isBlocked(x | 0, y | 0);
   function marks(e, dur, why) { S.st.marks++; if (!why) each('mark', 20, '', 2600, inSight(e)); return act(e, 'mark', { dur }); }
@@ -139,7 +142,7 @@ const STRAY226 = (() => {
     if (best[1] == null) return false; e.m226w = best[1] ? Object.assign(q, { sw: best[1] }) : null; return true;
   }
   function quarry(e) {
-    const L = places().map((c, who) => ({ x: c.x, y: c.y, who })).filter((c) => inMag(c.x, c.y)); if (L.some((c) => inRoom(e, c.x, c.y))) { S.ear = null; return { why: 'with' }; }
+    const L = places().filter((c) => inMag(c.x, c.y)); if (L.some((c) => inRoom(e, c.x, c.y))) { S.ear = null; return { why: 'with' }; }
     const see = L.filter((c) => los(e.x, e.y, c.x, c.y)).sort((a, b) => hyp(a.x - e.x, a.y - e.y) - hyp(b.x - e.x, b.y - e.y))[0]; if (see) { S.ear = null; S.post = -1; return { why: 'come', x: see.x, y: see.y, who: see.who }; }
     if (S.ear) { S.post = -1; return { why: 'ear', x: S.ear.x, y: S.ear.y, who: S.ear.who }; }
     if (S.post < 0) S.post = B.posts.reduce((b, p, i) => (hyp(p[0] - e.x, p[1] - e.y) < hyp(B.posts[b][0] - e.x, B.posts[b][1] - e.y) ? i : b), 0); const p = B.posts[S.post]; return { why: 'round', x: p[0], y: p[1] };
@@ -154,7 +157,7 @@ const STRAY226 = (() => {
   }
   // a sound of yours in there, and where it was made
   function sound(x, y, loud, who) { if (isGuest() || G.mapId !== RIFT100.HALLS || !(loud >= B.least) || !inMag(x, y)) return; S.ear = { x, y, who: who === 'guest' ? 1 : 0 }; }
-  const at = (who) => { const ps = PS(); if (who === 'guest') return ps && !ps.down ? { x: ps.x, y: ps.y } : null; if (!K.guestTurn()) { HV.x = cam().x; HV.y = cam().y; } return G.dead || (ps && ps.hostDown) ? null : HV; };
+  const at = (who) => { const ps = PS(); if (who === 'guest') return ps && !ps.down ? { x: ps.x, y: ps.y } : null; return G.dead || (ps && ps.hostDown) ? null : host(); };
   // The powder-felts "make no sound" (js/rift100.js), and nor do js/gear114d.js's boots
   const soft = (p) => { const f = p && p.armor && p.armor.feet; return f === 'a_p114g_boots' || f === 'a_p100_felts'; }, ran = (who, p, run) => { if (run && !soft(p)) { const w = at(who); if (w) sound(w.x, w.y, B.run, who); } };
   // round whom it goes about: whoever is at its left shoulder, or the place where nobody is. From (x, y), going h
@@ -184,7 +187,7 @@ const STRAY226 = (() => {
   }
   // before its step. While you are in there with it, it is about its beat, whether it sees you or not. At its post it does not wander, and does not look into noises; staggered by something, it loses its place in the line and not its clock
   function before(e) {
-    if (e.investigation) delete e.investigation; if (e.state === 'investigate') e.state = 'idle'; if (!isGuest() && e.state !== 'passive' && places().some((c) => inMag(c.x, c.y))) { e.state = 'chase'; e.alertT = 9; }
+    if (e.investigation) delete e.investigation; if (e.state === 'investigate') e.state = 'idle'; if (!isGuest() && e.state !== 'passive' && (partnerIn() || inMag(host().x, host().y))) { e.state = 'chase'; e.alertT = 9; }
     if (e.state === 'idle') { e.wanderT = 1; e.m226 = e.m226w = null; e.m222f = null; } if (e.stun > 0 || e._p12netEnt) e.m226 = null;
   }
   function wrong(e) { if (!alive(e)) return; S.st.wrongs++; e.m226w = null; face(e, Math.atan2(cam().y - e.y, cam().x - e.x)); act(e, 'wrong'); sfx('swing', { twoHanded: true }); }
@@ -219,7 +222,8 @@ const STRAY226 = (() => {
   function tick(dt) {
     S.clock += dt; if (G.mapId !== RIFT100.HALLS) { S.relief = null; return; }
     const g = stood(); if (g && !g.hidden && !g.m225p) pose(g, B.relief);   // (come back to: at ease)
-    if (isGuest()) return; { const ps = PS(); if (ps && !ps.down && ps.pp) { let g = null; try { g = SY().guestHere(); } catch (e) { /* no link */ } ran('guest', ps.pp, g ? g.run : !!(ps.held && ps.held.run) && ps.spd > 0.5); } } const r = S.relief;
+    if (isGuest()) return; if (!K.PS()) for (const k in S.told) if (/1$/.test(k)) delete S.told[k];   // (whoever joins next has been told nothing)
+    { const ps = PS(); if (ps && !ps.down && ps.pp) { let g = null; try { g = SY().guestHere(); } catch (e) { /* no link */ } ran('guest', ps.pp, g ? g.run : !!(ps.held && ps.held.run) && ps.spd > 0.5); } } const r = S.relief;
     if (r) { r.t += dt; const u = clamp((r.t - B.relief * 0.6) / 0.8, 0, 1); if (u > 0 && u < 1 && r.g) { const s = 0.7 / 0.8 * dt, x = r.g.x + Math.cos(r.a) * s, y = r.g.y + Math.sin(r.a) * s; if (!solidAt(x, y, r.g)) { r.g.x = x; r.g.y = y; } } if (r.t >= B.relief) S.relief = null; }
     const R0 = RIFT100.state(), st = R0.sStage, u0 = S.u; S.u = R0.sClock % R.CYCLE; if (st !== S.stage || S.u < u0) { S.stage = st; const ps = PS(); if (st >= 0 && ps && inMag(ps.x, ps.y)) tellG([RT.line1, RT.line2, RT.line3, RT.lineGap, RT.lineAgain][st], st === 3 ? 'warn' : 'voice'); }
   }
@@ -243,7 +247,7 @@ const STRAY226 = (() => {
     const sy = SY(); if (sy && sy.extend) sy.extend('s226f', { host: () => (S.relief ? Math.round(S.relief.t * 10) / 10 : 0), guest: (v) => { if (typeof v !== 'number' || !(v > 0) || v > B.relief || G.mapId !== RIFT100.HALLS) return; const g = stood(); if (g && (!g.m225p || Math.abs(DROWNED225.clock - g.m225p.T0 - v) > 1)) pose(g, v); } });
     FIGHTS225.add('stray', { step, code, heard, show, LISTS });
   }
-  const api = { step, show, code, heard, wrong, relieve, powder, route, sound, inRoom, place, edgeOf, reset, kindOf, S, B, TX, LISTS, DUR };
+  const api = { step, show, code, heard, wrong, relieve, powder, route, sound, partnerIn, inRoom, place, edgeOf, reset, kindOf, S, B, TX, LISTS, DUR };
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return api;
 })();

@@ -1034,14 +1034,15 @@ const RIFT100 = (function () {
     const e = strayEnt();
     if (fint('p100_stray', 1) === 1) { if (inRect(Q.mag, c.x, c.y)) leavings(); return; }
     if (!e) return;
-    if (e.dead || e.hp < 400) { e.dead = false; e.hp = 900; e.hidden = false; if (!rang) { rang = true; say(TX.rings, '', 5000); } }   // it cannot be put down by blows
+    if (e.dead || e.hp < 400) { e.dead = false; e.hp = 900; e.hidden = false; if (!rang) { rang = true; if (inRect(Q.mag, c.x, c.y)) say(TX.rings, '', 5000); } }   // it cannot be put down by blows
     if (!inRect(Q.mag, e.x, e.y)) { e.x = Q.stray[0]; e.y = Q.stray[1]; }   // it does not leave the powder
-    if (!inRect(Q.mag, c.x, c.y)) { sClock = 0; sStage = -1; sHold = 0; rang = false; e.state = 'idle'; e.alertT = 0; e.x = Q.stray[0]; e.y = Q.stray[1]; return; }
-    if (once(4, TX.strayWake, 'warn', 8000)) sHold = 1.6;
+    const here = inRect(Q.mag, c.x, c.y), mate = typeof STRAY226 !== 'undefined' && !!STRAY226 && STRAY226.partnerIn();   // (Phase 229: it goes on for your companion when you are not in there; js/stray226.js tells him the words)
+    if (!here && !mate) { sClock = 0; sStage = -1; sHold = 0; rang = false; e.state = 'idle'; e.alertT = 0; e.x = Q.stray[0]; e.y = Q.stray[1]; return; }
+    if (here && once(4, TX.strayWake, 'warn', 8000)) sHold = 1.6;
     if (sHold > 0) { sHold -= dt; return; }
     const u0 = sClock % B.CYCLE; sClock += dt; const u = sClock % B.CYCLE;
     const stage = u < 4 ? 0 : u < 8 ? 1 : u < B.GAP0 ? 2 : u < B.GAP1 ? 3 : 4;
-    if (stage !== sStage || u < u0) { sStage = stage; say([TX.line1, TX.line2, TX.line3, TX.lineGap, TX.lineAgain][stage], stage === 3 ? 'warn' : '', stage === 3 ? 4000 : 3600); }
+    if (stage !== sStage || u < u0) { sStage = stage; if (here) say([TX.line1, TX.line2, TX.line3, TX.lineGap, TX.lineAgain][stage], stage === 3 ? 'warn' : '', stage === 3 ? 4000 : 3600); }
     // (while it waits for the line it does not strike: js/stray226.js, where it comes looking for you to the first line, turns about to the second, and stops in the third)
     void p;
   }
