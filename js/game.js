@@ -782,6 +782,7 @@ function behindMult(e, w, fx, fy, who) {
 // (Phase 226) what a foe with a fight of its own takes of whatever hurts it (js/wearer226.js: what it has learned; js/slag228.js: hot, the half;
 // js/quiet226.js: what does not go through it). Asked in one place, hurtEnemy (js/blow230.js), for every blow, Song and fire alike
 function ownTakes(e, dmg, how) { const f = dmg > 0 && e.def && e.def.own && typeof FIGHTS225 !== 'undefined' ? FIGHTS225.of(e) : null; return f && f.takes ? f.takes(e, dmg, how || {}) : dmg; }
+const DULL = 'The pellet cannot ring inside the quiet. It drops like a dropped coat.';
 function attack(dirLabel) {
   const p = G.player; const w = currentWeapon(); if (G.attack.t > 0 || G.song.t > 0) return;
   if (w.type === 'glass' && G.glassLock > 0) { msg('Your glass arm is locked rigid, ringing flat.', 'bad', 1500); return; }
@@ -809,32 +810,16 @@ function attack(dirLabel) {
   if (!best) { if (!w.ranged) msg(`Your ${dirLabel || 'swing'} finds nothing but air.`, '', 1200); return; }
   const e = best, d = e.def;
   if (e.kind === 'npc') { assaultCivilian(e); return; }
-  // hit chance
-  const hitChance = 0.55 + p.attrs.Agility / 250 + p.attrs.Luck / 600 + (w.ranged ? 0.15 : 0);
   if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.struck(e, w, c.x, c.y)) return;   // (Phase 221) Brennick turns a blow from the front
-  if (Math.random() > hitChance) { msg(`You miss ${theName(d.name, false)}.`, '', 1500); return; }
-  let dmg = rndi(w.dmg[0], w.dmg[1]) + Math.floor(p.attrs.Strength / 25);
-  if (w.type === 'shot') { if (d.cacophony) dmg *= 2; if (d.quiet || d.hushkin) { dmg = 0; msg('The pellet cannot ring inside the quiet. It drops like a dropped coat.', 'warn'); } }
-  if (w.type === 'iron' && d.quiet) dmg = Math.floor(dmg * 1.5);
-  if (w.type === 'glass') { if (d.cacophony) dmg = Math.floor(dmg * 1.6); p.glass = Math.min(100, p.glass + 0.4); }
-  if (w.type === 'iron' && d.cacophony && w !== WEAPONS.hands) dmg = Math.floor(dmg * 0.6);
-  if (w.type === 'bronze') { if (d.cacophony) dmg = Math.floor(dmg * 1.35); if (d.quiet) dmg = Math.floor(dmg * 0.5); }
-  if (w.type === 'bolt') { if (d.quiet) dmg = Math.floor(dmg * 1.4); if (d.cacophony) dmg = Math.floor(dmg * 0.5); }
-  if (w.cleave && d.core) dmg = Math.floor(dmg * 1.2);
-  if (d.armored && w.blunt) dmg = Math.floor(dmg * 1.5);
-  else if (d.armored && w.type !== 'glass') dmg = Math.max(1, dmg - 3);
-  const behind = behindMult(e, w); if (behind > 1) dmg *= behind;
-  if (d.coda) dmg = codaShield(e, dmg);
-  const id = p.weapons[p.weapon], cx = { p, by: 'host', w, id, e, n: dmg, base: dmg / behind, behind, x: c.x, y: c.y };
-  const how = { by: 'host', kind: w.ranged ? 'shot' : 'swing', w, id, dir: dirLabel, x: c.x, y: c.y, behind, n0: dmg, best: w.dmg[1] > w.dmg[0] ? w.dmg[1] + Math.floor(p.attrs.Strength / 25) : 0 };
-  dmg = hurtEnemy(e, dmg + BLOW230.adds(cx), how); e.flash = true; setTimeout(() => e.flash = false, 90);   // (Phase 230) the one place a blow is dealt: js/blow230.js
-  if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, c.x, c.y, false) && e.hp > 0) hurtEnemy(e, e.hp, Object.assign({}, how, { kind: 'knee', n0: e.hp, best: 1 }));   // (Phase 222) at its knee
+  const R = BLOW230.swing({ p, w, e, by: 'host', dir: dirLabel, x: c.x, y: c.y }); if (!R) { msg(`You miss ${theName(d.name, false)}.`, '', 1500); return; }   // (Phase 230) the one rule for both players: js/blow230.js
+  const dmg = R.n, behind = R.behind; if (R.dull) msg(DULL, 'warn');
+  if (w.type === 'glass') p.glass = Math.min(100, p.glass + 0.4);
   if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(e, w); Audio_.sfx.bell(); } else Audio_.sfx.hit(e, w);   // (Phase 207) what was struck, and with what
   Audio_.sfx.enemy(d, 'hurt');
   if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
   if (dmg > 0) msg(w.type === 'bolt' ? `Your bolt takes ${theName(d.name, false)} for ${dmg}.` : w.type === 'shot' ? `Your shot breaks on ${theName(d.name, false)} for ${dmg}.` : `Your ${dirLabel || 'blow'} lands on ${theName(d.name, false)} for ${dmg}.`, '', 1800);
   if (behind > 1 && dmg > 0) msg(behind >= 4 ? 'From behind, unseen: four times the blow.' : 'From behind, unseen: three times the blow.', 'good', 2200);
-  if (e.hp <= 0) killEnemy(e, w.type === 'glass'); else if (dmg > 0) BLOW230.then(cx);
+  if (e.hp <= 0) killEnemy(e, w.type === 'glass'); else BLOW230.then(R);
 }
 
 // ---------------------------------------------------------------- songs

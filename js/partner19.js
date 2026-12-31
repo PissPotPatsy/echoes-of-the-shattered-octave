@@ -498,27 +498,12 @@ const PARTNER19 = (function () {
     if (!best) { if (!w.ranged) feed(TX.gAir); return { ok: true, hit: false }; }
     const e = best, d = e.def, rng = S.rng;
     if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.struck(e, w, S.x, S.y)) return { ok: true, hit: false };   // (Phase 221) turned aside
-    const hitChance = 0.55 + p.attrs.Agility / 250 + p.attrs.Luck / 600 + (w.ranged ? 0.15 : 0);
-    if (rng() > hitChance) { feed(fmt(TX.gMiss, theName(d.name, false))); return { ok: true, hit: false }; }
-    let dmg = Math.floor(w.dmg[0] + rng() * (w.dmg[1] - w.dmg[0] + 1)) + Math.floor(p.attrs.Strength / 25);
-    if (w.type === 'shot') { if (d.cacophony) dmg *= 2; if (d.quiet || d.hushkin) dmg = 0; }
-    if (w.type === 'iron' && d.quiet) dmg = Math.floor(dmg * 1.5);
-    if (w.type === 'glass' && d.cacophony) dmg = Math.floor(dmg * 1.6);
-    if (w.type === 'iron' && d.cacophony && w !== WEAPONS.hands) dmg = Math.floor(dmg * 0.6);
-    if (w.type === 'bronze') { if (d.cacophony) dmg = Math.floor(dmg * 1.35); if (d.quiet) dmg = Math.floor(dmg * 0.5); }
-    if (w.type === 'bolt') { if (d.quiet) dmg = Math.floor(dmg * 1.4); if (d.cacophony) dmg = Math.floor(dmg * 0.5); }
-    if (w.cleave && d.core) dmg = Math.floor(dmg * 1.2);
-    if (d.armored && w.blunt) dmg = Math.floor(dmg * 1.5); else if (d.armored && w.type !== 'glass') dmg = Math.max(1, dmg - 3);
-    let behind = 1; if (typeof behindMult === 'function') behind = behindMult(e, w, S.x, S.y, p);   // (Phase 200) the blow from behind is the partner's too
-    if (behind > 1) dmg *= behind;
-    if (d.coda && typeof codaShield === 'function') dmg = withRng(() => codaShield(e, dmg));
-    const how = { by: 'guest', kind: w.ranged ? 'shot' : 'swing', w, id: p.weapons[p.weapon], dir: label, x: S.x, y: S.y, behind };
-    dmg = hurtEnemy(e, dmg, how); e.flash = true; setTimeout(() => { e.flash = false; }, 90);
-    if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, S.x, S.y, true) && e.hp > 0) hurtEnemy(e, e.hp, Object.assign({}, how, { kind: 'knee', n0: e.hp, best: 1 }));   // (Phase 222) at its knee
+    const R = BLOW230.swing({ p, w, e, by: 'guest', dir: label, x: S.x, y: S.y, rng, coda: (n) => withRng(() => codaShield(e, n)) }); if (!R) { feed(fmt(TX.gMiss, theName(d.name, false))); return { ok: true, hit: false }; }   // (Phase 230) the host's own rule: js/blow230.js
+    const dmg = R.n; if (R.dull) feed(DULL, 'warn');
     try { Audio_.sfx.hit(e, w); Audio_.sfx.enemy(d, 'hurt'); } catch (x) { /* sound only */ }   // (Phase 207) what was struck, and with what
     if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; e.p19t = 'guest'; e.p19r = B.AGGRO_RETHINK; }
     if (dmg > 0) feed(fmt(TX.gLand, theName(d.name, false), dmg));
-    if (e.hp <= 0) partnerKill(e);
+    if (e.hp <= 0) partnerKill(e); else BLOW230.then(R);
     return { ok: true, hit: true, dmg, target: e.type };
   }
   function partnerKill(e) {

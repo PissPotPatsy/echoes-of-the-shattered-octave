@@ -47,5 +47,16 @@ step('the Wearer has learned a sword: six parts, then three, in whole numbers; a
   const r = Q(`const e = __field('sword', 'wearer', { hp: 500 }), out = []; for (let i = 0; i < 4; i++) { e.m226 = null; out.push(__swing(e, [0, 0.99]).lost); } const f = __field('sword', 'wearer', { hp: 500 }); const m = []; for (let i = 0; i < 3; i++) m.push(partyHit(f, 20, true)); return [out, m, f.hp];`);
   assert.ok(r[0][0] > r[0][1] && r[0][1] > r[0][2] && r[0].every(Number.isInteger), JSON.stringify(r)); assert.deepEqual(r[1], [20, 12, 6]); assert.equal(r[2], 462);
 });
+// ---------------------------------------------------------------- one rule for both players
+step('with the same arms, the same hands and the same dice, your partner\'s blow is yours: every weapon, every kind of foe, from before and behind', () => {
+  const r = Q(`const bad = []; let n = 0; const W = ['sword', 'knife', 'hands', 'glass', 'pistol', 'mace', 'maul', 'crossbow', 'axe', 'p114g_tile', 'p114g_driver', 'p201_crownmaul', 'p201_cutter'].filter((k) => WEAPONS[k]);
+    for (const id of W) for (const t of ['hound', 'legionnaire', 'golem', 'quiet', 'p94_nineteen', 'drowned']) for (const back of [false, true]) { const o = { hp: 5000, state: back ? 'idle' : 'chase', back };
+      const e = __field(id, t, o), a = __swing(e, [0.1, 0.7]); const f = __field(id, t, o); __partner(id); f.hp = f.hpMax = 5000; delete f.p19s; const b = __theirs(f, [0.1, 0.7]); PARTNER19.leave('silent'); n++; if (a.lost !== b.lost || !(a.lost > 0 || (id === 'pistol' && t === 'quiet')) || (a.stun || 0) !== (b.stun || 0)) bad.push([id, t, back, a.lost, b.lost, a.stun, b.stun]); } return { n, bad };`);
+  assert.deepEqual(r.bad, []); assert.ok(r.n >= 140, 'pairs: ' + r.n);
+});
+step('what he wears counts for him, and what you wear does not', () => {
+  const r = Q(`const v = { hands: 'a_p114g_vambrace' }; const go = (mine, his) => { const f = __field('sword', 'golem', { hp: 5000, armor: mine }); __partner('glass', { cls: 'blade', armor: his }); f.hp = f.hpMax = 5000; const n = __theirs(f, [0.1, 0.5]).lost; PARTNER19.leave('silent'); return n; }; return [go({}, {}), go(v, {}), go({}, v)];`);
+  assert.equal(r[0], r[1]); assert.ok(r[2] > r[0], JSON.stringify(r));
+});
 //NEXT
 console.log(passed + ' passed, ' + failed + ' failed' + (w.warns.length ? '; warnings: ' + [...new Set(w.warns)].slice(0, 5).join(' / ') : '')); process.exitCode = failed || w.warns.length ? 1 : 0;
