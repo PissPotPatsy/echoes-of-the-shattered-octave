@@ -1385,6 +1385,7 @@ const PARTNER19 = (function () {
     B, TX, LIST, validateCard, chooseTarget, drawHook, frameOf, downFrame, toneColour, coopFigures, FIG, story,
     stats: S.stats, wireNet: net.wire,
     // (Phase 219) the partner put down by something that is not a blow (js/press219.js: the eight seconds)
+    kill: (e) => partnerKill(e),   // (Phase 232) a foe that ran onto his blade (js/hound232.js)
     fell(src) { if (S.active && S.pp && !S.down) { S.pp.hp = 0; partnerDown(src); } },
     // (Phase 222) something of a foe's that falls on both travellers at once (a bell, a chord, a grapple's sweep), done to the
     // one it was not aimed at: fn runs as the foe's own blow on them would. e: whose it is

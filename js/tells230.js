@@ -76,6 +76,7 @@ const TELLS230 = (() => {
       'weaver.draw': 'A thread is drawn out, humming', 'weaver.grope': 'Fingers feel through the air',
       'quiet.settle': 'The sound drains away', 'nineteen.lean': 'A capstan creaks, and the chains draw tight', 'nineteen.reach': 'Many hands let go of the bar',
       'stray.beat': 'Plate shifts. A shaft comes down level', 'stray.about': 'Iron scrapes round', 'slagghast.count': 'Slag cracks. One, two, three',
+      'hound.crouch': 'The voices stop. One climbs', 'swarm.knot': 'The swarm draws in to a knot', 'moths.mouth': 'Wings leave the light',
     },
     // and what is seen of them, where that is more than their kind says
     actSeen: { 'marine.whirl': 'A hook goes round and round', 'golem.wind': 'Steam rises', 'golem.open': 'Grapples open', 'aegis.louvres': 'Bronze plates lift, one after another', 'hushwarden.lift': 'A bell goes up', 'nineteen.lean': 'The chains draw tight', 'quiet.settle': 'It hangs over you', 'lamplighter.lift': 'The fire climbs', 'sant.open': 'The fire climbs', 'warden.lift': 'A stone fork goes up' },
@@ -131,6 +132,10 @@ const TELLS230 = (() => {
     own('quiet', () => QUIET226, (B) => ({ settle: T('grab', B.settle, { hold: 'body' }), lean: 0, pinned: 0, turn: 0, swell: 0, shrunk: 0 }));
     own('nineteen', () => NINETEEN226, (B) => ({ tramp: 0, lean: T('unguarded', B.lean + B.snap, { mark: 'own', sung: 1 }), heave: T('unguarded', B.lean + B.snap, { pre: B.lean, of: 'lean', mark: 'own' }), slack: 0, reach: T('grab', B.at) }));   // (the chains are the mark)
     own('stray', () => STRAY226, (B) => ({ stand: 0, beat: T('heavy', B.tell), about: T('heavy', B.tell), mark: 0, break: 0, gap: 0, wrong: 0, relieved: 0, again: T('heavy', B.tell, { cap: 'about' }) }));   // (wrong: the harm is done as the words are said, js/rift100.js)
+    // (Phase 232) the hound runs: it is as far off as it is, so its warning goes on into the run; the swarm draws to a knot before it comes
+    own('hound', () => HOUND232, (B) => { const h = B.tell + 0.5; return { paceL: 0, paceR: 0, hold: 0, stalk: 0, crouch: T('heavy', h), run: T('heavy', h, { pre: B.tell, of: 'crouch' }), leap: 0, land: 0, round: 0, turned: 0, worry: 0, cringe: 0 }; });
+    own('swarm', () => SWARM232, (B) => ({ feed: 0, knot: T('light', B.knot), come: 0, on: 0, open: 0 }));
+    own('moths', () => MOTHS232, (B) => ({ flit: 0, eat: 0, mouth: T('light', B.mouth), fold: 0, sit: 0, up: 0 }));
     own('slagghast', () => SLAG228, () => ({ offer: 0, keep: 0, count: T('heavy', 3, { mark: 'own' }), blow: 0, shift: 0, sit: 0, cold: 0 }));
     return A;
   }
@@ -155,7 +160,7 @@ const TELLS230 = (() => {
   // ---------------------------------------------------------------- what he is doing now
   // each fight keeps its act on the foe, and on a guest's page what the host sent of it: { k, T0 }
   const FIELD = { office: ['o221', '_o221f'], machine: ['m222', '_m222g'], church: ['m223', '_m223g'], faith: ['m224', '_m224g'] };
-  const OWN = { dirge: ['m225', '_m225g'], drowned: ['m225', '_m225g'], warden: ['m225', '_m225g'], slagghast: ['m228', '_m228g'] };
+  const OWN = { dirge: ['m225', '_m225g'], drowned: ['m225', '_m225g'], warden: ['m225', '_m225g'], slagghast: ['m228', '_m228g'], hound: ['m232', '_m232g'], swarm: ['m232', '_m232g'], moths: ['m232', '_m232g'] };
   const fieldOf = (d) => { for (const k in FIELD) if (d[k]) return FIELD[k]; return d.own ? OWN[d.own] || ['m226', '_m226g'] : null; };
   function doing(e) {
     const d = e.def; let S = null, F = null;

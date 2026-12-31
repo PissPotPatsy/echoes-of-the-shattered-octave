@@ -214,7 +214,7 @@ const SONGS = {
 
 // ---- enemies -----------------------------------------------------------
 const ENEMIES = {
-  hound: { name: 'Cacophony Hound', sprite: 'hound', hp: 18, dmg: [3, 7], speed: 2.3, reach: 1.0, cacophony: true, noiseLure: true, scale: 0.8, xp: 12,
+  hound: { name: 'Cacophony Hound', sprite: 'hound', own: 'hound', hp: 18, dmg: [3, 7], speed: 2.3, reach: 1.0, cacophony: true, noiseLure: true, scale: 0.8, xp: 12,
     desc: 'Static with appetite. Up close you can hear screaming inside it.' },
   legionnaire: { name: 'Carillon Legionnaire', sprite: 'legionnaire', hp: 34, dmg: [4, 9], speed: 1.1, reach: 1.2, core: true, scale: 1.0, xp: 25,
     desc: 'A bell-shaped helm. Stand close and you can hear someone murmuring inside.' },
@@ -268,7 +268,7 @@ const LOOT = {
 };
 // (Phase 226) what is left where one of these falls. It is the one list of them: '' neither blood nor a body, 'body' somebody lying there who
 // does not bleed. js/look10.js (blood), js/game.js (a body to drag, or for a patrol to find) and js/hunters13.js (crows) ask here
-const LEAVES = { quiet: '', wearer: '', wearer_coda: '', weaver: '', weaverling: '', requiem: '', p94_nineteen: '', dirge: '', mites: '', hushmoth: '', slagghast: '', drowned: 'body' };
+const LEAVES = { hound: '', quiet: '', wearer: '', wearer_coda: '', weaver: '', weaverling: '', requiem: '', p94_nineteen: '', dirge: '', mites: '', hushmoth: '', slagghast: '', drowned: 'body' };
 const leavesOf = (e) => { for (const k of [e && e.type, e && e.sprite]) if (k && Object.prototype.hasOwnProperty.call(LEAVES, k)) return LEAVES[k]; return null; };
 const bloodless = (e) => leavesOf(e) !== null, bodiless = (e) => leavesOf(e) === '';
 // strongbox tables by tier

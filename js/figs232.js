@@ -111,7 +111,9 @@ const FIGS232 = (() => {
   // ---------------------------------------------------------------- the figures
   const FIGS = {};
   function kin(sprite, how) {
-    const F = E.register({ key: 'hound232' + (how && how.name || ''), sprite, id: 'hound232', MOVES, REST: null, poseFn: () => () => null, DIE: 1.5, gone: true, keepLast: true, ready: () => state === 'ready' || (load(), false), choose: (e, dt) => choose(F, e, dt), dye: how && how.dye, dieAt: [1, 1] });
+    const F = E.register({ key: 'hound232' + (how && how.name || ''), sprite, id: 'hound232', MOVES, REST: null, poseFn: () => () => null, DIE: 1.5, gone: true, keepLast: true, ready: () => state === 'ready' || (load(), false), choose: (e, dt) => choose(F, e, dt), dye: how && how.dye, dieAt: [1, 1],
+      // where its teeth are, for the warnings (js/tells230.js)
+      edge(e, m, z0, ZK) { void ZK; const a = Number.isFinite(e.facing) ? e.facing : 0, s = e.scale || 1, low = m && /crouch|hold|stalk|run/.test(m.mv) ? 0.27 : 0.42, p = (f, z) => [e.x + cos(a) * f * s, e.y + sin(a) * f * s, z0 + z * s, 1], tip = p(0.62, low); return { lines: [[p(0.44, low + 0.06), tip]], hands: [tip], mouth: tip, head: tip, scale: s, px: s / 160 }; } });
     F.from = (m, i, o) => paint(F, m, i, o); FIGS[sprite] = F; return F;
   }
   kin('hound');
