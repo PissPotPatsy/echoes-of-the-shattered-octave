@@ -368,6 +368,9 @@ const OFFICE221 = (() => {
     }
     if (e.stun > 0 || e.state !== 'chase' || e._p12net > 0) { if (o.k === 'haul' || o.k === 'throwHook') letGo(e); e.o221 = null; }
   }
+  // (Phase 230) when he stands open: a blow cannot miss him, and counts half as much again (js/blow230.js asks)
+  const OPEN = { hushwarden: /^(lift|spill)$/, bosun: /^recount$/, captain: /^spent$/, pressman: /^(write|pick)$/, outrider: /^load$/, marine: /^lost$/ };
+  const open = (e) => { const o = e.o221, R = OPEN[kindOf(e)]; return !!(o && R && R.test(o.k)); };
   // a swing thrown (whether or not it finds anyone): hauled, a blade cuts the line
   function swung(w, guest) {
     if (w && !w.ranged) for (const e of waiting) { if (gone(e) || e.state !== 'chase') waiting.delete(e); else e.o221p = 0; }
@@ -474,7 +477,7 @@ const OFFICE221 = (() => {
   }
   // (Phase 222) the parts of a foe's own fight, for the other foes that have one (js/machines222.js, js/church223.js)
   const kit = { blow, heading, walk, drag, shove, level, parries, guestTurn, isGuest, say, say2, both, tellG, also, unguarded, toView, ground, groundRing, postAt, PS, SY, sfx, clamp };
-  const api = { kit, step, struck, swung, show, code, heard, hushed, refuses, nameOf, reset, S, G2, rings, B, TX, LISTS, DUR, lines };
+  const api = { kit, step, open, struck, swung, show, code, heard, hushed, refuses, nameOf, reset, S, G2, rings, B, TX, LISTS, DUR, lines };
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return api;
 })();

@@ -82,7 +82,7 @@ const STRIKE200 = (function () {
     try { const p = G.player, m = typeof FEEL88 === 'object' ? FEEL88.massOf(p.weapons[p.weapon]) : 1; return m || 0.6; } catch (e) { return 1; }   // a fist or the glass arm: 0.6
   }
   function classOf(e) { try { return typeof ARMS12 === 'object' ? ARMS12.classify(e) : 'light'; } catch (err) { return 'light'; } }
-  function heftOf(e) { const c = classOf(e); return c === 'boss' ? Infinity : c === 'heavy' ? 2.4 : clamp(((e.def && e.def.hp) || 20) / 30, 0.6, 1.6); }
+  function heftOf(e) { const c = classOf(e); return c === 'boss' ? Infinity : c === 'heavy' ? 2.4 : clamp((ARMS12.bulk(e).hp || 20) / 30, 0.6, 1.6); }
   // how long this foe draws back before its blow, in seconds (a whole number of thirtieths)
   function windOf(e) {
     if (!S.on) return B.OLD_POSE;
@@ -131,15 +131,15 @@ const STRIKE200 = (function () {
   }
   function strike() {
     const pd = st.pend; st.pend = null;
-    const before = new Map(); for (const e of G.ents) if (e.kind === 'enemy' && !e.dead) before.set(e, e.hp);
+    const before = BLOW230.mark();
     G.attack.t = 0; st.inStrike = true;
     try { attack(pd.dir); } finally { st.inStrike = false; }
     if (!(G.attack.t > 0)) return;                                           // refused after all (nothing swung)
     st.strikes++;
     G.attack.t = G.attack.dur * (1 - pd.need / U / pd.speed);               // the same motion goes on from where the wind-up left it
     let landed = false; const m = weaponMass();
-    for (const [e, hp] of before) {
-      if (!(e.hp < hp)) continue; landed = true;
+    for (const [e, n] of BLOW230.foes(before)) {
+      if (!(n > 0)) continue; landed = true;
       if (e.dead || e.hp <= 0) continue;
       const heft = heftOf(e); if (heft === Infinity) continue;
       const want = Math.min(B.KNOCK_MAX, B.KNOCK * m / heft);

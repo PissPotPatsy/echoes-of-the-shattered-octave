@@ -8,7 +8,8 @@
 //    FIGHTS225.add('dirge', { step, code, heard, show, LISTS });
 //      step(e, dt, dist, canSee)  true when the foe's own rules moved it this step (js/game.js enemyUpdate)
 //      code(e) / heard(e, n)      what it is doing, as a number from 0 to 31, for a co-op guest (js/sync19.js)
-//      told(e, n)                 (Phase 226) of a blow of n that has landed, how much it takes: what the message says (js/game.js, js/partner19.js)
+//      takes(e, n, how)           (Phase 226, 230) what it takes of anything that hurts it, of n (js/blow230.js): in whole numbers
+//      open(e, by)                (Phase 230) true while it stands open (a blow cannot miss it, and counts half as much again), or by how much
 //      show(e)                    the picture of it: { mv, u } or { walk } or { stand } or null (js/moves221.js)
 //
 //  (Phase 226) And its end is seen. For two seconds after one of them falls, the lines that can wait do: that you have reached a level,
@@ -38,7 +39,6 @@ const FIGHTS225 = (() => {
     code: (e) => ask(e, 'code', 0) & 31,
     heard: (e, n) => { ask(e, 'heard', null, n); },
     show: (e) => ask(e, 'show', null),
-    told: (e, n) => ask(e, 'told', n, n),
   };
 })();
 if (typeof window !== 'undefined') window.FIGHTS225 = FIGHTS225;

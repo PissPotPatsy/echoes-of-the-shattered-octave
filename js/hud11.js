@@ -289,19 +289,15 @@ const HUD11 = (() => {
   }
 
   // ---- reading what happened ------------------------------------------------------------------------------------------------------
-  function snapEnemies() {
-    const a = [];
-    for (const e of G.ents) if (e && e.kind === 'enemy' && !e.dead) a.push(e, e.hp);
-    return a;
+  // (Phase 230) every foe struck since the mark, and what it lost: js/blow230.js
+  function afterDealt(mark) {
+    const top = new Set(BLOW230.since(mark).filter(BLOW230.best).map((b) => b.e));
+    for (const [e, d] of BLOW230.foes(mark)) shown(e, d, top.has(e));
   }
-  function afterDealt(before, crit, blow) {
-    for (let i = 0; i < before.length; i += 2) {
-      const e = before[i]; let d = before[i + 1] - e.hp;
-      if (!(d > 0)) continue;
-      if (blow && e.def && e.def.own && typeof FIGHTS225 !== 'undefined') d = FIGHTS225.told(e, d);   // (Phase 226) a blow part of which goes through it: the number is what it takes
-      if (GFX.enemyBars) recent.set(e, T + BAR_RECENT);
-      if (GFX.dmgNumbers) addNumber(crit && crit(d) ? 'crit' : 'hit', d, e);
-    }
+  function shown(e, d, crit) {
+    if (!(d > 0)) return;
+    if (GFX.enemyBars) recent.set(e, T + BAR_RECENT);
+    if (GFX.dmgNumbers) addNumber(crit ? 'crit' : 'hit', d, e);
   }
   function wire() {
     if (typeof update === 'function') {
@@ -347,21 +343,21 @@ const HUD11 = (() => {
       const _at = attack;
       attack = function () {
         if (!(GFX.dmgNumbers || GFX.enemyBars) || !G.ents) return _at.apply(this, arguments);
-        const before = snapEnemies();
-        let top = 0;
-        try { const w = currentWeapon(); top = w.dmg[1] + Math.floor(G.player.attrs.Strength / 25); if (!(w.dmg[1] > w.dmg[0])) top = 0; } catch (e) { top = 0; }
+        const before = BLOW230.mark();
         const r = _at.apply(this, arguments);
-        try { afterDealt(before, (d) => top > 0 && d >= top, true); } catch (e) { console.warn('hud11 dealt failed', e); }
+        try { afterDealt(before); } catch (e) { console.warn('hud11 dealt failed', e); }
         return r;
       };
     }
+    // what a worn or held thing does by itself (the brass bell-mouth, the ring of plate, a burn) is told as it happens
+    BLOW230.listen((b) => { if (b.how.kind === 'gear' && b.how.by === 'host' && G.ents.indexOf(b.e) >= 0) shown(b.e, b.n, false); });
     if (typeof executeCustomSong === 'function') {
       const _es = executeCustomSong;
       executeCustomSong = function () {
         if (!(GFX.dmgNumbers || GFX.enemyBars) || !G.ents) return _es.apply(this, arguments);
-        const before = snapEnemies();
+        const before = BLOW230.mark();
         const r = _es.apply(this, arguments);
-        try { afterDealt(before, null); } catch (e) { console.warn('hud11 song failed', e); }
+        try { afterDealt(before); } catch (e) { console.warn('hud11 song failed', e); }
         return r;
       };
     }

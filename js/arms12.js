@@ -173,6 +173,8 @@ const ARMS12 = (() => {
       return fn();
     } finally { W.dmg = d0; W.reach = r0; W.speed = s0; }
   }
+  // (Phase 230) both hands on a two-hander, whoever holds it: fn runs with the weapon as it then is (js/partner19.js, js/sync19.js)
+  const grip = (wid, fn) => (S.two && isTwo(WEAPONS[wid]) ? withMods(wid, BAL.two, fn) : fn());
   // the numbers a swing will really use, for the table in the inventory and for tests
   function effective(wid, hand) {
     const W = WEAPONS[wid]; if (!W) return null;
@@ -184,10 +186,14 @@ const ARMS12 = (() => {
   }
 
   // ---- the shield bash ----------------------------------------------------------------------------------------------------
+  // (Phase 230) its own health (as it is for one: js/partner19.js measures it for two) and its own size: the six keepers are made from common
+  // beasts and given both (js/roads86.js and the rest), and were staggered like the whelps they were made from. One with a fight of its own goes by
+  // what it was made to be: its winds are its own (js/blow230.js fightOf)
+  const bulk = (e) => (BLOW230.fightOf(e) ? { hp: e.def.hp || 0, scale: e.def.scale || 1 } : { hp: Math.max(((e && e.def) || {}).hp || 0, Math.round(((e && e.hpMax) || 0) / ((e && e.p19s) || 1))), scale: Math.max(((e && e.def) || {}).scale || 1, (e && e._tall) || 0, (e && e.scale) || 0) });
   function classify(e) {
     const d = (e && e.def) || {};
     if (d.boss || d.wildsBoss || d.coda || e.boss) return 'boss';
-    if ((d.scale || 1) >= BAL.heavy.scale || (d.hp || 0) >= BAL.heavy.hp || d.armored || e.type === 'golem') return 'heavy';
+    const b = bulk(e); if (b.scale >= BAL.heavy.scale || b.hp >= BAL.heavy.hp || d.armored || e.type === 'golem') return 'heavy';
     return 'light';
   }
   function findTarget() {
@@ -241,8 +247,7 @@ const ARMS12 = (() => {
       say(`You drive the shield into ${nm}. It does not so much as shift.`, '', 2000);
       return true;
     }
-    const dmg = rndi(BAL.bash.dmg[0], BAL.bash.dmg[1]);
-    e.hp -= dmg; e.flash = true; setTimeout(() => { e.flash = false; }, 90);
+    const dmg = hurtEnemy(e, rndi(BAL.bash.dmg[0], BAL.bash.dmg[1]), { by: 'host', kind: 'bash', x: Engine.cam.x, y: Engine.cam.y }); e.flash = true; setTimeout(() => { e.flash = false; }, 90);
     try { if (typeof HUD11 === 'object' && HUD11.addNumber) HUD11.addNumber('hit', dmg, e); } catch (er) { /* presentation only */ }
     try { if (typeof FLOURISH11 === 'object' && FLOURISH11.hitstop) FLOURISH11.hitstop.fire(60, 'bash'); } catch (er) { /* presentation only */ }
     if (e.hp <= 0) { say(`Your shield-rim breaks ${nm}.`, '', 1800); killEnemy(e, false); return true; }
@@ -500,7 +505,7 @@ const ARMS12 = (() => {
   try { wire(); } catch (e) { console.warn('arms12 wiring failed', e); }
   try { wireInput(); } catch (e) { console.warn('arms12 input failed', e); }
 
-  return { BAL, S, st, OFF_IDS, NEW_WEAPONS, STOCK, setSwitch, bash, classify, planKnock, setOff, stowOff, offId, offEligible, dualActive,
+  return { grip, bulk, BAL, S, st, OFF_IDS, NEW_WEAPONS, STOCK, setSwitch, bash, classify, planKnock, setOff, stowOff, offId, offEligible, dualActive,
     enforce, effective, withMods, shieldUsable, appendRows, decorateInventory, stock, load, save };
 })();
 if (typeof window !== 'undefined') window.ARMS12 = ARMS12;

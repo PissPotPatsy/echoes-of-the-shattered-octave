@@ -50,7 +50,7 @@ const SLAG228 = (() => {
   const LISTS = { slagghast: ['offer', 'keep', 'count', 'blow', 'shift', 'sit', 'cold'] }, L = LISTS.slagghast;
   const DUR = { offer: B.offer, keep: 1, count: 3, blow: 0.8, shift: 0.9, sit: 1, cold: 2 };
   const st = { offers: 0, taken: 0, left: 0, angry: 0, blows: 0, hits: 0, hot: 0, whole: 0, calmed: 0, killed: 0 };
-  const S = { clock: 0, told: {}, who: 'host' }, HV = { x: 0, y: 0, dir: 0, feet: 0 };
+  const S = { clock: 0, told: {}, by: 'host' }, HV = { x: 0, y: 0, dir: 0, feet: 0 };
   const warned = {}, warnOnce = (k, e) => { if (!warned[k]) { warned[k] = true; try { console.warn('slag228: ' + k, e); } catch (_) { /* no console */ } } };
   const once = (k, fn) => { if (!S.told[k]) { S.told[k] = 1; fn(); } }, every = (k, s, fn) => { if (!(S.clock - S.told[k] < s)) { S.told[k] = S.clock; fn(); } };
   const hyp = Math.hypot, cam = () => Engine.cam;
@@ -189,13 +189,14 @@ const SLAG228 = (() => {
 
   // ---------------------------------------------------------------- struck
   const nearHand = (w) => !!w && !w.ranged && !w.twoHanded && !w.blunt && !w.cleave && (w.reach || 1.4) <= 1.4;
-  // what he takes of a blow of n (js/game.js ownTakes: yours, and your partner's)
-  function takes(e, n) {
-    if (given(e)) { if (!e.m228m) { e.m228m = true; tellTo(S.who, TX.noharm, '', 3200); } return 0; }
+  // what he takes of n, whoever deals it and with what (js/blow230.js). Only a hand that strikes him near is burnt
+  function takes(e, n, how) {
+    const who = how.by === 'guest' ? 'guest' : 'host', yours = how.by === who && /^(swing|shot|bash)$/.test(how.kind), hand = yours && how.kind === 'swing'; if (how.by === who) S.by = who;
+    if (given(e)) { if (yours && !e.m228m) { e.m228m = true; tellTo(who, TX.noharm, '', 3200); } return 0; }
     if (e.state !== 'chase') return n;
-    if (!(heat(e) > B.hot)) { if (S.told.hot) once('dark', () => tellTo(S.who, TX.dark, 'good', 3200)); st.whole++; return n; }
-    st.hot++; once('hot', () => tellTo(S.who, TX.hot, 'warn', 4200)); const ps = S.who === 'guest' ? K.PS() : null, p = ps ? ps.pp : G.player;
-    if (p && nearHand(WEAPONS[p.weapons[p.weapon]] || WEAPONS.hands) && p.hp > B.singe) every('burn' + S.who, B.burns, () => { p.hp -= B.singe; every('singe', 6, () => tellTo(S.who, TX.singe, 'bad', 1800)); });
+    if (!(heat(e) > B.hot)) { if (yours && S.told.hot) once('dark', () => tellTo(who, TX.dark, 'good', 3200)); st.whole++; return n; }
+    st.hot++; if (yours) once('hot', () => tellTo(who, TX.hot, 'warn', 4200)); const ps = who === 'guest' ? K.PS() : null, p = ps ? ps.pp : G.player;
+    if (hand && p && nearHand(WEAPONS[p.weapons[p.weapon]] || WEAPONS.hands) && p.hp > B.singe) every('burn' + who, B.burns, () => { p.hp -= B.singe; every('singe', 6, () => tellTo(who, TX.singe, 'bad', 1800)); });
     return Math.max(1, Math.round(n / 2));
   }
   const strayed = (e) => !(e.m227 && (e.m227.gift || e.m227.round));   // put down somewhere by hand: sent at you, he works at you
@@ -286,8 +287,6 @@ const SLAG228 = (() => {
     const _dh = drawHUD; drawHUD = function () { try { draw(); } catch (e) { warnOnce('draw', e); } return _dh.apply(this, arguments); };
     const _lm = loadMap; loadMap = function () { const r = _lm.apply(this, arguments); try { reset(); if (!isGuest()) seats(); } catch (e) { warnOnce('arrive', e); } return r; };
     const _rg = restoreGame; restoreGame = function () { const r = _rg.apply(this, arguments); try { reset(); if (!isGuest()) seats(); } catch (e) { warnOnce('restore', e); } return r; };
-    const _at = attack; attack = function () { S.who = S.by = 'host'; return _at.apply(this, arguments); };
-    if (typeof PARTNER19 === 'object' && PARTNER19 && typeof PARTNER19.input === 'function') { const _pi = PARTNER19.input; PARTNER19.input = function () { S.who = S.by = 'guest'; try { return _pi.apply(this, arguments); } finally { S.who = 'host'; } }; }
     const sy = SY(), q2 = (v) => Math.round(v * 100) / 100, mine = () => (G.map ? G.map.entities.filter((e) => kindOf(e) && e.m227) : []);
     if (sy && sy.onGuestAction) sy.onGuestAction((a) => { if (a && a.a === 'p.s228' && G.state === 'play') take('guest'); });
     if (sy && sy.extend) sy.extend('s228a', {

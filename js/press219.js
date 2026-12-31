@@ -36,7 +36,7 @@
 'use strict';
 
 const PRESS219 = (() => {
-  const B = { TAKE: 8, NEED: 14, FULL: 3, HALF: 6, K_HALF: 0.5, K_LAST: 0.25, SELF: 3, BUDGET: 12, FREE_STUN: 0.9, EASY: 0.6, NEAR: 0.66, STEP_IN: 2.6, GRACE: 2.5 };
+  const B = { TAKE: 8, NEED: 14, FULL: 3, HALF: 6, K_HALF: 0.5, K_LAST: 0.25, SELF: 3, BUDGET: 12, FREE_STUN: 0.9, EASY: 0.6, NEAR: 0.66, STEP_IN: 2.6, GRACE: 2.5, OFF: 6 };
   const TX = {
     draw: 'The proctor\'s hand goes to his belt. Brass, two tines, and a little glass between them.',
     take: 'He has the press to the back of your neck. Break free!',
@@ -44,13 +44,14 @@ const PRESS219 = (() => {
     free: 'You tear loose. Your name is still yours.',
     freeP: 'Your partner is free of the press.',
     gone: 'The note stops.',
+    knocked: 'The press goes out of his hand.',   // "The press went out of the proctor's hand and skittered away" (Book One, l.4515)
     hint: 'Strike, or pull away, again and again',
     title: 'Nobody.',
     dead: 'Eight seconds. He lifts the press from the back of your neck, and in the little glass between its tines something small and lilac is saying a name, over and over. You listen to it politely. You do not know whose it is.',
     deadP: 'Eight seconds. You could not say whose name that was.',
     src: 'The press',
   };
-  const S = { on: true, by: null, t: 0, grip: 0, keys0: '', cur: null, remote: false, self: 0, grace: 0, st: { draws: 0, holds: 0, frees: 0, struck: 0, taken: 0, fails: 0, guestHolds: 0, guestStruggles: 0 } };
+  const S = { on: true, by: null, t: 0, grip: 0, keys0: '', cur: null, remote: false, self: 0, grace: 0, st: { draws: 0, holds: 0, frees: 0, struck: 0, taken: 0, fails: 0, guestHolds: 0, guestStruggles: 0, knocked: 0 } };
   const G2 = { by: null, t: 0, grip: 0, froze: false, budget: 0, grace: 0 };
   const isPro = (e) => !!(e && e.kind === 'enemy' && e.sprite === 'proctor' && e.def && e.def.press && !e.dead);
   const drawn = (e) => !!(e && e.p219d);
@@ -177,9 +178,16 @@ const PRESS219 = (() => {
         return _dp.apply(this, arguments);                                                 // someone else has you already, or you have only just torn loose: the rod again
       }
       const p = G.player, hp0 = p.hp, r = _dp.apply(this, arguments);
-      if (p.hp < hp0 && p.hp > 0 && !G.dead) { e.p219d = true; S.st.draws++; if (!guest && !S.told) { S.told = true; say(TX.draw, 'warn', 3600); } }
+      if (p.hp < hp0 && p.hp > 0 && !G.dead && !(G.time < e.p219off)) { e.p219d = true; S.st.draws++; if (!guest && !S.told) { S.told = true; say(TX.draw, 'warn', 3600); } }
       return r;
     };
+    // (Phase 230) struck while he has it in his hand and not yet at anybody's neck, by anyone: it is out of his hand, his next blow with it
+    // never comes, and it is a while before he reaches for it again (his rod he has still)
+    BLOW230.listen((b) => {
+      const e = b.e; if (!S.on || !(b.n > 0) || !isPro(e) || !e.p219d || holding(e) || !/^(swing|shot|bash)$/.test(b.how.kind)) return;
+      e.p219d = false; e.p219miss = true; e.p219off = G.time + B.OFF; e.s200 = null; e.s200n = 0; e.cool = Math.max(e.cool || 0, 1.2); S.st.knocked++;
+      if (e.hp > 0) { if (b.how.by === 'guest') tellG(TX.knocked, 'good'); else say(TX.knocked, 'good', 2200); }
+    });
     // held: no swing, no Song, no step; a swing or a Song is a struggle
     const _at = attack; attack = function () { if (S.by) { struggle(); return undefined; } return _at.apply(this, arguments); };
     if (typeof interact === 'function') { const _in = interact; interact = function () { if (S.by) { struggle(); return undefined; } return _in.apply(this, arguments); }; }   // (the review: no door opened, nobody spoken to, while he has you)

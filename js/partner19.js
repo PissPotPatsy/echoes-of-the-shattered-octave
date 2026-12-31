@@ -252,7 +252,7 @@ const PARTNER19 = (function () {
     return {
       ok: true, clamped,
       char: { token: c.token, name, cls, face, level, xp, attrs, weapons, weapon, armor, hpMax, voiceMax,
-        pellets: intIn(c.pellets, 0, 99, 0), bolts: intIn(c.bolts, 0, 99, 0), glass: cls.glass ? numIn(c.glass, 0, 95, 42) : 0 },
+        pellets: intIn(c.pellets, 0, 99, 0), bolts: intIn(c.bolts, 0, 99, 0), glass: cls.glass ? numIn(c.glass, 0, 95, 42) : 0, paid: PAID230.fromCard(c, level, weapons) },
     };
   }
   // the stand-in for G.player while an enemy fights the partner (only the fields game code reads from a player)
@@ -262,7 +262,8 @@ const PARTNER19 = (function () {
       hp: ch.hpMax, hpMax: ch.hpMax, voice: ch.voiceMax, voiceMax: ch.voiceMax, fat: ch.attrs.Strength + ch.attrs.Endurance, fatMax: ch.attrs.Strength + ch.attrs.Endurance,
       weapons: ch.weapons.slice(), weapon: ch.weapon, armor: Object.assign({}, ch.armor), inv: Object.values(ch.armor).map((id) => ({ id, n: 1 })),
       glass: ch.glass, glassed: !!ch.cls.glass, pellets: ch.pellets, bolts: ch.bolts, gold: 0, songs: ch.cls.songs.slice(), fragments: 0, kills: 0,
-      perks: {}, perkPoints: 0, needs: false, hunger: 100, sleep: 100, hardcore: false, feet: 0, partner19: true,
+      perks: ch.paid.perks, advantages: ch.paid.advantages, weapEnch: ch.paid.weapEnch, edge: ch.paid.edge, perkPoints: 0,   // (Phase 230) what he has paid for counts here too (js/paid230.js)
+      needs: false, hunger: 100, sleep: 100, hardcore: false, feet: 0, partner19: true,
     };
   }
 
@@ -475,7 +476,8 @@ const PARTNER19 = (function () {
   const POSE = { 'slash right': 1, 'slash left': 2, 'chop down': 3, 'cut up': 4, thrust: 5 };
   function setAct(a, dur) { S.act = a; S.actT = dur; S.actDur = dur; }
   function partnerWeapon() { const p = S.pp; return WEAPONS[p.weapons[p.weapon]] || WEAPONS.hands; }
-  function partnerAttack(label) {
+  function partnerAttack(label) { return ARMS12.grip(S.pp.weapons[S.pp.weapon] || 'hands', () => partnerSwing(label)); }   // (Phase 230) a two-hander is as heavy, as long and as slow in his hands as in yours
+  function partnerSwing(label) {
     const p = S.pp, w = partnerWeapon();
     if (S.down || S.atkT > 0 || S.songT > 0) return { ok: false, reason: 'busy' };
     if (w.ammo) { const k = w.ammo; if (!((p[k] || 0) > 0)) { feed(TX.gNoAmmo, 'bad'); return { ok: false, reason: 'ammo' }; } p[k]--; S.earned.spent[k] = (S.earned.spent[k] || 0) + 1; }
@@ -497,27 +499,12 @@ const PARTNER19 = (function () {
     if (!best) { if (!w.ranged) feed(TX.gAir); return { ok: true, hit: false }; }
     const e = best, d = e.def, rng = S.rng;
     if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.struck(e, w, S.x, S.y)) return { ok: true, hit: false };   // (Phase 221) turned aside
-    const hitChance = 0.55 + p.attrs.Agility / 250 + p.attrs.Luck / 600 + (w.ranged ? 0.15 : 0);
-    if (rng() > hitChance) { feed(fmt(TX.gMiss, theName(d.name, false))); return { ok: true, hit: false }; }
-    let dmg = Math.floor(w.dmg[0] + rng() * (w.dmg[1] - w.dmg[0] + 1)) + Math.floor(p.attrs.Strength / 25);
-    if (w.type === 'shot') { if (d.cacophony) dmg *= 2; if (d.quiet || d.hushkin) dmg = 0; }
-    if (w.type === 'iron' && d.quiet) dmg = Math.floor(dmg * 1.5);
-    if (w.type === 'glass' && d.cacophony) dmg = Math.floor(dmg * 1.6);
-    if (w.type === 'iron' && d.cacophony && w !== WEAPONS.hands) dmg = Math.floor(dmg * 0.6);
-    if (w.type === 'bronze') { if (d.cacophony) dmg = Math.floor(dmg * 1.35); if (d.quiet) dmg = Math.floor(dmg * 0.5); }
-    if (w.type === 'bolt') { if (d.quiet) dmg = Math.floor(dmg * 1.4); if (d.cacophony) dmg = Math.floor(dmg * 0.5); }
-    if (w.cleave && d.core) dmg = Math.floor(dmg * 1.2);
-    if (d.armored && w.blunt) dmg = Math.floor(dmg * 1.5); else if (d.armored && w.type !== 'glass') dmg = Math.max(1, dmg - 3);
-    if (typeof behindMult === 'function') dmg *= behindMult(e, w, S.x, S.y, p);   // (Phase 200) the blow from behind is the partner's too
-    if (d.coda && typeof codaShield === 'function') dmg = withRng(() => codaShield(e, dmg));
-    if (typeof ownTakes === 'function') dmg = ownTakes(e, dmg);   // (Phase 226) and what a foe with a fight of its own takes of it (js/game.js)
-    e.hp -= dmg; e.flash = true; setTimeout(() => { e.flash = false; }, 90);
-    if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, S.x, S.y, true)) e.hp = Math.min(e.hp, 0);   // (Phase 222) at its knee
-    threat(e, 1, dmg);
+    const R = BLOW230.swing({ p, w, e, by: 'guest', dir: label, x: S.x, y: S.y, rng, coda: (n) => withRng(() => codaShield(e, n)) }); if (!R) { feed(fmt(TX.gMiss, theName(d.name, false))); return { ok: true, hit: false }; }   // (Phase 230) the host's own rule: js/blow230.js
+    const dmg = R.n; if (R.dull) feed(DULL, 'warn');
     try { Audio_.sfx.hit(e, w); Audio_.sfx.enemy(d, 'hurt'); } catch (x) { /* sound only */ }   // (Phase 207) what was struck, and with what
     if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; e.p19t = 'guest'; e.p19r = B.AGGRO_RETHINK; }
-    if (dmg > 0) feed(fmt(TX.gLand, theName(d.name, false), d.own && typeof FIGHTS225 !== 'undefined' ? FIGHTS225.told(e, dmg) : dmg));
-    if (e.hp <= 0) partnerKill(e);
+    if (dmg > 0) feed(fmt(TX.gLand, theName(d.name, false), dmg));
+    if (e.hp <= 0) partnerKill(e); else BLOW230.then(R);
     return { ok: true, hit: true, dmg, target: e.type };
   }
   function partnerKill(e) {
@@ -542,8 +529,8 @@ const PARTNER19 = (function () {
     // (Phase 225) a Dirge hears what the partner sings to it, as it hears the host; and the partner may murmur, which is enough for it (js/dirge225.js)
     const heard = () => { if (typeof DIRGE225 !== 'undefined' && DIRGE225) DIRGE225.sung(id, S.x, S.y, true); };
     if (id === 'murmur') { addNoise(s.noise); S.songT = 0.7; feed(TX.gMurmur); try { Audio_.sfx.murmur(); } catch (e) { /* sound only */ } heard(); return { ok: true }; }
-    if (p.voice < s.cost) { feed(TX.gVoice, 'bad'); return { ok: false, reason: 'voice' }; }
-    p.voice -= s.cost; addNoise(s.noise); S.songT = 0.7; setAct(7, 0.7);
+    const cost = PAID230.songCost(s, p); if (p.voice < cost) { feed(TX.gVoice, 'bad'); return { ok: false, reason: 'voice' }; }
+    p.voice -= cost; addNoise(s.noise); S.songT = 0.7; setAct(7, 0.7);
     if (id === 'tending') { p.hp = Math.min(p.hpMax, p.hp + 14); feed(TX.gTend, 'good'); try { Audio_.sfx.song(174, 1.4); } catch (e) { /* sound only */ } }
     else {
       let n = 0;
@@ -625,7 +612,7 @@ const PARTNER19 = (function () {
     for (const k of ['atkT', 'songT', 'blockT', 'actT', 'hurtT']) if (S[k] > 0) S[k] = Math.max(0, S[k] - dt);
     if (S.actT <= 0) S.act = 0;
     GUARD230.partnerTick(S, dt);
-    const p = S.pp; p.voice = Math.min(p.voiceMax, p.voice + dt * 0.08);
+    const p = S.pp; p.voice = Math.min(p.voiceMax, p.voice + dt * (p.perks.resonant_lung ? 0.16 : 0.08));
     let spd = 0;
     const ext = S.ext && (performance.now() - S.ext.at) < B.POSE_HOLD_MS;
     if (ext) {                                        // SYNC moves the partner (setPose): its gait comes with the pose
@@ -1048,7 +1035,7 @@ const PARTNER19 = (function () {
       const cls = typeof p.cls === 'string' ? p.cls : (p.cls && p.cls.id);
       return {
         v: 1, token: home.token, name: String(p.name || ''), cls, face: p.face, level: p.level, xp: Math.floor(p.xp || 0), attrs: Object.assign({}, p.attrs),
-        weapons: (p.weapons || []).slice(), weapon: p.weapon | 0, armor: Object.assign({}, p.armor), pellets: p.pellets | 0, bolts: p.bolts | 0, glass: +p.glass || 0,
+        weapons: (p.weapons || []).slice(), weapon: p.weapon | 0, armor: Object.assign({}, p.armor), pellets: p.pellets | 0, bolts: p.bolts | 0, glass: +p.glass || 0, paid: PAID230.toCard(p),
       };
     }
     // the write-back is untrusted too (it came over the wire): every field is checked against what play could produce
@@ -1290,11 +1277,9 @@ const PARTNER19 = (function () {
     attack = function () {
       if (!S.active) return _at.apply(this, arguments);
       if (S.hostDown) return undefined;
-      const before = []; for (const e of G.ents) if (e && e.kind === 'enemy' && !e.dead) before.push(e, e.hp);
-      const r = _at.apply(this, arguments);
-      for (let i = 0; i < before.length; i += 2) { const lost = before[i + 1] - before[i].hp; if (lost > 0) threat(before[i], 0, lost); }
-      return r;
+      return _at.apply(this, arguments);
     };
+    BLOW230.listen((b) => { if (S.active && (b.how.by === 'host' || b.how.by === 'guest')) threat(b.e, b.how.by === 'guest' ? 1 : 0, b.n); });   // (Phase 230) whatever either of you takes off it, a Song and a shield too
     const _cs = castSong;
     castSong = function () { if (S.active && S.hostDown) return undefined; return _cs.apply(this, arguments); };
     const _ia = interact;

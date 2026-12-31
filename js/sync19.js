@@ -1559,8 +1559,8 @@ const SYNC19 = (function () {
   attack = function (dirLabel) {
     if (!C.on) return ORIG.attack.apply(this, arguments);
     if (G.attack.t > 0 || G.song.t > 0) return;
-    const w = currentWeapon();
-    G.attack.t = w.speed; G.attack.dur = w.speed; G.attack.dirLabel = dirLabel;
+    const w = currentWeapon(), sp = ARMS12.grip(G.player.weapons[G.player.weapon], () => w.speed);   // (Phase 230) as slow as the host will have it (js/arms12.js)
+    G.attack.t = sp; G.attack.dur = sp; G.attack.dirLabel = dirLabel;
     try { if (w.ammo) (w.ammo === 'bolts' ? Audio_.sfx.bow() : Audio_.sfx.shot()); else Audio_.sfx.swing(w); } catch (e) { /* no audio yet */ }
     sendAction({ a: 'atk', dir: SWINGS.includes(dirLabel) ? dirLabel : 'thrust', w: clampN(G.player.weapon | 0, 0, 15) });
   };
