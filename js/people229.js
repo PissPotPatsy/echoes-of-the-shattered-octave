@@ -90,7 +90,10 @@ const PEOPLE229 = (() => {
   const light = (e, v, g, secs) => { if (is(e)) st(e).light = v == null && g == null ? null : { lit: v == null ? null : clamp(v, 0, 1), green: g == null ? null : clamp(g, 0, 1), until: secs > 0 ? clk + secs : 0 }; };
   // (the felt is on his arm yet, though the scene has said that it is off: until the teeth have done it)
   const tearing = (e) => { const n = now(e); return !!n && n.mv === 'tear' && n.u < 0.53; };
-  const shine = (e) => { if (is(e) !== 'kaelen') return 1; if (dress(e) === 'sleeve' || tearing(e)) return 0.15; const v = lit(e); return v <= REST ? 0.35 + 0.65 * v / REST : 1 + 0.35 * (v - REST) / (1 - REST); };
+  // under the sky by day it hardly shows on the ground or on anybody's face: by night, below ground and indoors it is what it was
+  const byDay = () => { try { if (!G.map || !G.map.outdoor) return 1; const h = (((+G.tod || 0) % 1) + 1) % 1 * 24, d = clamp(Math.min((h - 5.5) / 2, (19.5 - h) / 2), 0, 1); return 1 - 0.9 * d; } catch (err) { return 1; } };
+  const shine = (e) => { if (is(e) !== 'kaelen') return 1; return byDay() * thrown(e); };
+  const thrown = (e) => { if (dress(e) === 'sleeve' || tearing(e)) return 0.15; const v = lit(e); return v <= REST ? 0.35 + 0.65 * v / REST : 1 + 0.35 * (v - REST) / (1 - REST); };
 
   // ---------------------------------------------------------------- which picture
   // (Options, Glowing glass and flame, off: his arm is only what falls on it)

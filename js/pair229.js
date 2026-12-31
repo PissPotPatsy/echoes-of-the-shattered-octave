@@ -44,7 +44,7 @@ const PAIR229 = (() => {
     whistle: [0.8, 1.1], sing: [2.6, 1.4], breathe: 1.6, close: 1.15, waits: 1.4, drop: 0.9, behind: 1.9, dropAgain: 10,
     down: 0.9, gone: 1.5,
     RING: { comes: 1.2, from: 7.5, arrives: 0.4, stop: 0.8, side: [0.45, 0.95], yard: 0.95,
-      first: 3.7, short: 3.4, hand: [0.85, 0.3], out: 0.6, pulls: 0.45, cheek: 0.6, turns: 0.35, behind: 1, far: 1.35 },   // stopped by the Aegis: he starts sooner; how short of it he is held; where it stands, off his left arm; how long it is in coming; when he pulls; when the thing's hand comes up; how long it looks from one to the other; how far behind him its blow falls
+      first: 3.7, short: 2.7, hand: [0.62, 0.22], out: 0.6, pulls: 0.45, cheek: 0.6, turns: 0.35, behind: 1, far: 1.35 },   // stopped by the Aegis: he starts sooner; how short of it he is held; where it stands, off his left arm; how long it is in coming; when he pulls; when the thing's hand comes up; how long it looks from one to the other; how far behind him its blow falls
   };
   const TX = {
     noWay: 'Kaelen looks for a way to it, and there is none he can run.',
@@ -269,7 +269,7 @@ const PAIR229 = (() => {
   function bronze(thing, a0) {
     const N = B.RING, dx = thing.x - R1.x, dy = thing.y - R1.y, L = hyp(dx, dy) || 1, ux = dx / L, uy = dy / L, lx = uy, ly = -ux, go = Math.max(1, L - N.short), hx = R1.x + ux * go, hy = R1.y + uy * go;
     const at = [hx + lx * N.hand[0] + ux * N.hand[1], hy + ly * N.hand[0] + uy * N.hand[1]]; let from = at; for (const k of [2.4, 1.6, 0.8]) { const x = at[0] + lx * k, y = at[1] + ly * k; if (!G.map.isBlocked(x | 0, y | 0)) { from = [x, y]; break; } }
-    const a = hydrate({ kind: 'deco', sprite: 'aegis', x: from[0], y: from[1], scale: 1.2, solid: false, nopick: true, transient: true, glow: 0.5, lightCol: [120, 96, 160] }); a.solid = false; Object.assign(a, { m229ring: true, m203die: true, m203fig: 'aegis', facing: Math.atan2(hy - from[1], hx - from[0]) }); show(a, 'walk', 0);
+    const a = hydrate({ kind: 'deco', sprite: 'aegis', x: from[0], y: from[1], scale: 1.2, solid: false, nopick: true, transient: true, glow: 0.04, lightCol: [22, 17, 30] }); a.solid = false; Object.assign(a, { m229ring: true, m203die: true, m203fig: 'aegis', facing: Math.atan2(hy - from[1], hx - from[0]) }); show(a, 'walk', 0);
     G.ents.push(a); R1.a = a; R1.hold = [hx, hy]; R1.at = at; R1.from = from; R1.camp = G.ents.filter((q) => q.id === 'aegis_dw' && !q.hidden); for (const q of R1.camp) q.hidden = true;
   }
   const show = (a, mv, u) => { a.m203as = mv; a.m203u = u; a.animSkew = a.animLift = 0; };
@@ -279,8 +279,8 @@ const PAIR229 = (() => {
     if (w > RING.opens) {   // his run, and the hand on his arm
       const u = cl((R1.w - w) / Math.max(0.01, R1.w - RING.held)); e.x = R1.x + (H[0] - R1.x) * u; e.y = R1.y + (H[1] - R1.y) * u; e.facing = Math.atan2(thing.y - e.y, thing.x - e.x);
       const q = cl((RING.held + N.out - w) / N.out); if (q < 1) step(a, from[0], from[1], at[0], at[1], q); else { a.x = at[0]; a.y = at[1]; show(a, 'arm', 0.3); } a.facing = Math.atan2(H[1] - a.y, H[0] - a.x);
-      if (u >= 1 && !R1.stood) { R1.stood = true; stop(e); act(e, 'between', { dur: 0.35, hold: true }); }
-      if (w <= RING.held - N.pulls && !R1.pulled) { R1.pulled = true; stop(e); act(e, 'hurt', { dur: 0.7, hold: true }); }
+      if (u >= 1 && !R1.stood) { R1.stood = true; stop(e); act(e, 'strike', { dur: 12, hold: true }); }   // (his fist drawn back, as it was when he was taken by the arm)
+      if (w <= RING.held - N.pulls && !R1.pulled) { R1.pulled = true; stop(e); act(e, 'hurt', { dur: 2.6, hold: true }); }   // (slow: he stays folded, the arm out in its hand)
       if (w <= RING.held - N.cheek) thing._p19wind = true;                      // (its arms come up, and close on the air before her mouth: js/figs222.js `wind`)
       return;
     }

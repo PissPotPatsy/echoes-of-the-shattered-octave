@@ -54,7 +54,7 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
 
     // ---- the names: whatever is asked for is a move of the list, or written down as wanted
     const names = await ev(() => ({ acts: SCENES229.ACTS, keeps: SCENES229.KEEPS }));
-    const LIST = 'stand walk run through above back knee drink strike between look hurt hum sit string kneel write turf lock down sing cost whistle point breathe ground slate show wipe drop door hush'.split(' '), WANT = 'seat stool belt heart wall wrist hand tear work mouth carry temple'.split(' ');
+    const LIST = 'stand walk run through above back knee drink strike between look hurt hum sit string kneel write turf lock down sing cost whistle point breathe ground slate show wipe drop door hush'.split(' '), WANT = 'seat stool belt heart wall wrist hand tear work mouth carry temple needle'.split(' ');
     const S = src('js/scenes229.js'), asked = new Set([...S.matchAll(/(?:keep: |\[0\.2, )(?:there \? |has\(e, '\w+'\) \? )?'([a-z]+)'/gi)].map((m) => m[1]).concat([...S.matchAll(/\[[\d.]+, '([a-z]+)'/gi)].map((m) => m[1])));
     check([...asked].every((m) => LIST.includes(m) || WANT.includes(m)), 'every move asked for is in the list, or written down as wanted (' + [...asked].join(' ') + ')');
     check([...asked].every((m) => names.acts.includes(m) || names.keeps.includes(m)), 'and the guest can be told of every one');
@@ -148,7 +148,7 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
       const out = {}; T.fresh({ lyra_met: true, kaelen_met: true, coil_done: true, rite_ready: true, church_come: true, gate_open: true }); RITE43.begin(); T.shut(); T.step(2);
       const ly = () => T.find('_r43', 'lyra'), ka = () => T.find('_r43', 'kaelen'); out.road = PEOPLE229.dress(ly()) === 'shift' && !T.a(ly()).keep;
       const rv = G.maps.rootvault, cs = rv.casingRoom, room = () => { T.go('rootvault', cs.cx + 0.5, cs.cy + 1.9, -Math.PI / 2); T.shut(); };
-      G.flags.r43 = 3; const boots = BOOTS125.enter; BOOTS125.enter = () => false; room(); T.step(1); out.needle = T.a(ly()).keep === 'seat' && T.a(ka()).keep === 'kneel' && PEOPLE229.dress(ka()) === 'sleeve';
+      G.flags.r43 = 3; const boots = BOOTS125.enter; BOOTS125.enter = () => false; room(); T.step(1); out.needle = T.a(ly()).keep === 'seat' && T.a(ka()).keep === 'needle' && PEOPLE229.dress(ka()) === 'sleeve';
       G.flags.r43 = 6; RITE43.R.count = 60; RITE43.R.lastSaid = 99; room(); const V = RITE43.V, seen = []; let blocked = 0, fifth = null, rang = 0, arm = 0;
       for (let i = 0; i < 600 && G.flags.r43 === 6; i++) { const was = G.flags.r43_taken | 0; T.step(1); if (G.map.isBlocked(ly().x | 0, ly().y | 0)) blocked++; const now = G.flags.r43_taken | 0; if (RITE43.R.count < 26 && !fifth) { const m = T.find('_r43', 'pump7'); fifth = [+Math.hypot(ly().x - m.x, ly().y - m.y).toFixed(2), T.a(ly()).keep]; } if (RITE43.R.count < 20 && !rang) rang = Math.hypot(ka().x - V.cage[0] + 0.75, ka().y - V.cage[1] + 0.1) + 0.01; if (RITE43.R.count < 10 && !arm && T.a(ka()).keep === 'belt') arm = +Math.hypot(ka().x - ly().x, ka().y - ly().y).toFixed(2); if (now > was) { const m = T.find('_r43', 'pump' + (7 + now)); seen.push([+Math.hypot(ly().x - m.x, ly().y - m.y).toFixed(2), T.a(ly()).keep]); } }
       out.seen = JSON.stringify(seen); out.pumps = seen.length === 4 && seen.every((s) => s[0] < 0.75 && s[1] === 'wrist') && !blocked; out.bare = PEOPLE229.dress(ka()) === 'bare';

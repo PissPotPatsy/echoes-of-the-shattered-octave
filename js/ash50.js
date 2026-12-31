@@ -197,7 +197,7 @@ const ASH50 = (function () {
         for (let t = 0; t <= len; t += 0.5) { const u = t / len, x = Math.round(x0 + bend * u * u + Math.sin(u * 5 + i) * 0.7), y = Math.round(h - 1 - (1 - back) * 4 - t * (1 - 0.25 * u)); px(x, y, sh, sh + 4, sh - 18); }
         if (i % 11 === 0 && thick > 0.25) { const x = Math.round(x0 + bend), y = Math.round(h - 1 - (1 - back) * 4 - len * 0.75); for (const [a, b] of [[0, 0], [1, 0], [0, -1], [1, -1], [2, -1], [-1, 0]]) px(x + a, y + b, 84 + 24 * back, 138 + 30 * back, 62); }
       }
-      for (let i = 0; i < 90; i++) { const x0 = hs(i, 5) * w, r = 5 + hs(i, 6) * 16, y = h - 1 - Math.floor(hs(i, 7) * 4); if (Math.abs(x0 - w / 2) > w * 0.46) continue; for (let t = 0; t < r; t++) px(Math.round(x0 + t - r / 2), y - (Math.sin(t * 0.7 + i) > 0.5 ? 1 : 0), 150 + 40 * hs(i, 8), 154 + 40 * hs(i, 8), 134 + 40 * hs(i, 8)); }
+      for (let i = 0; i < 46; i++) { const x0 = hs(i, 5) * w, r = 4 + hs(i, 6) * 9, y = h - 1 - Math.floor(hs(i, 7) * 6); if (Math.abs(x0 - w / 2) > w * 0.46) continue; for (let t = 0; t < r; t++) px(Math.round(x0 + t - r / 2), y - (Math.sin(t * 0.7 + i) > 0.5 ? 1 : 0), 150 + 40 * hs(i, 8), 154 + 40 * hs(i, 8), 134 + 40 * hs(i, 8)); }
     });
     mk('p50_seam', 24, 6, 0.12, (px) => {   // a deck seam with white threads and a green tip
       for (let x = 0; x < 24; x++) px(x, 3, 40, 30, 22);
@@ -334,9 +334,9 @@ const ASH50 = (function () {
     if (fourth) {
       // "sitting with his back against the deckhouse and his boots stretched out in front of him" (l.4038): sat down, not stood (Phase 229), and the mat about his feet
       let sat = 'townsman'; try { sat = LIVED160.seatedSprite('townsman') || sat; } catch (e) { /* no seated picture: he stands */ }
-      fig(m, 'hob', sat, AT.hob, { facing: PI, scale: 1.0, glow: 0.12, yOff: sat === 'townsman' ? 0 : -0.24 });
-      fig(m, 'roots', 'p50_roots', [AT.hob[0] - 0.36, AT.hob[1] + 0.05], { solid: false, scale: 1.25, radius: 0.5, glow: 0.12 });
-      fig(m, 'roots2', 'p50_roots', [AT.hob[0] - 0.12, AT.hob[1] + 0.5], { solid: false, scale: 0.8, radius: 0.3, glow: 0.12 });
+      fig(m, 'hob', sat, AT.hob, { facing: PI, scale: 1.0, glow: 0.12, yOff: sat === 'townsman' ? 0 : 0.2 });
+      fig(m, 'roots', 'p50_roots', [AT.hob[0] - 0.36, AT.hob[1] + 0.05], { solid: false, scale: 1.25, radius: 0.5, glow: 0.05 });
+      fig(m, 'roots2', 'p50_roots', [AT.hob[0] - 0.12, AT.hob[1] + 0.5], { solid: false, scale: 0.8, radius: 0.3, glow: 0.05 });
     }
     if (s === 3) {
       const found = fint('p50_sm', 0, 31);

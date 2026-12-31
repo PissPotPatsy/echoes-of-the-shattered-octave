@@ -163,8 +163,8 @@ const SCENES229 = (() => {
     },
     '_r43:kaelen': (e) => {
       const S = M(() => RITE43); if (!S) return null; const s = S.stage(), T = S.TX;
-      if (s === 3) return { k: 'needle', keep: 'kneel' };                                      // "knelt down on the boards in front of her stool" (l.3074)
-      if (s === 4) return { k: 'plate', keep: 'kneel' };                                        // "kneeling on the collar walk with the drum's warm brass against his shoulder" (l.3216)
+      if (s === 3) return { k: 'needle', keep: has(e, 'needle') ? 'needle' : 'kneel' };                                      // "knelt down on the boards in front of her stool" (l.3074)
+      if (s === 4) return { k: 'plate', keep: has(e, 'needle') ? 'needle' : 'kneel' };                                        // "kneeling on the collar walk with the drum's warm brass against his shoulder" (l.3216)
       if (open(T, 'enough')) return { k: 'enough', wear: 'bare', once: [[0, 'knee'], [1.1, 'drink']] };   // l.3290, 3304: and "He did not look to see how far"
       // the sixty seconds: "Kaelen gave it as long as he could, and rang for the next, and the next did not come" (l.3370); then "Lyra had started toward them.
       // Kaelen had her by the arm." (l.3374), his right hand, as at the gate
@@ -268,7 +268,7 @@ const SCENES229 = (() => {
   const TAKES = [50, 44, 38, 32];
   function pumps(e, S, s) {
     if (s !== 6) return { k: 'after' };
-    const t = num(S.R.count), n = t <= 24 ? -1 : TAKES.concat(24).findIndex((q) => t > q - (q === 24 ? 0 : 1.6)); if (n < 0) return { k: 'done', to: [S.V.kaelenDrum[0] + 0.7, S.V.kaelenDrum[1] - 0.6], v: 1.5 };
+    const t = num(S.R.count), n = t <= 24 ? -1 : TAKES.concat(24).findIndex((q) => t > q - (q === 24 ? 0 : 1.6)); if (n < 0) return { k: 'done', to: [S.V.kaelenDrum[0] + 0.42, S.V.kaelenDrum[1] - 0.36], v: 1.5 };
     const m = find('_r43', 'pump' + (n === 4 ? 7 : 8 + n)); if (!m || (t > 57)) return { k: 'up' };
     const side = m.x < S.V.cx ? 0.55 : -0.55, to = [m.x + side, m.y + 0.05];
     return { k: 'man' + n, to, v: 1.7, face: dist(e.x, e.y, to[0], to[1]) < 0.2 ? toward(e, m.x, m.y) : null, keep: 'wrist' };
@@ -380,7 +380,7 @@ const SCENES229 = (() => {
   // ================================================================ co-op: the host says of each of the two on its map what he or she keeps to, is
   // doing, wears and looks at; the guest's copy of the figure (a plain sprite until now) does the same
   const ACTS = ['', 'run', 'through', 'above', 'back', 'knee', 'drink', 'strike', 'between', 'look', 'hurt', 'hum', 'string', 'write', 'turf', 'lock', 'down', 'cost', 'whistle', 'point', 'breathe', 'ground', 'slate', 'show', 'wipe', 'drop', 'tear', 'mouth', 'temple'];
-  const KEEPS = ['', 'sit', 'seat', 'kneel', 'sing', 'hush', 'stool', 'belt', 'heart', 'wall', 'wrist', 'hand', 'work', 'carry'];
+  const KEEPS = ['', 'sit', 'seat', 'kneel', 'sing', 'hush', 'stool', 'belt', 'heart', 'wall', 'wrist', 'hand', 'work', 'carry', 'needle'];
   const WEARS = ['', 'sleeve', 'bare', 'shawl', 'shift', 'coat'];
   function told() {
     if (!P() || !hasG()) return undefined; const p = P(), out = [];

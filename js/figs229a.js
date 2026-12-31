@@ -183,6 +183,8 @@ const FIGS229A = (() => {
     // on his knees: "He knelt on the boards" (l.3094); one knee: "He went down on one knee in the water with a dead arm" (l.4467)
     // "Kaelen knelt down and put his hand into the mat of roots" (l.4052): sat back on his heels, bent over, the right hand on the ground and the glass one held to him
     const KNEELS = Object.assign({}, CARRY, RT(-11, 52, 57, [-0.8, -0.4, 0.2]), { lean: 0.98, headPitch: 0.02, headYaw: 0.1, twC: -0.12, gx: 0.1, gy: 0.75, gz: -0.6, coatF: 0.06, coatB: 0.1 }, legs(1.02, 2.5, 0.9, 2.38, 0.9, 0.9)), ONE = legs(1.42, 1.5, -0.04, 1.5, 0, 0.9);
+    // "knelt down on the boards in front of her stool and picked up the needle" (l.3074); and at the plate, "with the drum's warm brass against his shoulder" (l.3216): upright on his knees, both hands before him at the height of a sitting woman's throat
+    const NEEDLE = Object.assign({}, LT(9, 40, shZ - 3, [0.8, -0.4, -0.4]), RT(-5, 38, shZ - 6, [-0.8, -0.4, -0.4]), { fistR: 1, hx: -0.3, hy: 0.6, hz: 0.7, lean: 0.14, headPitch: 0.16, headYaw: 0.05, coatF: 0.06, coatB: 0.1 }, legs(0.12, 1.66, 0.04, 1.6, 0.9, 0.9));
     const TURF = (x, y, z, o) => Object.assign({}, KNEELS, RT(x, y, z, [-0.8, -0.4, 0.2]), { bit: 2, twC: -0.2 }, o || {});
     const BAR = Object.assign({}, LT(37, 56, shZ - 48, [0.5, -0.5, 0.6]), RT(17, 18, shZ - 14, [-0.4, 0.4, -0.8]), { hx: 0.25, hy: 0.6, hz: -0.76, twC: 0.12, lean: 0.36, sway: 3, headPitch: 0.42, headYaw: -0.3, coatF: 0.1, coatB: 0.05 }, ONE);
     const FALL = Object.assign({}, LT(14, 30, 52, [0.7, -0.2, 0.6]), RT(-22, 34, 58), { lean: 1.05, headPitch: 0.4, sway: 6, sink: 8, coatF: 0.1, coatB: 0.12, twC: 0.3 }, legs(0.55, 1.95, 0.2, 1.75, 0.9, 0.9)), OVER = Object.assign({}, FALL, LT(6, 34, 36, [0.7, 0, 0.6]), RT(-18, 40, 34), { lean: 1.5, sway: 12, sink: 32, headPitch: 0.55, headYaw: 0.3 });
@@ -226,6 +228,7 @@ const FIGS229A = (() => {
       // the collar pulled open, the thumbnail at the mark, the string held up with its knots and looked at (l.5974, 5976, 6462)
       string: pose(20, [[0, S(SAT)], [0.14, O(SAT, RT(9, 13, 116, [-0.7, 0.3, -0.6]), { headPitch: 0.62, headYaw: -0.25 })], [0.36, O(SAT, RT(10, 13, 113, [-0.7, 0.3, -0.6]), { headPitch: 0.66, headYaw: -0.25, string: 1, fistR: 1 })], [0.52, O(SAT, RT(-8, 32, 126, [-0.8, -0.2, -0.5]), { headPitch: 0.08, headYaw: 0.05, string: 1, fistR: 1 })], [0.78, O(SAT, RT(-8, 33, 127, [-0.8, -0.2, -0.5]), { headPitch: 0.12, headYaw: 0.05, string: 1, fistR: 1 })], [0.9, O(SAT, { headPitch: 0.42, headYaw: 0.2 })], [1, S(SAT)]], { low: 'sit' }),
       kneel: loop(4, 5, (u, a) => Object.assign({}, KNEELS, { lean: 0.98 + 0.008 * a, headPitch: 0.02 + 0.03 * a }), { low: 'kneel' }), kneelDown: pose(7, [[0, S(REST)], [0.5, O(DOWNTO, { fwd: 0, lean: 0.24 })], [1, S(KNEELS)]], { secs: 0.7 }),
+      needle: loop(6, 3.4, (u, a) => Object.assign({}, NEEDLE, RT(-5 + 1.2 * a, 38, shZ - 6 + 1.5 * a, [-0.8, -0.4, -0.4])), { low: 'kneel' }),
       // "a nub of charcoal ... on the underside of the deck-beam" (l.4162): letters, small, the head back
       write: loop(12, 2.2, (u, a) => Object.assign({}, WRITE(-3 + 9 * u - (u > 0.92 ? 9 * (u - 0.92) / 0.08 : 0), 1.6 * sin(u * PI2 * 4), u > 0.92 ? -2 : 0))),
       // "He knelt and packed turf over two of its vents with his right hand and listened until the breathing slowed." (l.620)
