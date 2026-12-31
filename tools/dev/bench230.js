@@ -1,6 +1,7 @@
 // node tools/dev/bench230.js <mode> [key=value ...]            env: PREVIEW_URL, PLAYWRIGHT_MODULE
 // The bench (Phase 230, D): seeded fights of the real fight code, stepped by hand, with nothing drawn. One line of JSON a fight.
 //   run     play every fight that is not in `out` yet, for at most `minutes`; start it again and it goes on from there
+//   node    the same with no browser (tools/dev/world230.js): root=TREE procs=2. Ten seconds to start, and slower a fight than a browser
 //   twice   play a few fights twice (another order, another page) and say whether they are the same fight, step for step
 //   match   play three fights on the bench, and the same three in a page at its own speed: the game's own loop, clock,
 //           timers and drawing. Health lost and blows landed must agree
@@ -199,7 +200,7 @@ function install(how) {
     f.sum = Math.imul(f.sum ^ Math.round((Engine.cam.x * 7 + Engine.cam.y * 13 + p.hp * 17 + f.foes.reduce((n, e) => n + e.x * 19 + e.y * 23 + e.hp * 29, 0)) * 1000), 16777619) >>> 0;
     if (f.trace) (f.all = f.all || []).push(f.foes.map((e) => { const o = {}; for (const k in e) if (e[k] === null || typeof e[k] !== 'object') o[k] = String(e[k]); return o; }));
     if (f.trace) f.trace.push([f.i, count + ' ' + sites.join(' '), +Engine.cam.x.toFixed(2), +Engine.cam.y.toFixed(2), +p.hp.toFixed(1), +(+p.fat).toFixed(0), p.weapons[p.weapon], ...f.foes.map((e) => [+e.x.toFixed(2), +e.y.toFixed(2), +e.hp.toFixed(1), (sees(e) || {}).k || (modShow(e) || {}).mv || e.state, +(e.stun || 0).toFixed(2)].join(' '))]);
-    f.i++; return f.foes.every((e) => e.dead || e.hidden) || f.fell >= 3 || f.i >= f.max;
+    f.i++; return f.foes.every((e) => e.dead || e.hidden) || (f.fell >= 3 && f.s.hand !== 'held') || f.i >= f.max;
   }
   function result() {
     const f = F, p = G.player, g = GUARD.state, down = f.foes.every((e) => e.dead || e.hidden), strikes = STRIKE200.st.strikes - f.strikes0; if (keyDown) guardKey(false); G.keys = {}; F = null; sites = null;
@@ -226,7 +227,7 @@ function bare(root) {
   const wall = performance.now.bind(performance), con = console.warn, warns = []; console.warn = (...a) => { warns.push(a.map((x) => (x && x.stack) || String(x)).join(' ').slice(0, 300)); };
   let w; try { w = require('./world230.js').world(root || path.join(__dirname, '../..')); } finally { vm.createContext = cc; vm.runInContext = rc; }
   void con; if (w.errs.length) throw new Error('the game did not start: ' + JSON.stringify(w.errs.slice(0, 3))); w.timers.length = 0;
-  vm.runInThisContext('(' + install.toString() + ')')('node'); globalThis.BENCH230.wall = wall; return { go: (L, ms) => globalThis.BENCH230.runFor(L, ms || 1e9), warns };
+  vm.runInThisContext('(' + install.toString() + ')')('node'); globalThis.BENCH230.wall = wall; return { go: (L, ms) => globalThis.BENCH230.runFor(L, ms || 1e9), warns, wall };
 }
 async function boot(browser, real) {
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage(); page.errs = [];
@@ -238,6 +239,15 @@ async function boot(browser, real) {
   await page.evaluate(install, real ? 'real' : 'page'); await page.evaluate(() => { BENCH230.wall = window.__wall; }); if (A.set) console.log('set', A.set, JSON.stringify(await page.evaluate((x) => (0, eval)(x), A.set))); return page;
 }
 const launch = () => require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/node_modules/playwright').chromium.launch({ headless: true, args: ['--no-sandbox'] });
+// play with no browser at all: root=TREE says whose game. One game a process: `procs` of them, each with its own share of the seeds
+function node() {
+  const n = +(A.procs || 1);
+  if (n > 1 && !process.env.BENCH_PART) return Promise.all(Array.from({ length: n }, (_, i) => new Promise((ok) => require('child_process').spawn(process.execPath, process.argv.slice(1), { stdio: 'inherit', env: Object.assign({}, process.env, { BENCH_PART: i + '/' + n }) }).on('exit', ok))));
+  const [i, m] = (process.env.BENCH_PART || '0/1').split('/').map(Number), have = new Set(fs.existsSync(A.out) ? lines(A.out).filter((r) => !r.err).map((r) => r.k) : []), todo = specs().filter((s, j) => j % m === i && !have.has(keyOf(s)));
+  fs.mkdirSync(path.dirname(path.resolve(A.out)), { recursive: true }); const w = bare(A.root), t0 = w.wall(); if (A.set) console.log('set', A.set, JSON.stringify((0, eval)(A.set))); let k = 0, bad = 0;
+  while (todo.length && w.wall() - t0 < 60000 * +A.minutes) { const out = w.go(todo.splice(0, 5)); k += out.length; for (const r of out) if (r.err && bad++ < 3) console.log(r.k, r.err); fs.appendFileSync(A.out, out.map((r) => JSON.stringify(r)).join('\n') + '\n'); }
+  console.log(`played ${k} in ${((w.wall() - t0) / 1000).toFixed(0)} s, ${(process.cpuUsage().user / 1e6).toFixed(0)} s of the processor; left ${todo.length}`, bad ? 'FAILED ' + bad : '', [...new Set(w.warns)].slice(0, 3)); process.exit(0);
+}
 const lines = (f) => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean);
 
 async function run() {
@@ -264,5 +274,5 @@ async function match() {
 }
 async function trace() { const browser = await launch(), a = await boot(browser); for (const s of SAMPLES()) { const r = await a.evaluate((s) => BENCH230.runFor([s], 1e9)[0], Object.assign(s, { trace: true })); if (r.err) { console.log(r.err); continue; } const T = r.trace; delete r.trace; console.log(JSON.stringify(r)); const ev = +A.every || 6; for (let i = 0; i < T.length; i += ev) console.log(T[i].join(' | ')); } await browser.close(); }
 const table = () => require('./bench230-table.js')({ A, FOES, CALLINGS, HANDS, lines });
-if (require.main === module) Promise.resolve(({ run, twice, match, table, trace })[MODE]()).catch((e) => { console.error(e); process.exit(1); });
+if (require.main === module) Promise.resolve(({ run, node, twice, match, table, trace })[MODE]()).catch((e) => { console.error(e); process.exit(1); });
 module.exports = { install, bare, boot, launch, FOES, CALLINGS, HANDS, specs, keyOf };
