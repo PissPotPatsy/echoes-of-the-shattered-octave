@@ -1000,7 +1000,7 @@ const PROLOGUE17 = (function () {
 
   // ---------------------------------------------------------------- the extra: start and finish
   function lyraPlayer(p) {
-    p.name = LYRA; p.face = 2; p.weapons = ['hands']; p.weapon = 0; p.pellets = 0; p.gold = 0; p.voice = 0;
+    p.name = LYRA; p.face = 7; p.weapons = ['hands']; p.weapon = 0; p.pellets = 0; p.gold = 0; p.voice = 0;
     p.songs = ['tending'];
     if (!p.inv.some((s) => s.id === 'p17p_slate')) p.inv.push({ id: 'p17p_slate', n: 1 });
     return p;
@@ -1013,7 +1013,7 @@ const PROLOGUE17 = (function () {
     if (!RUN.aware) {
     const ci = Math.max(0, CLASSES.findIndex((c) => c.id === 'cantor'));
     const keep = { name: CREATE.name, cls: CREATE.cls, face: CREATE.face, bio: CREATE.bio, attrs: CREATE.attrs, step: CREATE.step, sign: CREATE.p11cSign };
-    Object.assign(CREATE, { name: LYRA, cls: ci, face: 2, bio: [], attrs: Object.assign({}, CLASSES[ci].attrs), p11cSign: 0 });
+    Object.assign(CREATE, { name: LYRA, cls: ci, face: 7, bio: [], attrs: Object.assign({}, CLASSES[ci].attrs), p11cSign: 0 });
     RUN.starting = true;
     try { startGame(); } finally { RUN.starting = false; Object.assign(CREATE, { name: keep.name, cls: keep.cls, face: keep.face, bio: keep.bio, attrs: keep.attrs, step: keep.step, p11cSign: keep.sign }); }
     }

@@ -304,6 +304,8 @@ const FIGS229B = (() => {
   }
   // where the moving figure is not drawn (a test's still paintings, the first moment of a page) she is in her coat all the same: its still pictures
   if (P9 && typeof animDirectionalSprite === 'function') { const _d = animDirectionalSprite; animDirectionalSprite = function (e) { const r = _d.apply(this, arguments); try { if (r && r.sprite && e && e.sprite === 'lyra' && P9.dress(e) === 'coat') for (const x of ['', '_w1', '_w2', '_a1', '_a2']) if (r.sprite === Engine.sprites['lyra' + x] && Engine.sprites['lyra_coat' + x]) return Object.assign({}, r, { sprite: Engine.sprites['lyra_coat' + x] }); } catch (err) { /* the picture as it was */ } return r; }; }
+  // the face for talk: from the ship on, her hair down and the coat's collar (img/p_lyra_coat.jpg)
+  if (P9 && typeof FACES124 !== 'undefined' && FACES124 && FACES124.portrait) { const _p = FACES124.portrait; FACES124.portrait = function (n) { const r = _p.apply(this, arguments); try { return r === 'lyra' && P9.dress(n) === 'coat' ? 'lyra_coat' : r; } catch (e) { return r; } }; }
   return { FIG, WEAR, PARTS, FACES, pieces, paint, state, figureOf, laid: () => sizes };
 })();
 if (typeof window !== 'undefined') window.FIGS229B = FIGS229B;
