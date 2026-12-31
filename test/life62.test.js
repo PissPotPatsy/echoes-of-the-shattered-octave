@@ -4,6 +4,7 @@
 // clean plate) loop all day and night; the others loop about the city by day and drift into the Sunken Court at dusk;
 // the Office feeder walks the court at dawn and dusk only; the plaza's own Hollows and Halder Wick are unchanged.
 'use strict';
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -15,7 +16,7 @@ const frCheck = async (page, file, mod, label) => {
   const tsv = fs.readFileSync(path.join(ROOT, 'tools/i18n/' + file), 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'));
   const pairs = new Map(tsv.map((x) => [x[0], x[1]]));
   const texts = await page.evaluate((m) => window[m].TEXTS, mod);
-  const noFr = texts.filter((t) => !pairs.get(t));
+  const noFr = texts.filter((t) => !pairs.get(t) && !waits(t));
   check(!noFr.length && tsv.every((x) => x.length === 2), label + ': every new string has a French pair (' + noFr.length + ' missing' + (noFr.length ? ': ' + noFr[0].slice(0, 60) : '') + ')');
 };
 

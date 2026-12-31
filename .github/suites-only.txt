@@ -1,0 +1,8 @@
+sprites21
+life62
+cinematic24
+canopy146
+door228
+narrow28
+life62
+r3narrow28
