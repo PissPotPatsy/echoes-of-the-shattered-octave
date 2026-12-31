@@ -73,17 +73,20 @@ async function boot(browser, opts) {
     const atlas = await page.evaluate(() => {
       PRESETS.apply('medium'); __stage('oakhaven', 23.5, 8.5, Math.PI / 2, 0.5); __fr();
       if (!SPRITES21.dev.on()) return { ok: false };
+      // (Phase 229: a figure's larger source painting and its sheet of pieces are never drawn as a sprite, so they are never on a page)
+      const ALL = Object.fromEntries(Object.entries(Engine.sprites).filter(([k]) => !/_(fine|parts)$/.test(k)));
       let n = 0, miss = 0, px = 0;
-      for (const k in Engine.sprites) { const sp = Engine.sprites[k]; const en = SPRITES21.entryFor(sp); if (en) { n++; px += sp.w * sp.h; } else miss++; }
-      const again = SPRITES21.stats.uploads; for (const k in Engine.sprites) SPRITES21.entryFor(Engine.sprites[k]);
+      for (const k in ALL) { const sp = Engine.sprites[k]; const en = SPRITES21.entryFor(sp); if (en) { n++; px += sp.w * sp.h; } else miss++; }
+      const again = SPRITES21.stats.uploads; for (const k in ALL) SPRITES21.entryFor(ALL[k]);
       // a sprite whose pixels change is uploaded again
       const sp = Engine.sprites.lamp, en0 = SPRITES21.entryFor(sp), up0 = SPRITES21.stats.uploads;
       const copy = { ...sp, data: new Uint32Array(sp.data) }; SPRITES21.entryFor(copy); const up1 = SPRITES21.stats.uploads;
-      let padded = 0; { const AL = SPRITES21.consts.AL, pad = (v) => Math.ceil(v / AL) * AL; for (const k in Engine.sprites) { const sp = Engine.sprites[k]; padded += (pad(sp.w) + AL) * (pad(sp.h) + AL); } }
+      let padded = 0; { const AL = SPRITES21.consts.AL, pad = (v) => Math.ceil(v / AL) * AL; for (const k in ALL) { const sp = ALL[k]; padded += (pad(sp.w) + AL) * (pad(sp.h) + AL); } }
       return { ok: true, n, miss, px, padded, max: SPRITES21.consts.MAX_PAGES, page: SPRITES21.consts.PAGE, pages: SPRITES21.pages, pageFill: SPRITES21.pageFill, reupload: SPRITES21.stats.uploads - again, changed: up1 - up0, en0: !!en0, ev: SPRITES21.stats.evictions };
     });
     assert.ok(atlas.ok, 'WebGL2 parity view did not start');
-    assert.equal(atlas.miss, 0); assert.equal(atlas.reupload, 1); assert.equal(atlas.changed, 1);
+    const say = JSON.stringify([atlas.n, atlas.miss, atlas.reupload, atlas.changed, atlas.pages, atlas.ev]);
+    assert.equal(atlas.miss, 0, 'a sprite with no place ' + say); assert.equal(atlas.reupload, 1, 'only the changed one is uploaded again ' + say); assert.equal(atlas.changed, 1, 'the changed one is ' + say);
     // every sprite in the game at once (929 of them by Phase 98, 8.9 Mpx with their gutters) fits the atlas with no page
     // emptied, and the packing wastes less than a quarter of what it takes. (The first budget, 8 pages, was for 400 sprites.)
     // The newest page is still being filled and is not counted (Phase 100: a twelfth page, opened for the last few
