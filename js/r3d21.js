@@ -409,7 +409,7 @@ vec4 r3dLandmarks(float az, float te) {
     const bl = gl.getUniformBlockIndex(p, 'R3DLights'); if (bl !== gl.INVALID_INDEX && bl !== 0xFFFFFFFF) gl.uniformBlockBinding(p, bl, 1);
     // fixed texture units for CORE's samplers, so any pass can bind them once per frame
     gl.useProgram(p);
-    const units = { uTex: 0, uDetail: 1, uLVis: 2, uAtlas: 3, uSkyRows: 4, uCloud: 5 };
+    const units = { uTex: 0, uDetail: 1, uLVis: 2, uAtlas: 3, uSkyRows: 4, uCloud: 5, uL21LMap: 13 };   // (13: js/light21.js's lamp shadow, a kind of sampler that may never share a unit with another)
     for (const k in units) if (u[k]) gl.uniform1i(u[k], units[k]);
     return { p, u };
   }
