@@ -509,11 +509,13 @@ const PARTNER19 = (function () {
     if (w.type === 'bolt') { if (d.quiet) dmg = Math.floor(dmg * 1.4); if (d.cacophony) dmg = Math.floor(dmg * 0.5); }
     if (w.cleave && d.core) dmg = Math.floor(dmg * 1.2);
     if (d.armored && w.blunt) dmg = Math.floor(dmg * 1.5); else if (d.armored && w.type !== 'glass') dmg = Math.max(1, dmg - 3);
-    if (typeof behindMult === 'function') dmg *= behindMult(e, w, S.x, S.y, p);   // (Phase 200) the blow from behind is the partner's too
+    let behind = 1; if (typeof behindMult === 'function') behind = behindMult(e, w, S.x, S.y, p);   // (Phase 200) the blow from behind is the partner's too
+    if (behind > 1) dmg *= behind;
     if (d.coda && typeof codaShield === 'function') dmg = withRng(() => codaShield(e, dmg));
     if (typeof ownTakes === 'function') dmg = ownTakes(e, dmg);   // (Phase 226) and what a foe with a fight of its own takes of it (js/game.js)
-    e.hp -= dmg; e.flash = true; setTimeout(() => { e.flash = false; }, 90);
-    if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, S.x, S.y, true)) e.hp = Math.min(e.hp, 0);   // (Phase 222) at its knee
+    const how = { by: 'guest', kind: w.ranged ? 'shot' : 'swing', w, id: p.weapons[p.weapon], dir: label, x: S.x, y: S.y, behind };
+    hurtEnemy(e, dmg, how); e.flash = true; setTimeout(() => { e.flash = false; }, 90);
+    if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, S.x, S.y, true) && e.hp > 0) hurtEnemy(e, e.hp, how);   // (Phase 222) at its knee
     threat(e, 1, dmg);
     try { Audio_.sfx.hit(e, w); Audio_.sfx.enemy(d, 'hurt'); } catch (x) { /* sound only */ }   // (Phase 207) what was struck, and with what
     if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; e.p19t = 'guest'; e.p19r = B.AGGRO_RETHINK; }

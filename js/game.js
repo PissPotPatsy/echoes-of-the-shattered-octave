@@ -826,8 +826,9 @@ function attack(dirLabel) {
   const behind = behindMult(e, w); if (behind > 1) dmg *= behind;
   if (d.coda) dmg = codaShield(e, dmg);
   dmg = ownTakes(e, dmg);
-  e.hp -= dmg; e.flash = true; setTimeout(() => e.flash = false, 90);
-  if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, c.x, c.y, false)) e.hp = Math.min(e.hp, 0);   // (Phase 222) at its knee
+  const how = { by: 'host', kind: w.ranged ? 'shot' : 'swing', w, id: p.weapons[p.weapon], dir: dirLabel, x: c.x, y: c.y, behind };
+  hurtEnemy(e, dmg, how); e.flash = true; setTimeout(() => e.flash = false, 90);   // (Phase 230) the one place a blow is dealt: js/blow230.js
+  if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, c.x, c.y, false) && e.hp > 0) hurtEnemy(e, e.hp, how);   // (Phase 222) at its knee
   if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(e, w); Audio_.sfx.bell(); } else Audio_.sfx.hit(e, w);   // (Phase 207) what was struck, and with what
   Audio_.sfx.enemy(d, 'hurt');
   if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
