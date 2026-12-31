@@ -294,9 +294,9 @@ const YARD235 = (() => {
   }
   function racks() {
     if (!hasG() || G.mapId !== ARCH || G.map.entities.some((e) => e && e._y235r)) return; rackPaint(); if (!Engine.sprites.y235_rack) return;
-    for (const x of [10.75, 11.75, 12.75, 13.75, 16.35, 17.35, 18.35, 19.25]) G.map.entities.push({ kind: 'deco', sprite: 'y235_rack', x, y: 16.14, facing: PI / 2, scale: 1, solid: false, radius: 0.1, transient: true, _decor: true, _y235r: true, label: TX.rack, glow: 0.14, lightCol: [30, 20, 52] });
+    [10.4, 11.05, 11.7, 12.35, 13.0, 13.65, 14.3, 16.0, 16.65, 17.3, 17.95, 18.6, 19.25].forEach((x, i) => G.map.entities.push(Object.assign({ kind: 'deco', sprite: 'y235_rack', x, y: 16.14, facing: PI / 2, scale: 1, solid: false, radius: 0.1, transient: true, _decor: true, _y235r: true, label: TX.rack }, i % 3 === 1 ? { glow: 0.1, lightCol: [26, 18, 46], _y235g: true } : null)));
   }
-  function rackLight(k) { if (!hasG() || G.mapId !== ARCH) return; const g = Math.round((0.14 + 0.5 * k) * 25) / 25; for (const e of G.map.entities) if (e && e._y235r && e.glow !== g) e.glow = g; }
+  function rackLight(k) { if (!hasG() || G.mapId !== ARCH) return; const g = Math.round((0.1 + 0.3 * k) * 25) / 25; for (const e of G.map.entities) if (e && e._y235g && e.glow !== g) e.glow = g; }
   function setKaelen(l, again) {   // where he is and what he is about at a line, whoever asks (the guest's page as well)
     const i = AL.indexOf(l), is = (k) => i >= mark(AL, k), p = P9(); let at = AT.table, keep = '', face = PI / 2, run = 1.5;
     if (is('steps')) { at = AT.steps; keep = 'sit'; face = -PI / 2; } if (is('kneel')) { at = AT.floor; keep = 'kneel'; face = -PI / 2; } if (is('up')) { at = AT.shelf; keep = 'hum'; face = PI; run = 3.2; } if (is('quiet')) { at = AT.box; keep = ''; face = -0.1; run = 2; }
@@ -358,9 +358,12 @@ const YARD235 = (() => {
   let ears = null; function earsOf() { if (ears == null) { ears = -1; const f = M61().FOLK, by = {}; for (const p of f) by[p.slot] = p; for (const p of f) if (p.g === 'c') { const n = [by[p.slot + 2], by[p.slot - 2]].find((x) => x && x.g === 'w' && x.key !== 'dyer'); if (n) { ears = n.i; break; } } } return ears; }
   // the hands are down when he has done: they were only waiting for him to be quiet
   const people = () => G.map.entities.filter((e) => e && e.kind === 'npc' && typeof e.id === 'string' && e.id.startsWith('p60_q_') && byId(e.id));
+  const told235 = () => (Number(F().y235) | 0) >= 3;   // (down between the two rows, past all of them, and over the wall)
+  // the shelter's benches, end to end: the map's own have gaps between them, and these stand in the gaps
+  function benches() { if (!hasG() || G.mapId !== YARD || G.map.entities.some((e) => e && e._y235b)) return; for (let x = 12.3; x < 24.4; x += 2) for (const y of [7.85, 11.05]) G.map.entities.push({ kind: 'deco', sprite: 'p9p_pew', x, y, facing: 0, scale: 0.7, solid: false, radius: 0.1, transient: true, _decor: true, _y235b: true, use: 'p61_look', label: M61().TX.bench, p61Look: M61().TX.benchLook }); }
   function settle(dt) {   // where they sit (the others move up), and how high: a child is lifted to the bench
     const m = M61(); if (!m) return; const v = dt > 0 ? FALL * dt : 9;
-    for (const e of people()) { const q = byId(e.id); if (m.away(q.i)) { if (q.key === 'dyer' && e._leaving) e._fast = 2.7; continue; } const [x, y] = m.seatNow(q.i), dx = x - e.x; e.x = Math.abs(dx) <= v ? x : e.x + Math.sign(dx) * v; e.y = y; e.yOff = bench(q) !== 'up' && q.g === 'c' ? -0.1 : 0; const vane = S.what === 'y' && S.i >= mark(YL, 'shout'); e.facing = y < 9.4 ? PI / 2 - (vane ? 0.75 : 0.45) : -PI / 2 + (vane ? 0.75 : 0.45); }
+    for (const e of people()) { const q = byId(e.id); if (m.away(q.i)) { if (q.key === 'dyer' && e._leaving) { e._fast = 2.7; if (!e._y235run && !e.hidden && told235()) { e._y235run = true; e._path = [[e.x - 0.3, 9.1], [11, 9.3], [1.6, 7.6]]; } } continue; } const [x, y] = m.seatNow(q.i), dx = x - e.x; e.x = Math.abs(dx) <= v ? x : e.x + Math.sign(dx) * v; e.y = y; e.yOff = bench(q) !== 'up' && q.g === 'c' ? -0.1 : 0; const vane = S.what === 'y' && S.i >= mark(YL, 'shout'); e.facing = y < 9.4 ? PI / 2 - (vane ? 0.75 : 0.45) : -PI / 2 + (vane ? 0.75 : 0.45); }
   }
   // the smoke out of the kiln's own chimney
   let puff = 0, pn = 0; function smoke(dt) {
@@ -426,7 +429,7 @@ const YARD235 = (() => {
   }
   // no music in the yard on that day, from the smoke on, nor in the archive while it is speaking
   const hushed = () => { try { if (!hasG()) return false; const s = stage(); return (G.mapId === YARD && s >= 3 && ((Number(F().r235) | 0) > 0 || S.what === 'y')) || S.what === 'a'; } catch (e) { return false; } };
-  function onLoad() { if (!hasG()) return; kael = null; mate = null; S.end = 0; if (S.what) { S.what = ''; S.i = -1; S.said = 0; SND.off(); } far = null; if (G.mapId === ARCH) racks(); if (G.mapId === YARD) { vanePaint(); settle(0); } }
+  function onLoad() { if (!hasG()) return; kael = null; mate = null; S.end = 0; if (S.what) { S.what = ''; S.i = -1; S.said = 0; SND.off(); } far = null; if (G.mapId === ARCH) racks(); if (G.mapId === YARD) { vanePaint(); benches(); settle(0); } }
   function wire() {
     if (typeof update === 'function') { const _u = update; update = function (dt) { const on = typeof G !== 'undefined' && G.state === 'play', r = _u.apply(this, arguments); if (on) try { tick(dt); } catch (e) { warnOnce('tick', e); } return r; }; }
     if (typeof useDeco === 'function') { const _ud = useDeco; useDeco = function (e) { if (e && e.use === 'y235_next') { if (S.what === 'a' && !guest() && S.t > 0.4) S.skip = true; return undefined; } return _ud.apply(this, arguments); }; }

@@ -1,0 +1,9 @@
+SCENES=tools/dev/_job/film-scenes.js FILM=26,0.35 node tools/dev/_job/shots.js $OUT smoke
+SCENES=tools/dev/_job/film-scenes.js FILM=14,0.35 node tools/dev/_job/shots.js $OUT hands
+SCENES=tools/dev/_job/film-scenes.js FILM=14,0.35 node tools/dev/_job/shots.js $OUT one
+SCENES=tools/dev/_job/film-scenes.js FILM=14,0.35 node tools/dev/_job/shots.js $OUT wait
+SCENES=tools/dev/_job/film-scenes.js FILM=4,0.3 node tools/dev/_job/shots.js $OUT bench outside
+SCENES=tools/dev/_job/film-scenes.js FILM=14,0.35 node tools/dev/_job/shots.js $OUT archsteps
+SCENES=tools/dev/_job/film-scenes.js FILM=14,0.35 node tools/dev/_job/shots.js $OUT archkneel
+SCENES=tools/dev/_job/film-scenes.js FILM=14,0.35 node tools/dev/_job/shots.js $OUT archvoice
+SCENES=tools/dev/_job/film-scenes.js FILM=14,0.35 node tools/dev/_job/shots.js $OUT archroom
