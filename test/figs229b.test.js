@@ -9,6 +9,7 @@
 //   6. sat, knelt and down she is lower and on the ground; the slate is written sat if she is sat;
 //   7. she is no board: from the side she has a depth, narrowest at the waist; from behind there is no face;
 //   8. the rag is on her right hand; the slate turned round has its words on it, and only then;
+//  10. the gorget is at her throat in the white shift (l.2944), and a dress she has put off is not kept in memory;
 //   9. the same picture twice is the same, no random number is drawn, and no figure is out of room for its pieces.
 'use strict';
 const assert = require('assert');
@@ -41,6 +42,11 @@ const MOVES = 'stand walk hum sing cost whistle point breathe ground sit slate s
     await step('which dress she is in', async () => {
       const r = await Q(() => { const e = put(), w = (m, f) => withFlags(m, f, () => F.figureOf(e, P9.dress(e)).sheet.key), s = P('sing', 0, 0, 'shift'), t = P('sing', 0, 0, 'stained'), dark = (q) => count(q, (a, b, c) => a + b + c < 270 && a > 1.25 * c, (x, y) => Math.abs(x) < 7 && y > 104 && y < 134); return { k: [w('lyra_house', {}), w('rootvault', { rite_started: true }), w('oakhaven', { greening: true }), w('deepwoods', { escaped: true, part4: true })], d: [dark(s), dark(t)] }; });
       assert.deepStrictEqual(r.k, ['lyraN229', 'lyraW229', 'lyraS229', 'lyraC229']); assert(r.d[1] > r.d[0] + 60, 'the blood ' + r.d);
+    });
+    await step('the gorget of the Rite; and a dress she has put off is let go', async () => {
+      const r = await Q(() => { const gold = (d) => count(P('stand', 0, 0, d), (a, b, c) => a > 90 && a > 1.8 * c && a < 1.9 * b, (x, y) => Math.abs(x) < 9 && y > 137 && y < 145), e = put(), id = (d) => F.FIG[d].fig.id, let0 = PAINTFOLK.forget; let gone = []; PAINTFOLK.forget = (i) => { gone.push(i); return let0(i); };
+        try { const g = ['shift', 'stained', 'coat'].map(gold); withFlags('lyra_house', {}, () => go(e, 0.5)); gone = []; withFlags('deepwoods', { escaped: true, part4: true }, () => go(e, 0.5)); return { g, gone: gone.map((i) => i === id('shawl')), kept: !gone.includes(id('coat')), again: !!P('stand', 0, 0) }; } finally { PAINTFOLK.forget = let0; } });
+      assert(r.g[0] > 30 && r.g[1] > 15 && r.g[2] < r.g[0] / 2, 'gold ' + r.g); assert.deepStrictEqual([r.gone, r.kept, r.again], [[true], true, true]);
     });
     await step('she walks with her hands in the wool, and sings with them at her sides', async () => {
       const r = await Q(() => { const hands = (s, lo, hi) => count(s, skin, (x, y) => y > lo && y < hi), w = [], dark = (s) => count(s, (a, b, c) => a + b + c < 130, (x, y) => Math.abs(x) < 4 && y > 144 && y < 156); for (let i = 0; i < N('walk'); i++) w.push(hands(P('walk', i, 0), 60, 88)); const s = P('sing', 0, 0); return { w, low: hands(s, 66, 88), wide: [count(s, skin, (x, y) => y > 60 && y < 92 && Math.abs(x) > 36), count(s, skin, (x, y) => y > 104 && y < 128 && Math.abs(x) > 12)], mouth: dark(s) - dark(P('stand', 0, 0)) }; });
