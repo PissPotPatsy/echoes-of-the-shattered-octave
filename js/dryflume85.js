@@ -361,9 +361,9 @@ const DRYFLUME85 = (function () {
     if (typeof armorNoise === 'function') { const _n = armorNoise; armorNoise = function (p) { let n = _n.apply(this, arguments); try { const pp = p || G.player; if (pp.armor && pp.armor.feet === 'a_p85_boots' && G.map && Engine.cam) { const m = G.map, t = m.floorTextures && m.floorTextures[m.floorCells[Math.floor(Engine.cam.y) * m.w + Math.floor(Engine.cam.x)]]; if (/water|shallow/.test(t || '')) n = Math.max(-0.8, n - 0.6); } } catch (e) { /* as worn */ } return n; }; }
     // the hook: what it reaches, it pulls towards you
     if (typeof attack === 'function') { const _a = attack; attack = function () {
-      let before = null; try { if (typeof currentWeapon === 'function' && currentWeapon() && currentWeapon().p85pull) before = new Map(G.ents.filter((e) => e && e.kind === 'enemy' && !e.dead).map((e) => [e, e.hp])); } catch (e) { before = null; }
+      let before = null; try { if (typeof currentWeapon === 'function' && currentWeapon() && currentWeapon().p85pull) before = BLOW230.mark(); } catch (e) { before = null; }
       const r = _a.apply(this, arguments);
-      try { if (before) { const c = Engine.cam; for (const [e, hp] of before) { if (e.dead || e.hp >= hp || (e.def && e.def.boss)) continue; const d = Math.hypot(e.x - c.x, e.y - c.y); if (d < 1.3) continue; const k = Math.min(0.9, d - 1.1), nx = e.x - (e.x - c.x) / d * k, ny = e.y - (e.y - c.y) / d * k; if (!G.map.isBlocked(Math.floor(nx), Math.floor(ny))) { e.x = nx; e.y = ny; } } } } catch (e) { /* a plain blow */ }
+      try { if (before != null) { const c = Engine.cam; for (const [e, n] of BLOW230.foes(before)) { if (e.dead || !(n > 0) || (e.def && e.def.boss)) continue; const d = Math.hypot(e.x - c.x, e.y - c.y); if (d < 1.3) continue; const k = Math.min(0.9, d - 1.1), nx = e.x - (e.x - c.x) / d * k, ny = e.y - (e.y - c.y) / d * k; if (!G.map.isBlocked(Math.floor(nx), Math.floor(ny))) { e.x = nx; e.y = ny; } } } } catch (e) { /* a plain blow */ }
       return r; }; }
   }
   wire();

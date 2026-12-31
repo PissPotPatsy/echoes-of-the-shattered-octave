@@ -43,6 +43,8 @@ const PORTRAITS = (function () {
     pim: 'Pim', wren: 'Pipit', herald: 'The Synod herald', tam: 'Tam', nell: 'Nell',
   };
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const ALSO = { lyra_coat: 'Lyra' };   // (Phase 229) a second portrait of somebody above: Lyra from the ship on (js/figs229b.js asks for it)
+  const known = (id) => has(MAJOR, id) || has(ALSO, id);
 
   // ---------------------------------------------------------------- selection
   // Scored per mood; the highest wins, ties go to the earlier mood here.
@@ -172,7 +174,7 @@ const PORTRAITS = (function () {
   // pixels at those features (brows, lids, mouth corners), plus a few soft shading touches sampled from the face's
   // own tones (a furrow, a mouth opening): the face itself changes expression, the colours stay the portrait's own.
   const FACES = {
-    kaelen: [39, 16, 48.5, 16, 44.5, 28.3, 6], lyra: [39.5, 18, 50.8, 18, 47, 30.5, 7], vane: [38.6, 14.7, 46.75, 14.7, 44, 21.9, 7],
+    kaelen: [39, 16, 48.5, 16, 44.5, 28.3, 6], lyra: [39.5, 18, 50.75, 18, 45.75, 29.75, 7], lyra_coat: [39.5, 18, 50.75, 18, 45.25, 30.75, 7], vane: [38.6, 14.7, 46.75, 14.7, 44, 21.9, 7],
     hetty: [38, 17, 48, 17, 45.4, 25, 8], aldric: [40.6, 14.4, 51, 14.4, 46.9, 25.4, 7],
     halder: [38.3, 23.6, 48.25, 23.6, 46.6, 38, 6], rooke: [45.6, 15.6, 56, 15.6, 51.25, 26.9, 6], vosk: [42.75, 23.4, 54, 23.4, 47.75, 34.4, 8],
     tobiah: [43.75, 16.5, 51.9, 16.5, 48, 29.4, 7], mags: [39.25, 17, 50.5, 17, 45.5, 28.4, 8], quist: [42.5, 21.5, 51.9, 21.5, 46.25, 34, 7],
@@ -276,7 +278,7 @@ const PORTRAITS = (function () {
   const cache = {};   // id -> { mood: dataURL }
   const pending = {}; // id -> Promise
   function ensure(id) {
-    if (!has(MAJOR, id)) return Promise.resolve(null);
+    if (!known(id)) return Promise.resolve(null);
     if (cache[id]) return Promise.resolve(cache[id]);
     if (pending[id]) return pending[id];
     pending[id] = new Promise(resolve => {
@@ -292,10 +294,10 @@ const PORTRAITS = (function () {
   }
   // Synchronous: the cached data URL, or null while it is still being built or unknown.
   function variant(id, mood) {
-    return has(MAJOR, id) && MOODS.includes(mood) && cache[id] ? cache[id][mood] : null;
+    return known(id) && MOODS.includes(mood) && cache[id] ? cache[id][mood] : null;
   }
   const ready = ids => Promise.all((ids || Object.keys(MAJOR)).map(ensure)).then(() => true);
-  const label = (id, mood) => has(MAJOR, id) ? MAJOR[id] + ', ' + mood : '';
+  const label = (id, mood) => known(id) ? (MAJOR[id] || ALSO[id]) + ', ' + mood : '';
 
   // ---------------------------------------------------------------- dialogue hook
   function apply() {
@@ -335,5 +337,5 @@ const PORTRAITS = (function () {
     // ensure() for them and swaps the face in when they are ready (a few milliseconds, once for each person).
   }
 
-  return { MOODS, MAJOR, FACES, pick, variant, ensure, ready, label, apply, has: id => has(MAJOR, id) };
+  return { MOODS, MAJOR, FACES, pick, variant, ensure, ready, label, apply, has: known };
 })();

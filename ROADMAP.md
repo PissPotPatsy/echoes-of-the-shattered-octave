@@ -403,7 +403,7 @@ Seven are ticked here; four more were finished and removed with the stale "next:
 - [x] the ten rooms of Phase 90's plan: the Keel Docks, the dock lamp, the first ladders, the chain-walks, the cobbler's (fourth tier), the black market, the hanging square, the bell-gallery stair, the iron door (seen, not entered), the goods-cage (the shortcut)
 - [x] the dangers: the Bleach below the line; the chain-walks jerk on the chains' beat (stand still and you hold); the gulf; the Lamplighter of the Seventh Chain's glass-fire
 - [x] the Souls rules from the start: three shade-lamps (SOULS91 group h); the keeper's week; his hood and amber glass (rule 5); a Piece in the Heights rings at 528
-- [x] the Umbral folk: Mother Ysolde Carrow, Anselm Dray (boots), the woman under the black canvas (cloak, cloth-pole, the mirror), Joss Feveril; the fifteenth gear set, the Umbral Tiers
+- [x] the Umbral folk: the harbourmaster (nameless, as in the book), Anselm Dray (boots), the woman under the black canvas (cloak, cloth-pole, the mirror), Joss Feveril; the fifteenth gear set, the Umbral Tiers
 - [x] matched to Book Two ch. 9 (15 Nov): the Keel Docks are eleven iron cradles (the Kestrel in the fourth from the end, a Church packet and two freighters); the harbourmaster comes veiled, with two pole-men, and takes your mirror into the velvet bag until you leave the chains; Brenna Corliss's chandlery under the ROPE sign sells black cloth by the bolt
 - [x] **reminder owed:** when the Heights' four keepers are all built, remind the owner of Phase 91's question 4 (trophies and realm gear for the Reach's two keepers): "remind me of 4 later when it is time" (15 Nov) — **answered**: the fourth keeper was built in Phase 97 and the question settled in Phase 98, §2.
 Record: [`story/Game Layer/Phase 92 - The Dawning Heights, part one (text for review).md`](story/Game%20Layer/Phase%2092%20-%20The%20Dawning%20Heights%2C%20part%20one%20(text%20for%20review).md).
@@ -1520,9 +1520,9 @@ Festivals: kept, as a second layer under the Eight Feasts. Festivals follow the 
 - `[x]` **Foraging, Fishing & Harvesting**: Gather willow-bark, reed-pith, and moon-moss; fish at the Flume crossing and sunken pools; harvest raw Light-glass shards from glassrock veins.
 
 ### 2. Combat
-- `[x]` **Directional Melee (Daggerfall-style)**: Drag the mouse to choose **Thrust** (high accuracy, armor-piercing), **Slash Left/Right** (wide arc, bonus vs unarmored), or **Chop Down / Cut Up** (high damage, bonus stagger, lower accuracy).
+- `[x]` **Four cuts**: Drag the mouse and the weapon goes that way: thrust, slash, chop, cut up. It is the picture only; the *weapon* decides what a blow does. (Struck on 30 Dec 2026, Phase 230: a bonus for each cut. It was never built, and a phone or a controller could not choose.)
 - `[x]` **Blocking & Parrying (`Right-Click` / `F`)**: Raise your weapon or shield to block; time it within the parry window during an enemy's `_a1` wind-up frame to deflect the blow and stagger the attacker.
-- `[x]` **Enemy Weak Points**: Aim high or thrust accurately to strike the Steam Golem's open furnace, the Aegis Sentinel's violet chest-core, or a Proctor's hand-press.
+- `[x]` **Weak places**: Reached by where you stand and when, never by aiming high or low: a Steam Golem's knee and the Aegis's (Phase 222), a Chord-Warden's elbow (Phase 225), a bell's grille once it has stopped, a proctor's knee, and his hand while the press is in it (Phase 230). (Struck: the Golem's furnace and the Aegis's chest-core. Nobody strikes either in any book.)
 - `[x]` **Status Effects**:
   - **Bleeding**: Damage over time until bandaged or tended.
   - **Deafened**: Cannot cast Songs or hear enemy audio cues.
@@ -1530,7 +1530,7 @@ Festivals: kept, as a second layer under the Eight Feasts. Festivals follow the 
   - **Frightened**: Reduced attack accuracy and trembling view.
 - `[x]` **Expanded Ranged Weapons**: Rust Coast Crossbow, Glass-Shot Pistol, and **Throwing Knives** (silent, fast, retrievable).
 - `[x]` **Stealth Kills**: Backstab unaware (`idle`) enemies from behind for 3× critical damage (4× with Carder's Knife or throwing knives).
-- `[x]` **Enemy Morale**: Humanoid enemies call nearby allies on alert, flee at low health, and may surrender (offering sovereigns, lore, or their name for the Ledger).
+- `[x]` **Allies called**: Humanoid enemies call others near them on alert. (Struck on 30 Dec 2026: fleeing at low health, surrender, and buying it with coin, lore or a name. Nobody in the four books asks for quarter, and Legionnaires never run.)
 - `[x]` **Boss Phases**: The Wearer, the Requiem, the Phantom Weaver, and the Brood-Mother shift tactics, summon aid, or alter frequencies at 50% health.
 - `[x]` **Elite Named Enemies**: Veteran Legionnaires, Arch-Proctors, and Elder Hounds with distinct names, golden aura tint, higher stats, and guaranteed rare loot.
 - `[x]` **Arena / Trial of the Narrow**: Challenge room in the Under-hedge / Deep Woods with waves of enemies for unique rewards and titles.

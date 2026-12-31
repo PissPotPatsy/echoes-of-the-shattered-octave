@@ -3,7 +3,7 @@
 //  "blocking should cost fatigue, there needs to be fall damage, enemies should follow."
 //
 //    blocking   a blow you block costs fatigue (a parry costs a little, a full block more, more for a heavier blow); with
-//               no fatigue left you cannot raise your guard. The Synod Arsenal in full: blocks with the kite shield cost
+//               no fatigue left the guard is beaten down (Phase 230, js/guard230.js) and you cannot raise it. The Synod Arsenal in full: blocks with the kite shield cost
 //               none (that set's own bonus, as first designed).
 //    falls      the game already hurts you for a drop of more than 0.9 (js/engine.js FALL_SAFE). The Free Captains in
 //               full: the first ship's height of any drop (2.5) costs nothing (that set's own bonus, as first designed).
@@ -42,7 +42,7 @@ const RULES88 = (function () {
       triggerBlock = function () {
         try {
           const p = G.player;
-          if (p && G.state === 'play' && !G.dead && !(p.fat >= 1) && !(typeof UPG !== 'undefined' && UPG.parryCool > 0)) { msg(TX.winded, 'bad', 1600); return undefined; }
+          if (p && G.state === 'play' && !G.dead && !(p.fat >= 1) && !(typeof UPG !== 'undefined' && UPG.parryCool > 0)) { if (!GUARD230.quiet && !GUARD230.broken()) msg(TX.winded, 'bad', 1600); return undefined; }
         } catch (e) { warnOnce('guard', e); }
         return _tb.apply(this, arguments);
       };
@@ -55,10 +55,11 @@ const RULES88 = (function () {
         try {
           const p = G.player; if (!gs || !p) return r;
           const kite = p.armor && p.armor.shield === 'a_kite' && special('kiteblock');
-          let cost = 0;
-          if (gs.parried > q0) cost = B.PARRY;
-          else if (gs.blocked > b0) cost = B.BLOCK + Math.round((Number(dmg) || 0) * B.BLOCK_PER);
-          if (cost && !kite) { const was = p.fat; p.fat = Math.max(0, (p.fat || 0) - cost); if (was >= 1 && p.fat < 1) msg(TX.blockTired, 'bad', 1800); }
+          const parry = gs.parried > q0;
+          // (Phase 230) the cost is counted in js/guard230.js, for you and for a partner alike; with none left the guard is beaten down
+          if (kite && !parry || !(parry || gs.blocked > b0)) return r;
+          if (kite) { const was = p.fat; GUARD230.charge(p, true, dmg); p.fat = Math.max(was, p.fat); return r; }
+          if (GUARD230.charge(p, parry, dmg) && !GUARD230.beat()) msg(TX.blockTired, 'bad', 1800);
         } catch (e) { warnOnce('block', e); }
         return r;
       };

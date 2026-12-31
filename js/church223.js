@@ -14,8 +14,8 @@
 //                    line before he closes it (or through it, and your coat burns): he stands spent. Fire on the boards is a wall
 //                    to him too; over it he can only push you with the shaft. Near him he sweeps the stave round before him.
 //    Aurel Sant      almost a service, always in the same order: the stave high, and down in a line; the stave low, and round, under a guard; both
-//                    hands wide, and the fire climbs: stand close to him, or stand off. Then he bows. "Burning as long as faith
-//                    did" (Book Four, Part One, l.790): his fire is his life. As he fails it sinks: his reach shortens, and so
+//                    hands wide, and the fire climbs: stand close to him, or stand off. Then he bows. It burned "for as long as
+//                    faith did" (Book Four, Part One, l.828): his fire is his life. As he fails it sinks: his reach shortens, and so
 //                    does the shade that keeps the white off you both. He is not killed: it goes out, and he kneels.
 //
 //  Glass-fire on the ground (fires) burns whoever stands in it, and on the Pilgrim Chain the white stands off it. Fire that has hit
@@ -406,7 +406,8 @@ const CHURCH223 = (() => {
     });
   }
   lastSent = { t: -1e9, b: 0 };
-  const api = { step, show, code, heard, fire, shade, shades, lay, snuff, fires, seen, onFire, burning, censerAt, reachOf, reset, S, G2, B, TX, LISTS, DUR, kindOf };
+  const api = { step, open: (e) => !!e.m223 && (e.m223.k === 'spent' || e.m223.k === 'bow'),   // (Phase 230) leaning on his stave; his head bowed over it (js/blow230.js asks)
+    show, code, heard, fire, shade, shades, lay, snuff, fires, seen, onFire, burning, censerAt, reachOf, reset, S, G2, B, TX, LISTS, DUR, kindOf };
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return api;
 })();

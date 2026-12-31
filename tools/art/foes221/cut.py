@@ -2,6 +2,8 @@
 """Phase 222: the five approved paintings cut out of their plain grounds, at the size the game draws its foes.
 
   python3 tools/art/foes221/cut.py [out-folder]      # src/<name>.jpg -> <out>/<name>.png (RGBA, hard edge) and <out>/sheet.png
+  python3 tools/art/foes221/cut.py --fine [names]    # (Phase 229) and for those whose painting is large enough, cut/<name>-fine.png: the same crop at
+                                                     # twice the height, for the moving figure to take its colours from (FINE in js/moves221.js)
 
 The ground is told from the figure by its colour, row by row (the light falls off down each painting), and by GrabCut. What
 a machine cannot tell is drawn by hand below, in the painting's own pixels (467 x 830): the feet and their shadows, the
@@ -42,16 +44,21 @@ P = {
 }
 
 
-def cut_alpha(name, o):   # a painting that is cut out already: its haze is kept where it is more than half there, and its edge darkened as the others' are
+def under(rgb, keep, n):   # (Phase 229) the finer paint is laid under the outline of the small cut, which stays what it was: so its colours go on a few pixels past its own edge
+    if n == 1: return np.dstack([rgb, keep * 255.0]).astype(np.uint8)
+    m = keep.astype(np.uint8); d, lab = cv2.distanceTransformWithLabels(1 - m, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); at = np.zeros((lab.max() + 1, 3), np.float32); at[lab[m > 0]] = rgb[m > 0]; return np.dstack([np.where((m > 0)[..., None], rgb, at[lab]), (d <= 4) * 255.0]).astype(np.uint8)
+
+
+def cut_alpha(name, o, n=1):   # a painting that is cut out already: its haze is kept where it is more than half there, and its edge darkened as the others' are
     im = cv2.imread(os.path.join(HERE, 'src', name + '.png'), -1).astype(np.float32); al = im[..., 3] / 255; ys, xs = np.where(al > 0.5); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
-    H = o['h']; W = round((x1 - x0) * H / (y1 - y0)); A = al[y0:y1, x0:x1]; a = cv2.resize(A, (W, H), interpolation=cv2.INTER_AREA)
+    H = o['h'] * n; W = round((x1 - x0) * o['h'] / (y1 - y0)) * n; A = al[y0:y1, x0:x1]; a = cv2.resize(A, (W, H), interpolation=cv2.INTER_AREA)
     rgb = cv2.resize(im[y0:y1, x0:x1, :3] * A[..., None], (W, H), interpolation=cv2.INTER_AREA) / np.maximum(a, 1e-4)[..., None]; rgb = np.clip(rgb + 0.6 * (rgb - cv2.GaussianBlur(rgb, (0, 0), 0.9)), 0, 255)
     keep = (a > o.get('edge', 0.55)).astype(np.uint8); c, l, st, _ = cv2.connectedComponentsWithStats(keep, connectivity=4); keep = l == 1 + st[1:, 4].argmax()
-    print(name, W, H, 'scale', round(H / (y1 - y0), 4), 'from', (x0, y0)); return np.dstack([rgb, keep * 255.0]).astype(np.uint8)
+    print(name, W, H, 'scale', round(H / (y1 - y0), 4), 'from', (x0, y0)); return under(rgb, keep, n)
 
 
-def cut(name, o):
-    if o.get('alpha'): return cut_alpha(name, o)
+def cut(name, o, n=1):   # n: so many times the game's size
+    if o.get('alpha'): return cut_alpha(name, o, n)
     im = cv2.imread(os.path.join(HERE, 'src', name + o.get('ext', '.jpg'))); h, w = im.shape[:2]
     lab = cv2.cvtColor(cv2.GaussianBlur(im, (3, 3), 0), cv2.COLOR_BGR2LAB).astype(float)
     e = np.concatenate([lab[:, 4:26], lab[:, w - 26:w - 4]], 1); bg = cv2.GaussianBlur(np.median(e, 1).reshape(h, 1, 3), (1, 41), 0)
@@ -76,7 +83,7 @@ def cut(name, o):
         for _ in range(9): a[(a > 0) & (cv2.erode(a, np.ones((3, 3), np.uint8)) == 0) & (g > o['pale'][0]) & (np.arange(w) > o['pale'][1]) & (np.ptp(im.astype(int), 2) < 40)] = 0
         c, l, st, _ = cv2.connectedComponentsWithStats(1 - a, connectivity=4); a[np.isin(l, [i for i in range(1, c) if st[i, 4] < o['holes']])] = 1
     c, l, st, _ = cv2.connectedComponentsWithStats(a, connectivity=8); big = st[1:, 4].max(); a = np.isin(l, [i for i in range(1, c) if st[i, 4] > big * 0.004]).astype(np.uint8)
-    ys, xs = np.where(a); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1; H = o['h']; k = H / (y1 - y0); W = round((x1 - x0) * k)
+    ys, xs = np.where(a); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1; H = o['h']; k = H / (y1 - y0); W = round((x1 - x0) * k) * n; H *= n; k *= n
     A = a[y0:y1, x0:x1].astype(np.float32); al = cv2.resize(A, (W, H), interpolation=cv2.INTER_AREA)
     # the colours come from a little inside the edge (the pale ground bleeds into the last pixel or two of the paint)
     I = cv2.erode(a, np.ones((3, 3), np.uint8), iterations=2)[y0:y1, x0:x1].astype(np.float32) + A * 0.02; wi = cv2.resize(I, (W, H), interpolation=cv2.INTER_AREA)
@@ -84,10 +91,13 @@ def cut(name, o):
     rgb = np.clip(rgb + 0.6 * (rgb - cv2.GaussianBlur(rgb, (0, 0), 0.9)), 0, 255); keep = al > o.get('edge', 0.42)
     rim = keep & ~(np.roll(keep, 1, 0) & np.roll(keep, -1, 0) & np.roll(keep, 1, 1) & np.roll(keep, -1, 1)); hot = (rgb[..., 2] - rgb[..., 0] > 110) & (rgb[..., 2] > 180); rgb = np.where((rim & ~hot)[..., None], rgb * 0.72, rgb)   # the darkened rim the game's other cut-outs have
     print(name, W, H, 'scale', round(k, 4), 'from', (x0, y0))
-    return np.dstack([rgb, keep * 255.0]).astype(np.uint8)
+    return under(rgb, keep, n)
 
 
 def main():
+    if '--fine' in sys.argv:
+        for name in sys.argv[2:] or [n for n in P if n != 'slagghast']: cv2.imwrite(os.path.join(HERE, 'cut', name + '-fine.png'), cut(name, P[name], 2))   # (the slag-ghast has slagghast-back.py for it)
+        return
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'cut'); os.makedirs(out, exist_ok=True); ims = []
     for n, o in P.items(): s = cut(n, o); cv2.imwrite(os.path.join(out, n + '.png'), s); ims.append(s)
     z = 4; sheet = np.full((max(i.shape[0] for i in ims) * z + 40, sum(i.shape[1] * z + 20 for i in ims), 3), (70, 64, 58), np.uint8); x = 10

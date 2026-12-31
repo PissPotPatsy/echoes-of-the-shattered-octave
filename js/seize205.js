@@ -110,13 +110,13 @@ const SEIZE205 = (() => {
           // the partner: its guard turns the seize aside as it turns a blow; held already, no second seize and no blow
           // (review) held already: no second seize and no blow; a guard raised while held turns nothing aside (no escape by guarding)
           if (G2.by) return;
-          const ps = PS(); if (ps && ps.blockT > 0) { S.st.parried++; e.p205prov = true; return _dp.apply(this, arguments); }
+          if (GUARD230.turns(e, 'guest')) { S.st.parried++; e.p205prov = true; return _dp.apply(this, arguments); }
           seizeGuest(e); return;
         }
         if (S.on && isLeg(e) && !e.p205prov && G.state === 'play' && !G.dead) {
           // a parry turns the seize aside, as it turns a blow (the parry's own code answers)
           if (S.by) return;   // already held (by this one, or another whose hands leave no room): no second seize, no blow; (review) and a parry while held frees no one
-          if (typeof UPG !== 'undefined' && UPG.blocking && UPG.parryWindow > 0) { S.st.parried++; e.p205prov = true; return _dp.apply(this, arguments); }
+          if (GUARD230.turns(e)) { S.st.parried++; e.p205prov = true; return _dp.apply(this, arguments); }
           S.by = e; S.hold = B.HOLD; S.presses = 0; S.st.seizes++; say(TX.take, 'bad', 2400);
           // (review) a swing being wound up is dropped: taken by the arms, it never lands (nor becomes a struggle unpressed)
           try { if (typeof STRIKE200 === 'object' && STRIKE200.st && STRIKE200.st.pend) { STRIKE200.st.pend = null; G.attack.t = 0; } } catch (err) { /* none */ }

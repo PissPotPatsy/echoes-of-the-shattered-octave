@@ -5,6 +5,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const ROOT = path.join(__dirname, '..');
 const src = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -84,7 +85,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       T.go('p31_gallery', null, null, 0, 0.8); T.step(1);
       out.windows = G.ents.filter((e) => e.sprite === 'p31_window' && /oilcloth/.test(e.look)).length === 3;
       f.sable_joined = false;
-      let ev = T.use(G.ents.find((e) => e.use === 'p31_desk')); out.desk = /ten years and two hundred and twenty days/.test(ev.b) && /begin again/.test(ev.b);
+      let ev = T.use(G.ents.find((e) => e.use === 'p31_desk')); out.desk = /ten years and a hundred and thirty-one days/.test(ev.b) && /begin again/.test(ev.b);
       f.sable_joined = true; ev = T.use(G.ents.find((e) => e.use === 'p31_desk')); out.deskGone = /cleared/.test(ev.b); f.sable_joined = false;
       out.sheet = G.ents.some((e) => /scriptorium\. scriptorium/.test(e.look || ''));
       out.free = !solidAt(Engine.cam.x, Engine.cam.y);
@@ -189,7 +190,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const tsv = src('tools/i18n/p31-grove.tsv').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'));
     const pairs = new Map(tsv.map((r) => [r[0], r[1]]));
     const texts = await page.evaluate(() => GROVE31.TEXTS);
-    const noFr = texts.filter((t) => !pairs.get(t));
+    const noFr = texts.filter((t) => !waits(t) && (!pairs.get(t)));
     check(!noFr.length && tsv.every((r) => r.length === 2), 'every new string has a French pair (' + noFr.length + ' missing' + (noFr.length ? ': ' + noFr[0].slice(0, 60) : '') + ')');
 
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));

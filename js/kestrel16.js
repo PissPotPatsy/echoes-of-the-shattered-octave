@@ -44,7 +44,7 @@
 //             standing within 3.4 cells she feels the deck move and turns round.
 //    engineer (Pennick, pessimist)     tank_patched and the envelope fitted          gold cost of every upgrade x0.80; builds the new tank
 //    Nell     (the mill; only if pim_safe) the stove is fitted                         once a game day, one Hearth Bread
-//    Jabez      (the tanner; only if twins_named, i.e. he climbed) the lanterns fitted   once a game day, +35 condition to the readied weapon
+//    Jabez      (the tanner; only if twins_named, i.e. he climbed) the lanterns fitted   once a game day, an edge on the readied blade (js/paid230.js)
 //    (Pim Carder, with his mother, sits in the bunk room when pim_safe: the existing NPC, no effect.) Nobody who dies in the
 //    story is ever aboard, and nobody here is story-bound: no flag the main quest reads is set or read for gating anything but
 //    tank_patched, pim_safe, twins_named, part3, part4, coda_done (all set by the story, never by this module).
@@ -79,7 +79,6 @@ const KESTREL16 = (function () {
     DISCOUNT: 0.20,        // the engineer: the gold cost of every upgrade x 0.80 (all base prices are multiples of 5, so exact)
     REST_HOURS: 8, LAMP_HOURS: 6,
     LENS: 30,              // what Mags asks for a new glass
-    MEND: 35,              // Jabez: +35 condition to the readied weapon, once a game day (the whetstone's number)
     LOAF: 1,               // Nell: one Hearth Bread, once a game day
     HOP_HOURS: 4,          // flying the Kestrel between the two moorings
     FAR_HOME_HOURS: 30,    // home from a far country to either mooring (Phase 92) [PROPOSED]
@@ -145,7 +144,7 @@ const KESTREL16 = (function () {
       toCamp: S('the camp in the Deep Woods'),
       hatchLabel: S('The companionway: below-decks'),
       upLabel: S('The companionway: up to the deck'),
-      arriveCourt: S('You come down the ladder into a foot of warm, lit water. The Hollows go on walking their loops and do not look up.'),
+      arriveCourt: S('You come down the ladder into two feet of warm, lit water. The Hollows go on walking their loops and do not look up.'),
       arriveCamp: S('You climb down the baulks and into the smell of the camp fire.'),
     },
     deck: {
@@ -358,11 +357,12 @@ const KESTREL16 = (function () {
         give: S('Give him the bench in the hold.'),
         later: S('Not yet.'),
         done: S('He sets a lantern on the bench, in a window that is not there, and turns it so the light goes the right way. "Bring me what is worn. I will see to the edge."'),
-        doneMsg: S('Jabez has the bench in the hold: once a game day he will put an edge back on your readied weapon (+35 condition).'),
+        doneMsg: S('Jabez has the bench in the hold: once a game day he will put an edge on your readied blade, and it will strike 1 harder for a day.'),
         j: S('Jabez Barker has the bench in the Kestrel\'s hold. Once a day he will see to the edge of whatever I carry.'),
         mend: S('Ask him to see to your weapon.'),
         mendGot: S('He takes it, turns it once in the lantern light, draws it twice along a strip of hide and hands it back. It is as good as it has been.'),
         mendNone: S('"It has had its turn today," he says. "Come back when the day has."'),
+        mendBlunt: S('"There is no edge on that," he says, "and never was."'),
         mendNoWeapon: S('"There is nothing in your hand," he says, "but your hand."'),
         d: [
           S('Every hide I cure aboard smells of the Reach. I leave the hatch open. It is not for the smell.'),
@@ -878,9 +878,8 @@ const KESTREL16 = (function () {
     const wk = p && Array.isArray(p.weapons) ? p.weapons[p.weapon] : null;
     if (!wk || typeof WEAPONS === 'undefined' || !WEAPONS[wk] || WEAPONS[wk].innate) return H.mendNoWeapon;
     if (fint('p16k_mend') === today() + 1) return H.mendNone;
+    if (!PAID230.hone(p, wk)) return H.mendBlunt;   // (Phase 230) an edge, for a day
     fset('p16k_mend', today() + 1);
-    if (!p.weapCond || typeof p.weapCond !== 'object') p.weapCond = {};
-    p.weapCond[wk] = Math.min(100, (typeof getWeaponCond === 'function' ? getWeaponCond(wk) : 100) + B.MEND);
     return H.mendGot;
   }
 

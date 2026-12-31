@@ -121,13 +121,13 @@ const OFFICE221 = (() => {
     if (d.press && p.glassed && !guestTurn()) { G.glassLock = 8; say('The proctor strikes your glass with a hand-press tuned to 741. Your arm locks rigid, ringing flat.'.replace('The proctor', nm), 'bad'); sfx('press'); }
     const q = parries(), s0 = e.stun || 0, ps = guestTurn() ? PS() : null; sfx('enemy', d, 'attack');
     damagePlayer(dmg, d.name);
-    if (parries() > q || (ps && ps.blockT > 0)) { if (o.light) e.stun = s0; if (!ps) { try { MOTION10.parry.fire({ x: e.x, y: e.y, kind: 'parry' }); } catch (err) { /* no sparks */ } } return 'turned'; }
+    if (parries() > q || (ps && GUARD230.turns(e, 'guest'))) { if (o.light) e.stun = s0; if (!ps) { try { MOTION10.parry.fire({ x: e.x, y: e.y, kind: 'parry' }); } catch (err) { /* no sparks */ } } return 'turned'; }
     return 'hit';
   }
   // the other traveller too, when something of his falls on both: done after his step (js/partner19.js alsoOn), as a blow is
   const others = [];
   const also = (e, fn) => { if (PS()) others.push([guestTurn() ? 'host' : 'guest', e, fn]); };
-  function doOthers() { while (others.length) { const [who, e, fn] = others.shift(); let g = null, was = false; try { g = GUARD.state; was = g.inMelee; g.inMelee = true; } catch (err) { g = null; } try { PARTNER19.alsoOn(who, e, fn); } catch (err) { warnOnce('also', err); } finally { if (g) g.inMelee = was; } } }
+  function doOthers() { while (others.length) { const [who, e, fn] = others.shift(); let g = null, was = false, foe = null; try { g = GUARD.state; was = g.inMelee; foe = g.foe; g.inMelee = true; g.foe = e; } catch (err) { g = null; } try { PARTNER19.alsoOn(who, e, fn); } catch (err) { warnOnce('also', err); } finally { if (g) { g.inMelee = was; g.foe = foe; } } } }
   const heading = (e) => Math.atan2(Engine.cam.y - e.y, Engine.cam.x - e.x);
   const walk = (e, a, k, dt) => moveWithSlide(e, Math.cos(a) * e.def.speed * (e.slowed ? 0.6 : 1) * k * dt, Math.sin(a) * e.def.speed * (e.slowed ? 0.6 : 1) * k * dt, e);
   // whoever he is after is moved by him (hauled in, shoved off), as far as walls let them
@@ -198,7 +198,7 @@ const OFFICE221 = (() => {
   }
   // to the host, whoever's turn it is (inside the partner's, js/partner19.js sends msg() to the guest: those wait for tick)
   const later = [];
-  const say2 = (t, k) => { try { if (guestTurn()) later.push([t, k]); else msg(t, k || '', 2600); } catch (e) { /* no HUD */ } };
+  const say2 = (t, k, ms) => { try { if (guestTurn()) later.push([t, k, ms]); else msg(t, k || '', ms || 2600); } catch (e) { /* no HUD */ } };
   const both = (t, k) => { say2(t, k); tellG(t, k); };
   function marine(e, dt, dist, see) {
     if (!e._o221in) { e._o221in = true; if (dist > 1.6) return act(e, 'drop'); }
@@ -370,6 +370,9 @@ const OFFICE221 = (() => {
     }
     if (e.stun > 0 || e.state !== 'chase' || e._p12net > 0) { if (o.k === 'haul' || o.k === 'throwHook') letGo(e); e.o221 = null; }
   }
+  // (Phase 230) when he stands open: a blow cannot miss him, and counts half as much again (js/blow230.js asks)
+  const OPEN = { hushwarden: /^(lift|spill)$/, bosun: /^recount$/, captain: /^spent$/, pressman: /^(write|pick)$/, outrider: /^load$/, marine: /^lost$/ };
+  const open = (e) => { const o = e.o221, R = OPEN[kindOf(e)]; return !!(o && R && R.test(o.k)); };
   // a swing thrown (whether or not it finds anyone): hauled, a blade cuts the line
   function swung(w, guest) {
     if (w && !w.ranged) for (const e of waiting) { if (gone(e) || e.state !== 'chase') waiting.delete(e); else e.o221p = 0; }
@@ -476,7 +479,7 @@ const OFFICE221 = (() => {
   }
   // (Phase 222) the parts of a foe's own fight, for the other foes that have one (js/machines222.js, js/church223.js)
   const kit = { blow, heading, walk, drag, shove, level, parries, guestTurn, isGuest, say, say2, both, tellG, also, unguarded, toView, ground, groundRing, postAt, PS, SY, sfx, clamp };
-  const api = { kit, step, struck, swung, show, code, heard, hushed, refuses, nameOf, reset, S, G2, rings, B, TX, LISTS, DUR, lines };
+  const api = { kit, step, open, struck, swung, show, code, heard, hushed, refuses, nameOf, reset, S, G2, rings, B, TX, LISTS, DUR, lines };
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return api;
 })();

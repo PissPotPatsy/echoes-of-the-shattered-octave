@@ -333,7 +333,7 @@ const SYNC19 = (function () {
     st.dir = inp.dir;
     let fwd = inp.f, str = inp.r, mag = Math.hypot(fwd, str);
     if (mag > 1) { fwd /= mag; str /= mag; mag = 1; }
-    const spd = base * (inp.run ? 1.7 : 1), cs = Math.cos(st.dir), sn = Math.sin(st.dir);
+    const spd = base * (inp.block ? GUARD230.B.PACE : inp.run ? 1.7 : 1), cs = Math.cos(st.dir), sn = Math.sin(st.dir);
     const wx = (cs * fwd - sn * str) * spd, wy = (sn * fwd + cs * str) * spd;
     const blend = 1 - Math.exp(-(mag > 0.05 ? 15 : 22) * dt);
     st.vx += (wx - st.vx) * blend; st.vy += (wy - st.vy) * blend;
@@ -349,11 +349,11 @@ const SYNC19 = (function () {
     const [seq, f, r, bits, dir, pitch, act, ap] = a;
     if (!isInt(seq) || seq < 0 || seq > 1e9) return null;
     if (!isInt(f) || !isInt(r) || f < -100 || f > 100 || r < -100 || r > 100) return null;
-    if (!isInt(bits) || bits < 0 || bits > 3) return null;
+    if (!isInt(bits) || bits < 0 || bits > 7) return null;   // 1 run, 2 guard up, 4 changes with every new press of the guard (Phase 230)
     if (!isNum(dir) || Math.abs(dir) > 1000) return null;
     if (!isInt(pitch) || pitch < -40 || pitch > 40) return null;
     if (!isInt(act) || act < 0 || act > 9 || !isInt(ap) || ap < 0 || ap > 15) return null;
-    return { seq, f: f / 100, r: r / 100, run: !!(bits & 1), block: !!(bits & 2), dir: wrapAng(dir), pitch, act, ap };
+    return { seq, f: f / 100, r: r / 100, run: !!(bits & 1), block: !!(bits & 2), press: (bits & 4) >> 2, dir: wrapAng(dir), pitch, act, ap };
   }
 
   // ---------------------------------------------------------------- interpolation buffers
@@ -685,13 +685,14 @@ const SYNC19 = (function () {
     const ctx = hostCtx(), base = speedOf(H.spdAttr) * limpOf(true);
     adoptPartner();
     const held = partnerBlocked();
-    let blockEdge = false;
+    if (gs.press == null && ins.length) gs.press = ins[0].press;
+    const block0 = gs.block; let pressed = false;   // (Phase 230) a new press may come while the guard is still up: it is a new parry all the same
     for (const d of ins) {
       if (d.seq <= gs.lastSeq) continue;
       if (gs.lastSeq >= 0 && d.seq - gs.lastSeq > B.SEQ_JUMP) { gs.rejected++; reject('in-jump'); continue; }
       gs.lastSeq = d.seq; gs.inputs++; ST.inputs++;
       if (gs.inputs === 1) hold(0);   // its first step: the newcomer has built the world and is speaking again
-      if (d.block && !gs.block) blockEdge = true;
+      if (d.press !== gs.press) { gs.press = d.press; if (d.block) pressed = true; }
       gs.pitch = d.pitch; gs.act = d.act; gs.ap = d.ap; gs.block = d.block; gs.run = d.run; if (!held) gs.dir = d.dir;
       if (ep !== H.ep || H.frozen || held || H.mapPending) { gs.vx = gs.vy = 0; continue; }   // an input from before the last map change moves nothing
       if (gs.budget < B.STEP * 0.999) { gs.rejected++; reject('in-budget'); continue; }   // faster than real time: dropped
@@ -703,7 +704,8 @@ const SYNC19 = (function () {
       sample(gs.buf, gt, { x: gs.x, y: gs.y, feet: gs.feet, dir: gs.dir, act: gs.act, ap: gs.ap, spd: Math.hypot(gs.vx, gs.vy) });
     }
     if (ins.length) { gs.lastInputAt = t; writePartner(); }
-    if (blockEdge) partnerInput({ t: 'block' });
+    if (pressed) partnerInput({ t: 'block', on: true }); else if (gs.block && !block0) partnerInput({ t: 'block', on: true, quiet: true });
+    if (!gs.block && (block0 || pressed)) partnerInput({ t: 'block', on: false });
   }
   function entBySid(sid) { const m = G.map; for (let i = 0; i < m.entities.length; i++) { const e = m.entities[i]; if (H.sid.get(e) === sid) return e; } return null; }
   function onAct(p, from) {
@@ -838,7 +840,7 @@ const SYNC19 = (function () {
     try {
       pl.name = cleanName(cd.name);
       const cls = CLASSES.find((k) => k.id === cd.cls); if (cls) pl.cls = cls;
-      if ([1, 2, 3, 4, 5, 6].includes(cd.face)) pl.face = cd.face;
+      if ([1, 2, 3, 4, 5, 6, 7].includes(cd.face)) pl.face = cd.face;
       const ws = Array.isArray(cd.weapons) ? cd.weapons.filter((w) => typeof w === 'string' && own(WEAPONS, w)).slice(0, 9) : [];
       if (ws.length) { pl.weapons = ws; pl.weapon = clampN(cd.weapon | 0, 0, ws.length - 1); }
       if (cd.attrs && typeof cd.attrs === 'object') for (const k of ATTRS) if (isNum(cd.attrs[k])) pl.attrs[k] = clampN(cd.attrs[k], 0, 100);
@@ -1188,6 +1190,7 @@ const SYNC19 = (function () {
     pl.hpMax = n(me.hpMax, 1, 9999, pl.hpMax); pl.hp = n(me.hp, 0, pl.hpMax, pl.hp);
     pl.voiceMax = n(me.voiceMax, 1, 9999, pl.voiceMax); pl.voice = n(me.voice, 0, pl.voiceMax, pl.voice);
     pl.level = Math.round(n(me.lvl, 1, 99, pl.level)); pl.xp = Math.round(n(me.xp, 0, 1e7, pl.xp));
+    try { GUARD230.told(me); } catch (e) { reject('guard'); }   // (Phase 230) the breath it has left, and what came of its guard
     const wasDown = C.down; C.down = me.down === true;
     if (C.down && !wasDown) G.hurtT = 0.25;
     C.partner = { down: C.down, downLeft: n(me.downLeft, 0, 999, 0), revive: n(me.revive, 0, 1, 0), loot: me.loot === 'guest' ? 'guest' : 'host', xpEarned: Math.round(n(me.xpEarned, 0, 1e7, 0)),
@@ -1223,7 +1226,7 @@ const SYNC19 = (function () {
     const mag = Math.hypot(fwd, str); if (mag > 1) { fwd /= mag; str /= mag; }
     const pose = myPose(), block = !!(typeof UPG !== 'undefined' && UPG && UPG.blocking);
     const dirQ = Math.round(wrapAng(c.dir) * 10000) / 10000;
-    const wire = [++C.seq, Math.round(clampN(fwd, -1, 1) * 100), Math.round(clampN(str, -1, 1) * 100), (run ? 1 : 0) | (block ? 2 : 0), dirQ, Math.round(clampN(c.pitch, -40, 40)), pose.act, pose.ap];
+    const wire = [++C.seq, Math.round(clampN(fwd, -1, 1) * 100), Math.round(clampN(str, -1, 1) * 100), (run ? 1 : 0) | (block ? 2 : 0) | (typeof GUARD230 === 'object' && GUARD230.n & 1 ? 4 : 0), dirQ, Math.round(clampN(c.pitch, -40, 40)), pose.act, pose.ap];
     return { wire, inp: decodeInput(wire) };
   }
   // the host's things that this page shows by one of its own (claimed) and that a module of this page has since taken away
@@ -1556,8 +1559,8 @@ const SYNC19 = (function () {
   attack = function (dirLabel) {
     if (!C.on) return ORIG.attack.apply(this, arguments);
     if (G.attack.t > 0 || G.song.t > 0) return;
-    const w = currentWeapon();
-    G.attack.t = w.speed; G.attack.dur = w.speed; G.attack.dirLabel = dirLabel;
+    const w = currentWeapon(), sp = ARMS12.grip(G.player.weapons[G.player.weapon], () => w.speed);   // (Phase 230) as slow as the host will have it (js/arms12.js)
+    G.attack.t = sp; G.attack.dur = sp; G.attack.dirLabel = dirLabel;
     try { if (w.ammo) (w.ammo === 'bolts' ? Audio_.sfx.bow() : Audio_.sfx.shot()); else Audio_.sfx.swing(w); } catch (e) { /* no audio yet */ }
     sendAction({ a: 'atk', dir: SWINGS.includes(dirLabel) ? dirLabel : 'thrust', w: clampN(G.player.weapon | 0, 0, 15) });
   };

@@ -3,6 +3,7 @@
 // SHOTS=<dir> writes screenshots there (Medium and Cinematic).
 'use strict';
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const URL = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
 const SHOTS = process.env.SHOTS || '';
 const fs = require('fs'), path = require('path');
@@ -62,7 +63,7 @@ async function boot(browser, viewport, opts) {
     const tsv = fs.readFileSync(path.join(__dirname, '..', 'tools', 'i18n', 'p16-kestrel.tsv'), 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'));
     const pairs = new Map(tsv.map((r) => [r[0], r[1]]));
     const texts = await ev(() => KESTREL16.TEXTS);
-    const noFr = texts.filter((t) => !pairs.get(t));
+    const noFr = texts.filter((t) => !waits(t) && (!pairs.get(t)));
     check(noFr.length === 0 && tsv.every((r) => r.length === 2), 'every registered string has a French pair (' + noFr.length + ' missing)');
     check(!tsv.some((r) => /\b(Le Hush|les Hollows|Cantor\b|the Hedge|the Narrow)\b/.test(r[1])), 'the French follows the glossary terms');
 
@@ -271,13 +272,13 @@ async function boot(browser, viewport, opts) {
       const l0 = G.count('p12_hearth_bread'); K.giveLoaf(); const l1 = G.count('p12_hearth_bread'); K.giveLoaf(); const l2 = G.count('p12_hearth_bread');
       G.day = 41; K.giveLoaf(); const l3 = G.count('p12_hearth_bread');
       out.loaf = [l1 - l0, l2 - l1, l3 - l2];
-      const wk = p.weapons[p.weapon]; p.weapCond = {}; p.weapCond[wk] = 20; G.day = 50;
-      const t1 = K.mendWeapon(); const c1 = p.weapCond[wk]; K.mendWeapon(); const c2 = p.weapCond[wk]; G.day = 51; K.mendWeapon(); const c3 = p.weapCond[wk];
+      p.weapons = ['sword', 'mace']; p.weapon = 1; p.edge = null; G.day = 50; K.mendWeapon(); const c0 = p.edge ? 1 : 0; p.weapon = 0; const left = () => Math.round(PAID230.edge(p, 'sword'));   // (Phase 230) an edge for a day, on what has one
+      K.mendWeapon(); const c1 = left(); G.tod += 0.25; K.mendWeapon(); const c2 = left(); G.day = 51; K.mendWeapon(); const c3 = left(); out.none = c0;
       out.mend = [c1, c2, c3];
       return out;
     });
     check(dly.loaf.join() === '1,0,1', 'Nell gives one Hearth Bread per game day (' + dly.loaf.join() + ')');
-    check(dly.mend.join() === '55,55,90', 'Hob adds exactly 35 condition once per game day (' + dly.mend.join() + ')');
+    check(dly.none === 0 && dly.mend.join() === '24,18,24', 'Hob puts an edge on a blade once per game day, for a day, and none on a mace (' + dly.mend.join() + ')');
 
     // ---------------------------------------------------------------- Mags: signs, only when she can see your face
     const mg = await ev(() => {

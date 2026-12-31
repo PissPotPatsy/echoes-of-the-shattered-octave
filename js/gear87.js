@@ -238,7 +238,7 @@ const GEAR87 = (function () {
         try {
           if (G.player && G.player.hp < hp0 && special('ring')) {   // the bell-plate rings: the Cacophony near you takes 3
             const c = Engine.cam;
-            for (const e of G.ents) if (e && e.kind === 'enemy' && !e.dead && !e.hidden && e.def && e.def.cacophony && Math.hypot(e.x - c.x, e.y - c.y) < 2.6) { e.hp -= 3; e.flash = true; if (e.hp <= 0 && typeof killEnemy === 'function') killEnemy(e, false); }
+            for (const e of G.ents) if (e && e.kind === 'enemy' && !e.dead && !e.hidden && e.def && e.def.cacophony && Math.hypot(e.x - c.x, e.y - c.y) < 2.6) { hurtEnemy(e, 3, { by: 'host', kind: 'gear', id: 'ring', x: c.x, y: c.y }); e.flash = true; if (e.hp <= 0 && typeof killEnemy === 'function') killEnemy(e, false); }
           }
         } catch (er) { warnOnce('ring', er); }
         return r;
@@ -248,23 +248,16 @@ const GEAR87 = (function () {
     if (typeof attack === 'function') {
       const _at = attack;
       attack = function () {
-        const before = new Map(); const t0 = G.attack && G.attack.t;
-        try { for (const e of G.ents) if (e && e.kind === 'enemy' && !e.dead) before.set(e, e.hp); } catch (er) { /* none */ }
+        const t0 = G.attack && G.attack.t;
         const r = _at.apply(this, arguments);
         try {
           const wid = G.player.weapons[G.player.weapon], w = WEAPONS[wid] || {};
-          for (const [e, hp] of before) {
-            if (e.dead || !(e.hp < hp)) continue;
-            let k = 0;
-            if (e.type === 'golem' && special('golem')) k += 0.3;
-            if (FLINT.includes(wid) && special('flint')) k += 0.15;
-            if (k) { e.hp -= Math.max(1, Math.round((hp - e.hp) * k)); if (e.hp <= 0 && !e.dead && typeof killEnemy === 'function') killEnemy(e, false); }
-          }
           if (w.ranged && special('deck') && G.attack && !(t0 > 0) && G.attack.t > 0) { G.attack.t *= 0.67; G.attack.dur = G.attack.t; }
         } catch (er) { warnOnce('strike', er); }
         return r;
       };
     }
+    BLOW230.piece({ adds: (c) => (c.e.type === 'golem' && special('golem', c.p) ? c.n * 0.3 : 0) + (FLINT.includes(c.id) && special('flint', c.p) ? c.n * 0.15 : 0) });   // (Phase 230) counted in the blow, and in its number
     // Synod cover: three Registry pieces (or three of the Proctors') are taken for a clerk, as the robes are
     if (typeof wearingDisguise === 'function') {
       const _wd = wearingDisguise;

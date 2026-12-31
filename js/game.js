@@ -320,12 +320,16 @@ function updateNarrow(dt, moving, running) {
   const p = G.player;
   const an = armorNoise();
   let floor = moving ? (running ? 4.2 + an * 1.3 : 2.4 + an) : 1.0;
+  // (Phase 230) Heavy Footfalls; Hedge-Step, but never so little that the Hush leans in; Keeper of the Narrow (js/paid230.js)
+  if (moving && running && typeof PAID230 !== 'undefined' && PAID230.trait(p, 'heavy_foot')) floor += PAID230.B.LOUD;
+  if (moving && p.advantages && p.advantages.hedgestep) floor = Math.max(Math.min(floor, 1.6), floor * 0.75);
+  const keeper = !!(p.perks && p.perks.silentstep); if (!moving && keeper) floor = 2;
   if (G.murmurT > 0) { floor = Math.max(floor, 2.6); G.murmurT -= dt; }
   if (G.whistleT > 0) { floor = Math.max(floor, 2.2); G.whistleT -= dt; }
   // decay toward floor
   if (G.noise > floor) G.noise = Math.max(floor, G.noise - dt * 1.4); else G.noise = Math.min(floor, G.noise + dt * 3);
   // the Hush
-  if (G.map.siphoned && G.noise < 1.5 && G.whistleT <= 0 && !(G.boreHold > 0) && !G.escapeTimer) { G.stillT += dt; } else { G.stillT = Math.max(0, G.stillT - dt * 2); }
+  if (G.map.siphoned && G.noise < 1.5 && G.whistleT <= 0 && !(G.boreHold > 0) && !G.escapeTimer) { G.stillT += keeper ? dt / 2 : dt; } else { G.stillT = Math.max(0, G.stillT - dt * 2); }
   const was = G.unwriting; G.unwriting = G.stillT > 7;
   if (G.unwriting && !was) msg('You are too still. Something leans in. Your fingertips are going cold. Move, or murmur (N).', 'bad');
   if (G.unwriting) { p.hp -= dt * 0.8; $('#view').classList.add('unwrite'); if (p.hp <= 0) die('unwrite'); }
@@ -675,7 +679,7 @@ function killEnemy(e, byGlass) {
   else if (e.def.machine === 'golem' && typeof MACHINES222 !== 'undefined' && MACHINES222) msg(MACHINES222.lastWords(e), 'good', 4000);   // (Phase 222) "the whole machine sat down in a screaming cloud of white vapor and did not get up" (Book One, l.3256)
   else if (e.def.faith) faithDown(e);
   else msg(`${theName(e.def.name, true)} is destroyed.`, 'good', 3000);
-  if (byGlass && e.def.cacophony) { const p = G.player; p.hp = Math.min(p.hpMax, p.hp + 4); p.glass = Math.min(100, p.glass + 3); fx('glass', 400); msg('The glass drinks what it broke. The ring is fuller. The tideline climbs.', 'warn'); if (p.glass >= 100) die('heartglass'); }
+  if (byGlass && e.def.cacophony) { const p = G.player; const temper = !!(p.perks && p.perks.glass_drinker); p.hp = Math.min(p.hpMax, p.hp + (temper ? 8 : 4)); p.glass = temper ? Math.max(0, p.glass - 2) : Math.min(99, p.glass + 3); fx('glass', 400); msg(temper ? 'The glass drinks what it broke, and lies quieter for it. The tideline goes down a little.' : 'The glass drinks what it broke. The ring is fuller. The tideline climbs.', temper ? 'good' : 'warn'); }   // (Phase 230, rulings of 30 Dec, 15: hounds never turn a Glass-Hand to the end. Only the story may)
   dropLoot(e);
   if (e.type === 'aegis') aegisDestroyed(e);
   if (e.type === 'weaver' || e.type === 'pressman') wgBossDown(e);
@@ -705,11 +709,12 @@ function sableReturn(g, accused) {
 }
 function talkHew(e) {
   const f = G.flags;
-  if (f.hew_thanked) { msg('Hew Callan sits by the pumps, saying his own name under his breath, to keep it.', 'voice', 5000); return; }
-  f.hew_thanked = true; G.state = 'event';
-  showEvent('Hew Callan', "The Hollow at the pumps has stopped counting. He is looking at his hands as if somebody has just handed them to him. \"Hew,\" he says. \"Hew Callan. Pump-man. Depot Two.\" His voice is rusty, as if it has not been his for a long time. \"I told Mags I'd be home by Dawnday. What day is it?\" You tell him the year as well. He takes that the way a man takes a blow he saw coming. Then he digs in his coat and presses something into your hand: his pump-shift purse, and a brass gear off the old engine. \"For the lamp-money. And for the scribe, if you see her. Tell her — no. I'll tell her. I owe her a name.\"", [
-    { t: 'Take it, and tell him where Mags will be.', f: () => { G.player.gold += 20; gainItem('v_gear'); questXp(40); Audio_.sfx.pickup(); msg('You take 20 sovereigns and a Brass Governor-Gear.', 'good', 4000); journal('side', "Hew Callan is himself again, at the pumps in the quarry. He gave me his shift purse and a brass gear, and asked after Mags."); } },
-    { t: 'Keep your purse. Go home to her.', f: () => { f.hew_home = true; questXp(60); msg('Hew Callan nods, once, and keeps his purse.', 'good', 4000); journal('side', "Hew Callan is himself again. I told him to keep his purse and go home to Mags. He says he will, once the shift is done. Old habits."); } },
+  // (Ruled 30 Dec 2026) he stops, says his name once, and goes back to the pump: Bettis Renn is the first person ever given a name back.
+  // hew_pump marks it; a save from before keeps the man it met (hew_home, his letter)
+  if (f.hew_thanked) { msg(f.hew_pump ? 'Hew Callan is at the pump, up and down, up and down. He does not stop again.' : 'Hew Callan sits by the pumps, saying his own name under his breath, to keep it.', 'voice', 5000); return; }
+  f.hew_thanked = true; f.hew_pump = true; G.state = 'event';
+  showEvent('Hew Callan', "The Hollow at the pumps stops. His hands stay on the handle, and the handle stays where it is, halfway down. \"Hew,\" he says. \"Hew Callan.\" His voice is rusty, as if it has not been his for a long time. He says it once. He seems to listen for whoever said it.<br><br>Then he leans, and the handle goes down, and he goes back to it. Up and down. Up and down.", [
+    { t: 'Leave him to it.', f: () => { questXp(60); journal('side', "Hew Callan stopped at the pumps in the quarry, and said his own name, once, and went back to the pump. I do not know how much of him heard it."); } },
   ]);
 }
 
@@ -779,9 +784,10 @@ function behindMult(e, w, fx, fy, who) {
   const p = who || G.player;
   return (w.behind === 4 || (p.advantages && p.advantages.backstabber) || (p.perks && p.perks.backstabber)) ? 4 : 3;
 }
-// (Phase 226) what a foe with a fight of its own takes of a blow that has landed (js/wearer226.js: what it has learned; js/nineteen226.js:
-// twice, over the slack chain). Asked here, before the blow is told, so that the number told is the number taken; js/partner19.js asks too
-function ownTakes(e, dmg) { const f = dmg > 0 && e.def && e.def.own && typeof FIGHTS225 !== 'undefined' ? FIGHTS225.of(e) : null; return f && f.takes ? f.takes(e, dmg) : dmg; }
+// (Phase 226) what a foe with a fight of its own takes of whatever hurts it (js/wearer226.js: what it has learned; js/slag228.js: hot, the half;
+// js/quiet226.js: what does not go through it). Asked in one place, hurtEnemy (js/blow230.js), for every blow, Song and fire alike
+function ownTakes(e, dmg, how) { const f = dmg > 0 && e.def && e.def.own && typeof FIGHTS225 !== 'undefined' ? FIGHTS225.of(e) : null; return f && f.takes ? f.takes(e, dmg, how || {}) : dmg; }
+const DULL = 'The pellet cannot ring inside the quiet. It drops like a dropped coat.';
 function attack(dirLabel) {
   const p = G.player; const w = currentWeapon(); if (G.attack.t > 0 || G.song.t > 0) return;
   if (w.type === 'glass' && G.glassLock > 0) { msg('Your glass arm is locked rigid, ringing flat.', 'bad', 1500); return; }
@@ -809,32 +815,16 @@ function attack(dirLabel) {
   if (!best) { if (!w.ranged) msg(`Your ${dirLabel || 'swing'} finds nothing but air.`, '', 1200); return; }
   const e = best, d = e.def;
   if (e.kind === 'npc') { assaultCivilian(e); return; }
-  // hit chance
-  const hitChance = 0.55 + p.attrs.Agility / 250 + p.attrs.Luck / 600 + (w.ranged ? 0.15 : 0);
   if (d.office && typeof OFFICE221 !== 'undefined' && OFFICE221.struck(e, w, c.x, c.y)) return;   // (Phase 221) Brennick turns a blow from the front
-  if (Math.random() > hitChance) { msg(`You miss ${theName(d.name, false)}.`, '', 1500); return; }
-  let dmg = rndi(w.dmg[0], w.dmg[1]) + Math.floor(p.attrs.Strength / 25);
-  if (w.type === 'shot') { if (d.cacophony) dmg *= 2; if (d.quiet || d.hushkin) { dmg = 0; msg('The pellet cannot ring inside the quiet. It drops like a dropped coat.', 'warn'); } }
-  if (w.type === 'iron' && d.quiet) dmg = Math.floor(dmg * 1.5);
-  if (w.type === 'glass') { if (d.cacophony) dmg = Math.floor(dmg * 1.6); p.glass = Math.min(100, p.glass + 0.4); }
-  if (w.type === 'iron' && d.cacophony && w !== WEAPONS.hands) dmg = Math.floor(dmg * 0.6);
-  if (w.type === 'bronze') { if (d.cacophony) dmg = Math.floor(dmg * 1.35); if (d.quiet) dmg = Math.floor(dmg * 0.5); }
-  if (w.type === 'bolt') { if (d.quiet) dmg = Math.floor(dmg * 1.4); if (d.cacophony) dmg = Math.floor(dmg * 0.5); }
-  if (w.cleave && d.core) dmg = Math.floor(dmg * 1.2);
-  if (d.armored && w.blunt) dmg = Math.floor(dmg * 1.5);
-  else if (d.armored && w.type !== 'glass') dmg = Math.max(1, dmg - 3);
-  const behind = behindMult(e, w); if (behind > 1) dmg *= behind;
-  if (d.coda) dmg = codaShield(e, dmg);
-  dmg = ownTakes(e, dmg);
-  e.hp -= dmg; e.flash = true; setTimeout(() => e.flash = false, 90);
-  if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, c.x, c.y, false)) e.hp = Math.min(e.hp, 0);   // (Phase 222) at its knee
+  const R = BLOW230.swing({ p, w, e, by: 'host', dir: dirLabel, x: c.x, y: c.y }); if (!R) { msg(`You miss ${theName(d.name, false)}.`, '', 1500); return; }   // (Phase 230) the one rule for both players: js/blow230.js
+  const dmg = R.n, behind = R.behind; if (R.dull) msg(DULL, 'warn');
+  if (w.type === 'glass') p.glass = Math.min(99, p.glass + 0.4);
   if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(e, w); Audio_.sfx.bell(); } else Audio_.sfx.hit(e, w);   // (Phase 207) what was struck, and with what
   Audio_.sfx.enemy(d, 'hurt');
   if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
-  const told = d.own && typeof FIGHTS225 !== 'undefined' ? FIGHTS225.told(e, dmg) : dmg;   // (Phase 226) what it takes of the blow, when that is not all of it
-  if (dmg > 0) msg(w.type === 'bolt' ? `Your bolt takes ${theName(d.name, false)} for ${told}.` : w.type === 'shot' ? `Your shot breaks on ${theName(d.name, false)} for ${told}.` : `Your ${dirLabel || 'blow'} lands on ${theName(d.name, false)} for ${told}.`, '', 1800);
+  if (dmg > 0) msg(w.type === 'bolt' ? `Your bolt takes ${theName(d.name, false)} for ${dmg}.` : w.type === 'shot' ? `Your shot breaks on ${theName(d.name, false)} for ${dmg}.` : `Your ${dirLabel || 'blow'} lands on ${theName(d.name, false)} for ${dmg}.`, '', 1800);
   if (behind > 1 && dmg > 0) msg(behind >= 4 ? 'From behind, unseen: four times the blow.' : 'From behind, unseen: three times the blow.', 'good', 2200);
-  if (e.hp <= 0) killEnemy(e, w.type === 'glass');
+  if (e.hp <= 0) killEnemy(e, w.type === 'glass'); else BLOW230.then(R);
 }
 
 // ---------------------------------------------------------------- songs
@@ -1572,7 +1562,7 @@ function pickUp(e, theftConfirmed = false) {
 function useItem(slot) {
   const it = ITEMS[slot.id], p = G.player;
   if (it.use === 'distraction') { closeModal(); G.state = 'play'; throwDistraction(slot.id); return; }
-  if (it.use === 'heal') { p.hp = Math.min(p.hpMax, p.hp + it.n); G.take(slot.id); if (needsOn()) { p.hunger = clamp(p.hunger + 35, 0, 100); msg('Honey, raw egg and willow-bark. You feel a little less like dying, and less empty.', 'good'); } else msg('Honey, raw egg and willow-bark. You feel a little less like dying.', 'good'); }
+  if (it.use === 'heal') { p.hp = Math.min(p.hpMax, p.hp + Math.round(it.n * (p.perks && p.perks.surgeon ? 1.5 : 1))); G.take(slot.id); if (needsOn()) { p.hunger = clamp(p.hunger + 35, 0, 100); msg('Honey, raw egg and willow-bark. You feel a little less like dying, and less empty.', 'good'); } else msg('Honey, raw egg and willow-bark. You feel a little less like dying.', 'good'); }
   else if (it.use === 'voice') { p.voice = Math.min(p.voiceMax, p.voice + it.n); G.take(slot.id); if (needsOn()) { p.hunger = clamp(p.hunger + 35, 0, 100); msg('The honey eases your throat, and the hollow under your ribs.', 'good'); } else msg('The honey eases your throat.', 'good'); }
   else if (it.use === 'ammo') { const k = it.ammo || 'pellets'; p[k] = (p[k] || 0) + it.n; G.take(slot.id); msg(k === 'bolts' ? 'You fill your quiver.' : 'You load three pellets.', 'good'); }
   else if (it.armor) { if (isWorn(slot.id)) removeArmor(it.slot); else equipArmor(slot.id); }
@@ -1736,7 +1726,7 @@ function ending() {
   if (typeof GREEN44 !== 'undefined') { try { lines.push(...GREEN44.endLines()); } catch (e) { /* the walk is optional */ } }
   if (f.boots_delivered && !f.g44_orla) lines.push(`Lyra sang Orla Hale down proper, all the lines, even the fourth, while the tree closed over her. The boots were on the chair. You put them there.`);
   if (G.has('charts')) lines.push(`Tobiah Marsh's charts are in your shirt, with Revision Seven and the margin: on failure of the hold, slippage is to be absorbed by the source. Kaelen reads it twice and says nothing for an hour. Then he starts a list of names on a deck-beam.`);
-  if (f.sable_returned) lines.push(`Umber does not come to the rope. She stands in the mist outside the Hedge with the Veil's leaves under her coat and two fragments left, the taste of the Veil's bread and a name she will not say${f.sable_accused ? '; you told her she owed it, and she paid, and she does not hold it against you, which is somehow harder' : ''}, and watches the ship go, and writes it down. Hew Callan comes up the rope behind the Carders, saying his own name${f.hew_home ? ', with Mags Harker\'s hand in his' : ''}.`);
+  if (f.sable_returned) lines.push(`Umber does not come to the rope. She stands in the mist outside the Hedge with the Veil's leaves under her coat and two fragments left, the taste of the Veil's bread and a name she will not say${f.sable_accused ? '; you told her she owed it, and she paid, and she does not hold it against you, which is somehow harder' : ''}, and watches the ship go, and writes it down. ${f.hew_home ? 'Hew Callan comes up the rope behind the Carders, saying his own name, with Mags Harker\'s hand in his.' : 'Somewhere under the quarry Hew Callan, who had his name for as long as it took to say it, is still at the pump.'}`);
   else if (f.sable_kept) lines.push(`Umber keeps all three of her fragments and every name you gave her, and watches the Reach go from the mist, and says, to nobody: "Entry. The stranger asked me to keep myself. I did. I am not yet certain it was right." Somewhere under the quarry, a Hollow at the pumps is still counting.`);
   else if (f.sable_met) lines.push(`Somewhere in the mist outside the Hedge, a runaway of the Veil who asked you for three names is still waiting by a hush-lamp, and writing down that you did not come.`);
   if (names > 0) lines.push(`You have ${names} name${names === 1 ? '' : 's'} in your ledger${names >= 6 ? ', which is more than most people carry out of the Reach alive' : ''}. ${names >= 3 ? 'Annet Sowerby, six years old, is in the hold, in a crate, in her straw, and she is not lost. She is filed. There is a scribe at Whisper-Grove who knows how to read a name back.' : 'Everyone who ever kept such a list before you was the Catalogue. You intend to be something else.'}`);
@@ -1934,7 +1924,7 @@ function inventoryDoll(p = G.player) {
   ${feet && metal(feet) ? '<path d="M75 155V170M100 155V170" stroke="#d1d1bc"/>' : ''}
   ${weaponArt}
   ${shield && !blocked ? `<path d="M120 86L145 91L142 119L130 ${shield.name.includes('Kite') ? '145' : '128'}L117 118Z" fill="#6d5140" stroke="#b8a16b" stroke-width="3"/><path d="M130 95L130 123M122 106H139" stroke="#b8a16b"/>` : ''}
-  </g></svg><figcaption><img src="img/face_${[1, 2, 3, 4, 5, 6].includes(p.face) ? p.face : 1}.jpg" alt="Chosen character portrait" width="28" height="28"> ${weapon.name}${shield && blocked ? ' · shield stowed' : ''}</figcaption></figure>`;
+  </g></svg><figcaption><img src="img/face_${[1, 2, 3, 4, 5, 6, 7].includes(p.face) ? p.face : 1}.jpg" alt="Chosen character portrait" width="28" height="28"> ${weapon.name}${shield && blocked ? ' · shield stowed' : ''}</figcaption></figure>`;
 }
 function renderInventory() {
   const p = G.player, AR = armorRating(), AN = armorNoise();
@@ -1960,7 +1950,7 @@ function renderInventory() {
 }
 function renderCharacter() {
   const p = G.player; const stage = p.glass >= 100 ? 'Heartglass' : p.glass >= 40 ? 'Set' : p.glass >= 15 ? 'Frost' : p.glass > 0 ? 'Ringing' : 'Unglassed';
-  openModal(`<h2>${p.name}</h2><button class="dfbtn small close" id="x">Close</button><div class="row"><div class="col" style="flex:0 0 18cqw"><img src="img/face_${[1, 2, 3, 4, 5, 6].includes(p.face) ? p.face : 1}.jpg" style="width:16cqw;height:16cqw;border:2px solid #0b0806"><p class="muted">${p.cls.name}<br>Level ${p.level} · ${p.xp} xp<br>${p.cls.hz}</p></div>
+  openModal(`<h2>${p.name}</h2><button class="dfbtn small close" id="x">Close</button><div class="row"><div class="col" style="flex:0 0 18cqw"><img src="img/face_${[1, 2, 3, 4, 5, 6, 7].includes(p.face) ? p.face : 1}.jpg" style="width:16cqw;height:16cqw;border:2px solid #0b0806"><p class="muted">${p.cls.name}<br>Level ${p.level} · ${p.xp} xp<br>${p.cls.hz}</p></div>
   <div class="col"><div class="attrs">${ATTRS.map(a => `<div><span>${a}</span><b>${p.attrs[a]}</b></div>`).join('')}</div>
   <h3>Vitals</h3><div>Health ${Math.ceil(p.hp)} / ${p.hpMax}</div><div class="bar-h"><i style="width:${100 * p.hp / p.hpMax}%;background:var(--red)"></i></div>
   <div>Fatigue ${Math.round(p.fat)} / ${p.fatMax}</div><div class="bar-h"><i style="width:${100 * p.fat / p.fatMax}%;background:var(--green)"></i></div>
@@ -1996,7 +1986,7 @@ function renderLedger() {
 function renderSongs() {
   const p = G.player;
   openModal(`<h2>Song-book</h2><button class="dfbtn small close" id="x">Close</button><p class="muted">Voice ${Math.round(p.voice)} / ${p.voiceMax}. Every song is sound, and sound is the predator's sense. Cast with F1–F${p.songs.length}.</p>
-  <table>${p.songs.map((s, i) => `<tr><td class="n">F${i + 1}</td><td><b style="color:var(--gold)">${SONGS[s].name}</b> <span class="muted">${SONGS[s].hz ? SONGS[s].hz + ' Hz' : 'under the breath'}</span><br><span class="muted">${SONGS[s].desc}</span></td><td class="n">${SONGS[s].cost} voice<br>${'♪'.repeat(Math.ceil(SONGS[s].noise))}<br><button class="dfbtn small" data-s="${s}">Sing</button></td></tr>`).join('')}</table>`, 'songs');
+  <table>${p.songs.map((s, i) => `<tr><td class="n">F${i + 1}</td><td><b style="color:var(--gold)">${SONGS[s].name}</b> <span class="muted">${SONGS[s].hz ? SONGS[s].hz + ' Hz' : 'under the breath'}</span><br><span class="muted">${SONGS[s].desc}</span></td><td class="n">${typeof PAID230 !== 'undefined' ? PAID230.songCost(SONGS[s]) : SONGS[s].cost} voice<br>${'♪'.repeat(Math.ceil(SONGS[s].noise))}<br><button class="dfbtn small" data-s="${s}">Sing</button></td></tr>`).join('')}</table>`, 'songs');
   $('#x').onclick = () => { closeModal(); G.state = 'play'; };
   document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { closeModal(); G.state = 'play'; castSong(b.dataset.s); });
 }
@@ -2378,8 +2368,9 @@ function update(dt) {
   if (G.fadeT > 0) G.fadeT -= dt;
   // movement: a short ramp up and down so steps feel weighted rather than twitchy
   const runHeld = (G.opts.alwaysRun ? !k.shift : !!k.shift) || G.touch.run;
-  const running = runHeld && p.fat > 0 && !G.dragBody;
-  const spd = (2.6 + p.attrs.Speed / 60) * (running ? 1.7 : 1) * (G.webT > 0 ? 0.55 : 1) * (G.dragBody ? 0.5 : 1);
+  const guard = typeof GUARD230 === 'object' ? GUARD230.pace() : 1;   // (Phase 230) guard up: a slow walk, no run, no breath back
+  const running = runHeld && p.fat > 0 && !G.dragBody && guard === 1;
+  const spd = (2.6 + p.attrs.Speed / 60) * (running ? 1.7 : 1) * (G.webT > 0 ? 0.55 : 1) * (G.dragBody ? 0.5 : 1) * guard;
   let fwd = G.touch.fy, str = G.touch.fx;
   if (k.w || k.arrowup) fwd += 1;
   if (k.s || k.arrowdown) fwd -= 1;
@@ -2435,7 +2426,7 @@ function update(dt) {
     G.bobPhase += dt * (running ? 13 : 9) * pace; c.bob = Math.sin(G.bobPhase) * 2 * pace;
     if (running) p.fat = Math.max(0, p.fat - dt * 3 * ((typeof Weather !== 'undefined' && G.map.outdoor) ? Weather.exposure() : 1));
     if (G.time - G.lastStep > (running ? 0.28 : 0.45) / Math.max(0.5, mag)) { G.lastStep = G.time; Audio_.sfx.step(); }
-  } else { c.bob *= Math.exp(-13 * dt); p.fat = Math.min(fatCap(), p.fat + dt * 2 * needsRecovery()); }
+  } else { c.bob *= Math.exp(-13 * dt); if (guard === 1) p.fat = Math.min(fatCap(), p.fat + dt * 2 * needsRecovery()); }
   G.map.visited[(c.y | 0) * G.map.w + (c.x | 0)] = 1;
   for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = (c.x | 0) + dx, yy = (c.y | 0) + dy; if (xx >= 0 && yy >= 0 && xx < G.map.w && yy < G.map.h) G.map.visited[yy * G.map.w + xx] = 1; }
   // doors animate
@@ -2448,7 +2439,7 @@ function update(dt) {
   if (G.webT > 0) G.webT -= dt;
   if (G.hurtT > 0) G.hurtT -= dt;
   if (G.songFx > 0) G.songFx -= dt;
-  p.voice = Math.min(p.voiceMax, p.voice + dt * 0.08);
+  p.voice = Math.min(p.voiceMax, p.voice + dt * (p.perks && p.perks.resonant_lung ? 0.16 : 0.08));   // (Phase 230: Cantor's Lung)
   updateNarrow(dt, moving, running);
   tickTraps(); if (G.dead) return;
   tickCatacombsPuzzles();
@@ -2508,7 +2499,7 @@ function drawHUD() {
     if (G.attack.t > 0 && G.song.t <= 0 && G.songFx <= 0) {
       const pose = animWeaponPose(w, 1 - G.attack.t / G.attack.dur, G.attack.dirLabel);
       ax = pose.x; ay = pose.y; rotation = pose.rotation; zoom = pose.scale;
-    }
+    } else if (G.song.t <= 0 && G.songFx <= 0 && typeof GUARD230 === 'object') { const g = GUARD230.pose(w); if (g) { ax = g.x; ay = g.y; rotation = g.rotation; zoom = g.scale; } }   // (Phase 230) the guard, held
     if (G.song.t > 0) { ay = -Math.sin((1 - G.song.t / 0.7) * Math.PI) * 30; }
     const bob = (Engine.cam.bob || 0) + (G.attack.t > 0 ? 0 : Math.sin(performance.now() / 900) * 1.4);
     const bx = w.img === 'fp_hands' || G.song.t > 0 || G.songFx > 0 ? VW / 2 - iw / 2 : w.center ? VW / 2 - iw / 2 + 22 : VW - iw - 10;

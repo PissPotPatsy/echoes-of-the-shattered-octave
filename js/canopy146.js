@@ -25,8 +25,8 @@
 //  4. UNDER THE CANOPY [PROPOSED name and map]: the marble between two root-towers at the trunk's foot, the trunk a wall of
 //     braided wood and crystal along the north, the basin round the roots (Book One ch. 14 as ruled 7 Dec: "a shallow
 //     ornamental basin running round the roots"), the candles facing in (P1.2's shelf, moved here: js/p12conseq.js), the
-//     Chorister's names through the bark (Vol V §3; Book Four ch. 4: "Low, thin, wavering. Not words, exactly. The shapes of
-//     words. Names."), a pool that shows a stranger's morning (Series Bible), and a few Hollows who walked here before 416.
+//     Chorister's names through the bark (Vol V §3; Book Four ch. 4: "low and thin and wavering. It had not quite got
+//     words. It had the shapes of words."), a pool that shows a stranger's morning (Series Bible), and a few Hollows who walked here before 416.
 //     Danger 0: nothing here is a monster.
 //  Flags: p146_listen (0/1: heard the Chorister), p146_pool (0..999: looks into the pool, js/memories146.js). Nothing
 //  uses Math.random; no hydrate.
@@ -63,11 +63,11 @@ const CANOPY146 = (function () {
     rootWall: S('A root of the Weeping Canopy, come up through the marble. Silver bark, and lilac in the grain like veins in a hand.'),
     trunk: S('The Weeping Canopy. Wood and crystal grown together, silver at the root, going up out of sight.'),
     tower: S('A root as thick as a house is wide, coming down out of the dark into the marble.'),
-    basin: S('The basin round the roots. A foot of lit water. The city floated its lamps here on feast nights.'),
+    basin: S('The basin round the roots. Two feet of lit water. The city floated its lamps here on feast nights.'),
     lantern: S('A paper lantern, swollen and colourless, caught against a root since the last feast.'),
     seam: S('A seam of lilac crystal in the bark, at the height of your hand.'),
     listenTitle: S('The Chorister'),
-    listen: S('You lay your hand flat on the bark and stand still. Under everything, very faint, something is speaking. Low, thin, wavering. Not words, exactly. The shapes of words. Names.\n\nHalder Wick.\n\nAnd a name. And a name.'),
+    listen: S('You lay your hand flat on the bark and stand still. Under everything, very faint, something is speaking, low and thin and wavering. It has not quite got words. It has the shapes of words. A name.\n\nHalder Wick.\n\nAnd a name. And a name.'),
     listenOn: S('Listen on'),
     listen2: S('Ivo Renn. Bettis Renn. Corwin Aye. Mirren Salk. Names you have heard said in the Court, and then names you have not, in an order that is nobody\'s but its own.\n\nIt has been saying them since 416, so that someone would still know them.'),
     leave: S('Take your hand away'),

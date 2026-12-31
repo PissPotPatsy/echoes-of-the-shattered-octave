@@ -366,9 +366,9 @@ const LANES85 = (function () {
     }; }
     // the Punt-Pole: what it reaches, it pushes away
     if (typeof attack === 'function') { const _a = attack; attack = function () {
-      let before = null; try { if (typeof currentWeapon === 'function' && currentWeapon() && currentWeapon().p85push) before = new Map(G.ents.filter((e) => e && e.kind === 'enemy' && !e.dead).map((e) => [e, e.hp])); } catch (e) { before = null; }
+      let before = null; try { if (typeof currentWeapon === 'function' && currentWeapon() && currentWeapon().p85push) before = BLOW230.mark(); } catch (e) { before = null; }
       const r = _a.apply(this, arguments);
-      try { if (before) { const c = Engine.cam; for (const [e, hp] of before) { if (e.dead || e.hp >= hp || (e.def && e.def.boss)) continue; const d = Math.hypot(e.x - c.x, e.y - c.y) || 1, nx = e.x + (e.x - c.x) / d * 0.8, ny = e.y + (e.y - c.y) / d * 0.8; if (!G.map.isBlocked(Math.floor(nx), Math.floor(ny))) { e.x = nx; e.y = ny; } } } } catch (e) { /* a plain blow */ }
+      try { if (before != null) { const c = Engine.cam; for (const [e, n] of BLOW230.foes(before)) { if (e.dead || !(n > 0) || (e.def && e.def.boss)) continue; const d = Math.hypot(e.x - c.x, e.y - c.y) || 1, nx = e.x + (e.x - c.x) / d * 0.8, ny = e.y + (e.y - c.y) / d * 0.8; if (!G.map.isBlocked(Math.floor(nx), Math.floor(ny))) { e.x = nx; e.y = ny; } } } } catch (e) { /* a plain blow */ }
       return r; }; }
     // X gets you in or out of the punt (taken first, so the pony's X does not answer it)
     if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('keydown', (ev) => {

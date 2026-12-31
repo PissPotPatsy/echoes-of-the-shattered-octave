@@ -6,7 +6,7 @@
 //
 //  CANON. Book Three, Part One: down the tower stair and "Out through a postern at the foot of the tower onto the bare
 //  grey ground beyond the wall, in the pitchless wind, under no stars. Toward the edge." (983) The Lead Brothers,
-//  "standing along the edge, tall and hooded and quite still", faces covered "in a sheet of hammered lead, pressed to
+//  lead-robed, hooded, "that stood along the edge"; where the face should have been, "a sheet of hammered lead, pressed to
 //  the shape of the features like a death-mask, with no holes in it" (991); "the only men on the Watch allowed to be
 //  silent ... They stood along the lip day and night in shifts, and listened for the Watch. When one of them began to
 //  walk, very slowly, toward the edge, the ones on either side took hold of his arms and brought him back." (993); "a

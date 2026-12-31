@@ -19,9 +19,8 @@
 //  3. PARRY SPARKS. A burst of bright sparks and a sharp metallic tick when a guard turns a blow:
 //     a melee strike that was resolved against you while your guard was up and did not land.
 //     Material sets the look: iron bright white-gold, bronze warm gold with a ringing tail, glass
-//     cyan, wood (bare hands, ranged weapons held up) dull chips and a thud. The game's block key
-//     (F, documented in the help) and the timers behind it never ran, so this module binds F to the
-//     game's own triggerBlock() and ticks UPG.parryWindow / UPG.parryCool down; nothing else reads them.
+//     cyan, wood (bare hands, ranged weapons held up) dull chips and a thud. (Phase 230: only a parry sparks, a blow
+//     that was really turned; one you slipped with your guard up does not. The key is js/guard230.js's.)
 //  Settings (Options > Graphics & access): Animated travel, Guard lanterns, Parry sparks. Each is a
 //  GFX flag in GFX.FX (so the Original preset turns them off) AND a persisted switch of its own.
 //  GFX.reduceMotion: travel is a still frame, lanterns hang steady, no parry shake.
@@ -560,7 +559,8 @@ const MOTION10 = (() => {
     } catch (e) { /* sound must never break a fight */ }
   }
 
-  // ---- finding the moment: a melee strike resolved against a raised guard that did not land ----
+  // ---- finding the moment: a melee strike turned aside by a parry ----
+  const parries = () => (typeof GUARD !== 'undefined' ? GUARD.state.parried : 0);
   const guardUp = () => !!(UPG && UPG.blocking && UPG.parryCool > 0);
   function wireParry() {
     if (typeof damagePlayer === 'function') {
@@ -571,13 +571,13 @@ const MOTION10 = (() => {
       const _eu = enemyUpdate;
       enemyUpdate = function (e, dt) {
         let pre = null;
-        if (e && e.kind === 'enemy' && e.state === 'chase' && !e.dead && !e.hidden && !(e.stun > 0) && parryOn() && guardUp() && G.state === 'play') pre = { cool: e.cool, hurt: SPK.hurt, win: UPG.parryWindow > 0 };
+        if (e && e.kind === 'enemy' && e.state === 'chase' && !e.dead && !e.hidden && !(e.stun > 0) && parryOn() && guardUp() && G.state === 'play') pre = { cool: e.cool, q: parries() };
         const r = _eu.apply(this, arguments);
         if (pre) {
           try {
-            // the foe's swing came up this tick (its cooldown was reset), it was close enough to be a blow, and nothing landed
-            if (pre.cool - dt <= 0 && e.cool > 0.4 && SPK.hurt === pre.hurt && !G.dead && e.def && Math.hypot(e.x - Engine.cam.x, e.y - Engine.cam.y) <= (e.def.reach || 1.2) + 0.6) {
-              fireParry({ x: e.x, y: e.y, kind: pre.win ? 'parry' : 'block' });
+            // the foe's swing came up this tick (its cooldown was reset: a fight of its own fires its own) and was turned aside
+            if (parries() > pre.q && pre.cool - dt <= 0 && e.cool > 0.4 && !G.dead) {
+              fireParry({ x: e.x, y: e.y, kind: 'parry' });
             }
           } catch (err) { console.warn('motion10 parry check failed', err); }
         } else if (e && e.kind === 'enemy') { /* plain hits and everything else: no sparks */ }
@@ -595,16 +595,7 @@ const MOTION10 = (() => {
         return _up.apply(this, arguments);
       };
     }
-    // the documented block key (Options shows "Block/Parry: F"), which the game had no handler for
-    window.addEventListener('keydown', (ev) => {
-      try {
-        if (ev.repeat || ev.ctrlKey || ev.metaKey || ev.altKey || !parryOn()) return;
-        if (ev.target && (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA')) return;
-        if (G.state !== 'play' || G.openPanel || G.dead || UPG.rebinding) return;
-        const key = (UPG.keybinds && UPG.keybinds.block || 'f').toLowerCase();
-        if (ev.key.toLowerCase() === key && typeof triggerBlock === 'function') triggerBlock();
-      } catch (err) { /* a key press must never throw */ }
-    });
+    // (Phase 230) the block key is js/guard230.js's: it worked only while the sparks were on
   }
 
   // ============================================================

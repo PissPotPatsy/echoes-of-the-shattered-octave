@@ -1,5 +1,6 @@
 // PREVIEW_URL=... node test/guard.test.js — blocking and parrying (js/guard.js): a parry turns a melee blow aside, a block
-// halves it (a third with a shield), bolts and traps are never blocked, the guard drops when its timer runs out.
+// halves it (a third with a shield), bolts and traps are never blocked, a tap's guard drops when its timer runs out, a held
+// one does not (Phase 230: how it is raised and held is test/guard230.test.js).
 'use strict';
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 (async () => {
@@ -26,6 +27,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       reset(); triggerBlock(); check(hit(false, 10) === 10, 'a bolt or trap is never blocked');
       reset(); triggerBlock(); for (let i = 0; i < 40; i++) update(1 / 60); check(!UPG.blocking && UPG.parryCool === 0 && UPG.parryWindow === 0, 'the guard drops when its timer runs out');
       triggerBlock(); check(UPG.blocking, 'and can be raised again');
+      GUARD230.reset(); p.fat = p.fatMax; GUARD230.press('test'); for (let i = 0; i < 120; i++) update(1 / 60); check(UPG.blocking && UPG.parryWindow === 0, 'held, it stays up and is no parry any more');
+      const h = hit(true, 10); check(h === (shield ? 3 : 5), 'and still halves a blow: ' + h); GUARD230.release('test'); check(!UPG.blocking && hit(true, 10) === 10, 'let go, it comes down at once');
       return { parried: GUARD.state.parried, blocked: GUARD.state.blocked, shield };
     });
     console.log('PASS guard ' + JSON.stringify(r));

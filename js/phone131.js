@@ -25,7 +25,11 @@
 //  - The right thumb turns the view anywhere on the right of the screen; a tap there uses or strikes, as before.
 //  ON A TABLET (no room for a full picture without cutting off its sides): the buttons stay over the picture as before,
 //  the bar's eleven buttons give way to Menu and Weapon at the top right, and a touch on the bar steers or looks.
-// Switched off, the game is exactly as it was. Nothing here touches saves, the world or any random stream.
+//  BLOCK, HOWEVER THE PHONE IS HELD (Phase 230): it was only on the full picture. Held upright it stands under the picture,
+//  below Strike, the size of a thumb; on a tablet, or with the phone layout switched off, beside Strike in the picture. One
+//  button, one press, held (js/guard230.js); the thumb that holds it may slide to turn the view, since the guard only faces
+//  the way you look [PROPOSED].
+// Switched off, the game is otherwise as it was. Nothing here touches saves, the world or any random stream.
 (function () {
   'use strict';
   const TX = {
@@ -44,7 +48,7 @@
   const WIDE = 1.75;                                   // a screen this much wider than tall gets the full picture
   const CORE = ['t-atk', 't-use', 't-run', 't-throw', 't-song'];
   const st = { full: false, over: false, shown: false, built: false, loc: 'en', sheets: 0, vis: null, geo: null,
-    homes: new Map(), ctxIds: '', blockHeld: false, lastSong: null, singT: 0, singHold: false, tray: false, trayT: 0, u: 1 };
+    homes: new Map(), ctxIds: '', blockHeld: false, slide: null, alone: null, lastSong: null, singT: 0, singHold: false, tray: false, trayT: 0, u: 1 };
   const $ = (s) => document.querySelector(s);
   const hasG = () => typeof G !== 'undefined' && G && G.opts;
 
@@ -79,7 +83,14 @@
 #game:has(#t-stick.on) #p131-ring { opacity: 0; }
 #p131-tray { position: absolute; left: 0; top: 0; display: none; pointer-events: none; }
 #p131-hud.tray #p131-tray { display: block; }
-#game.cine24 #p131-left, #game.cine24 #p131-hud, #game.p7-photo #p131-left, #game.p7-photo #p131-hud { visibility: hidden !important; }
+#game.cine24 #p131-left, #game.cine24 #p131-hud, #game.p7-photo #p131-left, #game.p7-photo #p131-hud, #game.cine24 #p131-block, #game.p7-photo #p131-block { visibility: hidden !important; }
+#game > #p131-block { display: none; position: absolute; z-index: 3; right: 25.4cqw; top: 58cqh; width: 9.5cqw; height: 15.2cqh; font-family: var(--font-sc); font-size: 1.8cqw; color: var(--gold); background: radial-gradient(circle at 40% 35%, rgba(60,45,30,.82), rgba(20,14,9,.82)); border: 2px solid; border-color: var(--edge-l) var(--edge-d) var(--edge-d) var(--edge-l); border-radius: 50%; padding: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+#game > #p131-block.on { display: block; }
+#game > #p131-block.held { filter: brightness(1.5); transform: scale(.95); }
+@media (max-aspect-ratio: 1/1) {
+  #game.touchmode { overflow: visible; }
+  #game > #p131-block { right: 3cqw; top: calc(100% + 1.2cqw); width: 17cqw; height: 17cqw; font-size: 4cqw; }
+}
 .p131-sheet { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4cqh 1.6cqw; margin-top: 1.5cqh; }
 .p131-sheet .dfbtn { min-height: 13cqh; font-size: 2.8cqw; width: 100%; }
 #modal-panel:has(.p131-sheet) { width: 70cqw; }
@@ -112,10 +123,17 @@
     const lp = LANTERN226.press(true); tbtn('#p131-lamp', () => { if (G.state === 'play') lp.start(); }, () => { if (G.state === 'play') lp.end(); closeTray(); });
     $('#p131-lamp').addEventListener('pointercancel', () => lp.drop());
     tbtn('#p131-pony', null, () => { pony(); closeTray(); });
-    // Block: held, the guard stays up (js/guard.js turns aside a blow in the first instant and halves it after)
-    tbtn('#p131-block', () => { st.blockHeld = true; guard(); }, null);
-    const bl = $('#p131-block'), off = () => { st.blockHeld = false; };
+    // Block: the press turns a blow aside in its first instant, and held it halves the rest (js/guard230.js)
+    const bl = $('#p131-block'), off = () => { if (st.blockHeld) { st.blockHeld = false; st.slide = null; GUARD230.release('touch'); } };
+    tbtn('#p131-block', () => { st.blockHeld = true; GUARD230.press('touch'); }, null);
     bl.addEventListener('pointerup', off); bl.addEventListener('pointercancel', off); bl.addEventListener('lostpointercapture', off);
+    // the thumb on it slides to turn the view: a guard is only good for what you are looking at, and that thumb is busy
+    bl.addEventListener('pointermove', (ev) => {
+      if (!st.blockHeld || G.state !== 'play') return;
+      const q = st.slide; st.slide = { id: ev.pointerId, x: ev.clientX, y: ev.clientY }; if (!q || q.id !== ev.pointerId) return;
+      const k = 900 / Math.max(300, $('#view').getBoundingClientRect().width); look((ev.clientX - q.x) * 1.3 * k, (ev.clientY - q.y) * 1.3 * k);   // as js/game.js touchMove has it
+    });
+    bl.addEventListener('pointerdown', (ev) => { st.slide = { id: ev.pointerId, x: ev.clientX, y: ev.clientY }; });
     // Sing: a tap sings the last song again, a long press opens the Song-book
     const sg = $('#p131-sing');
     tbtn('#p131-sing', () => { st.singT = performance.now(); st.singHold = false; }, () => { if (!st.singHold) singAgain(); });
@@ -127,7 +145,6 @@
   function swapWeapon() { if (typeof cycleWeapon === 'function') cycleWeapon(1); }
   // the pony, as the X key does (js/mounts84.js: up when she is by you, down when you ride)
   function pony() { try { if (typeof MOUNTS84 !== 'undefined' && G.state === 'play' && MOUNTS84.pony()) MOUNTS84.getUp(); } catch (e) { /* no pony */ } }
-  function guard() { try { if (typeof triggerBlock === 'function' && G.state === 'play') triggerBlock(); } catch (e) { /* no guard */ } }
   function closeTray() { st.tray = false; const h = $('#p131-hud'); if (h) h.classList.remove('tray'); }
   function songNow() {
     const known = (G.player && G.player.songs) || [];
@@ -217,8 +234,8 @@
       const set = (k, v) => game.style.setProperty(k, (Math.round(v * 100) / 100) + 'px');
       set('--p131-cx', g.left - g.gx); set('--p131-cy', g.top - g.gy); set('--p131-cw', g.cw); set('--p131-ch', g.ch); set('--p131-vh', g.cw * 150 / 320);
       set('--p131-sx', -g.gx); set('--p131-sy', -g.gy); set('--p131-sw', g.W); set('--p131-sh', g.H);
-      adopt(); arrange();
-    } else if (was) { giveBack(); closeTray(); }
+      { const b = $('#p131-block'), h = $('#p131-hud'); if (b.parentNode !== h) h.appendChild(b); } adopt(); arrange();
+    } else { const b = $('#p131-block'); if (b.parentNode !== game) { b.style.left = b.style.top = b.style.width = b.style.height = b.style.fontSize = ''; game.insertBefore(b, $('#touchui')); } if (was) { giveBack(); closeTray(); } }
     for (const id of ['#p131-menu', '#p131-menu2']) { const m = $(id); if (m) { if (want && (id === '#p131-menu2') === full) m.setAttribute('data-flourish-target', 'inventory'); else m.removeAttribute('data-flourish-target'); } }
     sync(true);
   }
@@ -235,14 +252,16 @@
     if (st.full) {
       const ui = $('#touchui'); if (ui && ui.querySelector('.tb')) adopt();
       arrangeCtx();
-      if (st.blockHeld) guard();
       if (st.singT && !st.singHold && performance.now() - st.singT > 450) { st.singHold = true; st.singT = 0; const s = $('#p131-sing'); if (s) s.classList.remove('held'); openBook(); }
       const n = $('#p131-sing-n'), id = G.player ? songNow() : null, nm = id && typeof SONGS !== 'undefined' && SONGS[id] ? SONGS[id].name : '';
       if (n && n.textContent !== nm) { n.textContent = nm; xlate(n); }
       const ln = $('#p131-lamp-n'), lw = LANTERN226.S.down ? LANTERN226.TX.take : UPG.lantern ? LANTERN226.TX.hold : ''; if (ln && ln.textContent !== lw) ln.textContent = lw;
       if (st.tray && show) { st.trayT += 1; if (st.trayT > 60 * 6) closeTray(); }
     }
-    if (!show) { st.blockHeld = false; if (st.tray) closeTray(); }
+    if (!show && st.tray) closeTray();
+    // Block stands on the full picture's layer, or by itself wherever there is none
+    const bk = $('#p131-block'), alone = G.state === 'play' && !!G.touchMode && !st.full; if (bk && alone !== st.alone) { st.alone = alone; bk.classList.toggle('on', alone); }
+    if (st.blockHeld && (G.state !== 'play' || !G.touchMode)) { st.blockHeld = false; st.slide = null; GUARD230.release('touch'); if (bk) bk.classList.remove('held'); }
     const loc = typeof ACCESS !== 'undefined' ? ACCESS.locale : 'en';
     if (loc !== st.loc) { st.loc = loc; xlate($('#p131-left')); xlate($('#p131-hud')); }
   }

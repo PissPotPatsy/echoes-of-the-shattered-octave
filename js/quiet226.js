@@ -174,17 +174,21 @@ const QUIET226 = (() => {
 
   // ---------------------------------------------------------------- struck
   const thick = (e) => { const o = e.m226; return e.state === 'passive' || !!o && /^(lean|pinned|shrunk)$/.test(o.k); };
-  // a blow has landed on it for n; with iron, while it is down, it is held. (What goes through it is given back once the blow has landed: a blow that would have ended it ends it)
   const thin = (e) => 1 - num(e, 'smoke'), whole = (n) => Math.max(1, Math.round(n));
-  // what it takes of a blow of n, in whole numbers, and so what is told of it; all of it when that has ended it
-  const told = (e, n) => (e.hp <= 0 || thick(e) || S.near.indexOf(e) < 0 ? n : whole(n * thin(e)));
-  function wounded(e, iron, n) {
-    if (!alive(e)) return; e.m226u = 0; const o = e.m226; if (n > 0) { e.hp += n - whole(n * thin(e)); every('smoke', 12, () => say(TX.smoke, 'warn', 3400)); } if (!iron || !o || o.k !== 'lean' || o.t < num(e, 'nails') || e.m226p > 0) return;
+  // what it takes of n, in whole numbers (js/blow230.js): of a blow of yours or your partner's the rest goes through it, unless it is down on
+  // someone, held or shrunk; and a blow that would have ended it ends it. (A companion's and a Song's are measured already where they are dealt)
+  function smoked(e, n, how) {
+    if (how.by === 'mate' || how.by === 'world' || !/^(swing|shot|bash)$/.test(how.kind) || !alive(e) || thick(e) || S.near.indexOf(e) < 0 || e.hp - n <= 0) return n;
+    every('smoke', 12, () => say(TX.smoke, 'warn', 3400)); return whole(n * thin(e));
+  }
+  // a blow has landed on it; with iron, while it is down, it is held
+  function wounded(e, iron) {
+    if (!alive(e)) return; e.m226u = 0; const o = e.m226; if (!iron || !o || o.k !== 'lean' || o.t < num(e, 'nails') || e.m226p > 0) return;
     const a = e.m226a; S.st.pins++; act(e, 'pinned'); e.m226o = B.forget; if (a && a.who === 'mate' && a.k !== 'light') msg(TX.mateOff.replace('{0}', name1()), 'good', 2400); else if (a) both(a.k === 'light' ? 'host' : a.who, a.k === 'light' ? TX.pinnedO : TX.pinned, 'good', 2600);
     const q = place(a); if (q) slide(e, Math.atan2(e.y - q.y, e.x - q.x), B.inch);
   }
   // fn deals a blow with w: whichever of them it lands on
-  function dealt(w, fn) { if (!S.near.length || isGuest()) return fn(); const L = []; for (const e of S.near) if (alive(e)) L.push(e, e.hp, thick(e)); try { return fn(); } finally { for (let i = 0; i < L.length; i += 3) if (L[i].hp < L[i + 1] - 1e-9) { try { wounded(L[i], ironed(w), L[i + 2] ? 0 : L[i + 1] - L[i].hp); } catch (err) { warnOnce('wounded', err); } } } }
+  function dealt(w, fn) { if (!S.near.length || isGuest()) return fn(); const m = BLOW230.mark(); try { return fn(); } finally { for (const [e, n] of BLOW230.foes(m)) if (n > 0 && S.near.indexOf(e) >= 0) { try { wounded(e, ironed(w)); } catch (err) { warnOnce('wounded', err); } } } }
   // before its step: staggered, netted or called off, it is off you; and it is told whose turn it is
   function before(e) {
     here(); const kn = STRIKE200.st.knocks; for (let i = kn.length - 1; i >= 0; i--) if (kn[i].e === e) kn.splice(i, 1);   // (nothing pushes smoke)
@@ -240,7 +244,7 @@ const QUIET226 = (() => {
     });
     if (typeof PARTNER19 === 'object' && PARTNER19 && typeof PARTNER19.input === 'function') { const inp = PARTNER19.input; PARTNER19.input = function (cmd) { const ps = cmd && cmd.t === 'attack' ? K.PS() : null, w = ps && ps.pp ? WEAPONS[ps.pp.weapons[ps.pp.weapon]] : null; return w ? dealt(w, () => inp.apply(this, arguments)) : inp.apply(this, arguments); }; }
     if (typeof document !== 'undefined' && document.head) { const st = document.createElement('style'); st.id = 'p226-style'; st.textContent = '#fx.p226-warm{background:radial-gradient(ellipse at 50% 45%,rgba(190,205,220,0) 38%,rgba(176,194,214,.30) 100%)}'; document.head.appendChild(st); }
-    FIGHTS225.add('quiet', { step, code, heard, show, told, last: (e) => (G.ents.some((q) => q !== e && alive(q)) ? TX.slack : TX.last), LISTS });
+    FIGHTS225.add('quiet', { step, code, heard, show, takes: smoked, last: (e) => (G.ents.some((q) => q !== e && alive(q)) ? TX.slack : TX.last), LISTS });
   }
   const api = { step, show, code, heard, silent, light, lights, choose, wounded, cold, under, reset, kindOf, S, G2, B, OLD, TX, LISTS, DUR };
   try { wire(); } catch (e) { warnOnce('wiring', e); }

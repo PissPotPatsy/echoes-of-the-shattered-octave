@@ -210,19 +210,18 @@ const WEARER226 = (() => {
   const unheard = (e, x, y) => { const o = e.m226; return !!o && /^(listen|call|go|whistle|take)$/.test(o.k) && isBehind(e, x, y); };
   // a blow in the face as it comes. It breaks it off, unless it knows the sound of that one too well by now
   function meets(e, key) { const o = e.m226, m = mind(e); if (!o || !(o.k === 'go' || (o.k === 'take' && o.t < B.tell))) return; if (worth(e, key) < B.met) { once('knows', () => both(TX.knows, 'warn')); return; } st.met++; once('met', () => both(TX.met, 'good')); m.s = m.next = null; m.due = false; m.quiet = 0; m.says = B.speaks; act(e, 'learn'); }
-  // yours, and your partner's: js/game.js ownTakes asks what it takes of the blow, before the blow is told
-  let within = false, blowing = null;
-  function takes(e, dmg) { const w = blowing; return w ? Math.max(1, Math.round(dmg * worth(e, w.key) * (w.behind.has(e) ? B.behind : 1))) : dmg; }
-  // fn deals a blow. A companion's, and a Song's, tell no number: while fn deals one its health stands at what it would be if all of it landed,
-  // so every rule of a kill is the game's own (told: ownTakes has it, and the health is let be)
-  function dealt(key, name, x, y, fn, told) {
-    if (within || isGuest() || !G.ents) return fn(); const L = G.ents.filter((e) => alive(e) && !e.passive && e.state !== 'passive'); if (!L.length) return fn();
-    const Q = L.map((e) => { const b = unheard(e, x, y), f = told ? 1 : worth(e, key) * (b ? B.behind : 1), q = { e, b, f, hp: e.hp }; e.hp /= f; return q; }); within = true; if (told) blowing = { key, behind: new Set(Q.filter((q) => q.b).map((q) => q.e)) };   // (behind it as the swing began: the swing itself it hears)
+  // what it takes of a blow, a companion's, or a Song's: js/blow230.js asks, before the blow is told
+  let blowing = null;
+  function takes(e, n) { const w = blowing; return w ? Math.max(1, Math.round(n * worth(e, w.key) * (w.behind.has(e) ? B.behind : 1))) : n; }
+  // fn deals a blow: with what, and from where. It learns the sound of whatever has reached it
+  function dealt(key, name, x, y, fn) {
+    if (blowing || isGuest() || !G.ents) return fn(); const L = G.ents.filter((e) => alive(e) && !e.passive && e.state !== 'passive'); if (!L.length) return fn();
+    const behind = new Set(L.filter((e) => unheard(e, x, y))), m = BLOW230.mark(); blowing = { key, behind };   // (behind it as the swing began: the swing itself it hears)
     try { return fn(); } finally {
-      within = false; blowing = null; for (const { e, b, f, hp } of Q) {
-        const hit = e.hp < hp / f - 1e-9; if (!e.dead) e.hp = hit ? e.hp * f : hp; if (!hit || e.dead) continue;
+      blowing = null; const hit = BLOW230.foes(m); for (const e of L) {
+        if (!(hit.get(e) > 0) || e.dead) continue; const b = behind.has(e);
         if (b) { st.behind++; once('behind', () => both(TX.behind, 'good')); } if (e.m226 && e.m226.k === 'whistle') { st.cuts++; both(TX.cut, 'good'); act(e, 'circle'); }
-          if (!b) meets(e, key);
+        if (!b) meets(e, key);
         try { learns(e, key, name); } catch (err) { warnOnce('learns', err); }
       }
     }
@@ -294,14 +293,14 @@ const WEARER226 = (() => {
       let p = null; try { p = distractionImpact(id); } catch (e) { /* none */ } const r = _td.apply(this, arguments);
       try { const d = typeof DISTRACTIONS !== 'undefined' && DISTRACTIONS[id]; if (r === true && p && d) for (const e of G.ents) if (alive(e) && e.state === 'chase' && !still(e) && hyp(e.x - p.x, e.y - p.y) <= d.hearing * (los(e.x, e.y, p.x, p.y) ? 1 : 0.35)) hear(e, { x: p.x, y: p.y, who: 'stone', t: 0 }); } catch (e) { warnOnce('stone', e); } return r;
     };
-    const _at = attack; attack = function () { const a = arguments, p = G.player; return dealt(keyOf(p), nameOf(currentWeapon()), cam().x, cam().y, () => _at.apply(this, a), true); };
+    const _at = attack; attack = function () { const a = arguments, p = G.player; return dealt(keyOf(p), nameOf(currentWeapon()), cam().x, cam().y, () => _at.apply(this, a)); };
     if (typeof partyHit === 'function') { const _ph = partyHit; partyHit = function () { const a = arguments; let e = null; try { e = partyEnt(); } catch (err) { /* nobody */ } e = e || cam(); return dealt('p:' + ((G.party && G.party.id) || ''), TX.friend, e.x, e.y, () => _ph.apply(this, a)); }; }
     const _cs = castSong; castSong = function (id) {
       if (isGuest()) return _cs.apply(this, arguments); const a = arguments, t0 = G.song.t, v0 = G.player.voice, s = SONGS[id], r = dealt('s:' + id, (s && s.name) || TX.song, cam().x, cam().y, () => _cs.apply(this, a)); try { if (s && G.song.t > 0 && G.song.t !== t0 && (G.player.voice < v0 || !(s.cost > 0))) sung(id, cam().x, cam().y); } catch (e) { warnOnce('song', e); } return r;
     };
     if (typeof PARTNER19 === 'object' && PARTNER19 && typeof PARTNER19.input === 'function') { const _in = PARTNER19.input; PARTNER19.input = function (cmd) {
       const a = arguments, was = by, ps = K.PS(); by = 'guest';
-      try { if (!cmd || !ps || !ps.pp) return _in.apply(this, a); if (cmd.t === 'attack') return dealt(keyOf(ps.pp), nameOf(WEAPONS[ps.pp.weapons[ps.pp.weapon]]), ps.x, ps.y, () => _in.apply(this, a), true); const r = _in.apply(this, a); if (cmd.t === 'song' && r && r.ok) sung(cmd.id, ps.x, ps.y); return r; } finally { by = was; }
+      try { if (!cmd || !ps || !ps.pp) return _in.apply(this, a); if (cmd.t === 'attack') return dealt(keyOf(ps.pp), nameOf(WEAPONS[ps.pp.weapons[ps.pp.weapon]]), ps.x, ps.y, () => _in.apply(this, a)); const r = _in.apply(this, a); if (cmd.t === 'song' && r && r.ok) sung(cmd.id, ps.x, ps.y); return r; } finally { by = was; }
     }; }
     const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.state === 'play' && G.map && G.player) { tick(dt); const ps = live.size && !isGuest() ? PS() : null; if (ps && !ps.down) { let g = null; try { g = SY().guestHere(); } catch (e) { /* no link */ } steps('guest', ps.pp, g ? g.run : !!(ps.held && ps.held.run) && ps.spd > 0.5, ps.pp.armor && ps.pp.armor.feet === 'a_p114g_boots'); } } } catch (e) { warnOnce('tick', e); } return r; };
     const _dh = drawHUD; drawHUD = function () { try { draw(); } catch (e) { warnOnce('draw', e); } return _dh.apply(this, arguments); };

@@ -41,6 +41,21 @@ const rects = (page, sels) => page.evaluate((sels) => {
 }, sels);
 const overlap = (a, b) => a.x < b.x + b.w - 1 && b.x < a.x + a.w - 1 && a.y < b.y + b.h - 1 && b.y < a.y + a.h - 1;
 
+// (Phase 230) Block, wherever the phone layout is not a full picture: there, clear of the other buttons, the lines of words and the hint, held
+async function blockHere(page, where) {
+  await page.evaluate(() => { msg('Tamsin Fell brings the halberd round and it rings on the stones beside you, and the sound goes away down the hill.', '', 9000); msg('You turn the blow aside.', 'good', 9000); controlsTick(); return 1; });
+  const [b] = await rects(page, ['#p131-block']); check(!!b, 'there is a Block button ' + where); if (!b) return null;
+  const others = await rects(page, ['#t-atk', '#t-use', '#t-run', '#t-song', '#t-throw', '#msgs', '#hint', '#p131-menu', '#p131-wep']);
+  const over = others.filter((o) => overlap(b, o)).map((o) => o.id);
+  check(over.length === 0 && b.x >= 0 && b.y >= 0 && await page.evaluate((b) => b.x + b.w <= innerWidth && b.y + b.h <= innerHeight, b), 'on the screen and clear of the rest, ' + where + ' (' + over + ' ' + JSON.stringify(b) + ')');
+  check(await page.evaluate((b) => { const e = document.elementFromPoint(b.x + b.w / 2, b.y + b.h / 2); return !!e && e.id === 'p131-block'; }, b), 'a finger there finds it, ' + where);
+  await finger(page, '#p131-block', 'pointerdown', b.x + b.w / 2, b.y + b.h / 2, 31);
+  const up = await page.evaluate(() => { const o = [GUARD230.parrying()]; for (let i = 0; i < 90; i++) { window.advanceTime(1000 / 60); controlsTick(); } o.push(GUARD230.up(), GUARD230.parrying()); return o; });
+  await finger(page, '#p131-block', 'pointerup', b.x + b.w / 2, b.y + b.h / 2, 31);
+  check(up.join() === 'true,true,false' && await page.evaluate(() => !GUARD230.up()), 'pressed it parries, held it blocks, let go it comes down, ' + where + ' (' + up + ')');
+  return b;
+}
+
 (async () => {
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   const errors = [];
@@ -96,10 +111,14 @@ const overlap = (a, b) => a.x < b.x + b.w - 1 && b.x < a.x + a.w - 1 && a.y < b.
       // Block: held, the guard stays up
       const bc = await centre(page, '#p131-block');
       await finger(page, '#p131-block', 'pointerdown', bc.x, bc.y, 13);
-      const g1 = await page.evaluate(() => { const r = []; for (let i = 0; i < 90; i++) { window.advanceTime(1000 / 60); controlsTick(); if (i % 30 === 29) r.push(UPG.blocking); } return r; });
+      const g1 = await page.evaluate(() => { const r = []; window.__par = 0; for (let i = 0; i < 90; i++) { window.advanceTime(1000 / 60); controlsTick(); if (i % 30 === 29) r.push(UPG.blocking); if (i > 30 && GUARD230.parrying()) window.__par++; } return r; });
+      const parried = await page.evaluate(() => window.__par), dirB = await page.evaluate(() => Engine.cam.dir);
+      await finger(page, '#p131-block', 'pointermove', bc.x - 40, bc.y, 13); await finger(page, '#p131-block', 'pointermove', bc.x - 80, bc.y, 13);
+      check(Math.abs((await page.evaluate(() => Engine.cam.dir)) - dirB) > 0.05 && await page.evaluate(() => GUARD230.up()), '(Phase 230) the thumb that holds Block turns the view by sliding, and the guard stays up');
       await finger(page, '#p131-block', 'pointerup', bc.x, bc.y, 13);
       const g2 = await page.evaluate(() => { for (let i = 0; i < 60; i++) { window.advanceTime(1000 / 60); controlsTick(); } return UPG.blocking; });
       check(g1.every(Boolean), 'holding Block keeps the guard up (' + g1 + ')');
+      check(parried === 0, '(Phase 230) and does not parry by itself: only the press does');
       check(g2 === false, 'letting go of Block lowers it');
       // Sing: a tap sings the Murmur, a long press opens the Song-book
       const sung = await page.evaluate(() => { window.__sung = []; const c = window.castSong; window.__cs = c; return PHONE131.songNow(); });
@@ -205,7 +224,22 @@ const overlap = (a, b) => a.x < b.x + b.w - 1 && b.x < a.x + a.w - 1 && a.y < b.
       const R = await rects(page, ['#p131-menu', '#p131-wep', '#view']);
       const m = R.find((b) => b.id === 'p131-menu'), v = R.find((b) => b.id === 'view');
       check(m && v && m.y < v.y + v.h * 0.25 && m.x > v.x + v.w * 0.6, 'Menu and Weapon sit at the top right of the picture');
+      await blockHere(page, 'on a tablet');
       check(await page.evaluate(() => { const b = HUD_BTNS.find((x) => x.t === 'CHAR'); hudClick(b.x + 2, b.y + 2); return G.state === 'play'; }), 'the bar ignores taps on the old buttons');
+      await ctx.close();
+    }
+    // ---- (Phase 230) the owner's phone held upright: Block, under the picture, within the thumb's reach; and with the phone layout off
+    {
+      const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2.6, isMobile: true, hasTouch: true });
+      const page = await ctx.newPage(); page.on('pageerror', (e) => errors.push(e.message));
+      await page.goto(URL0 + '/index.html?nosw=1'); await ready(page); await startGame(page);
+      const r = await blockHere(page, 'held upright');
+      check(r && r.w >= 60 && r.h >= 60 && r.x > 412 / 2 && r.y > 915 / 2, 'held upright, Block is a thumb wide, low on the right (' + JSON.stringify(r) + ')');
+      await page.evaluate(() => { PHONE131.setWanted(false); controlsTick(); }); await blockHere(page, 'held upright with the phone layout off'); await page.evaluate(() => PHONE131.setWanted(true));
+      // turned on its side and back, it is the one button in its place each time
+      await page.setViewportSize({ width: 915, height: 412 }); await page.evaluate(() => { PHONE131.layout(); controlsTick(); });
+      check(await page.evaluate(() => PHONE131.full() && document.querySelector('#p131-block').parentNode.id === 'p131-hud'), 'turned on its side, Block goes to its place in the arc');
+      await page.setViewportSize({ width: 412, height: 915 }); await page.evaluate(() => { PHONE131.layout(); controlsTick(); }); await blockHere(page, 'turned back');
       await ctx.close();
     }
     // ---- a desktop with a mouse: nothing changes
@@ -214,6 +248,7 @@ const overlap = (a, b) => a.x < b.x + b.w - 1 && b.x < a.x + a.w - 1 && a.y < b.
       const page = await ctx.newPage(); page.on('pageerror', (e) => errors.push(e.message));
       await page.goto(URL0 + '/index.html?nosw=1'); await ready(page); await startGame(page);
       const s = await page.evaluate(() => ({ touch: G.touchMode, on: PHONE131.on(), cls: document.querySelector('#game').className }));
+      check((await rects(page, ['#p131-block'])).length === 0, 'with a mouse there is no Block button');
       check(!s.touch && !s.on && !/p131/.test(s.cls), 'with a mouse the game is as before (' + JSON.stringify(s) + ')');
       check(await page.evaluate(() => { const b = HUD_BTNS.find((x) => x.t === 'CHAR'); hudClick(b.x + 2, b.y + 2); const ok = G.openPanel === 'char'; closeModal(); G.state = 'play'; return ok; }), 'and CHAR on the bar opens the character panel');
       await ctx.close();

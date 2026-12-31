@@ -188,7 +188,7 @@ const WEAVER226 = (() => {
     const _lm = loadMap; loadMap = function () { reset(); return _lm.apply(this, arguments); };
     const _rg = restoreGame; restoreGame = function () { reset(); return _rg.apply(this, arguments); };
   }
-  FIGHTS225.add('weaver', { step, code, heard, show, LISTS });
+  FIGHTS225.add('weaver', { step, code, heard, show, open: (e) => !!e.m226 && e.m226.k === 'grope', LISTS });   // (Phase 230) groping for another thread, it stands open
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return { tied, mine, nameNow, show, code, heard, reset, kindOf, B, TX, LISTS, DUR, st };
 })();

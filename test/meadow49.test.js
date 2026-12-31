@@ -4,6 +4,7 @@
 // it, a save in the meadow, and French. Set SHOT_DIR to also write screenshots.
 'use strict';
 const fs = require('fs');
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const path = require('path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const ROOT = path.join(__dirname, '..');
@@ -69,7 +70,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       G.tod = 19.05 / 24; T.step(1);
       out.nell = MEADOW49.stage() === 1 && /He said he heard you/.test(T.last().b) && T.last().c.length === 2;
       T.pick(/Run for the culvert/); const ev = T.last();
-      out.cross = MEADOW49.stage() === 2 && /grate is pushed aside/.test(ev.b) && /I'd stopped/.test(ev.b) && /Let me sing to your hands/.test(ev.b);
+      out.cross = MEADOW49.stage() === 2 && /rusted bars are bent aside/.test(ev.b) && /I'd stopped/.test(ev.b) && /Let me sing to your hands/.test(ev.b);
       T.pick(/Crawl through/);
       out.meadow = G.mapId === 'p49_meadow' && MEADOW49.stage() === 3 && /wrong side of the Hedge/.test(T.last().b) && ['lyra', 'pim', 'wearer'].every((k) => !!T.ent(k));
       const back = G.map.get(0, 11); out.shut = back.locked === 'p49_back' && !G.flags.p49_back;
@@ -146,7 +147,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const tsv = src('tools/i18n/p49-meadow.tsv').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'));
     const pairs = new Map(tsv.map((x) => [x[0], x[1]]));
     const texts = await page.evaluate(() => MEADOW49.TEXTS);
-    const noFr = texts.filter((t) => !pairs.get(t));
+    const noFr = texts.filter((t) => !waits(t) && (!pairs.get(t)));
     check(!noFr.length && tsv.every((x) => x.length === 2), 'every new string has a French pair (' + noFr.length + ' missing' + (noFr.length ? ': ' + noFr[0].slice(0, 60) : '') + ')');
 
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));

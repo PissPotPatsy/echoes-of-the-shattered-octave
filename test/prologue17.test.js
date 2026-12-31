@@ -9,6 +9,7 @@
 // SHOT_DIR=<dir> also writes screenshots there (Medium and Cinematic). Never writes player saves.
 'use strict';
 const assert = require('node:assert/strict');
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -131,7 +132,7 @@ const HELPERS = () => {
       const limb = G.ents.find((e) => e.sprite === 'p17p_limb');
       return { lim0, lim1: PROLOGUE17.fint('limb'), limbShown: limb && !limb.hidden, limbSolid: limb && limb.solid, msgs: T.msgs(), tod: G.tod };
     });
-    ok(road1.lim0 === 0 && road1.lim1 === 1 && road1.limbShown && !road1.limbSolid && road1.msgs.some((m) => /dull wet crack/.test(m)), 'at the second milestone the oak-limb falls across the road (and does not block it)');
+    ok(road1.lim0 === 0 && road1.lim1 === 1 && road1.limbShown && !road1.limbSolid && road1.msgs.some((m) => /dull wet crack/.test(m)), 'at the fifth milestone the oak-limb falls across the road (and does not block it)');
     await page.waitForTimeout(3000);
     ok((await E(() => T.msgs())).some((m) => /^No bell\./.test(m)), '"No bell." — the wood no longer rings');
     const knock = await E(() => { const c = Engine.cam; c.x = 23.4; c.y = 60.0; c.dir = Math.PI; G.attack.t = 0; document.getElementById('msgs').innerHTML = ''; PROLOGUE17.RUN.knockT = 0; attack(); T.step(30); return T.msgs(); });
@@ -140,7 +141,7 @@ const HELPERS = () => {
     ok(song.a.some((m) => /whistle the tending note/.test(m)) && song.voice === 0 && song.hp1 === song.hp0 && song.songT === 0, 'the Song key whistles (it hurts, nothing is sung, nothing heals)');
     ok(song.rest.state === 'play' && song.rest.msgs.some((m) => /Not here\. Not yet\./.test(m)) && /one way/.test(song.tb || ''), 'no resting and no travel during the extra');
 
-    // the graves: a stone from the verge, the child's grave at the fifth milestone, then the Aegis and the others
+    // the graves: a stone from the verge, the child's grave at the last milestone, then the Aegis and the others
     const graves = await E(() => {
       T.walk(26.5, 50, 60); const counted = PROLOGUE17.fint('count');
       T.walk(26.5, 33.6, 40);
@@ -151,7 +152,7 @@ const HELPERS = () => {
       useDeco(G.ents.find((e) => e.use === 'p17p_grave' && e.p17pChild)); T.click('Kneel'); const e2 = T.ev(); T.click('Set a stone');
       return { counted, bare, e1, need, got, e2, child: (PROLOGUE17.fint('graves') & 1) === 1, stones: PROLOGUE17.fint('stones'), sprite: G.ents.find((e) => e.p17pChild).sprite, journal: G.journal.length };
     });
-    ok(graves.counted === 1 && graves.bare === 10, 'graves all along the road; ten bare ones from the fifth milestone; "You stop counting at the fourth milestone, at sixty."');
+    ok(graves.counted === 1 && graves.bare === 10, 'graves all along the road; ten bare ones from the last milestone; "You stopped counting at the fourth milestone, at sixty."');
     ok(graves.e1 && /A small grave/.test(graves.e1.title) && graves.need && graves.got, 'the child\'s grave asks for a stone; there are flat stones under the snow at the side of the road');
     ok(graves.e2 && /nothing at all/.test(graves.e2.text) && graves.child && graves.stones === 1 && graves.sprite === 'p17p_cgrave' && graves.journal === 2, 'kneel (cold earth, nothing growing), then the stone on the stone: the marker shows it, a log line is written');
     await page.waitForTimeout(2600);
@@ -178,14 +179,14 @@ const HELPERS = () => {
       return { rise, gate, ada: T.msgs().some((m) => /Ada Pellow/.test(m)), locked: locked.locked === '__never', early, map: G.mapId };
     });
     ok(gate.rise === 1 && gate.gate === 1 && gate.ada && gate.locked, 'the grey Hedge, and the North Gate rusted shut: where Ada Pellow went in');
-    ok(gate.early && gate.early.title === '"Lyra-love."' && gate.map === 'p17p_road', 'going for the river gate first: the voice comes first, the map does not change');
+    ok(gate.early && gate.early.title === '"Lyra-lark."' && gate.map === 'p17p_road', 'going for the river gate first: the voice comes first, the map does not change');
     const voice = await E(() => {
       const out = [];
       out.push(T.ev()); T.click('Listen'); out.push(T.ev()); T.click('Do not turn round'); out.push(T.ev()); T.click('Take up the slate'); out.push(T.ev()); T.click('Walk on');
       return { out, voice: PROLOGUE17.fint('voice'), state: G.state, journal: G.journal[0].text };
     });
-    ok(/Is that you\?/.test(voice.out[0].text) && /singing in the orchards/.test(voice.out[1].text) && /Who is that\?/.test(voice.out[2].text), 'the voice: "Lyra-love. Is that you?" — listen — Seraphina: "Who is that?"');
-    ok(/NOBODY\./.test(voice.out[3].text) && /Like a question\./.test(voice.out[3].text) && voice.voice === 1 && voice.state === 'play' && /wrote NOBODY/.test(voice.journal), 'the slate: NOBODY. Behind you the voice says your name once more, like a question');
+    ok(/Is that you\?/.test(voice.out[0].text) && /singing in the orchards/.test(voice.out[1].text) && /Who is that\?/.test(voice.out[2].text), 'the voice: "Lyra-lark. Is that you?" — listen — Seraphina: "Who is that?"');
+    ok(/NOBODY\./.test(voice.out[3].text) && /as it always said it, with the little fall at the end/.test(voice.out[3].text) && !/Like a question/.test(voice.out[3].text) && voice.voice === 1 && voice.state === 'play' && /wrote NOBODY/.test(voice.journal), 'the slate: NOBODY. Behind you the voice says your name once more');
     const again = await E(() => { PROLOGUE17.voiceEvent(); return T.ev(); });
     ok(again === null, 'the voice comes once');
 
@@ -197,7 +198,7 @@ const HELPERS = () => {
       const e = T.ev(); T.click('Do not turn round'); T.click('Take up the slate'); T.click('Walk on');
       return { e: e && e.title, voice: PROLOGUE17.fint('voice') };
     });
-    ok(turn.e === '"Lyra-love."' && turn.voice === 1, 'or: stand at the North Gate, then turn away to go round, and the voice says your name');
+    ok(turn.e === '"Lyra-lark."' && turn.voice === 1, 'or: stand at the North Gate, then turn away to go round, and the voice says your name');
 
     // ---------------------------------------------------------------- the river gate, the wood, Dorran Sedge
     const wood = await E(() => {
@@ -225,7 +226,7 @@ const HELPERS = () => {
       T.walk(d.x + 0.8, d.y + 1.0, 10); T.step(10);
       return { dorran: PROLOGUE17.fint('dorran'), ev: T.ev(), guard, at: [d.x, d.y] };
     });
-    ok(walk.dorran === 4 && walk.ev && walk.ev.title === 'The Grove' && /As if there were no other\./.test(walk.ev.text) && /Stones you set on the stone/.test(walk.ev.text), 'at the top of the river street the prologue ends: "The Grove. As if there were no other." (' + walk.guard + ' frames)');
+    ok(walk.dorran === 4 && walk.ev && walk.ev.title === 'The Grove' && /since Ashfall, and the name has stuck\./.test(walk.ev.text) && /Stones you set on the stone/.test(walk.ev.text), 'at the top of the river street the prologue ends: "the name has stuck." (' + walk.guard + ' frames)');
     const wait = await E(() => {
       // Dorran waits for you if you hang back (a separate check on a reset of his walk)
       const d = G.ents.find((e) => e.id === 'p17p_dorran'); const x0 = d.x, y0 = d.y;
@@ -242,7 +243,7 @@ const HELPERS = () => {
     const tsv = fs.readFileSync(tsvPath, 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'));
     const pairs = new Map(tsv.map((r) => [r[0], r[1]]));
     const list = await E(() => PROLOGUE17.LIST.slice());
-    const noFr = list.filter((s) => !pairs.has(s));
+    const noFr = list.filter((s) => !waits(s) && (!pairs.has(s)));
     ok(noFr.length === 0 && tsv.every((r) => r.length === 2 && r[1].trim()), 'every one of the ' + list.length + ' strings has a French pair' + (noFr.length ? ': missing ' + JSON.stringify(noFr.slice(0, 3)) : ''));
     ok(!tsv.some((r) => /\b(Le Hush|les Hollows|Cantor\b|the Hedge|the Reach)\b/.test(r[1])) && tsv.some((r) => /Chantre/.test(r[1])) && tsv.some((r) => /la Haie/.test(r[1])), 'the French follows the glossary (Chantre, la Haie)');
     const fr = await E(async (pairs) => {
@@ -256,7 +257,8 @@ const HELPERS = () => {
       if (had == null) localStorage.removeItem('octave.access.v1'); else localStorage.setItem('octave.access.v1', had);
       return { e, e2 };
     }, [...pairs]);
-    ok(fr.e && /Chantre/.test(fr.e.text) && fr.e.btns.some((b) => /Lever/.test(b)) && fr.e2 && /Ça sonne/.test(fr.e2.text), 'in French, Dorran says « Chantre » and « Ça sonne ? »: ' + (fr.e ? fr.e.btns.join(' | ') : 'none'));
+    const cantorLine = list.find((s) => /"Cantor," he says\./.test(s));   // changed on 30 Dec 2026: until its French is written it waits, and is shown in English
+    ok(cantorLine && fr.e && (waits(cantorLine) ? /"Cantor," he says\./ : /Chantre/).test(fr.e.text) && fr.e.btns.some((b) => /Lever/.test(b)) && fr.e2 && /Ça sonne/.test(fr.e2.text), 'in French, Dorran says « Chantre » and « Ça sonne ? »: ' + (fr.e ? fr.e.btns.join(' | ') : 'none'));
 
     // ---------------------------------------------------------------- hostile flags
     const hostile = await E(() => {

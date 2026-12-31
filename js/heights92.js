@@ -31,7 +31,7 @@
 //  one and it throws you; stand still and you hold on. Fall into the gulf and you die, and your Piece is left at the last
 //  place you stood. What walks there: bleach-hounds (Phase 89 [PROPOSED]), Cacophony hounds, swarms.
 //  THE PEOPLE (the Umbral folk, speaking in the Narrow): the harbourmaster (canon: veiled, two pole-men in her shadow, a bell
-//  with a felt clapper; named Mother Ysolde Carrow here [PROPOSED, approved 15 Nov]); Brenna Corliss (canon: the Free
+//  with a felt clapper; the book gives her no name and since 30 Dec 2026 neither does the game: "the harbourmaster"; the id stays p92_ysolde); Brenna Corliss (canon: the Free
 //  Captains' woman, a chandlery on the second tier under a ROPE sign painted black on black, the right half of her face
 //  white since the morning of the Fracture; she sells black cloth by the bolt); Anselm Dray, the cobbler of the fourth
 //  tier; the woman under the black canvas; Joss Feveril of the seventh chain. The rest of their words are [PROPOSED].
@@ -117,7 +117,7 @@ const HEIGHTS92 = (function () {
     pole: S('Scavenger\'s Cloth-Pole'), poleDesc: S('An ash pole with a crossbar at its head and a black cloth hung from it. The scavengers carry them up into the Bleach: where the cloth vanishes, the light is too strong to go in. It also keeps a hound at a pole\'s length.'),
     mirrorItem: S('A Mirror, under a Cloth'), mirrorDesc: S('A hand-mirror wrapped in black cloth and tied. Mirrors are illegal in the Tiers. You have not looked in it.'),
     // the people
-    ysolde: S('Mother Ysolde Carrow, harbour-master'), anselm: S('Anselm Dray, cobbler of the fourth tier'), canvas: S('The woman under the black canvas'), joss: S('Joss Feveril, of the seventh chain'), folk: S('One of the Umbral folk'),
+    ysolde: S('The harbourmaster'), anselm: S('Anselm Dray, cobbler of the fourth tier'), canvas: S('The woman under the black canvas'), joss: S('Joss Feveril, of the seventh chain'), folk: S('One of the Umbral folk'),
   };
   // what they say: the Narrow (Phase 89: the Umbral folk; "Light keep you true"; "casts" turned to praise) [PROPOSED]
   const SAY = {

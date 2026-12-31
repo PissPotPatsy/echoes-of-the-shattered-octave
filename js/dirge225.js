@@ -24,7 +24,7 @@
 //  partnerSong tell sung() of every Song. Nothing is drawn by chance but the harm of the fourth naming.
 //  Co-op: the host decides. The act goes in the foe's five bits; whose name it is, in the extension 's225b'. Either of you may answer.
 //
-//  DIRGE225.sung(id, x, y, guest) · naming() · show(e) · code(e) · heard(e, n) · mute(guest) · open(e, guest) · B · TX · LISTS · DUR · st · reset()
+//  DIRGE225.sung(id, x, y, guest) · naming() · show(e) · code(e) · heard(e, n) · mute(guest) · open(e, by) · B · TX · LISTS · DUR · st · reset()
 // ============================================================
 'use strict';
 
@@ -133,14 +133,9 @@ const DIRGE225 = (() => {
   }
 
   // ---------------------------------------------------------------- open: a blow counts twice
-  const open = (e, guest) => alive(e) && !!e.m225 && (e.m225.k === 'broke' || (e.m225.k === 'gap' && mute(guest)));   // (or in the silence, for one with nothing to sing with)
-  // while fn deals its blow, one that is open stands at half of what it has: so every rule of a blow, and of a kill, is the game's own
-  let within = false;
-  function doubled(guest, fn) {
-    if (within || isGuest() || !G.ents) return fn(); const L = G.ents.filter((e) => open(e, guest)); if (!L.length) return fn();
-    const was = L.map((e) => e.hp); for (const e of L) e.hp /= 2; within = true;
-    try { return fn(); } finally { within = false; L.forEach((e, i) => { const hit = e.hp < was[i] / 2 - 1e-9; if (!e.dead) e.hp *= 2; if (hit && !e.dead) { if (guest) tellG(TX.open, 'good'); else say(TX.open, 'good', 1600); } }); }
-  }
+  const lies = (e, guest) => alive(e) && !!e.m225 && (e.m225.k === 'broke' || (e.m225.k === 'gap' && mute(guest)));   // (or in the silence, for one with nothing to sing with)
+  const open = (e, by) => (kindOf(e) && lies(e, by === 'guest') ? 2 : 0);   // (js/blow230.js: a blow cannot miss it, and counts twice; a companion's too)
+  const struck = (b) => { if (!b.how.open || !kindOf(b.e) || b.e.hp <= 0) return; if (b.how.by === 'guest') tellG(TX.open, 'good'); else say(TX.open, 'good', 1600); };
 
   // ---------------------------------------------------------------- the name on the screen
   let far = 0;                                                     // on a guest's page: whose name it is, as the host sent it (1 the host's, 2 the guest's)
@@ -235,16 +230,13 @@ const DIRGE225 = (() => {
   function wire() {
     const _eu = enemyUpdate; enemyUpdate = function (e, dt) { if (alive(e)) { try { before(e, dt); } catch (err) { warnOnce('before', err); } } return _eu.apply(this, arguments); };
     const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.state === 'play' && G.map && G.player) tick(dt); } catch (e) { warnOnce('tick', e); } return r; };
-    const _at = attack; attack = function () { return doubled(false, () => _at.apply(this, arguments)); };
-    const _ph = typeof partyHit === 'function' ? partyHit : null; if (_ph) partyHit = function () { return doubled(false, () => _ph.apply(this, arguments)); };
-    // co-op: the guest's own swing at one that is open; and whose name it is
-    if (typeof PARTNER19 === 'object' && PARTNER19 && typeof PARTNER19.input === 'function') { const _in = PARTNER19.input; PARTNER19.input = function (cmd) { return cmd && cmd.t === 'attack' ? doubled(true, () => _in.apply(this, arguments)) : _in.apply(this, arguments); }; }
+    BLOW230.listen(struck);
     const sy = SY(); if (sy && sy.extend) sy.extend('s225b', { host: () => { for (const e of G.ents) if (alive(e) && e.state === 'chase' && e.m225 && e.m225.k === 'naming') return e.m225.who === 'guest' ? 2 : 1; return 0; }, guest: (v) => { far = v === 1 || v === 2 ? v : 0; } });
     const _dh = drawHUD; drawHUD = function () { const r = _dh.apply(this, arguments); try { draw(); } catch (e) { warnOnce('draw', e); } return r; };
     const _lm = loadMap; loadMap = function () { reset(); return _lm.apply(this, arguments); };
     const _rg = restoreGame; restoreGame = function () { reset(); return _rg.apply(this, arguments); };
   }
-  FIGHTS225.add('dirge', { step, code, heard, show, LISTS, last: (e) => (e.m225d ? TX.last : null) });
+  FIGHTS225.add('dirge', { step, code, heard, show, open, LISTS, last: (e) => (e.m225d ? TX.last : null) });
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return { sung, naming, mute, open, show, code, heard, reset, kindOf, B, TX, LISTS, DUR, st };
 })();

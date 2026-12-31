@@ -409,7 +409,7 @@ const UNENDED226 = (() => {
     const _lm = loadMap; loadMap = function () { reset(); return _lm.apply(this, arguments); };
     const _rg = restoreGame; restoreGame = function () { reset(); return _rg.apply(this, arguments); };
   }
-  FIGHTS225.add('unended', { step, code, heard, show, LISTS });
+  FIGHTS225.add('unended', { step, code, heard, show, open: (e) => !!e.m226 && (e.m226.k === 'wait' || e.m226.k === 'away') && !singing(), LISTS });   // (Phase 230) its back turned, or waiting for the second voice, it stands open
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return { go, holds, shield, under, show, code, heard, lit, lamps, reset, kindOf, NAMES, nameNow, B, TX, LISTS, DUR, SUNK, UP, nth, PILLARS, goes, holes, held, st, dark: () => gloom };
 })();
