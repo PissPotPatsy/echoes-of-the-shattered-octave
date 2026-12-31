@@ -7,7 +7,7 @@
 //
 //  THE PLACE (Book Two, Part Two, ch. 9 to 12). "The line was at the ninth tier. You came up the last ladder through a
 //  hanging house that had been gutted and left ... and out through its roof onto a walkway." Above the line "every shadow
-//  ... pointed away from the Spire"; they "went up through the Bleach from shadow to shadow, the way you cross a river on
+//  ... pointed away from the Spire"; they "went up through the Bleach from shadow to shadow, as you cross a river on
 //  stones". The light "did not hurt" and took "colour ... out of whatever it touched". By night it is "a flat sourceless
 //  white glow"; by day the sun joins it and "the two of them together were more than anything could stand in".
 //    map p97_gutted   the gutted house: black walls, a black-painted window, a ladder up through the roof
@@ -20,7 +20,7 @@
 //  THE UNISON ("forty bodies, one mind", Vol III; "hunts by sound", the Series Bible). Forty in four ranks of ten walk
 //  their street to the plaza and back, singing 528. They are not fought and cannot be harmed. They hear noise, not
 //  words and not sight: loud, they stop and lean toward you; still loud, they come; quiet, they "could not hear" you and
-//  go back. Found, they strike the note. They do not kill: "They did not want to kill."
+//  go back. Found, they strike the note. They do not kill: "They had never wanted to kill" her.
 //  THE GLASSMARKET. The Bleached stand where they stood, "seven years thin". "Don't touch them."
 //  THE TALLYMAN [PROPOSED]. A half-white scavenger who comes up every night to count the Glassmarket's people. He is
 //  there by night only ("The Tiers slept in the morning; they lived at night"), across the widest gap. No fight: he
@@ -94,7 +94,7 @@ const WHITEMILE97 = (() => {
     whitehouse: S('A white house with a white chimney. Its door stands open on a stair.'),   // Book Two l.1099
     plinth: S('A statue on a plinth, in the middle of the street, and its shadow.'),   // Book Two l.993
     plaza: S('The plaza. A dry fountain. The street comes into it like a nave.'),
-    unison: S('Forty of them, in four ranks of ten, coming slowly down the white street the way a procession comes. Choir-robes gone the colour of the street. White faces, white hands, white eyes. In every throat, under the high stiff collar, a line of copper.'),   // Book Two l.1103-1105
+    unison: S('Forty of them, in four ranks of ten, coming down the white street as a procession comes, step and step and step. Choir-robes gone the colour of the street. White faces, white hands, white eyes. In every throat, under the high stiff collar, a line of copper.'),   // Book Two l.1103-1105
     wired: S('One of the Unison. The mouth stands open. The chest is still: it is not this one\'s turn to breathe.'),   // Book Two l.1113
     lean: S('The procession stops. Forty heads turn at the same moment, to the same angle. The note does not change. It leans.'),   // Book Two l.1121-1127
     come: S('They are coming toward the sound you made. Slowly, steadily, without hurry.'),   // Book Two l.1961
@@ -121,7 +121,7 @@ const WHITEMILE97 = (() => {
     fountain: S('The market fountain, dry. Its rim throws a black crescent on the north side.'),
     arcade: S('The arcade. Under its arches, the dark is ordinary.'),
     dome: S('Over the market, the shoulder of a dome. It was gilded once. It is white now.'),
-    spire: S('The Dawning Spire, over the roofs to the south: a white bone, cracked down one side, and the crack is black. Black chains run up to it out of the white.'),   // Book Two l.529, 1247
+    spire: S('The Dawning Spire, over the roofs to the south. It does not shine now. It stands up over the peaks cracked down one side, and the crack is black. Black chains run up to it out of the white.'),   // Book Two l.529, 1247
     rubble: S('The street goes on up from here toward the rim, white on white. A fall of white stone has shut it. Past it, the light is stronger than anything you have stood in.'),
     tallyMarks: S('A pillar of the south arcade, tallied in black chalk from the floor to as high as a man can reach: five strokes and a bar, five strokes and a bar. Seven years of nights. The newest rows are shorter than the oldest.'),
     tallyGone: S('Nobody stands by the tallied pillar. He comes up at night.'),

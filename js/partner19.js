@@ -230,7 +230,7 @@ const PARTNER19 = (function () {
     const cls = CLASSES.find((k) => k.id === c.cls); if (!cls) return bad('calling');
     const clamped = [];
     const name = cleanName(typeof c.name === 'string' ? c.name : '');
-    const face = [1, 2, 3, 4, 5, 6].includes(c.face) ? c.face : 1;
+    const face = [1, 2, 3, 4, 5, 6, 7].includes(c.face) ? c.face : 1;
     const level = intIn(c.level, 1, B.LEVEL_CAP, 1); if (level !== c.level) clamped.push('level');
     const xp = intIn(c.xp, 0, needXp(level) - 1, 0); if (xp !== c.xp) clamped.push('xp');
     const R = bioRange(), attrs = {}, ca = c.attrs && typeof c.attrs === 'object' ? c.attrs : {};

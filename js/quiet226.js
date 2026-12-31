@@ -133,7 +133,7 @@ const QUIET226 = (() => {
   const name1 = () => { try { return COMPANIONS[G.party.id].name.split(' ')[0]; } catch (e) { return ''; } };
   // from whoever it is over. It is no blow: no guard turns it, no mail keeps it out, and it is not heard or felt
   function takes(e, a, n) {
-    S.st.taken += n; if (a.who === 'mate') { const P = G.party; P.hp -= n; if (P.hp < partyMax(P.id) * 0.35) partyBark('selfhurt'); if (P.hp <= 0) partyDowned(); return; }
+    S.st.taken += n; if (a.who === 'mate') { partyHurt(n); return; }
     const p = G.player, was = p.hp; p.hp -= n; if (was >= p.hpMax * 0.35 && p.hp < p.hpMax * 0.35) say(TX.low, 'voice', 4200); if (p.hp <= 0) die(e.def.name);
   }
   const both = (who, t, k, ms) => { if (who === 'guest') tellG(t, k); else msg(t, k, ms); };

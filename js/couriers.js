@@ -189,7 +189,7 @@ const COURIERS = (function () {
     },
     {
       id: 'hew', from: 'Hew Callan', note: 'his own name', title: 'Letter from Hew Callan',
-      when: (f) => f.sable_returned && f.hew_thanked, alive: (f) => oakhavenOpen(f), npc: [],
+      when: (f) => f.sable_returned && f.hew_thanked && !f.hew_pump, alive: (f) => oakhavenOpen(f), npc: [],
       text: (f) => f.hew_home ? P(
         'Hew Callan, pump-man, Depot Two. That is how I start everything now. Mags says it is like being written to by a notice.',
         'I went home. I finished the rounds first, because I have never in my life walked off a pump half-checked, and Mags says that is the most Hew thing that has ever been said, and she is right. She had the door open anyway.',
@@ -207,9 +207,11 @@ const COURIERS = (function () {
       when: (f) => f.sable_returned, alive: (f) => oakhavenOpen(f), npc: [],
       text: (f) => P(
         'Entry: a letter, which is not an entry, and which I do not know how to file.',
-        'Hew Callan has been told the year. He took it the way a man takes a blow he saw coming, and then he asked for a pen. I have two things left in the inventory: the taste of the Veil\'s bread, and a name. The bell is gone. I am asked whether that is a loss. It is a shelf.',
+        (f.hew_thanked && !f.hew_pump
+          ? 'Hew Callan has been told the year. He took it the way a man takes a blow he saw coming, and then he asked for a pen.'
+          : 'Hew Callan has had his leaf read to him. I am told that he stopped, and said his name, once, and went back to the pump. I have written that down as well.') + ' I have two things left in the inventory: the taste of the Veil\'s bread, and a name. The bell is gone. I am asked whether that is a loss. It is a shelf.',
         f.sable_accused
-          ? 'You said I owed him more than a page. I recorded it. I record also that you were right, and that Sable would have said it herself, in the spring of 416, if she had been the sort of person who said things, and that I only ruled the lines.'
+          ? 'You said I owed him more than a page. I recorded it. I record also that you were right, and that Sable would have said it herself, in the Ashfall of 416, if she had been the sort of person who said things, and that I only ruled the lines.'
           : 'You said whatever it cost, and I note that you did not ask what the cost was. It is an unusual courtesy. It cost what it cost. I am not sorry.',
         'Go softly.') + SIG('Umber'),
       gift: () => null,
@@ -341,7 +343,7 @@ const COURIERS = (function () {
     try {
       stamp();
       if (state.lastDay === null) state.lastDay = G.day;
-      else if (G.day !== state.lastDay) { state.lastDay = G.day; tryDeliver('day'); }
+      else if (G.day !== state.lastDay && canDeliverNow()) { state.lastDay = G.day; tryDeliver('day'); }
     } catch (e) { console.warn('couriers: tick failed', e); }
   }
 

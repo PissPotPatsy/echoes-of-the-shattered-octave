@@ -112,7 +112,7 @@ const THREAD70 = (function () {
     noHint: S('It asks again. Answer it (E), and stay on the stone with your back to the thorn.'),
     hudNo: S('NO'),
     elevenTitle: S('Eleven times'),
-    eleven: S('She says no eleven times over the next three hours, which I want you to know, because it matters later and nobody in that thread ever finds out. She is not weak and she is not a fool; she is a thirty-three-year-old woman who has been doing triage for two years with nothing in the account, and the thing on the other side of the thorn has her father\'s voice and has been practising for seven hundred and thirty nights.'),
+    eleven: S('She says no eleven times over the next three hours, which I want you to know, because it matters later and nobody in that thread ever finds out. She is not weak and she is not a fool; she is a thirty-three-year-old woman who has been doing triage for two years with nothing in the account, and the thing on the other side of the thorn has her father\'s voice and has been practising for seven hundred and twenty nights.'),
     twelfthTitle: S('The twelfth time'),
     twelfth: S('On the twelfth time, it says: <i>All right, lark. Then I\'ll come through to you.</i>'),
     thornMoves: S('And she hears the thorn move.'),
@@ -140,7 +140,7 @@ const THREAD70 = (function () {
     bootsHint: S('Her house is at the top of the row, and her bed is inside it.'),
     goodTitle: S('And it is very good'),
     good: S('And it is very good.'),
-    nobody: S('That is the thing nobody in that thread ever works out, and I have watched them not work it out four hundred and eleven times. It has her whole voice. It has two years of her nights — every patient, every fear, every small stupid thing she told it on a stone behind a cooperage. It knows the falling fifth. It knows that Nell Carder takes two sugars and that Bettany\'s hip hurts in the wet and that the Tanner cousins are not speaking. It is kind, because kindness is a sound and it has heard a great deal of it.'),
+    nobody: S('That is the thing nobody in that thread ever works out, and I have watched them not work it out four hundred and eleven times. It has her whole voice. It has forty-one of her nights — every patient, every fear, every small stupid thing she told it on a stone behind a cooperage. It knows the falling fifth. It knows that Nell Carder takes two sugars and that Bettany\'s hip hurts in the wet and that the Tanner cousins are not speaking. It is kind, because kindness is a sound and it has heard a great deal of it.'),
     jar: S('It cannot sing the Root note into a clay jar and make a baby breathe. But in a town where the Cantor has been running on empty for two years, nobody notices for nine days that the mending has stopped working, and by then it does not matter.'),
     // 6 · the forty-second night
     quicklyTitle: S('The forty-second night'),
@@ -149,7 +149,7 @@ const THREAD70 = (function () {
     letIn: S('Let him in.'),
     table: S('and he sits at her table and tells it everything — the Sequence, the coil, the phase port, the eight bolts, the forty seconds — and it listens with her eyes, and asks the questions she would have asked,'),
     seeHim: S('See him to the door.'),
-    hum: S('and at the door he hums his note and it does not recognize it, because there is nothing in there that was ever eight years old on a stile.'),
+    hum: S('and at the door he hums his note and it does not recognize it, because there is nothing in there that was ever ten years old on a stile.'),
     ally: S('He goes away believing he has a plan and an ally.'),
     // 7 · the rest
     hearthTitle: S('Hearthday'),
@@ -167,7 +167,7 @@ const THREAD70 = (function () {
     restTitle: S('And the thing wearing Lyra Ashgrove'),
     kdies: S('Kaelen Vance dies under the purge, in the vault, with his father\'s voice coming out of the speaking-tube counting down from sixty.'),
     vane: S('Vane cuts the mast-line at the quarry and runs, because there is nobody at the North Gate worth going back for, and lives another nine years, and drinks, and dies on the Rust Coast of something ordinary.'),
-    sable: S('Sable reads twenty names a night in a drowned plaza until the Office finds her in the spring.'),
+    sable: S('Sable reads twenty names a night in a drowned plaza for four more nights. On the fifth a man in grey brings her a chair.'),
     eat: S('And the thing wearing Lyra Ashgrove goes on walking around inside the Greening, singing, for a very long time, because there is a great deal to eat.'),
     // 8 · the margin
     times: S('Four hundred and eleven times.'),

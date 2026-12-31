@@ -10,7 +10,7 @@ The first three editions of this Companion were received with a warmth I have ne
 
 THE RESONANT REACH
 
-The orchard country of the west, and the kindest country I know. The birdsong is in tune, which the visitor will find charming for very nearly a week. The oaks ring like bronze when the wind moves them, and a man felling one sounds like a bell-founder dropping his stock. Greet a Reach man with "Does it ring?" and he will answer "True enough", and you will have made a friend for the length of a cider.
+The orchard country of the west, and the kindest country I know. The birdsong is in tune, which the visitor will find charming for very nearly a week. The oaks groan like old ships when the wind moves them, and a man felling one can be heard in the next valley. Greet a Reach man with "Does it ring?" and he will answer "True enough", and you will have made a friend for the length of a cider.
 
 At Oakhaven, take your cider at the Boar and Dulcimer, whose hearth has not gone out in ninety years because letting it go out would be an admission. Order the moot-curd, a sharp white cheese aged beside a humming stone, which tastes faintly of thunder. At Wethercombe on the sheep-walk the drovers' house will give you the best mutton of your life and the worst bed. At Stillwater Landing, pay the lock dues in advance. They are not refunded. Do not ask about the board.
 

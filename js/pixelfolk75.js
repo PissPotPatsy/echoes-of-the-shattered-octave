@@ -387,9 +387,9 @@ const PIXELFOLK = (() => {
       },
     };
   }
-  // --- Lyra Ashgrove: green-grey shawl, brown dress, a red braid over her shoulder.
+  // --- Lyra Ashgrove: "small and dark and plainly dressed" (Book One, l.1406): grey shawl, dark skirt, her hair put up in a knot. (Phase 229: it was a red braid.)
   {
-    const skin = ramp('#cfa487'), hair = ramp('#98432a'), shawl = ramp('#4f5a49'), dress = ramp('#75503b'), under = ramp('#8a6a52'), boots = ramp('#3b2a20'), eye = ramp('#d8d2c4'), lip = ramp('#b0705f'), cord = ramp('#c8b58a');
+    const skin = ramp('#c08a66'), hair = ramp('#2e2926'), shawl = ramp('#5c5747'), dress = ramp('#4c3b39'), under = ramp('#43372f'), boots = ramp('#3b2a20'), eye = ramp('#d8d2c4'), lip = ramp('#a0604e');
     C.lyra = {
       body: Object.assign({}, BODY, { s: 0.95, shW: 14, hipW: 6, toeOut: 0.1, stride: 0.27 }),
       idleArms(P, J0) {                                          // hands held together at her waist
@@ -400,7 +400,7 @@ const PIXELFOLK = (() => {
         const tw = P.twC || 0, S = B.s;
         legs(J, { trousers: under, boots, paintShin: (t) => { if (t > 0.45) P_ramp = boots; } }, B, P);
         capsule(add(J.neck, [0, 0, -7]), add(J.root, [0, 0, 1]), er(12.8, 9.2, tw), er(10.6, 8.8, tw), { ramp: dress, len: 44, twist: tw, grain: 0.05,
-          paint: (t, az) => { const a = abs(az); if (t < 0.5 + 0.12 * cos(az * 2)) { P_ramp = shawl; if (abs(sin(az * 3 + t * 9)) > 0.86) P_off = -1; if (a < 0.16 + t * 0.5 && t > 0.12) { P_ramp = dress; if (a < 0.05) P_off = -1; } return; } if (t > 0.8 && t < 0.86) { P_ramp = cord; return; } if (a < 0.05) P_off = -1; } });
+          paint: (t, az) => { const a = abs(az); if (t < 0.5 + 0.12 * cos(az * 2)) { P_ramp = shawl; if (abs(sin(az * 3 + t * 9)) > 0.86) P_off = -1; if (a < 0.16 + t * 0.5 && t > 0.12) { P_ramp = dress; if (a < 0.05) P_off = -1; } return; } if (t > 0.8 && t < 0.86) { P_ramp = under; return; } if (a < 0.05) P_off = -1; } });
         capsule(add(J.shL, [-2.5, 0, 0]), add(J.shR, [2.5, 0, 0]), 7.4, 7.4, { ramp: shawl, grain: 0.07 });
         const feet = mix(J.ankleL, J.ankleR, 0.5), hem = [lerp(J.root[0], feet[0], 0.6), lerp(J.root[1], feet[1], 0.6), 9], sw = abs(P.swing || 0);
         capsule(J.waist, hem, er(11, 9, tw), er(20 + sw, 16 + sw * 7, tw), { ramp: dress, len: 76, flat0: true, flat1: true, twist: P.twP || 0, grain: 0.06,
@@ -412,9 +412,7 @@ const PIXELFOLK = (() => {
           paint: (t, az) => { const a = abs(az); if (a < 0.1 + t * 0.34) { P_skip = true; return; } if (t > 0.9 + 0.1 * h2((az * 9) | 0, 7)) { P_skip = true; return; } if (a < 0.2 + t * 0.34 || t > 0.86) P_off = 1; else if (sin(az * 7 + t * 4) > 0.7) P_off = -1; } });
         const hd = head(J, P, { s: 0.86, skin, eye, hair, lip, female: true, hairline: (az, a) => a < 0.9 ? 0.5 - 0.12 * abs(sin(az * 2.2)) : a < 1.6 ? 0.05 : -0.9 });
         ball(add(hd.c, add(mul(hd.fw, -1.8), [0, 0, 1])), 10.2, 11.4, { ramp: hair, rd: 10.4, yaw: hd.yaw, paint: (az, el) => { const a = abs(az); if (a < 1.05 || el < (a < 1.9 ? -0.3 : -0.86)) P_skip = true; else if (sin(az * 10 + el * 3) > 0.5) P_off = -1; else if (el > 0.45 && sin(az * 10) < -0.7) P_off = 1; } });
-        // the braid: down past her left collarbone, swinging a little as she walks
-        let p = add(hd.c, add(mul(hd.side, 7.6), [0, -1, -6])); const swg = (P.swing || 0) * 1.6;
-        for (let i = 0; i < 9; i++) { const q = add(p, [0.9 - i * 0.16 + swg * i * 0.12, i < 4 ? 3.4 : 0.5, -4.1]); capsule(p, q, 3.2 - i * 0.12, 3.1 - i * 0.12, { ramp: i === 8 ? cord : hair, paint: (t) => { if (t > 0.55) P_off = -1; else if (t < 0.25) P_off = 1; } }); p = q; }
+        ball(add(hd.c, add(mul(hd.fw, -10.6), [0, 0, -1])), 4.6, 4.6, { ramp: hair, paint: (az, el) => { if (sin(az * 4 + el * 5) > 0.6) P_off = -1; } });   // the knot
       },
     };
   }
@@ -479,11 +477,11 @@ const PIXELFOLK = (() => {
     // (Phase 205) the owner, 20 Dec: "the sweep arms out front still clips through the body". Each forearm is kept CLEAR
     // of the chest's core (waist to neck): the painted breastplate is about 13 deep and a forearm about 5. Where one comes
     // closer, its hand is moved straight out from the core until it clears (the near hand takes the haft and the far hand
-    // with it, so the haft keeps its line). Three passes at most; grip poses only.
+    // with it, so the haft keeps its line). Three passes at most; grip poses only. (Phase 229: a body may say its own, c.clear)
     if (wp && wp.grip != null) {
       // (review) one skeleton per pass, one shift for both hands on the haft (the larger needed), out from the chest's
       // axis; only the chest's own width counts (an elbow at his side beside the chest is not inside it)
-      const CLEAR = 18 * (B.s || 1), WIDE = 14 * (B.s || 1);
+      const CLEAR = (c.clear || 18) * (B.s || 1), WIDE = 14 * (B.s || 1);
       const near = (p, a, b) => { const d = sub(b, a), l2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2] || 1, u = Math.max(0, Math.min(1, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1] + (p[2] - a[2]) * d[2]) / l2)); return add(a, mul(d, u)); };
       for (let pass = 0; pass < 3; pass++) {
         const Jc = skeleton(B, P), ax2 = norm(sub(Jc.neck, Jc.waist)), sd2 = norm(sub(Jc.shL, Jc.shR));

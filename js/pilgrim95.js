@@ -8,21 +8,21 @@
 //     winch for the Church". Phase 90's "pilgrims' hostel" is the old robing-room under it, in the frame [PROPOSED].
 //   * "The cage is the shadow. It's the only roof on that whole chain." So there is no canopy-station half-way: the
 //     half-way rest is the cage itself, standing on its cable with its brake set at the Lumina drum [PROPOSED rest].
-//   * The cable runs "beside the walkway on iron rollers, a kilometre of it, to a second drum on Lumina", so the shortcut
+//   * The cable goes out "beside the walkway on iron rollers to a second drum on Lumina", so the shortcut
 //     is the cage on its cable, not a rope-slide.
 //   * The Bleach parts round glass-fire: "each man in crimson came along the chain in a little moving bubble of ordinary
 //     shade". On the chain a Flambeau's fire is shade. (Phase 92 had said the Bleach follows it; that is put right too.)
 //   * Glass-fire burns on its bearer's faith (Crane's censer gutters as his goes; two dead men's censers burn on "because
 //     their faith had not had time to go out"). So the keeper is not killed: his fire goes out.
-//   * By day the white "was joined by a second light… and the two of them together were more than anything could stand
+//   * By day the white "was joined by the ordinary sun … and the two of them together were more than anything could stand
 //     in". By night there is only the sourceless white. So the dead hour is the safe hour, as Phase 90 had it.
-//   * The Altar: "a disc of white stone two hundred feet across"; "The great steps"; "The pillars round its rim, which had
-//     been gilded, were white"; the old chapels above it, their people "still in them, at their prayers, seven years thin";
-//     the Vessel's stone, "a step high and ten feet across"; the Eye, "Forty feet across. Bronze, once", white now but for
-//     "a circle of bright bronze the size of a cartwheel", polished "every day for seven years with oil and ash".
+//   * The Altar: "a disc of white stone two hundred feet across"; "The great steps"; "the steps and the pillars and the
+//     old pilgrims' chapels cut into the rock", white, their people "still in them, at their prayers";
+//     the Vessel's stone, "a step high and ten feet across"; the Eye, "forty feet across, and bronze", white now but for
+//     "a circle of bright metal the size of a cartwheel", rubbed "every day for seven years with oil and ash".
 //  The Rite is Book Two's, a month on (13 Ashfall 419), and the Church "had come back to the Altar" only six days before it
-//  was told of. The Pure Note is held day and night only "wherever the Church prepares a Rite", so in Harvestmonth nobody
-//  holds it here. What the Altar has every day is its own people: the clerics who polish the Eye, and the choir at the dawn
+//  was told of. (Since 30 Dec 2026 Book Two has the Pure Note sung in shifts in the Basilica "since the morning of the Fracture";
+//  on Lumina nobody holds it in Harvestmonth.) What the Altar has every day is its own people: the clerics who polish the Eye, and the choir at the dawn
 //  office (Book Three: the Pure Note is "sounded at the Altar every dawn by the Church's choirs"), under one ring of canopies
 //  [PROPOSED: the book's ten rings are the Rite's]. The player reaches the rim and never sets foot on the disc.
 //

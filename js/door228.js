@@ -4,9 +4,9 @@
 //  The owner, 29 Dec 2026, lifting "Nothing new joins Oakhaven" for this one door. The place was there already: the pack
 //  `under_oakhaven`, map `unbound` (Phase 227, tools/cymatic/under/unbound.mjs). This is the way in, and nothing of the place is told here.
 //
-//  CANON  "You stepped around the churchyard ... The sexton had started salting every new grave by the barrow-load" (Book One, the
-//         manuscript, l.308); "The sexton's salt lay in white drifts along the paths" (l.3418); "And if it grew with its mouth open, it
-//         hummed." (Book Four, Part One, l.1681). The door, where it stands and the salt against it are ours [PROPOSED].
+//  CANON  "You stepped around the churchyard ... The sexton salted every new grave by the barrow-load" (Book One, the
+//         manuscript, l.318); "The sexton's salt lay in white drifts along the paths" (l.3476); "If it grew with its mouth open, it
+//         hummed." (Book Four, Part One, l.1625). The door, where it stands and the salt against it are ours [PROPOSED].
 //  THE DOOR  in the north-east corner, backed into the Hedge, where nobody lies and nobody walks: a hump of turf, a cobble front (as the
 //         vault's own walls), a lintel and a low door. In the 3D view it is real (R3D.extendMesh); the classic view has its picture.
 //         It stands whatever the churchyard's picture switches say, and only while the Reach's time lasts (LIFE155.reachTime).
@@ -142,8 +142,7 @@ const DOOR228 = (() => {
   function hum(d, dt) {
     if (typeof AIR227 === 'undefined') return;
     if (d >= HEAR || !hums()) { still(); return; }
-    if (!humming()) { onAir = G.map; AIR227.enter(G.map, { mod: PACK, voices: [[HUM, 0.6], [OVER, 0.45]].map(([hz, level]) => ({ kind: 'hum', hz, level, reach: HEAR, x: FACE, y: AT.y })) }); AIR227.S.capAt[1] = Infinity;   // (one caption for the two)
-      const g = document.getElementById('game'); if (g) g.classList.remove('p227'); }   // (that class is for reading labels underground)
+    if (!humming()) { onAir = G.map; AIR227.enter(G.map, { mod: PACK, voices: [[HUM, 0.6], [OVER, 0.45]].map(([hz, level]) => ({ kind: 'hum', hz, level, reach: HEAR, x: FACE, y: AT.y })) }); AIR227.S.capAt[1] = Infinity; }   // (one caption for the two)
     AIR227.tick(dt);
   }
   function tick(dt) {

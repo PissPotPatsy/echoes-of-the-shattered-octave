@@ -21,7 +21,7 @@
 //
 //  3. ABEL SEDGE'S TURF (Phase 128's errand). Abel (js/thin29.js, the game's own) cuts turf on the Watch Downs; the
 //     clearing next door has the charcoal-burner's four clamps (js/touches76.js), "packed round with turf and earth"
-//     (Book One, MS l. 604), and Kaelen "packed turf over two of its vents" (l. 608). Abel asks for a back-load to be
+//     (Book One, MS l. 604), and Kaelen "packed turf over two of its vents" (l. 620). Abel asks for a back-load to be
 //     set by the clamps; he pays when it is done [PROPOSED: the errand, its words, three sovereigns]. Kaelen's scene is
 //     not touched. Before the Greening only.
 //

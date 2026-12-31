@@ -260,7 +260,7 @@ const QUARRYWORK127 = (function () {
 
   // ================================================================ the third man changes places (30 Nov 2026) [PROPOSED]
   // The design's line, owed since Phase 127: "the third man of each set changes places with one on the handle every 40
-  // strokes; reduce motion: no change". The book has the dozen "working the long iron handles in pairs" (MS 1777); that a
+  // strokes; reduce motion: no change". The book has the dozen "working the long iron handles in pairs" (MS 1813); that a
   // third stands ready is js/rite43.js's own, and that he takes a turn is the game's. Every 40 strokes one man steps back
   // from the handle and the ready man steps up, the left hand and the right by turns, each set a third of the way round
   // from the last so the room never changes all at once. Where each man stands is a pure function of the game's clock:

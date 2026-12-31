@@ -672,7 +672,7 @@ function killEnemy(e, byGlass) {
     msg(`The bell goes still. Inside it, a voice says: "${e.name}." Three times. Then nothing.`, 'voice', 7000);
     if (!G.has('core') && e.name === 'Tamsin Reed') { G.give('core'); msg('You take the cracked lilac core.', 'good'); }
   } else if (e.def.cacophony) { msg(`${theName(e.def.name, true)} bursts, and everything it ever ate comes out at once.`, 'good', 4000); }
-  else if (e.def.machine === 'golem' && typeof MACHINES222 !== 'undefined' && MACHINES222) msg(MACHINES222.lastWords(e), 'good', 4000);   // (Phase 222) "the whole machine sat down in a screaming cloud of white vapor and did not get up" (Book One, l.3256)
+  else if (e.def.machine === 'golem' && typeof MACHINES222 !== 'undefined' && MACHINES222) msg(MACHINES222.lastWords(e), 'good', 4000);   // (Phase 222) "the whole machine sat down in a screaming cloud of white vapor and did not get up" (Book One, l.3292)
   else if (e.def.faith) faithDown(e);
   else msg(`${theName(e.def.name, true)} is destroyed.`, 'good', 3000);
   if (byGlass && e.def.cacophony) { const p = G.player; p.hp = Math.min(p.hpMax, p.hp + 4); p.glass = Math.min(100, p.glass + 3); fx('glass', 400); msg('The glass drinks what it broke. The ring is fuller. The tideline climbs.', 'warn'); if (p.glass >= 100) die('heartglass'); }
@@ -705,11 +705,12 @@ function sableReturn(g, accused) {
 }
 function talkHew(e) {
   const f = G.flags;
-  if (f.hew_thanked) { msg('Hew Callan sits by the pumps, saying his own name under his breath, to keep it.', 'voice', 5000); return; }
-  f.hew_thanked = true; G.state = 'event';
-  showEvent('Hew Callan', "The Hollow at the pumps has stopped counting. He is looking at his hands as if somebody has just handed them to him. \"Hew,\" he says. \"Hew Callan. Pump-man. Depot Two.\" His voice is rusty, as if it has not been his for a long time. \"I told Mags I'd be home by Dawnday. What day is it?\" You tell him the year as well. He takes that the way a man takes a blow he saw coming. Then he digs in his coat and presses something into your hand: his pump-shift purse, and a brass gear off the old engine. \"For the lamp-money. And for the scribe, if you see her. Tell her — no. I'll tell her. I owe her a name.\"", [
-    { t: 'Take it, and tell him where Mags will be.', f: () => { G.player.gold += 20; gainItem('v_gear'); questXp(40); Audio_.sfx.pickup(); msg('You take 20 sovereigns and a Brass Governor-Gear.', 'good', 4000); journal('side', "Hew Callan is himself again, at the pumps in the quarry. He gave me his shift purse and a brass gear, and asked after Mags."); } },
-    { t: 'Keep your purse. Go home to her.', f: () => { f.hew_home = true; questXp(60); msg('Hew Callan nods, once, and keeps his purse.', 'good', 4000); journal('side', "Hew Callan is himself again. I told him to keep his purse and go home to Mags. He says he will, once the shift is done. Old habits."); } },
+  // (Ruled 30 Dec 2026) he stops, says his name once, and goes back to the pump: Bettis Renn is the first person ever given a name back.
+  // hew_pump marks it; a save from before keeps the man it met (hew_home, his letter)
+  if (f.hew_thanked) { msg(f.hew_pump ? 'Hew Callan is at the pump, up and down, up and down. He does not stop again.' : 'Hew Callan sits by the pumps, saying his own name under his breath, to keep it.', 'voice', 5000); return; }
+  f.hew_thanked = true; f.hew_pump = true; G.state = 'event';
+  showEvent('Hew Callan', "The Hollow at the pumps stops. His hands stay on the handle, and the handle stays where it is, halfway down. \"Hew,\" he says. \"Hew Callan.\" His voice is rusty, as if it has not been his for a long time. He says it once. He seems to listen for whoever said it.<br><br>Then he leans, and the handle goes down, and he goes back to it. Up and down. Up and down.", [
+    { t: 'Leave him to it.', f: () => { questXp(60); journal('side', "Hew Callan stopped at the pumps in the quarry, and said his own name, once, and went back to the pump. I do not know how much of him heard it."); } },
   ]);
 }
 
@@ -1736,7 +1737,7 @@ function ending() {
   if (typeof GREEN44 !== 'undefined') { try { lines.push(...GREEN44.endLines()); } catch (e) { /* the walk is optional */ } }
   if (f.boots_delivered && !f.g44_orla) lines.push(`Lyra sang Orla Hale down proper, all the lines, even the fourth, while the tree closed over her. The boots were on the chair. You put them there.`);
   if (G.has('charts')) lines.push(`Tobiah Marsh's charts are in your shirt, with Revision Seven and the margin: on failure of the hold, slippage is to be absorbed by the source. Kaelen reads it twice and says nothing for an hour. Then he starts a list of names on a deck-beam.`);
-  if (f.sable_returned) lines.push(`Umber does not come to the rope. She stands in the mist outside the Hedge with the Veil's leaves under her coat and two fragments left, the taste of the Veil's bread and a name she will not say${f.sable_accused ? '; you told her she owed it, and she paid, and she does not hold it against you, which is somehow harder' : ''}, and watches the ship go, and writes it down. Hew Callan comes up the rope behind the Carders, saying his own name${f.hew_home ? ', with Mags Harker\'s hand in his' : ''}.`);
+  if (f.sable_returned) lines.push(`Umber does not come to the rope. She stands in the mist outside the Hedge with the Veil's leaves under her coat and two fragments left, the taste of the Veil's bread and a name she will not say${f.sable_accused ? '; you told her she owed it, and she paid, and she does not hold it against you, which is somehow harder' : ''}, and watches the ship go, and writes it down. ${f.hew_home ? 'Hew Callan comes up the rope behind the Carders, saying his own name, with Mags Harker\'s hand in his.' : 'Somewhere under the quarry Hew Callan, who had his name for as long as it took to say it, is still at the pump.'}`);
   else if (f.sable_kept) lines.push(`Umber keeps all three of her fragments and every name you gave her, and watches the Reach go from the mist, and says, to nobody: "Entry. The stranger asked me to keep myself. I did. I am not yet certain it was right." Somewhere under the quarry, a Hollow at the pumps is still counting.`);
   else if (f.sable_met) lines.push(`Somewhere in the mist outside the Hedge, a runaway of the Veil who asked you for three names is still waiting by a hush-lamp, and writing down that you did not come.`);
   if (names > 0) lines.push(`You have ${names} name${names === 1 ? '' : 's'} in your ledger${names >= 6 ? ', which is more than most people carry out of the Reach alive' : ''}. ${names >= 3 ? 'Annet Sowerby, six years old, is in the hold, in a crate, in her straw, and she is not lost. She is filed. There is a scribe at Whisper-Grove who knows how to read a name back.' : 'Everyone who ever kept such a list before you was the Catalogue. You intend to be something else.'}`);
@@ -1934,7 +1935,7 @@ function inventoryDoll(p = G.player) {
   ${feet && metal(feet) ? '<path d="M75 155V170M100 155V170" stroke="#d1d1bc"/>' : ''}
   ${weaponArt}
   ${shield && !blocked ? `<path d="M120 86L145 91L142 119L130 ${shield.name.includes('Kite') ? '145' : '128'}L117 118Z" fill="#6d5140" stroke="#b8a16b" stroke-width="3"/><path d="M130 95L130 123M122 106H139" stroke="#b8a16b"/>` : ''}
-  </g></svg><figcaption><img src="img/face_${[1, 2, 3, 4, 5, 6].includes(p.face) ? p.face : 1}.jpg" alt="Chosen character portrait" width="28" height="28"> ${weapon.name}${shield && blocked ? ' · shield stowed' : ''}</figcaption></figure>`;
+  </g></svg><figcaption><img src="img/face_${[1, 2, 3, 4, 5, 6, 7].includes(p.face) ? p.face : 1}.jpg" alt="Chosen character portrait" width="28" height="28"> ${weapon.name}${shield && blocked ? ' · shield stowed' : ''}</figcaption></figure>`;
 }
 function renderInventory() {
   const p = G.player, AR = armorRating(), AN = armorNoise();
@@ -1960,7 +1961,7 @@ function renderInventory() {
 }
 function renderCharacter() {
   const p = G.player; const stage = p.glass >= 100 ? 'Heartglass' : p.glass >= 40 ? 'Set' : p.glass >= 15 ? 'Frost' : p.glass > 0 ? 'Ringing' : 'Unglassed';
-  openModal(`<h2>${p.name}</h2><button class="dfbtn small close" id="x">Close</button><div class="row"><div class="col" style="flex:0 0 18cqw"><img src="img/face_${[1, 2, 3, 4, 5, 6].includes(p.face) ? p.face : 1}.jpg" style="width:16cqw;height:16cqw;border:2px solid #0b0806"><p class="muted">${p.cls.name}<br>Level ${p.level} · ${p.xp} xp<br>${p.cls.hz}</p></div>
+  openModal(`<h2>${p.name}</h2><button class="dfbtn small close" id="x">Close</button><div class="row"><div class="col" style="flex:0 0 18cqw"><img src="img/face_${[1, 2, 3, 4, 5, 6, 7].includes(p.face) ? p.face : 1}.jpg" style="width:16cqw;height:16cqw;border:2px solid #0b0806"><p class="muted">${p.cls.name}<br>Level ${p.level} · ${p.xp} xp<br>${p.cls.hz}</p></div>
   <div class="col"><div class="attrs">${ATTRS.map(a => `<div><span>${a}</span><b>${p.attrs[a]}</b></div>`).join('')}</div>
   <h3>Vitals</h3><div>Health ${Math.ceil(p.hp)} / ${p.hpMax}</div><div class="bar-h"><i style="width:${100 * p.hp / p.hpMax}%;background:var(--red)"></i></div>
   <div>Fatigue ${Math.round(p.fat)} / ${p.fatMax}</div><div class="bar-h"><i style="width:${100 * p.fat / p.fatMax}%;background:var(--green)"></i></div>

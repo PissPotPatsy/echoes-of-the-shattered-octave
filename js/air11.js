@@ -372,7 +372,7 @@ const AIR11 = (() => {
   // The spectral kinds, by sprite: the Quiet (Hush-kin), the Dirges (floating mourning-shades of the
   // Mausoleum), the Drowned Hollows and the Hollow mourners walking the Mausoleum yard. NOT the Hollows
   // of Whisper-Grove (living people the Silencing emptied) and not the Phantom Weaver or other bosses.
-  // (Phase 225) NOT a Drowned Hollow either: "a person with the top layer lifted off" (Book One l.4157). It is solid, it
+  // (Phase 225) NOT a Drowned Hollow either: "a person with the top layer lifted off" (Book One l.4277). It is solid, it
   // breathes, and it leaves prints. And nothing here is a net of holes any more: both painters lay these over what is behind them.
   const GHOST = { quiet: 0.78 /* (Phase 226) its edge is thin of itself: js/figs226a.js */, dirge: 0.55, mourner: 0.6 };
   const MIN_ALPHA = config.ghost.minAlpha;

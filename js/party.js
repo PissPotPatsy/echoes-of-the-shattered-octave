@@ -16,10 +16,20 @@ const COMPANIONS = {
     name: 'Lyra Ashgrove', sprite: 'lyra', portrait: 'lyra', camp: 'lyra_dw', hp: 40, noise: 2.0,
     // canon: "Lyra cannot sing" until her voice comes back (lyra_voice); before that she whistles the falling fifth (R2)
     ability: { get name() { return (typeof G !== 'undefined' && G.flags && G.flags.lyra_voice) ? 'Calling-Song' : 'Whistled Fifth'; }, cd: 35 },
-    join: '"I\'ll hum," she says. "Under the breath, the way the night-hummers do at the crossings. The Hush won\'t get near you while I\'m humming. I can\'t do anything about the hounds."',
-    leave: 'Lyra goes back to the fire, humming.',
+    // (Phase 229) and she does not hum either: "not the tending note, not the Root note, not a rasp" (Book One, l.4068)
+    get join() { return partyMute('lyra') ? 'She writes it, and turns the slate round to you: I CAN\'T HUM. I CAN WHISTLE. I CAN\'T DO ANYTHING ABOUT THE HOUNDS. She gets up, and hangs the slate round her neck.' : '"I\'ll hum," she says. "Under the breath, the way the night-hummers do at the crossings. The Hush won\'t get near you while I\'m humming. I can\'t do anything about the hounds."'; },
+    get leave() { return partyMute('lyra') ? 'Lyra goes back to the fire, and sits down with her slate in her lap.' : 'Lyra goes back to the fire, humming.'; },
   },
 };
+// Lyra without her voice (Book One ch. 13 to 22): what she has to say she writes
+function partyMute(id) { return id === 'lyra' && !(typeof G !== 'undefined' && G && G.flags && G.flags.lyra_voice); }
+const PARTY_SLATE = { "I\'ll take first watch. I\'ll hum. Sleep.": 'I\'ll take first watch. Sleep.', 'She sings two bars of the burial office over it, quietly, out of habit.': 'She stands over it a moment with her head down.' };
+function partyWords(id, line) {
+  const n = COMPANIONS[id].name.split(' ')[0]; if (partyMute(id)) line = PARTY_SLATE[line] || line;
+  if (/^(He|She) /.test(line)) return line.replace(/^(He|She) /, n + ' ');
+  if (partyMute(id)) return `${n} turns her slate to you: ${line.replace(/^"|"$/g, '').toUpperCase()}`;
+  return line.startsWith('"') ? `${n}: ${line}` : `${n}: "${line}"`;
+}
 const PARTY_ORDERS = ['follow', 'wait', 'quiet'];
 const PARTY_ORDER_NAME = { follow: 'Following', wait: 'Waiting here', quiet: 'Keeping quiet' };
 const PARTY_MAPS = ['deepwoods', 'mausoleum', 'belfry'];
@@ -67,7 +77,7 @@ const PARTY_CHAT = {
     'Every willow here has a split about a hand above the root. Damp gets in. Give it ten years.',
     'The glass is louder out here. Like standing next to a bore that\'s still turning.',
     'My father sold the Root to keep the town fed. I keep trying to hate him for it. I keep doing the arithmetic instead.',
-    'Lyra taught me the Root note when we were nine. I still hum it when the arm\'s bad. Don\'t tell her.',
+    'Lyra taught me the Root note, on a stile. I was eleven, and hopeless at it. I still hum it when the arm\'s bad. Don\'t tell her.',
     'Hounds won\'t come near the glass. Neither will most people. It\'s restful.',
   ],
   lyra: [
@@ -85,8 +95,7 @@ const PARTY_BOSS = {
 };
 function partySay(line) {
   const P = G.party; if (!P || !P.id) return;
-  const n = COMPANIONS[P.id].name.split(' ')[0];
-  msg(/^(He|She) /.test(line) ? line.replace(/^(He|She) /, n + ' ') : line.startsWith('"') ? `${n}: ${line}` : `${n}: "${line}"`, 'voice', 5500);
+  msg(partyWords(P.id, line), 'voice', 5500);
 }
 function partyChat() {
   const P = G.party, pool = PARTY_CHAT[P.id];
@@ -102,12 +111,15 @@ function partyMax(id) { return COMPANIONS[id].hp + 4 * Math.max(0, ((G.player &&
 // (Phase 225) a noise a companion makes is made where the companion stands: what goes by sound goes there (js/drowned225.js)
 function partyNoise(n) { const e = partyEnt(); if (e && typeof DROWNED225 !== 'undefined' && DROWNED225) DROWNED225.from(e.x, e.y, () => addNoise(n)); else addNoise(n); }
 function partyEnt() { for (const id in G.maps) { const e = G.maps[id].entities.find(o => o.companion); if (e) return e; } return null; }
-function partyRemoveEnt() { for (const id in G.maps) { const L = G.maps[id].entities; for (let i = L.length - 1; i >= 0; i--) if (L[i].companion) L.splice(i, 1); } }
+// (Phase 229) js/pair229.js: what the one beside you does in a fight, and is seen to do
+const pair229 = () => (typeof PAIR229 !== 'undefined' && PAIR229) || null;
+function partyRemoveEnt() { for (const id in G.maps) { const L = G.maps[id].entities; for (let i = L.length - 1; i >= 0; i--) if (L[i].companion) { if (pair229()) pair229().off(L[i]); L.splice(i, 1); } } }
 function partyCampNpcs() {
   // the camp NPC stands in for whoever is not with you
+  const gone = (who) => (G.party && G.party.id === who) || !!(pair229() && pair229().falling(who));   // (Phase 229: nor while they are still seen to go down)
   for (const id in G.maps) for (const e of G.maps[id].entities) {
-    if (e.id === 'kaelen_dw') e.hidden = G.party && G.party.id === 'kaelen';
-    if (e.id === 'lyra_dw' && id === 'deepwoods') e.hidden = (typeof ringLyraHidden === 'function' ? ringLyraHidden(e) : !!G.flags.coda_go) || (G.party && G.party.id === 'lyra');
+    if (e.id === 'kaelen_dw') e.hidden = gone('kaelen');
+    if (e.id === 'lyra_dw' && id === 'deepwoods') e.hidden = (typeof ringLyraHidden === 'function' ? ringLyraHidden(e) : !!G.flags.coda_go) || gone('lyra');
   }
 }
 function partySpawn() {
@@ -174,14 +186,7 @@ function partyAbility() {
   if (P.cd > 0) { msg(`${COMPANIONS[P.id].ability.name} is not ready (${Math.ceil(P.cd)}s).`, '', 1500); return; }
   if (P.order === 'quiet') { msg('You told them to keep quiet.', '', 1500); return; }
   if (P.id === 'kaelen') {
-    let best = null, bd = 49;
-    for (const o of G.ents) if (o.kind === 'enemy' && !o.dead && !o.hidden && o.state !== 'passive') { const d = dist2(o.x, o.y, e.x, e.y); if (d < bd) { bd = d; best = o; } }
-    if (!best) { msg('Kaelen looks round for something to break and finds nothing.', '', 2000); return; }
-    P.cd = COMPANIONS.kaelen.ability.cd; partyNoise(3); Audio_.sfx.crack();
-    e.x = best.x - (best.x - e.x) * 0.25; e.y = best.y - (best.y - e.y) * 0.25;
-    partyHit(best, best.def.cacophony ? 40 : 26, true);
-    for (const o of G.ents) if (o !== best && o.kind === 'enemy' && !o.dead && !o.hidden && dist2(o.x, o.y, best.x, best.y) < 9) o.stun = Math.max(o.stun || 0, 1.5);
-    msg(`Kaelen's glass arm comes down on ${theName(best.def.name, false)} like a struck bell. Everything near it reels.`, 'good', 3000);
+    if (pair229()) pair229().blade(e);   // (Phase 229) he runs to it, and strikes when he gets there: 26, or 40 to a Cacophony, and what is near it reels
   } else {
     if (G.mutedT > 0 || G.ents.some(o => o.kind === 'enemy' && !o.dead && !o.hidden && o.def.quiet && dist2(o.x, o.y, e.x, e.y) < 16)) { msg('Lyra opens her mouth and nothing comes out. Not here.', 'bad', 2000); return; }
     const sung = !!G.flags.lyra_voice;
@@ -192,6 +197,7 @@ function partyAbility() {
     if (!sung) { const c = Engine.cam; let bd = 144; for (const o of G.ents) { if (o.kind !== 'enemy' || o.dead || o.hidden || !o.def.cacophony) continue; const d = dist2(o.x, o.y, c.x, c.y); if (d >= bd || Math.abs(normAng(Math.atan2(o.y - c.y, o.x - c.x) - c.dir)) > 0.3 || !los(c.x, c.y, o.x, o.y)) continue; bd = d; aim = o; } }
     for (const o of G.ents) if (o.kind === 'enemy' && !o.dead && !o.hidden && o.def.cacophony && (o === aim || dist2(o.x, o.y, e.x, e.y) < 196)) { o.stun = Math.max(o.stun || 0, sung ? 3.5 : aim ? (o === aim ? 4 : 1.5) : 2.5); n++; stopped.push(o); }
     if (typeof NARROW28 !== 'undefined') NARROW28.onFifth(aim ? [aim] : stopped);
+    if (pair229()) pair229().called(e, sung, aim || stopped[0]);
     if (aim) msg('Lyra whistles the falling fifth through two fingers, straight at the one you are looking at. It stops dead; the rest falter.', 'good', 3500);
     else msg(sung ? (n ? `Lyra sings the calling-song, all of it, the turn and the falling fifth. ${n === 1 ? 'The Cacophony stops' : 'Every Cacophony in hearing stops'} to listen.` : 'Lyra sings the calling-song into the dark, and nothing out there is listening.') : (n ? `Lyra cannot sing it, so she whistles it through two fingers: the turn and the falling fifth. ${n === 1 ? 'The Cacophony stops' : 'Every Cacophony in hearing stops'} to listen.` : 'Lyra whistles the falling fifth into the dark, and nothing out there is listening.'), n ? 'good' : '', 3500);
   }
@@ -213,10 +219,10 @@ function partyBark(key) {
   const P = G.party; if (!P || !P.id) return;
   const k = P.id + ':' + key; if (P.said[k]) return;
   const line = PARTY_BARKS[P.id][key]; if (!line) return;
-  P.said[k] = true; msg(`${COMPANIONS[P.id].name.split(' ')[0]}: "${line}"`, 'voice', 5500);
+  P.said[k] = true; msg(partyWords(P.id, line), 'voice', 5500);
 }
 function partyTick(dt) {
-  const P = G.party;
+  const P = G.party, W = pair229(); if (W) W.frame(dt);
   if (!P || !P.id) return;
   if (!G.flags.part4 || !PARTY_MAPS.includes(G.mapId)) { if (!G.flags.part4) { G.party = null; partyRemoveEnt(); partyHud(); } return; }
   // story: Lyra takes her place in the choir once the coda begins
@@ -238,11 +244,10 @@ function partyTick(dt) {
   let tx = null, ty = null, sp = 2.6;
   const pSpd = 2.6 + ((G.player.attrs && G.player.attrs.Speed) || 40) / 60;
   const pMoving = e.lastCam ? Math.hypot(c.x - e.lastCam[0], c.y - e.lastCam[1]) > 0.002 : false; e.lastCam = [c.x, c.y];
-  if (P.id === 'kaelen' && foe) {
-    const d = Math.sqrt(fd);
-    if (d > 1.0) { tx = foe.x; ty = foe.y; sp = 2.4; }
-    else { e.atkT = (e.atkT || 0) - dt; if (e.atkT <= 0) { e.atkT = 1.3; partyHit(foe, rndi(5, 11) + Math.floor((G.player.level || 1) / 2), false); partyNoise(0.8); } }
-  } else if (P.id === 'lyra' && foe && Math.sqrt(fd) < 2.2) {
+  // (Phase 229) his blows and his run, her breath, a step across: what they are doing takes the place of the walking below
+  const own = W ? W.tick(e, foe, dt, { d: dPlayer, sp: pSpd }) : null;
+  if (own) { if (own.x != null) { tx = own.x; ty = own.y; sp = own.sp; } }
+  else if (P.id === 'lyra' && foe && Math.sqrt(fd) < 2.2) {
     // Lyra is a teacher, not a fighter: she backs away from anything that gets close, towards you
     const ax = e.x - foe.x + (c.x - e.x) * 0.5, ay = e.y - foe.y + (c.y - e.y) * 0.5, al = Math.hypot(ax, ay) || 1;
     tx = e.x + ax / al; ty = e.y + ay / al; sp = pSpd * 1.1;
@@ -267,8 +272,9 @@ function partyTick(dt) {
     e.facing = Math.atan2(dy, dx);
     e.stuckT = moved ? 0 : (e.stuckT || 0) + dt;
   }
+  if (own && own.face != null) e.facing = own.face;
   // too far behind, or stuck on a willow: catch up the way companions do in old games
-  if (P.order === 'follow' && (dPlayer > 9 || (e.stuckT || 0) > 1.2)) {
+  if (P.order === 'follow' && !(own && own.run) && (dPlayer > 9 || (e.stuckT || 0) > 1.2)) {
     const b = P.trail.length > 3 ? P.trail[P.trail.length - 4] : [c.x - Math.cos(c.dir), c.y - Math.sin(c.dir)];
     if (!solidAt(b[0], b[1])) { e.x = b[0]; e.y = b[1]; } e.stuckT = 0; P.trail = [];
   }
@@ -278,7 +284,7 @@ function partyTick(dt) {
   if (P.id === 'lyra' && P.order !== 'quiet' && p.hp < p.hpMax * 0.45 && !G.dead) {
     e.healT = (e.healT || 0) - dt;
     const silenced = G.mutedT > 0 || G.ents.some(o => o.kind === 'enemy' && !o.dead && !o.hidden && o.def.quiet && dist2(o.x, o.y, e.x, e.y) < 16);
-    if (e.healT <= 0 && !silenced && dPlayer < 6) {
+    if (e.healT <= 0 && !silenced && dPlayer < 6 && (!W || W.tend(e, dPlayer))) {   // (Phase 229: she comes to you for it)
       e.healT = 18; fx('song', 500);
       if (G.flags.lyra_voice) { p.hp = Math.min(p.hpMax, p.hp + Math.max(14, Math.round(p.hpMax * 0.22))); addNoise(1.8); Audio_.sfx.song(174, 1.2); if (!P.said['lyra:hurt']) partyBark('hurt'); else msg('Lyra sings the tending note under her breath. Something knits.', 'good', 2500); }
       // no voice yet: the tending breath, smaller (R3)
@@ -294,9 +300,8 @@ function partyTick(dt) {
       if (o.kind !== 'enemy' || o.dead || o.hidden || o.state !== 'chase' || o.stun > 0 || ownFight(o)) continue;
       const de = Math.hypot(o.x - e.x, o.y - e.y);
       if (de < o.def.reach + 0.3 && de < Math.hypot(o.x - c.x, o.y - c.y) && Math.random() < 0.6) {
-        P.hp -= rndi(o.def.dmg[0], o.def.dmg[1]);
-        if (P.hp < partyMax(P.id) * 0.35) partyBark('selfhurt');
-        if (P.hp <= 0) { partyDowned(); return; }
+        if (W) W.struck(e, o);
+        if (partyHurt(rndi(o.def.dmg[0], o.def.dmg[1]))) return;
         break;
       }
     }
@@ -314,12 +319,18 @@ function ownFight(o) { const f = typeof FIGHTS225 !== 'undefined' && FIGHTS225.o
 // a blow that falls at (x, y), r wide: true when it found the one who is with you
 function partyStruck(x, y, r, lo, hi) {
   const P = G.party; if (!P || !P.id || P.map !== G.mapId) return false; const e = partyEnt(); if (!e || e.hidden || Math.hypot(e.x - x, e.y - y) > r) return false;
-  P.hp -= rndi(lo, hi); if (P.hp < partyMax(P.id) * 0.35) partyBark('selfhurt'); if (P.hp <= 0) partyDowned(); return true;
+  partyHurt(rndi(lo, hi)); return true;
+}
+// (Phase 229) what it costs whoever is with you: true when that put them down. Not on one knee with his arm locked (js/pair229.js)
+function partyHurt(n) {
+  const P = G.party, W = pair229(); P.hp -= n; if (W && W.spared(partyEnt())) P.hp = Math.max(1, P.hp);
+  if (P.hp < partyMax(P.id) * 0.35) partyBark('selfhurt'); if (P.hp <= 0) { partyDowned(); return true; } return false;
 }
 function partyDowned() {
   const P = G.party, n = COMPANIONS[P.id].name.split(' ')[0], id = P.id;
   P.downed[id] = true; P.hp = 1;
   msg(`${n} goes down in the moss. You get ${id === 'kaelen' ? 'him' : 'her'} back to the camp fire, somehow. ${id === 'kaelen' ? 'He' : 'She'} will not be fit to go anywhere until you have both rested.`, 'bad', 7000);
+  if (pair229() && P.map === G.mapId) pair229().fell(partyEnt());   // (Phase 229) and is seen to: a figure is left there for a moment
   partyDismiss(true);
 }
 
@@ -358,10 +369,10 @@ function partyHud() {
       const r = q ? q(g) : null;
       if ((r && r.choices && r.choices.length) || !partyAvailable(id) || !g.flags.part4) return r;
       const P = g.party || {};
-      if (P.downed && P.downed[id]) return { text: (r ? r.text + '<br><br>' : '') + (id === 'kaelen' ? '"Not yet." He doesn\'t get up. "Rest first. Then ask me again."' : '"Not yet," she says. "Let me sit a while. Rest, and ask me again."') };
-      return { text: r ? r.text : (id === 'kaelen' ? 'He is sitting by the fire with the glass hand turned to the light, listening to it.' : 'She is by the fire with her slate in her lap, humming under her breath, exactly in the middle of the Narrow.'), choices: [
+      if (P.downed && P.downed[id]) return { text: (r ? r.text + '<br><br>' : '') + (id === 'kaelen' ? '"Not yet." He doesn\'t get up. "Rest first. Then ask me again."' : (partyMute('lyra') ? 'She writes NOT YET, and under it, REST, AND ASK ME AGAIN.' : '"Not yet," she says. "Let me sit a while. Rest, and ask me again."')) };
+      return { text: r ? r.text : (id === 'kaelen' ? 'He is sitting by the fire with the glass hand turned to the light, listening to it.' : partyMute('lyra') ? 'She is by the fire with her slate in her lap, listening to the trees.' : 'She is by the fire with her slate in her lap, humming under her breath, exactly in the middle of the Narrow.'), choices: [
         { t: '"Come with me."', f: () => partyJoin(id) },
-        { t: '"Stay by the fire."', f: () => id === 'kaelen' ? '"Suits me."' : '"I\'ll keep it warm."' },
+        { t: '"Stay by the fire."', f: () => id === 'kaelen' ? '"Suits me."' : partyMute('lyra') ? 'She nods, and wipes the slate.' : '"I\'ll keep it warm."' },
       ] };
     };
   }
@@ -382,7 +393,7 @@ function partyHud() {
   const _snap = snapshotGame;
   snapshotGame = function () {
     const s = _snap(); const P = G.party;
-    if (P) s.party = { id: P.id, order: P.order, hp: P.hp, cd: Math.max(0, P.cd || 0), map: P.map, x: P.x, y: P.y, said: P.said, downed: P.downed, hpById: P.hpById };
+    if (P) s.party = { id: P.id, order: P.order, hp: P.hp, cd: pair229() && pair229().unspent() ? 0 : Math.max(0, P.cd || 0), map: P.map, x: P.x, y: P.y, said: P.said, downed: P.downed, hpById: P.hpById };
     return s;
   };
   const _restore = restoreGame;

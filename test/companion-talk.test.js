@@ -11,6 +11,7 @@
 //  * the French tsv covers every string
 //  * no page errors
 'use strict';
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const fs = require('fs'), path = require('path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 let fails = 0;
@@ -549,6 +550,7 @@ async function boot(browser, opts) {
     const cat = await E(() => COMPANION_TALK.catalog());
     const miss = [];
     for (const c of cat) {
+      if (waits(c.en)) continue;
       const forms = [c.en];
       if (c.lyra && !c.note && !c.title && !c.player && !c.line) { forms.push('"' + c.en + '"', c.en.toUpperCase()); }
       for (const f of forms) if (!map.has(f)) miss.push(f);

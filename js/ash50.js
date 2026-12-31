@@ -4,7 +4,7 @@
 //  The Part Two ending's "Begin Part Three" button used to go straight to the startPart3 text card. Now it offers one
 //  night aboard the Drift-Kestrel first (or sleep through it, and the card plays as before). Two new maps, a deck at
 //  night over the Reach and the hold, built the way js/kestrel16.js builds hers:
-//    1  THE NIGHT. Twenty-one aboard. Bettany's field hospital under the staysail: bring water from the cask, a tonic,
+//    1  THE NIGHT. Twenty-two aboard, and by morning twenty-one. Bettany's field hospital under the staysail: bring water from the cask, a tonic,
 //       or hum the tending note (if you have it). Hetty counts the nine children aloud. Lyra at the stern in Vane's
 //       coat: the second time, bring her the slate. YOU SAID DO IT. Nothing you can say helps; that is the beat.
 //       Below, at the third crate, the Root through Kaelen's glass, still holding with a hole in it. Vane comes down
@@ -56,7 +56,7 @@ const ASH50 = (function () {
     holdName: S('The Kestrel\'s hold'),
     // the button
     startTitle: S('Ash in the Hold'),
-    start: S('There are twenty-one of them on deck and nowhere to put any of them. The Drift-Kestrel is sixty feet of working deck and a hold full of crates, and by the second hour of the night it has become a field hospital run by an eighty-year-old midwife with no lamp oil.'),
+    start: S('There are twenty-two of them on deck and nowhere to put any of them. The Drift-Kestrel is sixty feet of working deck and a hold full of crates, and by the second hour of the night it has become a field hospital run by an eighty-year-old midwife with no lamp oil.'),
     stay: S('Stay with them through the night'),
     sleep: S('Sleep through it, and wake over the Spectral Woods'),
     // the deck
@@ -108,17 +108,17 @@ const ASH50 = (function () {
     crateLook: S('The hold smells of pine and straw and cold glass, and the crates talk among themselves the way they always do. Four hundred murmuring people, stacked in straw.'),
     sit: S('Sit with Kaelen against the third crate'),
     root: S('Kaelen sits on the boards with his back against the third crate and his glass arm out in front of him. Through the arm, faintly, four hours behind and four hundred feet down, he can still hear the Root.<br><br>He had expected it to be gone. It has not stopped. It is singing. Badly, and slowly, and in the wrong place, with two of the five notes missing altogether now, going round and losing itself and starting again, and it is still holding. Whatever was done to it, it has gone on doing the one thing it agreed to do a very long time ago, and is doing it with a hole in it.<br><br>"Somebody has to hold it," he says, not to you. He does not seem to like the shape of it.'),
-    vaneDown: S('Vane comes down the ladder with a bottle and sits on the bottom rung. "She\'ll speak again," he says. "I\'ve seen a man lose his voice on a foul tow and get it back inside a month. Not the same voice. But a voice." He drinks. He does not offer the bottle.<br><br>"Thirteen hundred," he says at last. "In two years. Whisper-Grove to the Organum, Whisper-Grove to Fortis, Whisper-Grove to the garrison at Redoubt Zero. I signed for every one, and I knew what was in them by the fourth run, and I kept taking the work, because the Kestrel was four hundred and eighty sovereigns and I had sixty." He looks at you. "That\'s the whole confession. You made me hear it. You can have the rest of it from me, not from the manifests."'),
+    vaneDown: S('Vane comes down the ladder with a bottle and sits on the bottom rung. "She\'ll speak again," he says. "I\'ve seen a man lose his voice on a foul tow and get it back inside a month. Not the same voice. But a voice." He drinks. He does not offer the bottle.<br><br>"Thirteen hundred," he says at last. "In two years. Whisper-Grove to the Organum, Whisper-Grove to Fortis, Whisper-Grove to the garrison at Redoubt Zero. Thirteen hundred-odd people. I signed for every one, and I knew what was in the crates by the fourth run, and I kept taking the work, because I owed four hundred and eighty sovereigns on the Kestrel\'s tanks and had sixty." He looks at you. "That\'s the whole confession. You made me hear it. You can have the rest of it from me, not from the manifests."'),
     vaneLadder: S('Vane comes as far as the top of the ladder and no further. He will not come down into his own hold. He sits on the coaming with a bottle with his boots on the third rung, and does not look at the crates.'),
     tamsin: S('Kaelen takes a cracked lilac sphere out of his coat and sets it on the lid of the crate. "Tamsin Reed," he says. "She spent her last three seconds saying her own name so somebody would have it."'),
     didntHave: S('Vane stands, and stops, with his hand on the ladder. "You didn\'t have to say it," he says to Kaelen. "Up there. I\'d have cut it anyway. I had the axe in my hand and I\'d already done the sum."<br><br>"I know," says Kaelen. "That\'s why I said it."<br><br>Vane stands with his back to him for a moment. "Aye," he says. "I thought that was it." And goes up.'),
     toFourth: S('Wait'),
     // the fourth hour
     fourthTitle: S('The fourth hour'),
-    fourth: S('At the fourth hour, Pennick starts screaming.<br><br>The boy is on his knees on the foredeck with a lantern, tearing canvas off the planking, and under the canvas the deck of the Drift-Kestrel has gone green. Not moss. Roots: fine white ones, thousands of them, standing up out of the seams like hair on a cold arm, and swelling as you watch. At the centre of them, sitting with his back to the bow-locker and a blanket over his knees, is Hob Wendle. Three toes short; Rooke took them on Rootday. His boots are gone. What was left of his feet has come open like split fruit, and out of them, into the good dry oak of Vane\'s deck, has gone a mat of roots six feet across.<br><br>"I did try," says Hob. He is perfectly awake. He has been for some time, and did not call out, because he is from Oakhaven and there are children asleep eight feet away. "I kept \'em dry. Like she told me. But it\'s in the wood, see." He looks up at Vane with an expression of unbearable apology. "I\'m sorry about your ship, Captain."<br><br>Kaelen puts his hand into the roots and follows them under the plank. "Two hours," he says. "Maybe three. After that the beams go and she comes apart in the air."'),
+    fourth: S('At the fourth hour, Pennick starts screaming.<br><br>The boy is on his knees on the foredeck with a lantern, tearing canvas off the planking, and under the canvas the deck of the Drift-Kestrel has gone green. Not moss. Roots: fine white ones, thousands of them, standing up out of the seams like hair on a cold arm, and swelling as you watch. At the centre of them, sitting with his back against the deckhouse, and his legs stretched out in front of him, and a blanket over his knees, is Hob Wendle. Three toes short; Rooke took them on Rootday. His boots are gone. What was left of his feet has come open like split fruit, and out of them, into the good dry oak of Vane\'s deck, has gone a mat of roots six feet across.<br><br>"I did try," says Hob. He is perfectly awake. He has been for some time, and did not call out, because he is from Oakhaven and there are children asleep eight feet away. "I kept \'em dry. Like she told me. I kept \'em warm and dry, bar the once, the whole — but it\'s in the wood, see." He looks up at Vane with an expression of unbearable apology. "I\'m sorry about your ship, Captain."<br><br>Kaelen puts his hand into the roots and follows them under the plank. "Two hours," he says. "Maybe three. After that the beams go and she comes apart in the air."'),
     fourthNext: S('Go to him'),
     dropsTitle: S('The long drops'),
-    drops: S('Lyra is already on her knees beside him with Rooke\'s little brown bottle in her fist. Three doses left. Hob looks at the bottle, and at her. "Ah," he says. "Right you are, Cantor."<br><br>She opens her mouth, and nothing comes out of it. Not the tending note. Not a rasp. Only air, moving over ruined ground. The third time, her hand goes up to the hole under her jaw where the wire was, and her face comes apart.<br><br>Old Bettany gets down on the boards beside her with her knees cracking. "Give it here, girl. You hold his hand."'),
+    drops: S('Lyra is already on her knees beside him with Rooke\'s little brown bottle in her fist. She has carried it out of Orla Hale\'s house, and through a dying town, and up a knotted rope. Three doses left. Hob looks at the bottle, and at her, and nods two or three times, like a man who has been told a fair price. "Ah," he says. "Right you are, Cantor."<br><br>She opens her mouth, and nothing comes out of it. Not the tending note. Not a rasp. Only air, moving over ruined ground. The third time, her hand goes up to the hole under her jaw where the wire was, and her face comes apart.<br><br>Old Bettany gets down on the boards beside her with her knees cracking. "Give it here, girl. You hold his hand."'),
     holdShoulders: S('Hold his shoulders'),
     humWith: S('Hum the tending note with Bettany'),
     humTitle: S('The tending note'),
@@ -126,7 +126,7 @@ const ASH50 = (function () {
     cutTitle: S('Over the side'),
     cutYou: S('Bettany gives him the long drops on his tongue, three of them, the way she has watched it done forty times, and then she hums the tending note over him, badly, in the Narrow, for as long as it takes, with a voice like a saw in a knot. You hold his shoulders. He weighs nothing by the end.'),
     cutHum: S('Bettany gives him the long drops on his tongue, three of them, and hums the tending note over him, badly, in the Narrow, with a voice like a saw in a knot, and you hum it under hers, and between you it is very nearly one note. Kaelen holds his shoulders. He weighs nothing by the end.'),
-    cutRest: S('They cut him out of the deck with a chisel and a hand-saw, and take up four planks and five feet of good oak beam with him, and put all of it over the side together into the dark, because there is nothing else to be done with a thing that will grow wherever it is put down.<br><br>Vane says the words. He knows them; he has said them a great many times at sea. Then he goes aft to the wheel and will not be spoken to.'),
+    cutRest: S('They cut him out of the deck with a chisel and a hand-saw, and take up four planks and five feet of good oak beam with him, and put all of it over the side together into the dark, because there is nothing else to be done with a thing that will grow wherever it is put down.<br><br>"Twenty-one," says Vane, to nobody. He says the words after that. He knows them; he has said them a great many times at sea. Then he goes aft to the wheel and will not be spoken to.'),
     seamsGo: S('Take a lamp and a chisel, and help Pennick check the seams'),
     ledgerHob: S('the Kestrel\'s deck'),
     // the seams
@@ -138,10 +138,10 @@ const ASH50 = (function () {
     hudSeams: S('Until first light'),
     // first light
     dawnTitle: S('First light'),
-    dawn: S('The Reach goes by underneath, eight hundred feet down in the grey: a country that was fields yesterday. Four miles of canopy where Oakhaven was, and the green running south down the Greenroot road ahead of the light, following the ditches. In the middle of it there is a dirty orange smear that has to be fire, burning in a ring around something.<br><br>Firebreaks. Glass-fire, in the square, burning a ring in the green. The Church came to Oakhaven to purify ground for a Rite, and is down there now burning the ground to save what is left of the people it came to burn.<br><br>"Sir." Tobiah Marsh, with his charts under his arm and the grey look of somebody who has been sitting all night with a thing. "I saw what you put in the port." His voice is shaking, very slightly, and he is working hard to control it. "I was on the rail calling the pitch. You took the plate off the drum and put something in the phase port, and forty seconds later the lock threw. Marten and Old Coyle and the Wendle twins died of slippage, in the summer. I helped carry them up. And you put slippage into that machine on purpose, with two hundred men in the quarry and a Cantor ten feet from the collar." He does not shout. That is worse. "Why?"'),
+    dawn: S('The Reach goes by underneath, eight hundred feet down in the grey: a country that was fields yesterday. Four miles of canopy where Oakhaven was, and the green running down the Greenroot road ahead of the light, following the ditches. In the middle of it there is a dirty orange smear that has to be fire, burning in a ring around something.<br><br>Firebreaks. Glass-fire, by the North Gate, burning a ring in the green. The Church came to Oakhaven to purify ground for a Rite, and is down there now burning the ground to save what is left of the people it came to burn.<br><br>"Sir." Tobiah Marsh, with his charts under his arm and the grey look of somebody who has been sitting all night with a thing. "I saw what you put in the port." His voice is shaking slightly, and he is working hard to stop it. "I was on the rail calling the pitch. You took the plate off the drum and put something in the phase port, and the lock threw. Marten and Old Coyle and the Tanner twins died of slippage, in the summer. I helped carry them up. And you put slippage into that machine on purpose, with two hundred men in the quarry and a Cantor ten feet from the collar." He does not shout. That is worse. "Why?"'),
     tellWhy: S('Tell him why'),
     saySilent: S('Say nothing'),
-    toldTob: S('So you tell him, and Kaelen tells him the rest: Stage Nine, and what a wire does to a throat, and what the Rite of Pure Unison was for. And last, because the boy is an engineer and needs the one sentence that makes the rest undeniable, the note in the margin of the Sequence, in a small beautiful hand, under the scales: <i>On failure of the hold, the Sequence is not to be halted. Slippage is to be absorbed by the source.</i><br><br>Tobiah Marsh stands very still. "I\'m not going to tell anyone what you did," he says. "I want you to know I thought about it. All night. I sat with the children and thought about it." He wipes his face with the back of his wrist, once, angrily. "It was a beautiful Sequence, sir. That\'s the worst of it. It\'s the most beautiful piece of engineering I ever read."<br><br>"I know," says Kaelen. "I\'ve thought so for fifteen years."'),
+    toldTob: S('So you tell him, and Kaelen tells him the rest: Stage Nine, and what a wire does to a throat, and what the Rite of Pure Unison was for. And last, because the boy is an engineer and needs the one sentence that makes the rest undeniable, the note in the margin of the Sequence, in a small beautiful hand, under the scales: <i>On failure of the hold, the Sequence is not to be halted. Slippage is to be absorbed by the source.</i><br><br>Tobiah Marsh stands very still. "I\'m not going to tell anyone what you did," he says. "I want you to know I thought about it. All night. I sat with the children and thought about it." He wipes his face with the back of his wrist, once, angrily. "It was a beautiful Sequence, sir. That\'s the worst of it. It\'s the most beautiful piece of engineering I ever read."<br><br>"I know," says Kaelen. "I\'ve thought so for ten years."'),
     toldCharts: S('Then he pulls the roll of charts out from inside his shirt, a month of readings and a fair copy of Revision Seven pinned round with a bootlace, and pushes them into your hands. "Take them. They\'ll say it was slippage. That\'s the only copy outside the Organum that has the margin on it. I copied the margin because I thought it was clever."'),
     silentTob: S('You give him nothing. He waits a long time for it. "Then I\'ll work it out," he says at last. "I\'m an engineer. I\'ll work it out from the readings." He goes back to the children with his charts under his arm, and sits with them, and does not look at you again that day.'),
     songGo: S('Go to the stern'),
@@ -155,7 +155,7 @@ const ASH50 = (function () {
     beam: S('The beam over the third crate'),
     beamBare: S('The underside of the deck-beam over the third crate. Bare oak, adzed smooth.'),
     beamTitle: S('The beam over the third crate'),
-    beamText: S('By the light of the lantern, Kaelen writes on the underside of the deck-beam. First the number he wrote on the wall of a charcoal-burner\'s hut every morning for seven years, because it has moved again and there is no wall now to write it on: <b>3½.</b> Then, under it, because somebody has to have them:'),
+    beamText: S('By the light of the lantern, Kaelen writes on the underside of the deck-beam. First the number he wrote on the wall of a charcoal-burner\'s hut every morning for seven years, because it has moved again and there is no wall now to write it on: <b>3½.</b> Then, under it, because somebody has to have them, and saying each one under his breath as he writes it:'),
     beamTam: S('Tam — (no surname. ASK.)'),
     beamPumps: S('8 men at the pumps — no names. FIND THEM.'),
     beamEnd: S('He does not yet know what the list is for. He only knows that somebody has to keep one, and that every single person who ever kept one before him was the Catalogue.'),
@@ -188,8 +188,16 @@ const ASH50 = (function () {
       const px = (x, y, r, g, b) => { if (x >= 0 && y >= 0 && x < w && y < h) d[y * w + x] = (255 << 24) | ((b | 0) << 16) | ((g | 0) << 8) | (r | 0); };
       draw(px, w, h); Engine.addSprite(name, Object.assign({ w, h, data: d, hs, cx: 0.5, dy: 0 }, o || {}));
     };
-    mk('p50_roots', 32, 8, 0.2, (px) => {   // a mat of fine white roots through the seams
-      for (let i = 0; i < 160; i++) { const x = (i * 37) % 32, y = 2 + ((i * 11) % 6), k = (i % 5) * 8; px(x, y, 214 - k, 220 - k, 196 - k); if (i % 4 === 0) px(x, y - 1, 120, 168, 90); }
+    // "Roots. Fine white ones, thousands of them, standing up out of the seams between the planks like hair on a cold arm" (Book One, l.4036).
+    // (Phase 229) Drawn thread by thread, thick in the middle and thin at the edges: the old one, dots on a grid, was a blue checkered cloth by night
+    mk('p50_roots', 128, 34, 0.3, (px, w, h) => {
+      const hs = (i, k) => { let v = Math.imul(i * 97 + k * 31 + 7, 2654435761) >>> 0; v ^= v >>> 15; return (Math.imul(v, 2246822519) >>> 0) / 4294967296; };
+      for (let i = 0; i < 210; i++) {
+        const q = hs(i, 1) * 2 - 1, x0 = w / 2 + q * Math.abs(q) ** 0.35 * w * 0.47, thick = 1 - Math.abs(x0 - w / 2) / (w / 2), len = 4 + hs(i, 2) * (6 + 20 * thick), bend = (hs(i, 3) - 0.5) * 9, back = hs(i, 4), sh = 96 + 116 * back;
+        for (let t = 0; t <= len; t += 0.5) { const u = t / len, x = Math.round(x0 + bend * u * u + Math.sin(u * 5 + i) * 0.7), y = Math.round(h - 1 - (1 - back) * 4 - t * (1 - 0.25 * u)); px(x, y, sh, sh + 4, sh - 18); }
+        if (i % 11 === 0 && thick > 0.25) { const x = Math.round(x0 + bend), y = Math.round(h - 1 - (1 - back) * 4 - len * 0.75); for (const [a, b] of [[0, 0], [1, 0], [0, -1], [1, -1], [2, -1], [-1, 0]]) px(x + a, y + b, 84 + 24 * back, 138 + 30 * back, 62); }
+      }
+      for (let i = 0; i < 46; i++) { const x0 = hs(i, 5) * w, r = 4 + hs(i, 6) * 9, y = h - 1 - Math.floor(hs(i, 7) * 6); if (Math.abs(x0 - w / 2) > w * 0.46) continue; for (let t = 0; t < r; t++) px(Math.round(x0 + t - r / 2), y - (Math.sin(t * 0.7 + i) > 0.5 ? 1 : 0), 150 + 40 * hs(i, 8), 154 + 40 * hs(i, 8), 134 + 40 * hs(i, 8)); }
     });
     mk('p50_seam', 24, 6, 0.12, (px) => {   // a deck seam with white threads and a green tip
       for (let x = 0; x < 24; x++) px(x, 3, 40, 30, 22);
@@ -245,7 +253,7 @@ const ASH50 = (function () {
     arrive: [12.5, 6.4], helm: [3.0, 5.6], vane: [3.6, 6.8], lyra: [1.7, 4.4], kaelen: [17.2, 3.0], mast: [18.5, 4.5], hatch: [12.5, 5.0],
     cask: [6.0, 8.0], awning: [10.8, 1.2], bettany: [10.0, 2.6], hurt: [[8.4, 1.4], [9.6, 1.3], [11.6, 1.4], [12.8, 1.4]], lissa: [14.0, 1.5],
     crates: [15.6, 6.3], hetty: [17.6, 7.3], kids: [[15.4, 7.8], [16.2, 8.2], [17.0, 7.9], [16.4, 7.4]], nell: [13.8, 7.8], pim: [14.3, 8.1],
-    sleep: [19.4, 7.8], hob: [23.0, 4.5], roots: [23.5, 4.9], pennick: [24.2, 5.6], mags: [21.6, 6.3], foredeck: [20.6, 4.6],
+    sleep: [19.4, 7.8], hob: [23.0, 4.5], pennick: [24.2, 5.6], mags: [21.6, 6.3], foredeck: [20.6, 4.6],
     tobiah: [9.6, 2.8], dawn: [9.0, 2.0], stern: [2.6, 4.0],
     lamp1: [5.5, 1.4], lamp2: [5.5, 8.6], lamp3: [20.5, 7.6],
     seams: [[6.4, 3.0], [9.3, 6.8], [15.2, 2.2], [20.6, 6.6], [24.4, 5.0]],
@@ -324,8 +332,11 @@ const ASH50 = (function () {
     if (dawn) fig(m, 'tobiah', 'tobiah', AT.tobiah, { facing: -PI / 2, scale: 0.94 });
     else fig(m, 'tobiah', 'tobiah', [17.8, 6.6], { facing: -PI / 2, scale: 0.94 });
     if (fourth) {
-      fig(m, 'hob', 'townsman', AT.hob, { facing: PI, scale: 1.0, glow: 0.2 });
-      fig(m, 'roots', 'p50_roots', AT.roots, { solid: false, scale: 1.2, radius: 0.5, glow: 0.3 });
+      // "sitting with his back against the deckhouse and his boots stretched out in front of him" (l.4036): sat down, not stood (Phase 229), and the mat about his feet
+      let sat = 'townsman'; try { sat = LIVED160.seatedSprite('townsman') || sat; } catch (e) { /* no seated picture: he stands */ }
+      fig(m, 'hob', sat, AT.hob, { facing: PI, scale: 1.0, glow: 0.12, yOff: sat === 'townsman' ? 0 : 0.2 });
+      fig(m, 'roots', 'p50_roots', [AT.hob[0] - 0.36, AT.hob[1] + 0.05], { solid: false, scale: 1.25, radius: 0.5, glow: 0.05 });
+      fig(m, 'roots2', 'p50_roots', [AT.hob[0] - 0.12, AT.hob[1] + 0.5], { solid: false, scale: 0.8, radius: 0.3, glow: 0.05 });
     }
     if (s === 3) {
       const found = fint('p50_sm', 0, 31);

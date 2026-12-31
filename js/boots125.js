@@ -74,102 +74,104 @@ const BOOTS125 = (function () {
   // the book's lines: key -> { t, ms: manuscript lines (Book One, the full manuscript), vo: recorded voices }
   const CAPS = {};
   const C = (k, t, ms, vo) => { CAPS[k] = { t: S_(t), ms: ms || null, vo: vo || null }; const p = plain(t); if (p !== t) S_(p); return k; };
-  // ---- the needle (MS 3044-3110)
-  C('n_kneel', 'And Kaelen Vance came across the platform and knelt down on the boards in front of her stool and picked up the needle, and Lyra looked at his hands. They were shaking.', [3044, 3046]);
-  C('n_turn', 'She turned her head a little to the side, and lifted her chin, and offered him her throat. <i>Get on with it.</i> He got on with it.', [3068, 3070, 3072]);
-  C('n_closer', '"Closer, Engineer," said Ignatius Crane, from the catwalk. "I must be able to see."', [3074], ['ignatius.rite.closer']);
-  C('n_glass', 'He held it flat against the side of her neck, thumb along the line of the muscle, the way the Tuning Men had done it. The glass was cold. She flinched and made herself still.', [3076]);
-  C('n_collar', 'He drew it to the second notch, which was one notch looser than it should have been, and buckled it there.', [3078]);
-  C('n_needle', 'Kaelen put the needle in a fold of skin.', [3084]);
-  C('n_rigid', 'Lyra\'s whole body went rigid. Her hands closed on the edges of the stool until the knuckles went white.', [3086]);
-  C('n_blood', 'Blood came at once.', [3088]);
-  C('n_good', '<i>Good</i>, Kaelen thought, with the sick clarity of a man doing arithmetic. <i>It has to bleed.</i>', [3090]);
-  C('n_pegs', 'He took the tuning key from the case and set the pegs — one, two, three, four — turning each a half-turn, and with every turn the wire tightened against the skin, and Lyra\'s eyes watered and did not close.', [3092]);
-  C('n_down', 'The Inquisitor came down the ladder from the catwalk.', [3094]);
-  C('n_still', 'Kaelen did not move. He could hear his own arm ringing under the felt, high and fast.', [3096]);
-  C('n_speak', '"Blood," said Ignatius. He sounded satisfied. "Good. It should bleed a little at the seating. The Foundry girls used to bleed for days." He straightened. "Speak, daughter."', [3098], ['ignatius.rite.blood', 'ignatius.rite.speak']);
-  C('n_fort', '"I. Am. Fortunate."', [3104], ['lyra_fortunate.rite.fortunate']);
-  C('n_note', 'One hundred and seventy-four, all the way through. Not a hair off.', [3106]);
-  C('n_heel', 'Kaelen had to put the heel of his right hand against the boards for a moment.', [3108]);
-  C('n_sheis', '"She is," said Ignatius Crane, pleased, and blessed her with two fingers, and went back up the ladder.', [3110], ['ignatius.rite.sheis']);
-  C('n_fast', 'He did it fast, because slow would look wrong.', [3086]);
-  C('n_moved', 'Kaelen did not move.', [3096]);
-  // ---- the Hold, part one (MS 3114-3136) and part two (3208-3240)
-  C('h_sing', 'And Lyra Ashgrove, sitting on a stool on a platform four hundred feet under Oakhaven in a white shift with blood on the collar, began to sing.', [3122]);
-  C('h_span', '"Head at one span! One span and holding!"', [3116], ['tobiah.rite.span']);
-  C('h_onenote', '"One note," he said. "One law. One hand."', [3118], ['ignatius.open.onenote']);
-  C('h_chain', 'The chain creaked.', [3120]);
-  C('h_steady', 'One hundred and seventy-four. Clear, and hoarse, and absolutely steady.', [3124]);
-  C('h_heard', 'The Root heard her in the first minute.', [3128]);
-  C('h_matching', '"Pitch coming up," said Tobiah, at the gauges, delighted. "It\'s coming up to her, sir. It\'s — gods, look at it — it\'s matching."', [3132], ['tobiah.rite.matching']);
-  C('h_markit', '"Mark it," said the Factor from the rail, and wrote in her own book.', [3134], ['vosk.rite.markit']);
-  C('h_stopped', 'The lullaby stopped.', [3136]);
-  C('h_lock', 'The lock threw.', [3208]);
-  C('h_catwalk', 'On the catwalk, the Inquisitor was on his knees with the chain wrapped round his fist.', [3216]);
-  C('h_holdnote', '"<i>The hold!</i>" he was shouting. "<i>Hold the note! Daughter — hold the note!</i>"', [3218], ['ignatius.rite.holdnote']);
-  C('h_singitdown', '"LYRA! <i>SING IT DOWN!</i>"', [3228], ['kaelen.rite.singitdown']);
-  C('h_result', 'She let it fall.<br><br>He heard the moment the note bent: the Root note sliding down a whole fifth, slow as a leaf coming off a branch, in a torn hoarse voice with blood on the collar of her shift — and then climbing, and falling again, the small patient village trick out of the margin of a dead man\'s notebook. <i>Down. Go back where you came from.</i><br><br>And then, very slowly, like a man who has stood up too fast and sits down again, it let go of the question.', [3232, 3234, 3240]);
-  C('h_stop', 'Because the note <i>was</i> still going … because she was a Cantor and the last thing a Cantor does is stop.', [3220]);
-  // ---- the eight bolts (MS 3126, 3156-3204)
-  C('b_rail', 'Kaelen stood at the calibration rail with his toolbag at his feet and listened to her do it, and understood two things at once: that she was very good … and that she had four hours of it ahead of her with a torn throat and a wire through her skin, and that she would not stop, and that this was somehow worse.', [3126]);
-  C('b_fuse1', 'If the hold failed, the Sequence would not stop. The slippage — the whole shuddering harmonic recoil of a bore in a living casing — would go into the source. Into her.', [3156]);
-  C('b_fuse2', 'She was not the hand that steadied the patient.', [3158]);
-  C('b_fuse3', 'She was the fuse.', [3160]);
-  C('b_walk', 'Kaelen picked up his toolbag and walked along the collar walk to the drum.', [3172]);
-  C('b_sir', '"Sir?" Tobiah, trotting after him. "Sir, the readings are perfect, they\'ve never been—"', [3176]);
-  C('b_slippage', '"Slippage on the lock," said Kaelen. "I can hear it."', [3178], ['kaelen.rite.slippage']);
-  C('b_could', 'He could not, and the boy would know that he could not; the lock was singing like a bell in tune.', [3180]);
-  C('b_yes', '"Yes, sir," said Tobiah. "What do you want?"', [3182]);
-  C('b_spanner', '"Spanner. Sit on the rail there and call the pitch to me every ten seconds."', [3184], ['kaelen.rite.spanner']);
-  C('b_bolts', 'The plate over the phase port had eight bolts. He had promised himself forty seconds and he took fifty-one … and nobody stopped him, because he was the supervising engineer, and he was doing what supervising engineers do.', [3186]);
-  C('b_plate', 'The plate came off. He laid it down quietly.', [3188]);
-  C('b_coil', 'He put his hand into his toolbag and took out the reverse-phase coil.', [3192]);
-  C('b_what', '"Sir," said Tobiah. His voice had changed. "Sir, what\'s that?"', [3194], ['tobiah.rite.whatsthat']);
-  C('b_seconds', 'He had perhaps two seconds and one sentence.', [3200]);
-  C('b_holdOn', 'You\'ll want to hold onto something.', [3202], ['kaelen.rite.holdon']);
-  C('b_seat', 'And he seated the coil in the port.', [3204]);
-  // ---- One to Ten (MS 3716-3810)
-  C('r_up', '"<i>Take her up</i>," Vane said. … She went sideways.', [3716, 3720], ['vane.rope.takeup']);
-  C('r_heart', 'It happened the way it always happens: slowly, and then in about ten heartbeats.', [3724]);
-  C('r_snag', 'The rope went into the branches. Then the rope snagged.', [3728]);
-  C('r_arith', 'Everything after that was arithmetic.', [3730]);
-  C('r_pennick', 'Pennick was howling. "The drum — Captain, the drum\'s coming out of the <i>deck</i>—"', [3732], ['engineer.rope.drum']);
-  C('r_n1', '<i>One.</i> Twenty-one people on the deck. Nine of them children. A boy in the hold with his ear against a crate.', [3734, 3736], ['vane.rope.n1']);
-  C('r_n2', '<i>Two.</i> The old woman on the line had got her feet onto the branches and was trying to get one of the carters off the rope and into the tree, which would have been clever if the tree had been a tree and not the thing that was eating the town.', [3738, 3740], ['vane.rope.n2']);
-  C('r_n3', '<i>Three.</i> Mags, at the winch, with the axe already in her fist because she had been at sea for thirty years and knew exactly what came next, and she was looking at him, and she was not going to swing it without an order, because she never had.', [3742, 3744], ['vane.rope.n3']);
-  C('r_n4', '<i>Four.</i> The deck-beam under the drum went off like a musket.', [3746, 3748], ['vane.rope.n4']);
-  C('r_n5', '<i>Five.</i>', [3750], ['vane.rope.n5']);
-  C('r_took', 'Vane took the axe out of Mags\'s hands, because if it was going to be anyone it was going to be him.', [3752]);
-  C('r_n6', '<i>Six.</i> And Kaelen Vance came up beside him at the rail and looked down the line at his father.', [3754, 3756], ['vane.rope.n6']);
-  C('r_n7', '<i>Seven.</i> Aldric Vance looked up.', [3758, 3760], ['vane.rope.n7']);
-  C('r_n7b', 'It was forty feet. Vane could see his face perfectly well. He was a big old man with a jaw like a gate-post and grey hair combed long over one temple, and he looked up past four people at a ship that was coming down onto a tree, and he understood the arithmetic faster than Vane had, because he had been a Governor for thirty years and it is all any of them ever do.', [3762]);
-  C('r_n8', '<i>Eight.</i> He let go of the rope with one hand, and raised it, palm out, the way a man waves a cart on past a hole in the road.', [3764, 3766], ['vane.rope.n8']);
-  C('r_n9', '<i>Nine.</i> "Do it," said Kaelen.', [3768, 3770], ['vane.rope.n9', 'kaelen.rope.doit']);
-  C('r_n10', '<i>Ten.</i>', [3772], ['vane.rope.n10']);
-  C('r_cut', 'Vane cut the line.', [3774]);
-  C('r_nothing', 'Nothing came up at all.', [3804]);
-  C('r_after', 'She came up like a cork.<br><br>Vane kept his feet, because he had the rail.<br><br>So he was the only one who saw it, except Kaelen, who did not look away either: five people falling forty feet into a canopy that had not existed that morning, and the canopy closing over them, and a sound that the wind took most of.<br><br>Then there was nothing down there but leaves.<br><br>He stood at the rail with the axe still in his hand until Mags came and took it off him, gently, the way you take a cup off a drunk.<br><br>There was six feet of rope hanging from the winch drum, cut clean, swinging.<br><br>Nobody coiled it. It hung there for six days.', [3778, 3782, 3784, 3786, 3798, 3808, 3810]);
-  C('r_early', '<i>Ten.</i> Vane cut the line.', [3772, 3774]);
-  C('r_late', '"Do it," said Kaelen.', [3770]);
-  // ---- the three names (MS 4548-4572)
-  C('s_vane', 'Vane sat on a crate in his own hold with an empty bottle in his hand and looked at a woman with a broken nose in the lantern-light.', [4548]);
-  C('s_goon', '"Go on, then," he said.', [4550], ['vane.manifest.goon']);
-  C('s_ledger', 'The Bound Ledger came round in front of her and opened itself, and she did not look at it.', [4554]);
-  C('s_corwin', '"Entry thirty-nine thousand, eight hundred and two," said Sable. "Corwin Aye. Fifty-three. Cooper of the Ashlane, and a good one; there is a barrel in the Moot-house cellar with his mark burned into the head and it has not leaked in nineteen years. Taken on the fourth day of the harvest, in the ninth hour. He was pressed in the second room because the first room had a queue. What he said at the door was: <i>will I be able to keep my hands?</i>" She paused exactly long enough. "He carried in the second consignment, Captain. Your sixteen crates. He was in your hold for eleven days."', [4556], ['sable.manifest.corwin', 'sable.manifest.corwin1b', 'sable.manifest.corwin2', 'sable.manifest.corwin3']);
-  C('s_still', 'Vane did not move.', [4558]);
-  C('s_mirren', '"Entry forty thousand, nine hundred and ninety-one. Mirren Salk. Twenty-six. Wheelwright\'s widow, of the Bell Yard, four months a widow when the drills came. Taken on the ninth day. She was carrying her husband\'s coat over her arm and she asked whether she might keep it, and the clerk said that she might, and it was taken off her at the door of the pressing room and put in a bin with eleven hundred other coats." Sable\'s voice stayed perfectly flat. "She is in the stack behind you. Fourth consignment."', [4560], ['sable.manifest.mirren', 'sable.manifest.mirren2', 'sable.manifest.mirren2b', 'sable.manifest.mirren3']);
-  C('s_lantern', 'The lantern hissed.', [4562]);
-  C('s_annet', '"Entry forty-one thousand and six," said Sable. "Annet Sowerby. Six years old. Daughter of Hesper and Tam Sowerby of the Cloister road. Taken on the eleventh day, in the hour after noon, with the rest of the little ones from the Cloister of the Lost Choir, because the Office had a requisition for small clear voices and the Cloister had forty-one of them in a choir under one roof." A beat. "She was third in the line. She would not let go of the hand of the boy in front of her, and rather than make a scene in front of forty children, the proctors took the two of them into the room together and pressed them in the same hour. I wrote both entries. Hers is legible. His is not, because my hand had begun to shake by then, and I have never been able to read the surname since, and there is no one left in this city to ask."', [4564], ['sable.manifest.annet', 'sable.manifest.annet2', 'sable.manifest.annet2b', 'sable.manifest.annet3', 'sable.manifest.annet3b', 'sable.manifest.annet4']);
-  C('s_breath', 'Vane heard, from somewhere very close by, the sound of a man\'s breath going out of him and not coming back in. It was his own.', [4566, 4568]);
-  C('s_third', '"She\'s in the third crate," he said. "Second row, corner. She talks to a boy. He\'s seven. He\'s asleep against that crate right now."', [4570], ['vane.manifest.third']);
-  C('s_iknow', '"I know," said Sable. "Your engineer told me. It is why I came up the ladder."', [4572], ['sable.manifest.iknow']);
-  // ---- the coda (MS 6040-6154): the ring's own lines are RING_TX in js/coda.js; these are the step in and the slips
-  C('c_walk', 'She walked out past the last lamp at the second hour and stood in the moss between two silver willows with her hands at her sides.<br><br>And she sang her father\'s funeral.', [6040, 6042]);
-  C('c_further', '"… It\'ll circle, and it\'ll use voices, and it will do everything it can to make me walk further out."', [6028]);
-  C('c_iknow', '"I know," said Lyra, and kept singing.', [6076], ['lyra_ruined.ring.iknow']);
-  const RING_MS = { sang: [6048], line1: [6050], quiet: [6052], line2: [6054], going: [6056], line3: [6058], second: [6060], harmony: [6066], thirty: [6072], lark: [6074], iknow: [6076], waited: [6078], naming: [6080], nearer: [6082], come: [6084], ten: [6088], twoVoice: [6090], alone: [6092],
-    apart: [6096], struck: [6098], struckAlone: [6098], burst: [6100], ate: [6102], v1: [6104], v2: [6106], v3: [6108], v4: [6110], v5: [6112], under: [6114], underneath: [6116], still: [6118], stood: [6120], lastWord: [6122], larkLast: [6124], nothing: [6126],
-    satDown: [6130], legs: [6132], thatsIt: [6134], lyraName: [6136], endOfHim: [6138], nothingAtAll: [6140], saySomething: [6142], no: [6144], kaelenName: [6146], sitHere: [6148], sat: [6150], satAlone: [6150], hand: [6152], both: [6154] };
+  // ---- the needle (MS 3074-3140)
+  C('n_kneel', 'And Kaelen Vance came across the platform and knelt down on the boards in front of her stool and picked up the needle, and Lyra looked at his hands. They were shaking.', [3074, 3076]);
+  C('n_turn', 'She turned her head a little to the side, and lifted her chin, and offered him her throat. <i>Get on with it.</i> He got on with it.', [3098, 3100, 3102]);
+  C('n_closer', '"Closer, Engineer," said Ignatius Crane, from the catwalk. "I must be able to see."', [3104], ['ignatius.rite.closer']);
+  C('n_glass', 'He held it flat against the side of her neck, thumb along the line of the muscle, the way the Tuning Men had done it. The glass was cold. She flinched and made herself still.', [3106]);
+  C('n_collar', 'He drew it to the second notch, which was one notch looser than it should have been, and buckled it there.', [3108]);
+  C('n_needle', 'Kaelen put the needle in a fold of skin.', [3114]);
+  C('n_rigid', 'Lyra\'s whole body went rigid. Her hands closed on the edges of the stool until the knuckles went white.', [3116]);
+  C('n_blood', 'Blood came at once.', [3118]);
+  C('n_good', '<i>Good</i>, Kaelen thought, with the sick clarity of a man doing arithmetic. <i>It has to bleed.</i>', [3120]);
+  C('n_pegs', 'He took the tuning key from the case and set the pegs — one, two, three, four — turning each a half-turn, and with every turn the wire tightened against the skin, and Lyra\'s eyes watered and did not close.', [3122]);
+  C('n_down', 'The Inquisitor came down the ladder from the catwalk.', [3124]);
+  C('n_still', 'Kaelen did not move. He could hear his own arm ringing under the felt, high and fast.', [3126]);
+  C('n_speak', '"Blood," said Ignatius. He sounded satisfied. "Good. It should bleed a little at the seating. The Foundry girls used to bleed for days." He straightened. "Speak, daughter."', [3128], ['ignatius.rite.blood', 'ignatius.rite.speak']);
+  C('n_fort', '"I. Am. Fortunate."', [3134], ['lyra_fortunate.rite.fortunate']);
+  C('n_note', 'One hundred and seventy-four, all the way through. Not a hair off.', [3136]);
+  C('n_heel', 'Kaelen had to put the heel of his right hand against the boards for a moment.', [3138]);
+  C('n_sheis', '"She is," said Ignatius Crane, pleased, and blessed her with two fingers, and went back up the ladder.', [3140], ['ignatius.rite.sheis']);
+  C('n_fast', 'He did it fast, because slow would look wrong.', [3116]);
+  C('n_moved', 'Kaelen did not move.', [3126]);
+  // ---- the Hold, part one (MS 3144-3166) and part two (3238-3270)
+  C('h_sing', 'And Lyra Ashgrove, sitting on a stool on a platform four hundred feet under Oakhaven in a white shift with blood on the collar, began to sing.', [3152]);
+  C('h_span', '"Head at one span! One span and holding!"', [3146], ['tobiah.rite.span']);
+  C('h_onenote', '"One note," he said. "One law. One hand."', [3148], ['ignatius.open.onenote']);
+  C('h_chain', 'The chain creaked.', [3150]);
+  C('h_steady', 'One hundred and seventy-four. Clear, and hoarse, and absolutely steady.', [3154]);
+  C('h_heard', 'The Root heard her in the first minute.', [3158]);
+  C('h_matching', '"Pitch coming up," said Tobiah, at the gauges, delighted. "It\'s coming up to her, sir. It\'s — gods, look at it — it\'s matching."', [3162], ['tobiah.rite.matching']);
+  C('h_markit', '"Mark it," said the Factor from the rail, and wrote in her own book.', [3164], ['vosk.rite.markit']);
+  C('h_stopped', 'The lullaby stopped.', [3166]);
+  C('h_lock', 'The lock threw.', [3238]);
+  C('h_catwalk', 'On the catwalk, the Inquisitor was on his knees with the chain wrapped round his fist.', [3252]);
+  C('h_holdnote', '"<i>The hold!</i>" he was shouting. "<i>Hold the note! Daughter — hold the note!</i>"', [3254], ['ignatius.rite.holdnote']);
+  C('h_singitdown', '"LYRA! <i>SING IT DOWN!</i>"', [3264], ['kaelen.rite.singitdown']);
+  C('h_result', 'She let it fall.<br><br>He heard the moment the note bent: the Root note sliding down a whole fifth, slow as a leaf coming off a branch, in a torn hoarse voice with blood on the collar of her shift — and then climbing, and falling again, the small patient village trick out of the margin of a dead man\'s notebook. <i>Down. Go back where you came from.</i><br><br>And then, very slowly, like a man who has stood up too fast and sits down again, it let go of the question.', [3268, 3270, 3276]);
+  C('h_stop', 'Because the note <i>was</i> still going … because she was a Cantor and the last thing a Cantor does is stop.', [3256]);
+  // ---- the eight bolts (MS 3156, 3186-3234)
+  C('b_rail', 'Kaelen stood at the calibration rail with his toolbag at his feet and listened to her do it, and understood two things at once: that she was very good … and that she had four hours of it ahead of her with a torn throat and a wire through her skin, and that she would not stop, and that this was somehow worse.', [3156]);
+  C('b_fuse1', 'If the hold failed, the Sequence would not stop. The slippage — the whole shuddering harmonic recoil of a bore in a living casing — would go into the source. Into her.', [3186]);
+  C('b_fuse2', 'She was not the hand that steadied the patient.', [3188]);
+  C('b_fuse3', 'She was the fuse.', [3190]);
+  C('b_walk', 'Kaelen picked up his toolbag and walked along the collar walk to the drum.', [3202]);
+  C('b_sir', '"Sir?" Tobiah, trotting after him. "Sir, the readings are perfect, they\'ve never been—"', [3206]);
+  C('b_slippage', '"Slippage on the lock," said Kaelen. "I can hear it."', [3208], ['kaelen.rite.slippage']);
+  C('b_could', 'He could not, and the boy would know that he could not; the lock was singing like a bell in tune.', [3210]);
+  C('b_yes', '"Yes, sir," said Tobiah. "What do you want?"', [3212]);
+  C('b_spanner', '"Spanner. Sit on the rail there and call the pitch to me every ten seconds."', [3214], ['kaelen.rite.spanner']);
+  C('b_bolts', 'The plate over the phase port had eight bolts. He had promised himself forty seconds and he took fifty-one … and nobody stopped him, because he was the supervising engineer, and he was doing what supervising engineers do.', [3216]);
+  C('b_plate', 'The plate came off. He laid it down quietly.', [3218]);
+  C('b_coil', 'He put his hand into his toolbag and took out the reverse-phase coil.', [3222]);
+  C('b_what', '"Sir," said Tobiah. His voice had changed. "Sir, what\'s that?"', [3224], ['tobiah.rite.whatsthat']);
+  C('b_seconds', 'He had perhaps two seconds and one sentence.', [3230]);
+  C('b_holdOn', 'You\'ll want to hold onto something.', [3232], ['kaelen.rite.holdon']);
+  C('b_seat', 'And he seated the coil in the port.', [3234]);
+  // ---- One to Ten (MS 3832-3928)
+  C('r_up', '"<i>Take her up</i>," Vane said. … She went sideways.', [3832, 3836], ['vane.rope.takeup']);
+  C('r_heart', 'It happened the way it always happens: slowly, and then in about ten heartbeats.', [3840]);
+  C('r_snag', 'The rope went into the branches. Then the rope snagged.', [3844]);
+  C('r_arith', 'Everything after that was arithmetic.', [3846]);
+  C('r_pennick', 'Pennick was howling. "The drum — Captain, the drum\'s coming out of the <i>deck</i>—"', [3848], ['engineer.rope.drum']);
+  C('r_n1', '<i>One.</i> Twenty-two people on the deck. Nine of them children. A boy in the hold with his ear against a crate.', [3850, 3852], ['vane.rope.n1']);
+  C('r_n2', '<i>Two.</i> The old woman on the line had got her feet onto the branches and was trying to get one of the carters off the rope and into the tree, which would have been clever if the tree had been a tree and not the thing that was eating the town.', [3854, 3856], ['vane.rope.n2']);
+  C('r_n3', '<i>Three.</i> Mags, at the winch, with the axe already in her fist because she had been ten years at sea and knew exactly what came next, and she was looking at him, and she was not going to swing it without an order, because she never had.', [3858, 3860], ['vane.rope.n3']);
+  C('r_n4', '<i>Four.</i> The deck-beam under the drum went off like a musket.', [3862, 3864], ['vane.rope.n4']);
+  C('r_n5', '<i>Five.</i>', [3866], ['vane.rope.n5']);
+  C('r_took', 'Vane took the axe out of Mags\'s hands, because if it was going to be anyone it was going to be him.', [3868]);
+  C('r_n6', '<i>Six.</i> And Kaelen Vance came up beside him at the rail and looked down the line at his father.', [3870, 3872], ['vane.rope.n6']);
+  C('r_n7', '<i>Seven.</i> Aldric Vance looked up.', [3874, 3876], ['vane.rope.n7']);
+  C('r_n7b', 'It was forty feet. Vane could see his face perfectly well. He was a big old man with a jaw like a gate-post and grey hair combed long over one temple, and he looked up past four people at a ship that was coming down onto a tree, and he understood the arithmetic faster than Vane had, because he had been a Governor for thirty years and it is all any of them ever do.', [3878]);
+  C('r_n8', '<i>Eight.</i> He let go of the rope with one hand, and raised it, palm out, the way a man waves a cart on past a hole in the road.', [3880, 3882], ['vane.rope.n8']);
+  C('r_n9', '<i>Nine.</i> "Do it," said Kaelen.', [3886, 3888], ['vane.rope.n9', 'kaelen.rope.doit']);
+  C('r_n10', '<i>Ten.</i>', [3890], ['vane.rope.n10']);
+  C('r_cut', 'Vane cut the line.', [3892]);
+  C('r_nothing', 'Nothing came up at all.', [3922]);
+  C('r_after', 'She came up like a cork.<br><br>Vane kept his feet, because he had the rail.<br><br>So he was the only one who saw it, except Kaelen, who did not look away either: five people falling forty feet into a canopy that had not existed that morning, and the canopy closing over them, and a sound that the wind took most of.<br><br>Then there was nothing down there but leaves.<br><br>He stood at the rail with the axe still in his hand until Mags came and took it off him, gently, the way you take a cup off a drunk.<br><br>There was six feet of rope hanging from the winch drum, cut clean, swinging.<br><br>Nobody coiled it. It hung there for six days.', [3896, 3900, 3902, 3904, 3916, 3926, 3928]);
+  C('r_early', '<i>Ten.</i> Vane cut the line.', [3890, 3892]);
+  C('r_late', '"Do it," said Kaelen.', [3888]);
+  // ---- the three names (MS 4668-4692)
+  // (30 Dec 2026) two recordings still say the old words (Mirren's "Fourth consignment", Annet's "Daughter of Hesper"): sable.manifest.mirren3
+  // and sable.manifest.annet are not played until they are made again; the rest of each entry is
+  C('s_vane', 'Vane sat on a crate in his own hold with an empty bottle in his hand and looked at a woman with a broken nose in the lantern-light.', [4668]);
+  C('s_goon', '"Go on, then," he said.', [4670], ['vane.manifest.goon']);
+  C('s_ledger', 'The Bound Ledger came round in front of her and opened itself, and she did not look at it.', [4674]);
+  C('s_corwin', '"The numbers do not run by day, Captain," said Sable. "They were given out a month before the first drill, off the census, street by street. Every one of them had a number before anybody knocked. Entry thirty-nine thousand, eight hundred and two. Corwin Aye. Fifty-three. Cooper of the Ashlane, and a good one; there is a barrel in the Moot-house cellar with his mark burned into the head and it has not leaked in nineteen years. Taken on the fourth day of the harvest, in the ninth hour. He was pressed in the second room because the first room had a queue. What he said at the door was: <i>will I be able to keep my hands?</i>" She paused exactly long enough. "He carried in the second consignment, Captain. Your sixteen crates. He was in your hold for eleven days."', [4676], ['sable.manifest.corwin', 'sable.manifest.corwin1b', 'sable.manifest.corwin2', 'sable.manifest.corwin3']);
+  C('s_still', 'Vane did not move.', [4678]);
+  C('s_mirren', '"Entry forty thousand, nine hundred and ninety-one. Mirren Salk. Twenty-six. Wheelwright\'s widow, of the Bell Yard, four months a widow when the drills came. Taken on the ninth day. She was carrying her husband\'s coat over her arm and she asked whether she might keep it, and the clerk said that she might, and it was taken off her at the door of the pressing room and put in a bin with eleven hundred other coats." Sable\'s voice stayed perfectly flat. "She is in the stack behind you. This consignment. The eleventh."', [4680], ['sable.manifest.mirren', 'sable.manifest.mirren2', 'sable.manifest.mirren2b']);
+  C('s_lantern', 'The lantern hissed.', [4682]);
+  C('s_annet', '"Entry forty-one thousand and six," said Sable. "Annet Sowerby. Six years old. Daughter of Lamorna and Tam Sowerby of the Cloister road. Taken on the eleventh day, in the hour after noon, with the rest of the little ones from the Cloister of the Lost Choir, because the Office had a requisition for small clear voices and the Cloister had forty-one of them in a choir under one roof." A beat. "She was third in the line. She would not let go of the hand of the boy in front of her, and rather than make a scene in front of forty children, the proctors took the two of them into the room together and pressed them in the same hour. I wrote both entries. Hers is legible. His is not, because my hand had begun to shake by then, and I have never been able to read the surname since, and there is no one left in this city to ask."', [4684], ['sable.manifest.annet2', 'sable.manifest.annet2b', 'sable.manifest.annet3', 'sable.manifest.annet3b', 'sable.manifest.annet4']);
+  C('s_breath', 'Vane heard, from somewhere very close by, the sound of a man\'s breath going out of him and not coming back in. It was his own.', [4686, 4688]);
+  C('s_third', '"She\'s in the third crate," he said. "Second row, corner. She talks to a boy. He\'s seven. He\'s asleep against that crate right now."', [4690], ['vane.manifest.third']);
+  C('s_iknow', '"I know," said Sable. "Your engineer told me. It is why I came up the ladder."', [4692], ['sable.manifest.iknow']);
+  // ---- the coda (MS 6292-6444): the ring's own lines are RING_TX in js/coda.js; these are the step in and the slips
+  C('c_walk', 'She walked out past the last lamp at the second hour and stood in the moss between two silver willows with her hands at her sides.<br><br>And she sang her father\'s funeral.', [6292, 6294]);
+  C('c_further', '"… It\'ll circle, and it\'ll use voices, and it will do everything it can to make me walk further out."', [6280]);
+  C('c_iknow', '"I know," said Lyra, and kept singing.', [6328], ['lyra_ruined.ring.iknow']);
+  const RING_MS = { sang: [6300], line1: [6302], quiet: [6304], line2: [6306], going: [6308], line3: [6310], second: [6312], harmony: [6318], thirty: [6324], lark: [6326], iknow: [6328], waited: [6330], naming: [6332], nearer: [6334], come: [6336], ten: [6340], twoVoice: [6342], alone: [6344],
+    apart: [6386], struck: [6388], struckAlone: [6388], burst: [6390], ate: [6392], v1: [6394], v2: [6396], v3: [6398], v4: [6400], v5: [6402], under: [6404], underneath: [6406], still: [6408], stood: [6410], lastWord: [6412], larkLast: [6414], nothing: [6416],
+    satDown: [6420], legs: [6422], thatsIt: [6424], lyraName: [6426], endOfHim: [6428], nothingAtAll: [6430], saySomething: [6432], no: [6434], kaelenName: [6436], sitHere: [6438], sat: [6440], satAlone: [6440], hand: [6442], both: [6444] };
   try { if (typeof RING_TX === 'object') for (const k in RING_TX) { if (RING_MS[k]) C('ring_' + k, RING_TX[k], RING_MS[k]); else S_(RING_TX[k]); } } catch (e) { warnOnce('ring text', e); }
 
   // ---------------------------------------------------------------- the calling lines (ruling g): [before, after], unvoiced
@@ -193,7 +195,7 @@ const BOOTS125 = (function () {
   // ---------------------------------------------------------------- the heroes: their looks [PROPOSED where the book is silent]
   // skin: each hero's portrait tone (img/p_kaelen.jpg and the rest, sampled and lifted to the hands' light)
   const HEROES = {
-    kaelen: { name: 'Kaelen Vance', glass: true, skin: [176, 147, 123], sleeve: { material: 'felt', col: [96, 84, 70], cuff: [66, 56, 46] } },   // the felt sleeve (MS 3096, 646)
+    kaelen: { name: 'Kaelen Vance', glass: true, skin: [176, 147, 123], sleeve: { material: 'felt', col: [96, 84, 70], cuff: [66, 56, 46] } },   // the felt sleeve (MS 3126, 658)
     lyra: { name: 'Lyra Ashgrove', glass: false, skin: [197, 148, 106], sleeve: { material: 'linen', col: [226, 220, 204], cuff: [196, 188, 170] } },   // the white wool shift (3088, 3122)
     vane: { name: 'Captain Vane', glass: false, skin: [172, 133, 99], sleeve: { material: 'leather', col: [72, 56, 44], cuff: [48, 36, 28] } },   // his coat (1361, 1538)
     sable: { name: 'Sable', glass: false, skin: [188, 164, 146], sleeve: { material: 'linen', col: [64, 62, 66], cuff: [44, 42, 46] } },
@@ -257,14 +259,14 @@ const BOOTS125 = (function () {
   // ---- 1 · the needle: Kaelen
   DEF.needle = {
     hero: 'kaelen', she: false, map: 'rootvault',
-    // (Phase 134) on his knees at her stool (MS l. 3044): the eye three tenths of the way in from where the figure of him
+    // (Phase 134) on his knees at her stool (MS l. 3074): the eye three tenths of the way in from where the figure of him
     // stands, close enough that her throat is within reach of his hands [PROPOSED], and looking at her throat, not at the
     // floor (pitch -9) [PROPOSED]. The eye's height is not lowered: her face then sits where the hands can reach
     place() { const v = V(), k = 0.3, x = v.kaelenStool[0] + (v.stool[0] - v.kaelenStool[0]) * k, y = v.kaelenStool[1] + (v.stool[1] - v.kaelenStool[1]) * k; return { x, y, dir: Math.atan2(v.stool[1] - y, v.stool[0] - x), pitch: -9 }; },
     hide: () => [ent43('kaelen')],
     card: 'n_kneel', go: TX.kneel,
     beats: [
-      // (Phase 134) he "picked up the needle" kneeling (MS l. 3044) and kneels "with the needle in his fingers" (l. 3046):
+      // (Phase 134) he "picked up the needle" kneeling (MS l. 3074) and kneels "with the needle in his fingers" (l. 3094):
       // it is in his right hand from the first beat
       { k: 'turn', cap: ['n_turn'], dur: 5, prop: 'needle' },
       { k: 'closer', cap: ['n_closer'], dur: 4, prop: 'needle' },
@@ -613,16 +615,16 @@ const BOOTS125 = (function () {
   try { if (typeof GEARLOOK21 === 'object' && GEARLOOK21.setLookHook) GEARLOOK21.setLookHook((own) => lookFor(own)); } catch (e) { warnOnce('look hook', e); }
   const propNow = () => { if (!S.at || !handsOn() || S.bi < 0) return null; const b = defBeats()[S.bi]; if (S.at === 'names' && atLedger()) return 'ledger'; return (b && b.prop) || null; };
   // (4 Dec) Kaelen at the needle: the needle held in a pinch of his right hand (finger and thumb together), and his glass
-  // hand at her throat, "thumb along the line of the muscle" (MS 3076), until it catches "a pinch of skin ... with the
-  // glass thumb" (MS 3086). Only with hands that can pinch (pixel or sculpted). Which hand holds the needle (ruled 4 Dec):
+  // hand at her throat, "thumb along the line of the muscle" (MS 3106), until it catches "a pinch of skin ... with the
+  // glass thumb" (MS 3116). Only with hands that can pinch (pixel or sculpted). Which hand holds the needle (ruled 4 Dec):
   // the book has the glass hand pinch, so the needle is in the right.
   const NEEDLE_R = [182, 66], NEEDLE_L = [148, 70], NEEDLE_FLAT = [137, 62];   // (the flat hand's palm on the side of her neck)   // view pixels; y up from the view's foot
   // (the sculpted hands draw only in the 3D view: with them on in the classic view and the pixel hands off, nothing could
   // draw a pinch, and the ordinary hands stay)
   const pinchHands = () => { try { return (typeof PIXELHANDS110 === 'object' && !!PIXELHANDS110.pinchHand && PIXELHANDS110.on()) || (typeof SCULPTED112 === 'object' && !!SCULPTED112 && SCULPTED112.on() && typeof R3D === 'object' && !!R3D.active && R3D.active()); } catch (e) { return false; } };
-  // (Phase 134) and before it, at the "glass" beat, the glass hand "flat against the side of her neck" (MS l. 3076)
+  // (Phase 134) and before it, at the "glass" beat, the glass hand "flat against the side of her neck" (MS l. 3106)
   const flatBeat = () => S.at === 'needle' && S.beat === 'glass';
-  // (Phase 134) Kaelen kneels through the needle (MS l. 3044, "knelt down on the boards in front of her stool")
+  // (Phase 134) Kaelen kneels through the needle (MS l. 3074, "knelt down on the boards in front of her stool")
   const kneeling = () => S.at === 'needle' && S.bi >= 0;
   const atNeedle = () => S.at === 'needle' && propNow() === 'needle' && pinchHands();
   // the glass hand: ready at her throat, the thumb held off the finger, until the pinch is taken (the player holds Use);
@@ -630,7 +632,7 @@ const BOOTS125 = (function () {
   const glassPinch = () => S.beat === 'needle' || (S.beat === 'pinch' && (S.input.use || S.held > 0));
   const lowered = () => !!S.at && handsOn() && !!S.def && (S.def.pose === 'stool' || S.def.pose === 'none' || S.def.pose === 'lid' || (S.def.pose === 'rail' && S.weapon !== 'axe') || atNeedle());
   // the two fists, through the climbing hands of js/fp-hands.js (pixel or sculpted), set on the stool's edges or the rail
-  // his hands shake, and nothing steadies them (MS 3046): one view pixel, hashed; the needle and the hands that hold it alike
+  // his hands shake, and nothing steadies them (MS 3076): one view pixel, hashed; the needle and the hands that hold it alike
   function shake() {
     if (S.at !== 'needle') return [0, 0];
     const n = Math.floor(S.t * 9 + S.bi * 31); return [Math.round(hash(n) * 2 - 1), Math.round(hash(n + 977) * 2 - 1)];
@@ -672,7 +674,7 @@ const BOOTS125 = (function () {
     const pose = S.def.pose === 'rail' && S.weapon === 'axe' ? null : S.def.pose;
     if (pose !== 'stool' && pose !== 'rail' && pose !== 'lid') return;
     const VH = typeof VIEW_H === 'number' ? VIEW_H : 150, y = pose === 'rail' ? VH - 44 : VH - 34;
-    // (26 Nov) the lid: "She put her good hand flat on the lid" (MS 4518): one open hand laid flat, its palm at (x, y)
+    // (26 Nov) the lid: "She put her good hand flat on the lid" (MS 4638): one open hand laid flat, its palm at (x, y)
     const rest = pose === 'lid', at = rest ? [[1, 172, VH - 15]] : [[0, 96, y], [1, 194, y]];
     let drew = false;
     for (const [i, x, yy] of at) {
@@ -700,18 +702,18 @@ const BOOTS125 = (function () {
       const ex = NEEDLE_R[0], ey = VH - NEEDLE_R[1], tx = NEEDLE_L[0] + 6, ty = VH - NEEDLE_L[1] - 1;
       for (let i = 0; i < 34; i++) { const a = i / 33, x = ex + (tx - ex) * a, y = ey + (ty - ey) * a - Math.sin(a * Math.PI) * 5; px(ctx, i % 6 === 0 ? '#eef3f6' : '#b8c2c8', x, y, i > 29 ? 1 : 2, 1); }
       for (let i = 0; i < 22; i++) { const x = ex + 2 + i * 1.3, y = ey + 1 + i * 0.6 + i * i * 0.035 + (hash(i * 7) - 0.5); px(ctx, i % 3 ? '#b8743c' : '#d9925a', x, y, 1, 1); }
-    } else if (which === 'needle') {   // the long silver needle curved like a new moon, and the copper wire after it (MS 3040)
+    } else if (which === 'needle') {   // the long silver needle curved like a new moon, and the copper wire after it (MS 3070)
       for (let i = 0; i < 26; i++) { const a = i / 25, x = 176 + a * 34, y = VH - 58 - Math.sin(a * Math.PI) * 9; px(ctx, i % 5 === 0 ? '#e8eef2' : '#b8c2c8', x, y, 2, 1); }
       for (let i = 0; i < 30; i++) { const x = 210 + i * 1.6, y = VH - 58 + i * 0.9 + (hash(i * 7) - 0.5); px(ctx, i % 3 ? '#b8743c' : '#d9925a', x, y, 1, 1); }
-    } else if (which === 'key') {   // the tuning key (MS 3092)
+    } else if (which === 'key') {   // the tuning key (MS 3122)
       px(ctx, '#6a5230', 182, VH - 62, 16, 4); px(ctx, '#c9a050', 196, VH - 63, 3, 6); px(ctx, '#e0be70', 197, VH - 62, 1, 2); px(ctx, '#3a2a18', 182, VH - 58, 16, 1);
-    } else if (which === 'spanner') {   // a spanner, its jaw on a bolt (MS 3184)
+    } else if (which === 'spanner') {   // a spanner, its jaw on a bolt (MS 3214)
       px(ctx, '#5c6066', 196, VH - 70, 5, 26); px(ctx, '#8a9098', 197, VH - 70, 2, 26);
       px(ctx, '#5c6066', 191, VH - 78, 15, 8); px(ctx, '#1e1c1a', 196, VH - 76, 5, 4); px(ctx, '#a0a6ae', 192, VH - 78, 13, 1);
     } else if (which === 'coil') {   // the reverse-phase coil: brass, glass and hair-fine wire
       px(ctx, '#7a5a28', 186, VH - 70, 22, 14); for (let i = 0; i < 7; i++) px(ctx, i % 2 ? '#c89a4a' : '#e2b866', 187 + i * 3, VH - 70, 2, 14);
       px(ctx, '#7fe0c8', 194, VH - 74, 6, 4); px(ctx, '#d0fff0', 196, VH - 73, 2, 1);
-    } else if (which === 'ledger') {   // the Bound Ledger, open, at writing-desk height: seen only by looking down (MS 4554)
+    } else if (which === 'ledger') {   // the Bound Ledger, open, at writing-desk height: seen only by looking down (MS 4674)
       const x0 = 104, y0 = VH - 64;
       px(ctx, '#2a1e16', x0 - 3, y0 - 3, 118, 50); px(ctx, '#d8ccb0', x0, y0, 54, 44); px(ctx, '#e2d8be', x0 + 58, y0, 54, 44); px(ctx, '#4a3424', x0 + 54, y0 - 2, 4, 48);
       for (let r = 0; r < 9; r++) for (let side = 0; side < 2; side++) { const w = 30 + Math.floor(hash(r * 13 + side * 101) * 18); px(ctx, '#5a4a3a', x0 + 5 + side * 58, y0 + 5 + r * 4.4, w, 1); }
@@ -737,7 +739,7 @@ const BOOTS125 = (function () {
   // "No." in the moss (ring_sat_no, ring_sat_kind). A finished coda reads the book's way; an unfinished one starts again.
   function migrateCoda(f) {
     const reset_ = (keep) => { try { if (typeof ringReset === 'function') ringReset(keep); } catch (e) { warnOnce('ring reset', e); } };
-    if (f.coda_by_you && f.coda_done) {   // the book's order (MS 5930-5970): Kaelen told her, and her voice came back
+    if (f.coda_by_you && f.coda_done) {   // the book's order (MS 6178-6222): Kaelen told her, and her voice came back
       delete f.coda_by_you;
       if (!f.lyra_voice) f.lyra_voice = true;
       if (!f.kaelen_dw_done) f.kaelen_dw_done = true;

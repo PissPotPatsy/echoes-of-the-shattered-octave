@@ -68,7 +68,7 @@ const LIFE62_WG = (function () {
     // ---- [PROPOSED] the others: a loop by day, the court at dusk
     { key: 'sweep', name: H, sprite: 'hollow', home: [17.5, 9.5],
       day: [st(5, 18, 'sweep', [17.5, 9.5], { face: N }), dusk()],
-      greet: S('She is sweeping the Cloister\'s bottom step, under a foot of water, with a broom worn down to the binding.'),
+      greet: S('She is sweeping the Cloister\'s bottom step, under two feet of water, with a broom worn down to the binding.'),
       barks: [S('A Hollow, sweeping: "...mind the step... mind the step..."')] },
     { key: 'bucket', name: H, sprite: 'p62_hollow_a', home: [9.5, 24.5],
       day: [st(5, 18, 'carry', [9.5, 24.5], { to2: [9.5, 29.4] }), dusk()],

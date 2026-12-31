@@ -5,7 +5,7 @@
 //  WHAT THE BOOK MADE OF THE PLAN. Phase 89 put a child on "a bench under the great east window" and a treble rehearsing there at
 //  dusk. Book Three gives the bench ("in the Basilica school at Sol-Luminary, on a bench under the great east window, by a
 //  Cantor of the Pure Note with a tuning-rod and a voice like a bell"), and Book Two puts the Basilica's east end above the line:
-//  "Above the line, its east end was white. Not painted. Taken." The altar end "has been sealed since the morning of the
+//  "Above the line, its east end was white, and it had not been painted." The altar end "has been sealed since the morning of the
 //  Fracture ... Nobody goes into it. Except me." So in Harvestmonth 419 nobody sits on that bench. The game only tells of it.
 //  The school itself lives on (Book Two: "the children's choirs of the Basilica school"), so it meets now in a room on the shade
 //  side of the iron wall, where Book Two has small black-walled rooms with a hush-lamp on a hook ([PROPOSED]: where it meets).

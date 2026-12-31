@@ -146,7 +146,7 @@ const STORYRUM = (() => {
   add('d_sable_kept', 'deed', 'any', 60, { req: ['sable_kept'], not: ['greening'], note: 'You told Umber to keep what is left of her' },
     'The scribe out past the Hedge is keeping what is left of herself, they say, and writing down who told her to. I have decided that is a good thing. I will tell you if I change my mind.');
   add('d_sable_returned', 'deed', 'any', 60, { req: ['sable_returned'], not: ['greening'], note: 'Umber read a Hollow its name back [PROPOSED wording]' },
-    'A Hollow at the quarry pumps said its own name aloud. Hew Callan. The ones either side stopped their loops to listen, they say, as if someone had said something rude.');
+    'A Hollow at the quarry pumps said its own name aloud, once. Hew Callan. The ones either side stopped to listen, they say, as if someone had said something rude. Then he went back to the pump, and so did they.');
   add('d_ignatius', 'deed', 'any', 47, { req: ['ignatius_met'], not: ['greening'], note: 'Ignatius Crane spoke to you in the Chapel' },
     'Brother Ignatius has taken to preaching at the rafters. Folk say he has seen a thing and decided not to have seen it. The Note is held regardless.');
   add('d_bounty_board', 'deed', 'any', 41, { req: ['bounty_1_done'], not: ['greening'], note: 'You collected the Writ of Clearing' },

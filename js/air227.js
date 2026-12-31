@@ -51,9 +51,9 @@ const AIR227 = (() => {
   const say = (t, cls, ms) => { try { msg(t, cls, ms); } catch (e) { /* no page */ } };
 
   // ---------------------------------------------------------------- coming in, going out
-  const mark = (on) => { try { const g = document.getElementById('game'); if (g) g.classList.toggle('p227', on); if (!on && typeof PROPS227B !== 'undefined') PROPS227B.drop(); } catch (e) { /* no page */ } };   // (js/props227b.js: a label that can be read against a furnace; the held hands put away)
+  const handsAway = () => { try { if (typeof PROPS227B !== 'undefined') PROPS227B.drop(); } catch (e) { /* no page */ } };   // (js/props227b.js: the held hands put away)
   function enter(map, spec) {
-    leave(); mark(true); spec = spec || {}; S.on = true; S.map = map || null; S.mod = String(spec.mod || (map && map.modded) || '');
+    leave(); spec = spec || {}; S.on = true; S.map = map || null; S.mod = String(spec.mod || (map && map.modded) || '');
     S.air = spec.air || null; S.sw = spec.swell && Array.isArray(spec.swell.order) && spec.swell.order.length ? spec.swell : null;
     if (S.sw) { S.run = { n: 0, ph: 'rest', left: 0 }; S.run.left = rest(); }
     const seen = new Set(), add = (v, x, y, ent) => {
@@ -67,7 +67,7 @@ const AIR227 = (() => {
     for (const e of (map && map.entities) || []) if (e && e.voice) add(e.voice, e.x, e.y, e);
     try { if (typeof G !== 'undefined' && G.ents !== (map && map.entities)) for (const e of G.ents || []) if (e && e.voice) add(e.voice, e.x, e.y, e); } catch (e) { /* none */ }
   }
-  function leave() { quietAll(); mark(false); Object.assign(S, { on: false, map: null, mod: '', air: null, sw: null, run: null, list: [], near: [], clock: 0, falls: 0, feet: 0, hit: null, capAt: {}, dust: [], leeT: 0, openT: 0, chordT: 0, inT: 0 }); }
+  function leave() { quietAll(); handsAway(); Object.assign(S, { on: false, map: null, mod: '', air: null, sw: null, run: null, list: [], near: [], clock: 0, falls: 0, feet: 0, hit: null, capAt: {}, dust: [], leeT: 0, openT: 0, chordT: 0, inT: 0 }); }
   // the way from the mouth of the stair foot to a station, a cell at a time: never the last three cells to the stair itself
   function way(map, x, y) {
     const w = map.w, h = map.h, s = (Math.floor(y) * w + Math.floor(x)), g = Math.floor(map.spawn.y) * w + Math.floor(map.spawn.x), from = new Int32Array(w * h).fill(-1), q = [s]; from[s] = s;

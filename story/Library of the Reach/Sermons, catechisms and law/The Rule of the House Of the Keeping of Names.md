@@ -1,6 +1,6 @@
 # The Rule of the House: Of the Keeping of Names
 
-*the Silent Veil; copied fair by the scribe styled Umber · c. 290 SR (the Rule itself is far older) · the House of the Silent Veil, in the Spectral Woods · law*
+*the Silent Veil; copied fair by the scribe styled Smalt · c. 290 SR (the Rule itself is far older) · the House of the Silent Veil, in the Spectral Woods · law*
 
 > The Veil's rule for its scribes: why they keep names, why they never lift a hand, and what they give up to do it.
 
@@ -28,7 +28,7 @@ OF MEMORYDAY. On Memoryday, at dusk, the duty-scribe stands in the lower hall wi
 
 Here the Rule ends. Beneath it, in a smaller hand and a browner ink:
 
-Copied fair by the scribe styled Umber, in the House, in the winter the Synod's surveyors came. They measured every room and wrote a name for the House on their plan which is not its name, and asked the Prior a great many questions about the cabinet, very politely. I have kept the third rule in every margin of my life but this one. We cleaned the desks with vinegar today for the end of the month, and the scriptorium is very cold, and I am afraid.
+Copied fair by the scribe styled Smalt, in the House, in the winter the Synod's surveyors came. They measured every room and wrote a name for the House on their plan which is not its name, and asked the Prior a great many questions about the cabinet, very politely. I have kept the third rule in every margin of my life but this one. We cleaned the desks with vinegar today for the end of the month, and the scriptorium is very cold, and I am afraid.
 
 Across the foot of the page, in red, a later stamp:
 
@@ -38,4 +38,4 @@ RECEIVED INTO THE OFFICE OF THE CATALOGUE, WITH THE HOUSE AND ITS CONTENTS. RETA
 
 - **Id:** `lib_e_veil_rule`
 - **Found:** shelf · lib_scriptorium · shelf: faith
-- **Canon notes:** Canon: the Silent Veil as an independent order of archivists absorbed c. 300 SR as the Office of the Catalogue (Series Bible Part I, Part V); the oath to record and never intervene (Vol I §5.3; Vol VI §0.1 table); the three rules of the Veil, quoted exactly (Book One Ch14 epigraph, 'Precept of the Silent Veil', manuscript l.4167, l.4223); the House in the deep Woods for eleven hundred years, its motto 'What is written is not lost' over the arch in pitched notation, 'Mausoleum of Chords' as the Synod's survey name (Vol V §3); desks cleaned with vinegar on the last day of every month (Book One Ch14, l.4135); 'Sable' as a Veil designation, not a name (Series Bible Part VIII); 'the voice for entries' (Vol V §3); 'retained against need' as Office doctrine (Vol VI §3.5). The scribe's sealed name 'kept against the day' is written to sit under the Office's later cabinet of staff cores, 'Against the day' (Vol VI §3.3), without saying so; the Office's use of names is not stated. [PROPOSED]: the Rule as a written book and all its text beyond the three rules; the Prior; the scribe's name sealed in a cabinet and returned at the door; the Memoryday reading (follows Vol VI §0.1 The Rota, itself [PROPOSED]); Umber, copyist; the surveyors' visit c. 290 SR; the Office's receiving stamp. Library: the Veil's scriptorium in the Mausoleum.
+- **Canon notes:** Canon: the Silent Veil as an independent order of archivists absorbed c. 300 SR as the Office of the Catalogue (Series Bible Part I, Part V); the oath to record and never intervene (Vol I §5.3; Vol VI §0.1 table); the three rules of the Veil, quoted exactly (Book One Ch14 epigraph, 'Precept of the Silent Veil', manuscript l.4167, l.4223); the House in the deep Woods for eleven hundred years, its motto 'What is written is not lost' over the arch in pitched notation, 'Mausoleum of Chords' as the Synod's survey name (Vol V §3); desks cleaned with vinegar on the last day of every month (Book One Ch14, l.4135); 'Sable' as a Veil designation, not a name (Series Bible Part VIII); 'the voice for entries' (Vol V §3); 'retained against need' as Office doctrine (Vol VI §3.5). The scribe's sealed name 'kept against the day' is written to sit under the Office's later cabinet of staff cores, 'Against the day' (Vol VI §3.3), without saying so; the Office's use of names is not stated. [PROPOSED]: the Rule as a written book and all its text beyond the three rules; the Prior; the scribe's name sealed in a cabinet and returned at the door; the Memoryday reading (follows Vol VI §0.1 The Rota, itself [PROPOSED]); Smalt, copyist (Umber until Phase 121); the surveyors' visit c. 290 SR; the Office's receiving stamp. Library: the Veil's scriptorium in the Mausoleum.

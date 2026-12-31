@@ -11,6 +11,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const ROOT = path.join(__dirname, '..');
 const src = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -169,7 +170,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       for (let i = 0; i < 6; i++) { T.step(Math.ceil(THREAD70.ASK_GAP / 0.1) + 2, 0.1); interact(); }
       o.eleven = THREAD70.fint('t70_no') === 11;
       T.until(/Eleven times/, 100); const el = T.last();
-      o.elevenCard = /She says no eleven times over the next three hours/.test(el.b) && /practising for seven hundred and thirty nights/.test(el.b);
+      o.elevenCard = /She says no eleven times over the next three hours/.test(el.b) && /practising for seven hundred and twenty nights/.test(el.b);
       T.first(); T.until(/twelfth time/, 100); const tw = T.last();
       o.twelfth = /All right, lark\. Then I'll come through to you\./.test(tw.b) && /And she hears the thorn move\./.test(tw.b) && /where ninety-one children are asleep/.test(tw.b) && tw.c.length === 1 && /Don't\. I'm coming\./.test(tw.c[0].t) && window.__vo.includes('wearer.t70.twelfth');
       window.__vo.length = 0; T.first(); o.coming = window.__vo.includes('lyra.t70.coming') && THREAD70.stage() === 4;
@@ -236,7 +237,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       o.table = T.heard(/he sits at her table and tells it everything — the Sequence, the coil, the phase port, the eight bolts, the forty seconds/) && Math.hypot(k().x - THREAD70.KSEAT.x, k().y - THREAD70.KSEAT.y) < 0.1;
       T.step(110, 0.1); o.seeHim = T.heard(/See him to the door/) && Math.hypot(k().x - THREAD70.KDOOR.x, k().y - THREAD70.KDOOR.y) < 0.1;
       T.walk(THREAD70.KDOOR.x, THREAD70.KDOOR.y - 1.2, 10); T.step(10, 0.1);
-      o.hum = T.heard(/at the door he hums his note and it does not recognize it, because there is nothing in there that was ever eight years old on a stile/);
+      o.hum = T.heard(/at the door he hums his note and it does not recognize it, because there is nothing in there that was ever ten years old on a stile/);
       T.step(100, 0.1); o.ally = T.heard(/He goes away believing he has a plan and an ally\./) && k().hidden;
       return o;
     });
@@ -283,7 +284,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const tsv = src('tools/i18n/p70-thread.tsv').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'));
     const pairs = new Map(tsv.map((r) => [r[0], r[1]]));
     const texts = await E(() => THREAD70.TEXTS.slice());
-    const noFr = texts.filter((t) => !pairs.has(t) || !(fr.s[hash(norm(t))] || fr.p.some((p) => p[0] === norm(t))));
+    const noFr = texts.filter((t) => !waits(t) && (!pairs.has(t) || !(fr.s[hash(norm(t))] || fr.p.some((p) => p[0] === norm(t)))));
     check(texts.length >= 100 && noFr.length === 0 && tsv.every((r) => r.length === 2 && r[1].trim()), 'every registered string has a French pair in p70-thread.tsv and locales/story/fr.json (' + noFr.length + ' missing' + (noFr.length ? ': ' + noFr[0].slice(0, 60) : '') + ')');
     check(!tsv.some((r) => /\b(Le Hush|les Hollows|Cantor\b|the Reach|Tide-Weaver|Hearthday)\b/.test(r[1])) && tsv.some((r) => /le Tisseur des Marées/.test(r[1])) && tsv.some((r) => /Âtredi/.test(r[1])) && tsv.some((r) => /le Silence/.test(r[1])), 'the French follows the glossary (le Tisseur des Marées, Âtredi, le Silence)');
 

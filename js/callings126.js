@@ -398,7 +398,7 @@ const CALLINGS126 = (function () {
       try { if (typeof TAMSIN52 === 'object' && TAMSIN52.stage() === 0) { TAMSIN52.meet(e); return true; } } catch (err) { warnOnce('tamsin', err); }
       return false;
     }
-    if (!isBell(e)) {   // a proctor: the press comes off his belt first (MS 4335-4345; SB 160)
+    if (!isBell(e)) {   // a proctor: the press comes off his belt first (MS 4455-4465; SB 178)
       G.glassLock = 8; try { Audio_.sfx.press(); } catch (err) { /* silent */ }
       card(TX.byBell, TX.pressed, [{ t: TX.back, f: null }]);
       return true;
@@ -452,7 +452,7 @@ const CALLINGS126 = (function () {
       }
     },
     draw: {
-      // the pale lilac core seen through the bronze, at the bell: "a sphere of pale lilac glass" (MS 1875, 2694)
+      // the pale lilac core seen through the bronze, at the bell: "a sphere of pale lilac glass" (MS 1911, 2724)
       core(g, t, fade, rec) {
         const s = t.s, w = s.x1 - s.x0, x = (s.x0 + s.x1) / 2, y = s.y0 + (s.y1 - s.y0) * 0.14;
         const seed = hashStr(t.e.name || keyOf(t.e)), pu = g.pulse(seed, 1.1);
@@ -464,7 +464,7 @@ const CALLINGS126 = (function () {
         rec.x = x; rec.y = y; rec.r = r;
         return true;
       },
-      // the brass hand-press at the belt; the ampoule glints, and quickens inside thirty feet (MS 4335-4339)
+      // the brass hand-press at the belt; the ampoule glints, and quickens inside thirty feet (MS 4455-4459)
       press(g, t, fade, rec) {
         const s = t.s, w = s.x1 - s.x0, x = (s.x0 + s.x1) / 2 + w * 0.18, y = s.y0 + (s.y1 - s.y0) * 0.58;
         const near = Math.sqrt(t.d2) < 3, gl = g.pulse(hashStr(keyOf(t.e)), near ? 6 : 1.6);
@@ -496,8 +496,8 @@ const CALLINGS126 = (function () {
     const hs = hashStr(keyOf(e)), hs2 = h3(Math.round(hs * 1e6), 7, 11);
     if (e.kind === 'deco' && e.sprite === 'lamp') return { tr: 0.97, pitch: 1, col: SILVER, reed: true };
     if (e.kind === 'deco' && e.use === 'p59_youngest') return Number(F().p59_lesson) === 1 ? { tr: 0.85, pitch: 0.6, col: AMBER } : { tr: 0.4, pitch: 0.6, col: AMBER, stops: true };
-    if (e.id === 'tam') return { tr: 0.95, pitch: 0, col: AMBER };                     // "could not reach any note above the middle of the stave" (MS 1989)
-    if (e.id === 'bettany') return { tr: 0.35, pitch: 0.4, col: AMBER };               // "a voice like a saw in a knot … badly" (MS 3956)
+    if (e.id === 'tam') return { tr: 0.95, pitch: 0, col: AMBER };                     // "could not reach any note above the middle of the stave" (MS 2025)
+    if (e.id === 'bettany') return { tr: 0.35, pitch: 0.4, col: AMBER };               // "a voice like a saw in a knot … badly" (MS 4074)
     if (e.id === 'lyra') return { tr: 0.97, pitch: 0.5, col: AMBER };
     return { tr: 0.75 + 0.15 * hs, pitch: 0.4 + 0.3 * hs2, col: AMBER };               // the night-hummers (MS 412)
   }
@@ -533,7 +533,7 @@ const CALLINGS126 = (function () {
         rec.amp = 0.3; rec.h = 18;
         return true;
       },
-      // Lyra with no voice: "only air in the shape of the note" (MS 977)
+      // Lyra with no voice: "only air in the shape of the note" (MS 987)
       breath(g, t, fade, rec) {
         const s = t.s, x = (s.x0 + s.x1) / 2 + 2, y = s.y0 + (s.y1 - s.y0) * 0.2, ph = g.reduced() ? 0.4 : (g.now() * 0.5) % 1;
         for (let k = 0; k < 3; k++) g.px(x + k + Math.round(ph * 3), y - k - Math.round(ph * 2), 1, 1, '#e8e4dc', fade * 0.5 * (1 - ph * 0.6));

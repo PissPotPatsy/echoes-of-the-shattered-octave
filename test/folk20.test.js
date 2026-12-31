@@ -110,10 +110,10 @@ const URL = (process.env.PREVIEW_URL || 'http://127.0.0.1:4075') + '/?nosw=1';
       await PORTRAITS.ready();
       const ids = Object.keys(PORTRAITS.MAJOR), faces = Object.keys(PORTRAITS.FACES);
       const missing = []; for (const id of ids) for (const m of PORTRAITS.MOODS) if (!/^data:image\/jpeg/.test(PORTRAITS.variant(id, m) || '')) missing.push(id + ':' + m);
-      return { n: ids.length, faces: faces.length, kept: ids.filter(i => !faces.includes(i)), missing };
+      return { n: ids.length, faces: faces.length, kept: ids.filter(i => !faces.includes(i)), second: faces.filter(f => !ids.includes(f)), missing };
     });
     ok(pt.missing.length === 0, 'every major face has all four moods');
-    ok(pt.faces === 17 && pt.kept.join() === 'sable,harrow,orla', pt.faces + ' of ' + pt.n + ' faces are expression edits; stand-ins kept: ' + pt.kept.join(', '));
+    ok(pt.faces === 18 && pt.second.join() === 'lyra_coat' && pt.kept.join() === 'sable,harrow,orla', pt.faces + ' of ' + pt.n + ' faces are expression edits; stand-ins kept: ' + pt.kept.join(', '));
 
     // ---- 5. Original preset: all of it (Phase 20 MAX)
     const orig = await page.evaluate(() => { PRESETS.apply('original'); const r = { icons: GFX.itemIcons, comp: GFX.companionLife, crit: GFX.critters, mood: GFX.moodPortraits }; PRESETS.apply('medium'); return r; });

@@ -871,7 +871,7 @@ function buildWhisperGrove() {
   [[18.5, 16.5], [30.5, 16.5], [18.5, 28.5], [30.5, 28.5]].forEach(([x, y], i) => m.deco('basin', x, y, { radius: 0.55, scale: 0.8, glow: 0.5, use: 'pool', pool: i, label: 'A reflecting pool' }));
   for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + Math.PI / 8; m.deco('lamp', cx + Math.cos(a) * 9.2, cy + Math.sin(a) * 9.2, { radius: 0.15, scale: 0.95, glow: 0, drylamp: true, label: 'A dry lamp. The wick has been lit a thousand times, and there is no oil.' }); }
   // Halder Wick's table for four
-  m.deco('table', 32.5, 22.5, { radius: 0.55, scale: 0.7, label: 'A table for four, set in a foot of water. One of the plates is blue.' });
+  m.deco('table', 32.5, 22.5, { radius: 0.55, scale: 0.7, label: 'A table for four, set in two feet of water. One of the plates is blue.' });
   m.deco('chair', 31.6, 21.7, { radius: 0.2, scale: 0.55 }); m.deco('chair', 33.4, 23.3, { radius: 0.2, scale: 0.55 }); m.deco('chair', 31.6, 23.3, { radius: 0.2, scale: 0.55 });
   // the Hollows walking their loops
   const spots = [[20.5, 19.0], [28.5, 19.5], [21.0, 26.0], [27.5, 26.0], [16.5, 22.5], [26.5, 15.5], [22.0, 29.5], [29.5, 13.5], [14.5, 27.5], [34.5, 27.5], [17.5, 12.5], [12.5, 17.0]];

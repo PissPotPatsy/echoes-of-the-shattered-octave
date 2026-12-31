@@ -158,7 +158,7 @@ const WEAVER226 = (() => {
   }
   function drawName(ctx, e, u) {
     const name = nameNow(e), s = e._screen; if (!name) return; let v = null; try { v = PHONE131.full() ? PHONE131.vis() : null; } catch (err) { v = null; } const low = v ? 106 : 86, x0 = Math.max(0, v ? v.x0 : 0) + 6, x1 = Math.min(VW, v ? v.x1 : VW) - 6; let px = 14;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = px + 'px "Alegreya SC", serif'; const w = ctx.measureText(name).width; if (w > x1 - x0) { px = Math.max(5, px * (x1 - x0) / w); ctx.font = px + 'px "Alegreya SC", serif'; }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = px + 'px "Alegreya SC", serif'; const w = ctx.measureText(name).width; if (w > x1 - x0) { px = Math.max(5, px * (x1 - x0) / w); ctx.font = px + 'px "Alegreya SC", serif'; while (px > 5 && ctx.measureText(name).width > x1 - x0) { px = Math.max(5, px - 0.5); ctx.font = px + 'px "Alegreya SC", serif'; } }   // (some machines set every letter to a whole pixel, and a long name comes out wider than its share)
     const al = still() ? 1 : clamp(Math.min(u / 0.2, (1 - u) / 0.15), 0, 1), y = clamp(s ? s.y0 + (s.y1 - s.y0) * 0.55 : low, low, VIEW_H - 24); ctx.globalAlpha = al * 0.85; ctx.fillStyle = '#05040a'; ctx.fillText(name, VW / 2 + 0.8, y + 0.9); ctx.globalAlpha = al; ctx.fillStyle = '#e6d4fb'; ctx.fillText(name, VW / 2, y); ctx.globalAlpha = 1;
   }
   const behind = (fn) => { if (typeof BODY21 === 'object' && BODY21 && BODY21.under) BODY21.under(fn); else fn(Engine.ctx); };   // behind your own hands, in either view (js/body21.js)

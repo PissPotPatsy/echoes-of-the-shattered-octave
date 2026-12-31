@@ -831,28 +831,28 @@ const msText = (lines) => norm(lines.map((n) => MS[n - 1] || '').join(' '));
       // the lines §5 marks as from the book: each piece is in the book at the lines it names (person and tense as §5 says)
       const TX = r.TX || {};
       const BOOK = [
-        ['drink', 'the way you lay a hand on a struck bell to stop it ringing', [1855]],
-        ['drink', 'like a mouth closing on something', [1855]],
-        ['drink', 'no sound at all', [1857]],
-        ['drink', 'and up your arm and is gone', [1855], 'and up his arm and was gone'],
-        ['cracks', 'Something smooth and cold the size of an apple', [1875], 'the size of an apple'],
-        ['pressed', 'hand-press', [4337]],
-        ['pressed', 'two tines and a glass ampoule between them', [4335], 'two-tined fork with a glass ampoule seated between the tines'],
-        ['pressed', 'Your arm locks rigid', [4345], 'locked rigid'],
-        ['lenses', 'a moment longer than is comfortable', [765], 'a moment longer than was comfortable'],
-        ['lenses', 'pitch is colour', [712], 'pitch was color'],
-        ['lenses', 'burning like a lamp', [712]],
-        ['short', 'nothing left to hum with', [977, 1037], 'nothing to hum with'],
-        ['tend', 'so the sound goes into the hands and not the air', [366, 250], 'so the sound would go into his'],   // (the design said 368; the line is 366)
-        ['hobDid', 'Every mending borrows.', [1039]],
-        ['hobDid', 'the note for wounds that need closing', [364], 'wounds that needed closing'],
+        ['drink', 'the way you lay a hand on a struck bell to stop it ringing', [1891]],
+        ['drink', 'like a mouth closing on something', [1891]],
+        ['drink', 'no sound at all', [1893]],
+        ['drink', 'and up your arm and is gone', [1891], 'and up his arm and was gone'],
+        ['cracks', 'Something smooth and cold the size of an apple', [1911], 'the size of an apple'],
+        ['pressed', 'hand-press', [4457]],
+        ['pressed', 'two tines and a glass ampoule between them', [4455], 'two-tined fork with a glass ampoule seated between the tines'],
+        ['pressed', 'Your arm locks rigid', [4465], 'locked rigid'],
+        ['lenses', 'a moment longer than is comfortable', [777], 'a moment longer than was comfortable'],
+        ['lenses', 'pitch is colour', [724], 'pitch was color'],
+        ['lenses', 'burning like a lamp', [724]],
+        ['short', 'nothing left to hum with', [987, 1047], 'nothing to hum with'],
+        ['tend', 'so the sound goes into the hands and not the air', [376, 260], 'so the sound would go into his'],   // (the design said 368)
+        ['hobDid', 'Every mending borrows.', [1049]],
+        ['hobDid', 'the note for wounds that need closing', [374], 'wounds that needed closing'],
       ];
       const notBook = BOOK.filter(([k, piece, lines, bookPiece]) => !(TX[k] && norm(TX[k]).includes(norm(piece)) && msText(lines).includes(norm(bookPiece || piece))));
       check(notBook.length === 0, '25. the §5 lines from the book are found at their manuscript lines (' + BOOK.length + ' pieces; not found: ' + notBook.map((b) => b[0] + ':' + b[1]).join(' | ') + ')');
     }
 
     // ---------------------------------------------------------------- 26 (6b, the owner's ruling of 25 Nov: "it may go"). Cargo night: the
-    // traveller no longer says Vane's line. The book (MS 2808-2814): Pim says "You should tell her … Annet. She'd like to know.", and
+    // traveller no longer says Vane's line. The book (MS 2838-2844): Pim says "You should tell her … Annet. She'd like to know.", and
     // it is Vane who gets down on the boards of his own hold and says "Annet. You're going home." An old save that holds the
     // traveller's saying of it (p56_say 2) reads as Vane's (1); nothing else differed between the two (the gun, the journal, the xp).
     {

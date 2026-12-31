@@ -13,16 +13,15 @@
 //     ramp (state.chest) drives both, so pose and hum start and stop together.
 //  3. Lyra's singing leaves faint rings in the air (post hook, depth-tested so
 //     walls hide them).
-//  4. Kaelen sharpens his blade at the camp and the hut (strokes, a tiny spark
-//     that No-flash removes); anyone standing by a campfire/hearth leans in
-//     with warming hands.
+//  4. Anyone standing by a campfire/hearth leans in with warming hands. (Until
+//     Phase 229 Kaelen sharpened a blade here. He owns none in any book.)
 //  Art: Phase 20 FOLK frames (flinch, stoop, two limp steps, Kaelen's chest-hold)
 //  re-posed from the companions' own painted sprites (see "the painted frames");
 //  the squash/skew above stays on top of them, much smaller.
 //  Switch: GFX.companionLife (default true). With it off the module does
 //  nothing at all. GFX.reduceMotion calms flinches, limp bobbing, the throb,
-//  and the sharpening; GFX.noFlash removes sparks and keeps rings steady;
-//  GFX.particles scales rings and sparks.
+//  and the warming hands; GFX.noFlash keeps rings steady;
+//  GFX.particles scales rings.
 // ============================================================
 'use strict';
 
@@ -33,7 +32,7 @@ const COMPANIONS_FX = (() => {
   const HIT_T = 0.45;            // flinch length, seconds
   const LOW = 0.35;              // Kaelen hums below this fraction of max health (same as partyBark)
   const HUM_ID = 'kaelen-root', HUM_HZ = 174;
-  const state = { chest: 0, hum: 0, hits: 0, last: 0, calls: 0, sparks: 0, rings: 0 };
+  const state = { chest: 0, hum: 0, hits: 0, last: 0, calls: 0, rings: 0 };
   const calm = () => !!GFX.reduceMotion;
   const on = () => !!GFX.companionLife;
   const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
@@ -266,7 +265,7 @@ const COMPANIONS_FX = (() => {
     }
   }
 
-  // ---------------------------------------------------------------- the camp: sharpening and warming hands
+  // ---------------------------------------------------------------- the camp: warming hands
   let fireCache = { ents: null, n: -1, list: [] };
   function fires() {
     const L = G.ents; if (!L) return fireCache.list;
@@ -280,22 +279,7 @@ const COMPANIONS_FX = (() => {
     if ((e._spd || 0) > 0.25 || inDialogue(e) || e.dead || e.stun > 0) return;
     const s = e._seed || 0, reduce = calm();
     let sy = e.animSY, sx = e.animSX, lift = e.animLift, skew = e.animSkew;
-    e._cSharp = 0;
-    // Kaelen at the camp or in his hut: three strokes of the whetstone, a pause, again
-    if (e.sprite === 'kaelen' && !e.companion && (e.id === 'kaelen_dw' || e.id === 'kaelen')) {
-      const P = 3.4, t = (T + s) % P, STROKES = 3, SL = 0.5;
-      if (t < STROKES * SL) {
-        const ph = (t % SL) / SL, stroke = Math.sin(ph * Math.PI), a = reduce ? 0.3 : 1;
-        skew += 0.03 * a * Math.sin(ph * TAU) * (1 - 0.15 * Math.floor(t / SL));
-        sy *= 1 - 0.012 * a * stroke; lift += 0.004 * a * stroke;
-        sx *= 1 + 0.01 * a * stroke;
-        e._cSharp = ph > 0.45 && ph < 0.62 ? 1 : 0;       // the blade's tip crosses the stone
-        e._cSharpK = (ph - 0.45) / 0.17;
-        e._cStroke = Math.floor(t / SL);
-      }
-      e.animSY = sy; e.animSX = sx; e.animLift = lift; e.animSkew = skew;
-      return;
-    }
+    if (e.sprite === 'kaelen') return;   // (Phase 229) he sits with his string at the camp and kneels to a clamp in the clearing (js/scenes229.js); he warms no hands, and sharpened a blade here that no book gives him
     if (e.kind !== 'npc' || e.companion || e.hidden) return;
     // townsfolk with a work loop (Hetty at the bar, the mill hands) are busy, not warming their hands
     if (typeof TOWNSFOLK !== 'undefined' && TOWNSFOLK.LOOPS && TOWNSFOLK.LOOPS[G.mapId + '|' + e.id]) return;
@@ -314,7 +298,7 @@ const COMPANIONS_FX = (() => {
     e.animSY = sy; e.animSX = sx; e.animLift = lift; e.animSkew = skew;
   }
 
-  // ---------------------------------------------------------------- post hook: ring and spark drawing
+  // ---------------------------------------------------------------- post hook: ring drawing
   const mix = (fb, o, r, g, b, a) => {
     const px = fb[o], pr = px & 255, pg = (px >> 8) & 255, pb = (px >> 16) & 255;
     fb[o] = (255 << 24) | (((pb + (b - pb) * a) | 0) << 16) | (((pg + (g - pg) * a) | 0) << 8) | ((pr + (r - pr) * a) | 0);
@@ -349,21 +333,6 @@ const COMPANIONS_FX = (() => {
       state.rings++;
     }
   }
-  function sparkAt(F, e) {
-    const s = e._screen; if (!s) return;
-    const S = F.S, W = F.w, H = F.h, fb = F.fb, db = F.dbuf;
-    const k = clamp01(e._cSharpK == null ? 0 : e._cSharpK), pk = GFX.particles == null ? 1 : GFX.particles;
-    if (pk <= 0.05) return;
-    const bx = (s.x0 + (s.x1 - s.x0) * 0.74) * S, by = (s.y0 + (s.y1 - s.y0) * 0.52) * S;   // where blade meets stone, near his glass hand
-    const n = Math.max(1, Math.round(3 * pk));
-    for (let i = 0; i < n; i++) {
-      const ang = -0.6 - i * 0.7 + (e._cStroke || 0) * 0.5, d = (1 + k * 3.2) * S * (0.6 + 0.3 * i);
-      const x = (bx + Math.cos(ang) * d) | 0, y = (by + Math.sin(ang) * d + k * k * 2 * S) | 0;
-      if (x < 0 || x >= W || y < 0 || y >= H) continue;
-      const o = y * W + x; if (db && db[o] < s.z - 0.04) continue;
-      mix(fb, o, 255, 214, 130, 0.9 * (1 - k * 0.6)); state.sparks++;
-    }
-  }
   function hook(F) {
     if (!on() || !G.ents) return;
     sync();
@@ -375,7 +344,7 @@ const COMPANIONS_FX = (() => {
         const dx = e.x - F.cam.x, dy = e.y - F.cam.y; if (dx * dx + dy * dy > 144) continue;
         if (calmed) ringAt(F, e, 0.55, 0.45);                             // one steady, faint ring, not expanding
         else for (let j = 0; j < e._cRings.length; j++) ringAt(F, e, e._cRings[j], noF ? 0.8 : 1);
-      } else if (e._cSharp && !noF && !calmed && e.sprite === 'kaelen') sparkAt(F, e);
+      }
     }
   }
 

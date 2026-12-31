@@ -11,8 +11,8 @@
 //
 //  CANON (army/P182-DRESS/LORE.md has every line): Reach clothes, "Homespun and sacking and good boots caked to the ankle
 //  in dried green; two carters' smocks; a woman in the grey apron of a dye-works" (Book One, MS 4882); the night-hummers'
-//  "stools and their shawls" (MS 412); children's cloaks "wool, mostly brown" (MS 4684); Whisper-Grove's Hollows in "a
-//  good wool coat" and "a Whisper-Grove apron three years filthy" (MS 4093, 5034); Port Cantabile in "warm weather" where
+//  "stools and their shawls" (MS 422); children's cloaks "wool, mostly brown" (MS 4684); Whisper-Grove's Hollows in "a
+//  good wool coat" and "a Whisper-Grove apron that had not been washed" in three years (MS 4213, 5154); Port Cantabile in "warm weather" where
 //  "you do not board in good wool", dockhands and net-women, the knitted cap tied down (Book Two P1:350, 51, 45; Ch4-7:
 //  425); the Organum's grey (B3 P2:701, 961); the Grafters' "long aprons of white leather over white smocks, white gloves
 //  to the elbow, and masks: a shell of stiffened leather over the whole face, with round glass eyepieces and, over the

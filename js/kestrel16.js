@@ -145,7 +145,7 @@ const KESTREL16 = (function () {
       toCamp: S('the camp in the Deep Woods'),
       hatchLabel: S('The companionway: below-decks'),
       upLabel: S('The companionway: up to the deck'),
-      arriveCourt: S('You come down the ladder into a foot of warm, lit water. The Hollows go on walking their loops and do not look up.'),
+      arriveCourt: S('You come down the ladder into two feet of warm, lit water. The Hollows go on walking their loops and do not look up.'),
       arriveCamp: S('You climb down the baulks and into the smell of the camp fire.'),
     },
     deck: {

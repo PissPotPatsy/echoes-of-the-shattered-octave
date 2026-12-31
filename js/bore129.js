@@ -42,7 +42,7 @@ const BORE129 = (() => {
   const FLAG = 'boreHung', NAME = 'p129_bore';
   const CEIL = 3.4;                              // storeys, floor to roof [PROPOSED]
   const OLD = { sprite: 'bore', scale: 2.2, glow: 0.5 };    // js/maps.js, buildRootVault
-  const GLOW = 0.85;                             // "lit ... by the green glow coming up from below" (l. 1767): the works read from across the casing
+  const GLOW = 0.85;                             // "lit ... by the green glow coming up from below" (l. 1803): the works read from across the casing
   const GEOM = { k: 2, cut: 150, srcH: 220, body: 300, chain: 125, wound: 22 };   // filled in by paint() from the painting's own size
 
   const warned = {};

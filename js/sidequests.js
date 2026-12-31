@@ -108,7 +108,7 @@ const SIDEQ = (() => {
         blunt: S('I have buried a husband and I have hung his reed twice. I will not be shouted at on my own step.'),
       },
       topics: {
-        'Oakhaven': S('Fifty-one years, and nearly all of them in this parish. It was louder when I was a girl. Everything was.'),   // (Phase 125b) the book's age: "She was fifty-one years old." (MS 3544)
+        'Oakhaven': S('Fifty-one years, and nearly all of them in this parish. It was louder when I was a girl. Everything was.'),   // (Phase 125b) the book's age: "She was fifty-one years old." (MS 3658)
         'The Hedge': S('Joram went in 418. The family holds the note until the body lets go, and in the old days it was sung out after. It cannot be now. The Hedge eats a note before it is halfway to the door.'),
       },
       intro: S('Does it ring? No, never mind; I only say it from habit. Look up. That is Joram\'s reed. His mother hung it over his cradle and I carried it to this door the day we married. It split in the frost three nights ago, down the slot, and now it hangs with its mouth open as if it had something to tell me. I held his pitch the night he died, in my head, because there is nowhere else to hold it now. I put the stone on his tongue when he let go. Since then I have hummed it every evening to keep it. Tonight it came out mine.'),
@@ -211,7 +211,7 @@ const SIDEQ = (() => {
       yes: S('Tell me what to say.'),
       no: S('I have no time for bees.'),
       declined: S('Then I shall go on being a woman who talks to straw. Go softly.'),
-      accept: S('Three skeps, three tellings. The one behind my house wants the birth: a girl to the Madders on Nullday, with her grandmother\'s hands. The one in the Governor\'s orchard wants the dead, in order of the years: Essa, the year the old king went into the glass, and Joram Pellow in 418. The one by the Chapel wants the stranger, and you know who that is. Stand close, keep your voice in your chest, and murmur it. N, if your hands know it. Or press E at the straw. Not loud. Bees mind a shout worse than hounds do.'),
+      accept: S('Three skeps, three tellings. The one behind my house wants the birth: a girl to the Madders on Nullday, with her grandmother\'s hands. The one in the Governor\'s orchard wants the dead, in order of the years: Essa, the year the old king of the Peaks went into the glass, and Joram Pellow in 418. The one by the Chapel wants the stranger, and you know who that is. Stand close, keep your voice in your chest, and murmur it. N, if your hands know it. Or press E at the straw. Not loud. Bees mind a shout worse than hounds do.'),
       waiting: S('Behind my house, in the Governor\'s orchard, by the Chapel. Close, and low. I can hear which of them have had it; they go quiet in a different way.'),
       reward: S('She does not say anything for a moment. Then she lifts a hand to her ear. "They are home. I can hear them from here, under the market. I would know that kettle-sound anywhere." She puts two jars of honey into your hands and six sovereigns on top. "Now it hums, and a hum is a sound, and a sound brings hounds. I shall be buying fleece for the skeps till the leaf falls. There is your invoice, love. I did not ask for it either."'),
       jOffer: S('Bettany\'s bees have stopped coming home. In the Reach you tell the bees every birth and death, and nobody has told them anything since the Hedge went up. I am to murmur the news close to three skeps: behind Bettany\'s house (a birth), in the Governor\'s orchard (the dead), by the Chapel (the stranger, which is me).'),
@@ -229,8 +229,8 @@ const SIDEQ = (() => {
       tooLoud: S('The bees lift off the comb at the noise and settle again, grumbling. Softer.'),
       notYet: S('The straw is quiet. Whatever is coming has not come yet.'),   // P1.3: the birth skep, before the Madder birth
       tell1: S('You murmur it to the skep: a girl born to the Madders on Nullday, with her grandmother\'s hands. The straw hums back once, the way a kettle thinks about boiling.'),
-      tell2: S('You murmur the dead to the skep, in the order of the years: Essa, the year the old king went into the glass; Joram Pellow, in 418. Inside the straw something settles.'),
-      tell2b: S('You murmur the dead to the skep, in the order of the years: Essa, the year the old king went into the glass; Joram Pellow, in 418, whose reed hangs level over his door. Inside the straw something settles.'),
+      tell2: S('You murmur the dead to the skep, in the order of the years: Essa, the year the old king of the Peaks went into the glass; Joram Pellow, in 418. Inside the straw something settles.'),
+      tell2b: S('You murmur the dead to the skep, in the order of the years: Essa, the year the old king of the Peaks went into the glass; Joram Pellow, in 418, whose reed hangs level over his door. Inside the straw something settles.'),
       tell3: S('You murmur your own name to the skep, and that you came up the Greenroot road in the autumn. The hum inside changes by a half-tone, as if somebody had made room.'),
     },
     // ---- the echoes
