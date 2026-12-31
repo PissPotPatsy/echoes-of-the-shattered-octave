@@ -1,0 +1,6 @@
+node tools/dev/_job/shots236.js $OUT p1-lane p2-blue p3-peg p4-lissa
+node tools/dev/_job/shots236.js $OUT p5-bottom p6-till l0-top l1-tilling
+node tools/dev/_job/shots236.js $OUT l2-saw l3-hob l4-right l5-kids
+node tools/dev/_job/shots236.js $OUT l6-lissa l7-rooke l8-line l9-five
+node tools/dev/_job/shots236.js $OUT l10-quiet l11-peg l12-orla
+node tools/dev/_job/shots236.js $OUT g1-harrow g2-axes g3-seven g4-near

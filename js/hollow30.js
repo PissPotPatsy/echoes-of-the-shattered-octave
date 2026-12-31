@@ -11,7 +11,7 @@
 //      ward-book is chained at the well-head. Two doors are pencilled, not chalked: early, could go back. Hum the tending
 //      note through each door (or leave honey for the throat of whoever hums inside), then write "Recheck next month"
 //      against them, so they are not on the Grafters' Rootday list.
-//    * THE CARDERS' HOUSE behind the blue door halfway down the Hollow's lane (MS ch. 6, 11: "halfway down the lane behind
+//    * THE CARDERS' HOUSE behind the blue door halfway down the Hollow's long lane (js/lane236.js; MS ch. 6, 11: "halfway down the lane behind
 //      the tannery"; it goes under bramble at the Greening with the rest of the Hollow): the pallet pulled away
 //      from the wall, a hush-lamp in the window, Lyra's chalk note, and a stair to the root-cellar. The cellar is the
 //      design document's Hush-Mite tutorial (GDD:125, [PROPOSED] in Book One's terms): siphoned, damp, three mites, and a
@@ -41,7 +41,8 @@ const HOLLOW30 = (function () {
   const rootday = () => ((Number(G.day) || 0) % 8 + 8) % 8 === 1;   // DAYS[1]
 
   const MAPS = { hollow: 'p30_hollow', carders: 'p30_carders', cellar: 'p30_cellar' };
-  const CARDERS_DOOR = [16, 4];          // the Hollow: the Carders' blue door, halfway down the lane from the tannery
+  const CARDERS_DOOR = [13, 40];         // the Hollow: the Carders' blue door, halfway down the long lane (Phase 236, js/lane236.js), on the right as you go down
+  const OLD_BLUE = [16, 4];              // where it was until then, by the tannery: an ordinary barred door
   const TANNERY_DOOR = [11, 9];          // the tannery's back wall
   const HOLLOW_GATE = [13, 0];           // the Hollow's way back in to the tannery
   const GRAFTERS = { from: 8, to: 14 };  // Rootday morning
@@ -293,7 +294,7 @@ const HOLLOW30 = (function () {
   const WELL = [18.2, 16.6];
 
   function buildHollow(back) {
-    const W = 30, H = 22;
+    const W = 30, H = 64;   // (22 rows of yards until Phase 236; the long lane is south of them, so every old place and door keeps its number)
     const m = new GameMap(MAPS.hollow, TX.hollow, W, H, {
       outdoor: true, floor: 't_moss', floorTextures: ['t_moss', 't_cobble', 't_water', 't_shallows'], fogDist: 16, fogColor: [58, 60, 56],
       music: 'town', danger: 0, spawn: { x: HOLLOW_GATE[0] + 0.5, y: 1.5, dir: Math.PI / 2 },
@@ -320,7 +321,9 @@ const HOLLOW30 = (function () {
       if (mark === 'sap') look(m, 'p30_sapmark', sx, sy, TX.marked, TX.markLook, { solid: false, scale: 0.8, radius: 0.1 });
       if (mark === 'pencil') m.deco('p30_pencil', sx, sy, { solid: false, scale: 0.8, radius: 0.3, label: TX.pencil, use: 'p30_door', door: pi });
     });
-    // the Carders' blue door, on the lane (it faces west)
+    if (typeof LANE236 !== 'undefined') LANE236.south(m);   // the long lane, from the well-head to the Flume (cells only)
+    m.set(OLD_BLUE[0], OLD_BLUE[1], DOOR({ locked: '__never', lockMsg: TX.doorShut, label: TX.door }));
+    // the Carders' blue door, on the lane (it faces east, over the gutter)
     m.set(CARDERS_DOOR[0], CARDERS_DOOR[1], DOOR({ tex: 't_p30_bluedoor', portal: { map: MAPS.carders, x: 3.5, y: 5.0, dir: -Math.PI / 2 }, label: TX.cardersDoor }));
     // the red-shutter house, and Lissa on its step
     for (const dx of [-0.85, 0.85]) m.deco('p30_shutter', RED_DOOR[0] + 0.5 + dx, RED_DOOR[1] - 0.12, { solid: false, scale: 0.75, radius: 0.1, label: TX.shutters });
@@ -370,7 +373,7 @@ const HOLLOW30 = (function () {
   function buildMaps(maps) {
     const tan = maps.tannery;
     OUT.tannery = tan ? outside(tan, TANNERY_DOOR[0], TANNERY_DOOR[1]) : { x: 11.5, y: 8.5, dir: -Math.PI / 2 };
-    OUT.carders = { x: CARDERS_DOOR[0] - 0.5, y: CARDERS_DOOR[1] + 0.5, dir: Math.PI };   // out onto the lane, facing away from the door
+    OUT.carders = { x: CARDERS_DOOR[0] + 1.6, y: CARDERS_DOOR[1] + 0.5, dir: 0 };   // out onto the lane, facing away from the door
     if (!maps[MAPS.hollow]) maps[MAPS.hollow] = buildHollow(OUT.tannery);
     if (!maps[MAPS.carders]) maps[MAPS.carders] = buildCarders(OUT.carders);
     if (!maps[MAPS.cellar]) maps[MAPS.cellar] = buildCellar();

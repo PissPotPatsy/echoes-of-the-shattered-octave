@@ -7,9 +7,11 @@
 //    1  THE LANES. The town drowning in its own ground; the Hedge closes over the North Gate behind you. Lyra and Kaelen
 //       go down into the lanes, and the pieces come one after another: the churchyard heaving, the baker's wife ("I
 //       punched it down"), the carter rooted at Weavers' Cross, the mouth of the Hollow.
-//    2  THE CORRIDOR. At the well-head Lyra sings the falling fifth at full voice and an eight-foot circle of stillness
+//    1b THE HOLLOW'S LANE (Phase 236, js/lane236.js). At the well-head she starts to sing, and goes down the lane once, on the left-hand side. The right-hand
+//       side is lost (Book One, l.3506 to 3548, as the book has it since 30 Dec 2026). Stage 1 goes on till she is out at the bottom of it; then:
+//    2  THE CORRIDOR. (A save already past the lane's place, or a game without it, begins here at the well-head as before.) At the well-head Lyra sings the falling fifth at full voice and an eight-foot circle of stillness
 //       walks with her. Your work is the line: pull people out of doorways into it (Hetty and Bettany do the same) and
-//       keep the hounds off its tail (none is lost: in the book nobody is). The green closes three feet behind the last person; stray from the line and it
+//       keep the hounds off its tail (none is lost from her line: in the book nobody is). The green closes three feet behind the last person; stray from the line and it
 //       takes your boots. While you are with the line the Greening's clock stands still ("you could not walk faster
 //       for an hour").
 //    3  THE SQUARE. Rooke could not cross Orla's floor and gives Lyra the long drops. Go with Lyra to Orla, or stay and
@@ -21,6 +23,7 @@
 //       the door. Orla stops breathing around the sixth line, whatever you do (canon). Hold the square instead: forty
 //       seconds of hounds at the line, and Lyra sings Orla down alone.
 //    5  THE NORTH GATE. Four hundred people in a lozenge of mud; thorn thirty feet high that outgrows the axes. The Hedge
+//       (Phase 236, js/gate236.js: Old Harrow is in the thorn, at the lock, with the key home; the axes; then the cutting stops.) It
 //       speaks as Tobin, Tam, Lyra whole and Davin, and as you if you ever answered it (hedge_answered). Lyra screams
 //       DON'T ANSWER IT from the mounting-block: stand beside her, shout it with her, or hold on and say nothing.
 //       Ada Pellow always goes, and nobody else moves (the book): "Tobin Ashgrove, is
@@ -30,7 +33,7 @@
 //  Missing a beat changes lines and never fails a quest. The mast stands on the quarry rim, outside the Hedge (Phase 123,
 //  js/mast123.js): while this scene or Grab the Line runs, its trigger ends nothing; the ship comes to the North Gate.
 //  Figures are transient (staged again on load); progress lives in G.flags (g44*). Nothing the player does changes
-//  what happens in the book: nobody is lost from the line, Orla dies in her tree, Ada Pellow goes, nobody else does.
+//  what happens in the book: nobody is lost from the line (the right-hand side of the lane is, before it: js/lane236.js), Orla dies in her tree, Ada Pellow goes, nobody else does.
 // ============================================================
 'use strict';
 
@@ -100,6 +103,7 @@ const GREEN44 = (function () {
     wellGo: S('Get them out of the doorways'),
     corridorHint: S('Walk with the line. Use a person in a doorway to bring them into it; keep the hounds off its tail. The green closes three feet behind the last of them.'),
     jCorridor: S('At the well-head Lyra sang the falling fifth at full voice and the grass lay down in a circle around her. The town is walking behind her in a line, hands on shoulders, and the green closes three feet behind the last of them. My work is the line.'),
+    corridorAfter: S('Up out of the Hollow, over the bridge and on to the square. Walk with the line, and keep the hounds off its tail. The green closes three feet behind the last of them.'),   // (Phase 236)
     hudCircle: S('THE CIRCLE'),
     hudInLine: S('in the line'),
     hudGreen: S('THE GREEN HAS YOUR BOOTS'),
@@ -147,7 +151,7 @@ const GREEN44 = (function () {
     squareWhole: S('Rooke\'s line goes to the gate whole. Not one hand came off a shoulder.'),
     // 5 the North Gate
     gateTitle: S('The North Gate'),
-    gate: S('Four hundred people of the town of Oakhaven stand at the North Gate in the last clear ground inside the Hedge, a lozenge of trampled mud sixty feet across, with the green coming in on three sides at a walking pace, and the Governor\'s men and the Consortium\'s men and the Church\'s men shoulder to shoulder in it with everybody else.<br><br>Where the gate was there is a wall of thorn thirty feet high and twenty feet thick, and it is still growing. They go at it with axes, with hedging-bills and hay-knives and a Legionnaire\'s halberd somebody has pulled off a Legionnaire who is no longer using it. The thorn grows back faster than they cut, and after a while the cutting stops, and the town stands in the mud in the green light and listens to itself breathing.'),
+    gate: S('Four hundred people of the town of Oakhaven stand at the North Gate in the last clear ground inside the Hedge, a lozenge of trampled mud sixty feet across, that the town salted every spring so that the thorn should never take root across its own way out, with the green coming in on three sides at a walking pace, and the Governor\'s men and the Consortium\'s men and the Church\'s men shoulder to shoulder in it with everybody else.<br><br>Where the gate was there is a wall of thorn thirty feet high and twenty feet thick, and it is still growing. Old Harrow is in it.'),
     gateGo: S('Stand in the mud with them'),
     hedgeLark: S('And the Hedge says, in Tobin Ashgrove\'s voice: "Lark."'),
     hedgeLark2: S('"Lark, there\'s a way through down here. I can see it from this side. Come along the thorn to me, lark, and bring them with you." Warm, and a little hoarse, and patient. Four hundred people turn their heads.'),
@@ -334,7 +338,7 @@ const GREEN44 = (function () {
     const q = along(LANES, f.g44_l - 1.1, 0.6); ka.x = q.x; ka.y = q.y; ka.facing = q.dir;
     const ny = p.y;
     while ((f.g44_pieces | 0) < PIECES.length && ny >= PIECES[f.g44_pieces | 0][1]) { const k = PIECES[f.g44_pieces | 0][0]; f.g44_pieces = (f.g44_pieces | 0) + 1; say(TX[k], k === 'hollow' ? 'warn' : '', 9000); }
-    if (f.g44_l >= L - 0.05 && dist(px(), py(), ly.x, ly.y) < 6) startCorridor();
+    if (f.g44_l >= L - 0.05 && dist(px(), py(), ly.x, ly.y) < 6 && !(typeof LANE236 !== 'undefined' && LANE236.begin())) startCorridor();   // the lane first (Phase 236)
   }
 
   // ================================================================ 2 · the corridor
@@ -344,6 +348,13 @@ const GREEN44 = (function () {
     drop(G.map, (e) => e._g44 === 'baker' || e._g44 === 'carter');
     stageTown(G.map);
     card(TX.wellTitle, TX.well, [{ t: TX.wellGo, f: () => { journal('main', TX.jCorridor); say(TX.corridorHint, 'warn', 9000); } }]);
+  }
+  // (Phase 236) the well-head's card, for the lane to begin with; and the way on from the lane's foot to the square, with the sixty behind her
+  const wellCard = (next) => card(TX.wellTitle, TX.well, [{ t: TX.wellGo, f: () => { journal('main', TX.jCorridor); next(); } }]);
+  function fromLane() {
+    const f = F(); if (stage() !== 1) return;
+    setStage(2); f.g44_d = 0; f.g44_line = 12; f.g44_pulled = DOORWAYS.map((p, i) => i); f.g44_joins = 4; f.g44_rooke = true; f.g44_pieces = PIECES.length; R.hounds = 0; R.greenT = 0;
+    loadMap('oakhaven', { x: CORRIDOR[0][0] + 1.4, y: CORRIDOR[0][1] - 0.4, dir: -Math.PI / 2 }); drop(G.map, (e) => e._g44 === 'baker' || e._g44 === 'carter'); stageTown(G.map); say(TX.corridorAfter, 'warn', 9000);
   }
   function pull(e) {
     const f = F(); if (stage() !== 2 || e._door == null) return false;
@@ -412,7 +423,8 @@ const GREEN44 = (function () {
     if (stage() !== 2) return;
     setStage(3); placeSquare(G.map);
     for (const e of G.map.entities) if (e && e._g44 === 'tailhound') { e.dead = true; e.hidden = true; }
-    card(TX.squareTitle, TX.square, [
+    const lane = typeof LANE236 !== 'undefined' ? LANE236.squareLine() : '';   // what Rooke saw you do in the lane (Phase 236)
+    card(TX.squareTitle, TX.square + (lane ? '<br><br>' + lane : ''), [
       { t: TX.squareWithLyra, f: () => { setStage(4); F().g44_hold = 0; F().g44_o = 0; say(TX.squareLyraGoes, '', 6000); } },
       { t: TX.squareWithRooke, f: () => { setStage(4); F().g44_hold = 1; R.hold = HOLD_SECS; R.sqLost = 0; R.hounds = 0; const m = G.map; const ly = keyed(m, 'lyra'), ka = keyed(m, 'kaelen'); if (ly) ly.hidden = true; if (ka) ka.hidden = true; say(TX.holdHint, 'warn', 8000); } },
     ]);
@@ -511,9 +523,13 @@ const GREEN44 = (function () {
     const m = G.map, f = F(); if (!keyed(m, 'crowd0')) stageTown(m);
     const g = f.g44_gate | 0;
     if (g === 0) {
-      if (dist(px(), py(), GATE.x, GATE.y) < GATE.r + 1.5) { f.g44_gate = 1; card(TX.gateTitle, TX.gate, [{ t: TX.gateGo, f: () => { R.gt = 0; R.gi = 0; } }]); }
+      if (dist(px(), py(), GATE.x, GATE.y) < GATE.r + 1.5) { f.g44_gate = 1; card(TX.gateTitle, TX.gate, [{ t: TX.gateGo, f: () => { if (typeof GATE236 !== 'undefined') GATE236.begin(); else { R.gt = 0; R.gi = 0; } } }]); }
       return;
     }
+    // (Phase 236) Harrow and the axes come between the card and the Hedge's first word. And a save made between two of these cards came back with its
+    // clock stopped, and the town stood there for ever: whatever was open is opened again
+    if (g === 1 && R.gt < 0) { if (typeof GATE236 !== 'undefined' && GATE236.stage() < 2) { GATE236.tick(dt); return; } R.gt = 0; R.gi = 0; }
+    if (g === 2 && R.after < 0) { if (f.g44_shout) R.after = 0; else { f.g44_gate = 1; R.gt = HEDGE[HEDGE.length - 1][0]; R.gi = HEDGE.length - 1; return; } }
     if (g === 1 && R.gt >= 0) {
       R.gt += dt;
       while (R.gi < HEDGE.length && R.gt >= HEDGE[R.gi][0]) {
@@ -543,7 +559,7 @@ const GREEN44 = (function () {
     } }]);
   }
   function tickAfter(dt) {
-    if (R.chapelAt == null) return;
+    if (R.chapelAt == null) { if ((F().g44_gate | 0) === 3) R.chapelAt = 2; else return; }
     R.chapelAt -= dt; if (R.chapelAt > 0) return;
     R.chapelAt = null; noteStops();
   }
@@ -561,7 +577,9 @@ const GREEN44 = (function () {
     if (!hasG()) return [];
     const f = F(), out = [];
     if (f.g44_orla) out.push({ two: TX.endOrlaTwo, root: TX.endOrlaRoot, one: TX.endOrlaOne, door: TX.endOrlaDoor }[f.g44_orla] || TX.endOrlaOne);
+    if (typeof LANE236 !== 'undefined') { try { out.push(...LANE236.endLines()); } catch (e) { /* the lane is optional */ } }
     if ((f.g44 | 0) >= 3) out.push(TX.endLine);
+    if (typeof GATE236 !== 'undefined') { try { out.push(...GATE236.endLines()); } catch (e) { /* so is the gate */ } }
     if ((f.g44_gate | 0) >= 3) out.push(f.g44_shout === 'shout' ? TX.endAdaShout : f.g44_shout === 'silent' ? TX.endAdaSilent : TX.endAda);
     return out;
   }
@@ -636,7 +654,7 @@ const GREEN44 = (function () {
   try { wire(); } catch (e) { console.warn('greening44 failed to wire', e); }
 
   return { TX, TEXTS, VO, R, GATE, BLOCK, LANES, CORRIDOR, TO_ORLA, SQUARE, DOORWAYS, stage, live, active, seq, hush, along, polyLen, tailD, lineN,
-    arriveTown, startCorridor, arriveSquare, atOrla, sheaf, orlaDone, toGate, adaGoes, noteStops, endLines, pull, tick, withScene,
+    wellCard, fromLane, arriveTown, startCorridor, arriveSquare, atOrla, sheaf, orlaDone, toGate, adaGoes, noteStops, endLines, pull, tick, withScene,
     consts: { PACE_LANES, PACE_LINE, SPACING, LINE0, HOLD_SECS } };
 })();
 if (typeof window !== 'undefined') window.GREEN44 = GREEN44;
