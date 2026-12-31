@@ -257,7 +257,8 @@ const HELPERS = () => {
       if (had == null) localStorage.removeItem('octave.access.v1'); else localStorage.setItem('octave.access.v1', had);
       return { e, e2 };
     }, [...pairs]);
-    ok(fr.e && /Chantre/.test(fr.e.text) && fr.e.btns.some((b) => /Lever/.test(b)) && fr.e2 && /Ça sonne/.test(fr.e2.text), 'in French, Dorran says « Chantre » and « Ça sonne ? »: ' + (fr.e ? fr.e.btns.join(' | ') : 'none'));
+    const cantorLine = list.find((s) => /"Cantor," he says\./.test(s));   // changed on 30 Dec 2026: until its French is written it waits, and is shown in English
+    ok(cantorLine && fr.e && (waits(cantorLine) ? /"Cantor," he says\./ : /Chantre/).test(fr.e.text) && fr.e.btns.some((b) => /Lever/.test(b)) && fr.e2 && /Ça sonne/.test(fr.e2.text), 'in French, Dorran says « Chantre » and « Ça sonne ? »: ' + (fr.e ? fr.e.btns.join(' | ') : 'none'));
 
     // ---------------------------------------------------------------- hostile flags
     const hostile = await E(() => {

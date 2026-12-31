@@ -213,7 +213,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
     // ---- the old flow is replaced, not duplicated; voices; French
     const coda = src('js/coda.js');
-    check(/HERALD66\.fromTalk\(\)/.test(coda) && /herald66\.js\?v=1/.test(src('index.html')), 'coda.js hands the herald to herald66 (the old card is its fallback); index.html loads it');
+    check(/HERALD66\.fromTalk\(\)/.test(coda) && /herald66\.js\?v=\d+"/.test(src('index.html')), 'coda.js hands the herald to herald66 (the old card is its fallback); index.html loads it');
     const vo = await page.evaluate(() => ({ missing: Object.values(HERALD66.VO).flat().filter((id) => !VOICE_ACT.LINES[id]) }));
     check(vo.missing.length === 0, 'the chapter is voiced: every card has its recorded lines (' + (vo.missing.slice(0, 3).join(', ') || 'all there') + ')');
     const fr = JSON.parse(src('locales/story/fr.json'));
