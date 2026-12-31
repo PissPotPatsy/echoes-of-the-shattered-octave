@@ -426,7 +426,8 @@ const QUIET224 = (() => {
       if (typeof PARTNER19 === 'object' && PARTNER19 && typeof PARTNER19.input === 'function') { const _in = PARTNER19.input; PARTNER19.input = function (cmd) { try { const ps = PS(); if (G2.bell && cmd && cmd.t === 'attack' && G2.bell.t >= DE.keep && ps && !ps.down && !(ps.atkT > 0 || ps.songT > 0)) comesOff(G2); } catch (e) { warnOnce('input', e); } return _in.apply(this, arguments); }; }
     } catch (e) { warnOnce('co-op', e); }
   }
-  const api = { step, show, code, heard, hushed, still, fallen, belled, limping, pace, shadows, lookedAt, kept, reset, S, G2, B, TX, LISTS, DUR, kindOf };
+  const api = { step, open: (e) => !!e.m224 && e.m224.k === 'stoop',   // (Phase 230) the Deacon, stooping for the bell you have put off your head (js/blow230.js asks)
+    show, code, heard, hushed, still, fallen, belled, limping, pace, shadows, lookedAt, kept, reset, S, G2, B, TX, LISTS, DUR, kindOf };
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return api;
 })();

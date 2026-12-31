@@ -28,11 +28,17 @@ const BLOW230 = (() => {
   const KEEP = 256, HALF = 1.5, BLOWS = { swing: 1, shot: 1, bash: 1 }, list = [], ears = [], pieces = [];
   let seq = 0;
   const quietly = (fn, no) => { try { return fn(); } catch (err) { try { console.warn('blow230', err); } catch (_) { /* no console */ } return no; } };
+  // the fight a foe has of its own (js/fights225.js), or the older four that go by their own word
+  const fightOf = (e) => { const d = e.def || {}; if (d.own && typeof FIGHTS225 !== 'undefined') return FIGHTS225.of(e); return d.office ? OFFICE221 : d.machine ? MACHINES222 : d.church ? CHURCH223 : d.faith ? QUIET224 : null; };
   function open(e, by) {
-    if (!e || e.dead || e.hidden || e.state === 'passive') return 0;
-    const f = typeof FIGHTS225 !== 'undefined' ? FIGHTS225.of(e) : null, o = f && f.open ? quietly(() => f.open(e, by), 0) : 0;
-    return o === true ? HALF : Number(o) || 0;
+    if (!e || e.dead || e.hidden || !e.def || e.state !== 'chase') return 0;
+    const f = fightOf(e), o = f && f.open ? quietly(() => f.open(e, by), 0) : weak(e); return o === true ? HALF : Number(o) || 0;
   }
+  // The weak places the books give to the two that have no such fight. A bell once it is stopped ("The bell made no sound at all. Then he drew
+  // back his fist and put it through the grille", Book One, l.1893 to 1895); a proctor with both hands full, or with one of them on its way to
+  // the press (l.4515)
+  const bell = (e) => !!e.def.core && !e.def.nobell, pro = (e) => typeof PRESS219 !== 'undefined' && PRESS219.isPro(e);
+  function weak(e) { return bell(e) ? e.stun > 0 || !!e._p12netEnt : pro(e) ? PRESS219.drawn(e) || PRESS219.holding(e) : 0; }
   function hurt(e, n, how) {
     how = Object.assign({ open: 0 }, how);
     if (n > 0 && BLOWS[how.kind] && (how.open = open(e, how.by)) > 0) n = Math.round(n * how.open);
@@ -55,7 +61,7 @@ const BLOW230 = (() => {
   // The dice are thrown in the order they always were: to hit, then for the harm (rng: the partner's own stream, js/partner19.js)
   function swing(o) {
     const { p, w, e, by, x, y } = o, d = e.def, rng = o.rng || (() => Math.random()), strong = Math.floor(p.attrs.Strength / 25);
-    if (rng() > 0.55 + p.attrs.Agility / 250 + p.attrs.Luck / 600 + (w.ranged ? 0.15 : 0)) return null;
+    if (rng() > 0.55 + p.attrs.Agility / 250 + p.attrs.Luck / 600 + (w.ranged ? 0.15 : 0) && !open(e, by)) return null;   // (what stands open cannot be missed)
     let n = Math.floor(w.dmg[0] + rng() * (w.dmg[1] - w.dmg[0] + 1)) + strong; const dull = w.type === 'shot' && !!(d.quiet || d.hushkin);
     if (w.type === 'shot') { if (d.cacophony) n *= 2; if (dull) n = 0; }
     if (w.type === 'iron' && d.quiet) n = Math.floor(n * 1.5);
@@ -73,7 +79,22 @@ const BLOW230 = (() => {
     if (d.machine && c.n > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, x, y, by === 'guest') && e.hp > 0) hurt(e, e.hp, Object.assign({}, how, { kind: 'knee', n0: e.hp, best: 1 }));   // (Phase 222) at its knee
     return Object.assign(c, { dull });
   }
-  return { HALF, open, swing, best, adds, then, piece(q) { pieces.push(q); }, hurt, mark, since, lost, foes, listen(fn) { ears.push(fn); } };
+
+  // ---------------------------------------------------------------- what is said, and the proctor's knee
+  const TX = {
+    grille: 'It has stopped, and the blow goes in through the grille.',
+    knee: 'You put it into the side of his knee, and it stops him.',
+  };
+  const tell = (by, t, k, ms) => { try { if (by === 'guest') SYNC19.tellGuest(t, k); else if (by === 'host') msg(t, k, ms || 2400); } catch (err) { /* nobody to hear it */ } };
+  ears.push((b) => { if (b.how.open && b.n > 0 && bell(b.e) && !b.e.m230g && (b.how.by === 'host' || b.how.by === 'guest')) { b.e.m230g = true; tell(b.how.by, TX.grille, 'good'); } });
+  // "She put it into the side of his knee" (Book One, l.4497): something blunt and light, from beside him or behind, stops a proctor for a
+  // second; and not again until he has had time to set his feet [PROPOSED: the numbers]
+  const KNEE = { side: Math.PI / 3, stop: 1, again: 5 };
+  pieces.push({ then({ e, w, by, x, y }) {
+    if (!pro(e) || !w.blunt || w.twoHanded || w.ranged || G.time < (e.m230k || 0) || Math.abs(normAng(Math.atan2(y - e.y, x - e.x) - lookOf(e))) < KNEE.side) return;
+    e.m230k = G.time + KNEE.again; e.stun = Math.max(e.stun || 0, KNEE.stop); tell(by, TX.knee, 'good');
+  } });
+  return { HALF, TX, open, swing, best, adds, then, piece(q) { pieces.push(q); }, hurt, mark, since, lost, foes, listen(fn) { ears.push(fn); } };
 })();
 function hurtEnemy(e, n, how) { return BLOW230.hurt(e, n, how); }
 if (typeof window !== 'undefined') window.BLOW230 = BLOW230;

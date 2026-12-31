@@ -406,7 +406,8 @@ const CHURCH223 = (() => {
     });
   }
   lastSent = { t: -1e9, b: 0 };
-  const api = { step, show, code, heard, fire, shade, shades, lay, snuff, fires, seen, onFire, burning, censerAt, reachOf, reset, S, G2, B, TX, LISTS, DUR, kindOf };
+  const api = { step, open: (e) => !!e.m223 && (e.m223.k === 'spent' || e.m223.k === 'bow'),   // (Phase 230) leaning on his stave; his head bowed over it (js/blow230.js asks)
+    show, code, heard, fire, shade, shades, lay, snuff, fires, seen, onFire, burning, censerAt, reachOf, reset, S, G2, B, TX, LISTS, DUR, kindOf };
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return api;
 })();
