@@ -1,0 +1,7 @@
+// node n5.js bench.js spec,spec  : each fight three times with others between; where they part, and what was unlike in the foes or the page before
+const B = require(process.argv[2]), w = B.bare(process.argv[4]); const S = (q) => { const [foe, calling, hand, seed, gear] = q.split('|'); return { foe, calling, hand, seed: +seed, gear }; };
+const mid = ['hound.x3|penitent|careless|5|hand', 'outrider|blade|guard|3|hand', 'golem|cantor|careless|1|hand', 'mites|quarry|guard|2|hand', 'drowned|corsair|careful|4|hand'].map(S);
+for (const k of process.argv[3].split(',')) { const go = () => w.go([Object.assign(S(k), { trace: true })])[0]; const a = go(); if (a.err) { console.log(k, a.err); continue; }
+  for (const m of mid) { w.go([m]); const b = go(), A = a.trace, Z = b.trace; let i = 0; while (i < A.length && i < Z.length && A[i].join() === Z[i].join()) i++; if (i >= A.length && i >= Z.length) { console.log('same', k, 'after', m.foe); continue; }
+    console.log('PART', k, 'after', m.foe, m.calling, 'at', i, 'of', A.length, '\n  ', (A[i] || []).join('|').slice(0, 420), '\n  ', (Z[i] || []).join('|').slice(0, 420));
+    for (let q = 0; q <= i; q++) { const d = []; (a.all[q] || []).forEach((e, j) => { const z = (b.all[q] || [])[j]; if (z) for (const f of new Set(Object.keys(e).concat(Object.keys(z)))) if (e[f] !== z[f] && !/^(anim|flash)/.test(f)) d.push([j, f, String(e[f]).slice(0, 40), String(z[f]).slice(0, 40)].join(' ')); }); if (d.length) { console.log('   first unlike at', q, d.slice(0, 10).join(' ; ')); break; } } } }

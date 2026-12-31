@@ -1,0 +1,8 @@
+node tools/dev/_job/n5.js $PWD/tools/dev/bench230.js 'hound.x3|penitent|idle|1|all' $PWD > $OUT/n5.txt 2>&1; cut -c1-300 $OUT/n5.txt
+node tools/dev/_job/n5.js $PWD/tools/dev/bench230.js 'hound.x3|corsair|noparry|1|all' $PWD > $OUT/n5.txt 2>&1; cut -c1-300 $OUT/n5.txt
+node tools/dev/_job/n5.js $PWD/tools/dev/bench230.js 'hound.x3|penitent|guard|1|hand' $PWD > $OUT/n5.txt 2>&1; cut -c1-300 $OUT/n5.txt
+node tools/dev/_job/n5.js $PWD/tools/dev/bench230.js 'outrider|archivist|careless|1|all,outrider|archivist|careful|1|all' $PWD > $OUT/n5.txt 2>&1; cut -c1-300 $OUT/n5.txt
+node tools/dev/_job/n5.js $PWD/tools/dev/bench230.js 'golem|cantor|guard|1|hand' $PWD > $OUT/n5.txt 2>&1; cut -c1-300 $OUT/n5.txt
+node tools/dev/_job/n5.js $PWD/tools/dev/bench230.js 'drowned|cantor|noparry|1|hand' $PWD > $OUT/n5.txt 2>&1; cut -c1-300 $OUT/n5.txt
+node tools/dev/_job/n5.js $PWD/tools/dev/bench230.js 'drowned|corsair|noparry|2|hand,hound.x3|quarry|noparry|2|hand' $PWD > $OUT/n5.txt 2>&1; cut -c1-300 $OUT/n5.txt
+node tools/dev/bench230.js trace every=15 'only=drowned|cantor|noparry|1|hand,quiet|penitent|careful|1|hand,golem|penitent|noparry|1|hand,golem|penitent|noparry|2|hand,golem|penitent|noparry|3|hand,quiet|quarry|guard|1|hand' > $OUT/tr.txt 2>&1
