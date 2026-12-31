@@ -20,11 +20,20 @@ const COMPANIONS = {
     get join() { return partyMute('lyra') ? 'She writes it, and turns the slate round to you: I CAN\'T HUM. I CAN WHISTLE. I CAN\'T DO ANYTHING ABOUT THE HOUNDS. She gets up, and hangs the slate round her neck.' : '"I\'ll hum," she says. "Under the breath, the way the night-hummers do at the crossings. The Hush won\'t get near you while I\'m humming. I can\'t do anything about the hounds."'; },
     get leave() { return partyMute('lyra') ? 'Lyra goes back to the fire, and sits down with her slate in her lap.' : 'Lyra goes back to the fire, humming.'; },
   },
+  // (Phase 237) the calmed Aegis, if it followed (js/stop237.js, SIDE237): DEFEND THE SINGERS. No bark and no talk: it chimes
+  aegis: {
+    name: 'The Aegis Sentinel', sprite: 'aegis', portrait: 'aegis', camp: 'aegis_dw', hp: 110, noise: 2.6, scale: 1.2, it: true, maps: ['deepwoods', 'mausoleum'],
+    ability: { name: 'The Chord', cd: 40 },
+    get join() { return SIDE237.TX.join; }, get leave() { return SIDE237.TX.leave; },
+  },
 };
+const partyIt = (id) => !!(COMPANIONS[id] && COMPANIONS[id].it), partyShort = (id) => (partyIt(id) ? COMPANIONS[id].name.replace(' Sentinel', '') : COMPANIONS[id].name.split(' ')[0]);
+const partyMaps = (id) => (COMPANIONS[id] && COMPANIONS[id].maps) || PARTY_MAPS;
 // Lyra without her voice (Book One ch. 13 to 22): what she has to say she writes
 function partyMute(id) { return id === 'lyra' && !(typeof G !== 'undefined' && G && G.flags && G.flags.lyra_voice); }
 const PARTY_SLATE = { "I\'ll take first watch. I\'ll hum. Sleep.": 'I\'ll take first watch. Sleep.', 'She sings two bars of the burial office over it, quietly, out of habit.': 'She stands over it a moment with her head down.' };
 function partyWords(id, line) {
+  if (partyIt(id)) return line;   // (what it does, told as it is)
   const n = COMPANIONS[id].name.split(' ')[0]; if (partyMute(id)) line = PARTY_SLATE[line] || line;
   if (/^(He|She) /.test(line)) return line.replace(/^(He|She) /, n + ' ');
   if (partyMute(id)) return `${n} turns her slate to you: ${line.replace(/^"|"$/g, '').toUpperCase()}`;
@@ -119,12 +128,13 @@ function partyCampNpcs() {
   const gone = (who) => (G.party && G.party.id === who) || !!(pair229() && pair229().falling(who));   // (Phase 229: nor while they are still seen to go down)
   for (const id in G.maps) for (const e of G.maps[id].entities) {
     if (e.id === 'kaelen_dw') e.hidden = gone('kaelen');
+    if (e.id === 'aegis_dw') { if (gone('aegis')) { e.hidden = true; e._p237hid = true; } else if (e._p237hid) { delete e._p237hid; e.hidden = !G.flags.aegis_follow; } }
     if (e.id === 'lyra_dw' && id === 'deepwoods') e.hidden = (typeof ringLyraHidden === 'function' ? ringLyraHidden(e) : !!G.flags.coda_go) || gone('lyra');
   }
 }
 function partySpawn() {
   partyRemoveEnt(); partyCampNpcs();
-  const P = G.party; if (!P || !P.id || !G.map || !G.flags.part4 || !PARTY_MAPS.includes(G.mapId)) return;
+  const P = G.party; if (!P || !P.id || !G.map || !G.flags.part4 || !partyMaps(P.id).includes(G.mapId)) { if (P && P.id && typeof SIDE237 !== 'undefined') SIDE237.left(); return; }
   const C = COMPANIONS[P.id];
   if (P.order !== 'wait' || P.map !== G.mapId) {
     if (P.order === 'wait' && P.map !== G.mapId) return; // left behind on another map
@@ -132,7 +142,7 @@ function partySpawn() {
     if (solidAt(x, y)) { x = c.x; y = c.y; }
     P.x = x; P.y = y; P.map = G.mapId;
   }
-  const e = { kind: 'npc', id: 'companion', companion: true, name: C.name, sprite: C.sprite, x: P.x, y: P.y, scale: 1, solid: false, radius: 0.3, facing: 0 };
+  const e = { kind: 'npc', id: 'companion', companion: true, name: C.name, sprite: C.sprite, x: P.x, y: P.y, scale: C.scale || 1, solid: false, radius: 0.3, facing: 0 };
   hydrate(e); e.solid = false;
   G.map.entities.push(e); P.trail = [];
   partyHud();
@@ -143,6 +153,7 @@ function partyAvailable(id) {
   const f = G.flags;
   if (!f.part4) return false;
   if (id === 'lyra' && f.coda_go) return false;
+  if (id === 'aegis' && !(typeof SIDE237 !== 'undefined' && SIDE237.may())) return false;
   return true;
 }
 function partyJoin(id) {
@@ -156,7 +167,7 @@ function partyJoin(id) {
 }
 function partyDismiss(silent) {
   const P = G.party; if (!P) return;
-  if (!silent) msg(COMPANIONS[P.id].leave, '', 4000);
+  if (!silent && P.id) msg(COMPANIONS[P.id].leave, '', 4000);
   const keep = { hpById: Object.assign({}, P.hpById, { [P.id]: P.hp }), said: P.said, downed: P.downed };
   G.party = { id: null, ...keep };
   partyRemoveEnt(); partyCampNpcs(); partyHud();
@@ -165,16 +176,16 @@ function partyOrder(o) {
   const P = G.party; if (!P || !P.id) return;
   P.order = o || PARTY_ORDERS[(PARTY_ORDERS.indexOf(P.order) + 1) % PARTY_ORDERS.length];
   const e = partyEnt(); if (e) { P.x = e.x; P.y = e.y; P.map = G.mapId; P.trail = []; }
-  const n = COMPANIONS[P.id].name.split(' ')[0];
-  msg(P.order === 'follow' ? `${n} falls in behind you.` : P.order === 'wait' ? `${n} stops where she is and waits.`.replace('she', P.id === 'kaelen' ? 'he' : 'she') : `${n} nods, and goes as quiet as a held breath. No fighting, no singing.`, '', 2500);
+  const n = partyShort(P.id);
+  if (partyIt(P.id)) msg(SIDE237.TX[P.order], '', 3500); else msg(P.order === 'follow' ? `${n} falls in behind you.` : P.order === 'wait' ? `${n} stops where she is and waits.`.replace('she', P.id === 'kaelen' ? 'he' : 'she') : `${n} nods, and goes as quiet as a held breath. No fighting, no singing.`, '', 2500);
   partyHud();
 }
 function partyMenu(e) {
-  const P = G.party, C = COMPANIONS[P.id], n = C.name.split(' ')[0];
+  const P = G.party, C = COMPANIONS[P.id], n = partyShort(P.id);
   showEvent(C.name, `${n} is ${PARTY_ORDER_NAME[P.order].toLowerCase()}. Health ${Math.ceil(P.hp)} of ${partyMax(P.id)}. ${C.ability.name}: ${P.cd > 0 ? 'ready in ' + Math.ceil(P.cd) + ' seconds' : 'ready'}.`, [
     { t: '"Follow me."', f: () => partyOrder('follow') },
     { t: '"Wait here."', f: () => partyOrder('wait') },
-    { t: '"Keep quiet. Don\'t fight, don\'t sing."', f: () => partyOrder('quiet') },
+    { t: partyIt(P.id) ? '"Not now."' : '"Keep quiet. Don\'t fight, don\'t sing."', f: () => partyOrder('quiet') },
     { t: '"Go back to the camp."', f: () => partyDismiss(false) },
   ]);
 }
@@ -185,7 +196,8 @@ function partyAbility() {
   const e = partyEnt(); if (!e || P.map !== G.mapId) { msg('They are not with you.', '', 1500); return; }
   if (P.cd > 0) { msg(`${COMPANIONS[P.id].ability.name} is not ready (${Math.ceil(P.cd)}s).`, '', 1500); return; }
   if (P.order === 'quiet') { msg('You told them to keep quiet.', '', 1500); return; }
-  if (P.id === 'kaelen') {
+  if (P.id === 'aegis') SIDE237.chord(e);
+  else if (P.id === 'kaelen') {
     if (pair229()) pair229().blade(e);   // (Phase 229) he runs to it, and strikes when he gets there: 26, or 40 to a Cacophony, and what is near it reels
   } else {
     if (G.mutedT > 0 || G.ents.some(o => o.kind === 'enemy' && !o.dead && !o.hidden && o.def.quiet && dist2(o.x, o.y, e.x, e.y) < 16)) { msg('Lyra opens her mouth and nothing comes out. Not here.', 'bad', 2000); return; }
@@ -204,14 +216,14 @@ function partyAbility() {
   partyHud();
 }
 function partyHit(o, dmg, big) {
-  const d = o.def;
-  if (d.quiet || d.hushkin) { dmg = Math.floor(dmg * 0.4); if (!big && Math.random() < 0.3) msg('Kaelen\'s glass cannot ring inside it.', 'warn', 1800); }
+  const d = o.def, it = !!(G.party && partyIt(G.party.id));   // (Phase 237: bronze and not glass)
+  if (!it && (d.quiet || d.hushkin)) { dmg = Math.floor(dmg * 0.4); if (!big && Math.random() < 0.3) msg('Kaelen\'s glass cannot ring inside it.', 'warn', 1800); }
   if (o.type === 'wearer_coda' || o.type === 'requiem') dmg = codaShield(o, dmg);
   if (d.cacophony && !big) dmg = Math.floor(dmg * 1.35);
   o.hp -= dmg; o.flash = true;
   if (o.state === 'idle' || o.state === 'passive') o.state = 'chase';
-  Audio_.sfx.glasshit();
-  if (o.hp <= 0) { killEnemy(o, false); msg(`Kaelen finishes ${theName(d.name, false)}.`, 'good', 2000); }
+  if (it) Audio_.sfx.hit({ metal: true }, { blunt: true }); else Audio_.sfx.glasshit();
+  if (o.hp <= 0) { killEnemy(o, false); msg(it ? SIDE237.TX.fells.replace('{0}', theName(d.name, false)) : `Kaelen finishes ${theName(d.name, false)}.`, 'good', 2000); }
 }
 
 // ---------------------------------------------------------------- per-frame
@@ -224,10 +236,11 @@ function partyBark(key) {
 function partyTick(dt) {
   const P = G.party, W = pair229(); if (W) W.frame(dt);
   if (!P || !P.id) return;
-  if (!G.flags.part4 || !PARTY_MAPS.includes(G.mapId)) { if (!G.flags.part4) { G.party = null; partyRemoveEnt(); partyHud(); } return; }
+  if (!G.flags.part4 || !partyMaps(P.id).includes(G.mapId)) { if (!G.flags.part4) { G.party = null; partyRemoveEnt(); partyHud(); } return; }
   // story: Lyra takes her place in the choir once the coda begins
   if (P.id === 'lyra' && G.flags.coda_go) { msg('Lyra goes ahead of you into the choir, to her place.', 'voice', 4000); partyDismiss(true); return; }
-  if (P.cd > 0) { P.cd -= dt; if (P.cd <= 0 && G.ents.some(o => o.kind === 'enemy' && !o.dead && !o.hidden && o.state === 'chase')) { msg(`${COMPANIONS[P.id].name.split(' ')[0]} is ready: X for ${COMPANIONS[P.id].ability.name}.`, 'good', 2200); Audio_.sfx.song(P.id === 'kaelen' ? 660 : 523, 0.25); } }
+  if (P.id === 'aegis' && !partyAvailable('aegis')) { msg(SIDE237.TX.ring, 'voice', 5000); partyDismiss(true); return; }   // (the lamps are set: "all of you are going to be back here where it can see that you are", l.6276)
+  if (P.cd > 0) { P.cd -= dt; if (P.cd <= 0 && G.ents.some(o => o.kind === 'enemy' && !o.dead && !o.hidden && o.state === 'chase')) { msg(`${partyShort(P.id)} is ready: X for ${COMPANIONS[P.id].ability.name}.`, 'good', 2200); Audio_.sfx.song(P.id === 'kaelen' ? 660 : 523, 0.25); } }
   const e = partyEnt(); if (!e || P.map !== G.mapId) { partyHud(); return; }
   if (!e.firstMapBark || e.firstMapBark !== G.mapId) { e.firstMapBark = G.mapId; partyBark('map:' + G.mapId); }
   const c = Engine.cam, C = COMPANIONS[P.id];
@@ -245,7 +258,7 @@ function partyTick(dt) {
   const pSpd = 2.6 + ((G.player.attrs && G.player.attrs.Speed) || 40) / 60;
   const pMoving = e.lastCam ? Math.hypot(c.x - e.lastCam[0], c.y - e.lastCam[1]) > 0.002 : false; e.lastCam = [c.x, c.y];
   // (Phase 229) his blows and his run, her breath, a step across: what they are doing takes the place of the walking below
-  const own = W ? W.tick(e, foe, dt, { d: dPlayer, sp: pSpd }) : null;
+  const own = P.id === 'aegis' ? SIDE237.tick(e, dt, { d: dPlayer, sp: pSpd }) : W ? W.tick(e, foe, dt, { d: dPlayer, sp: pSpd }) : null;
   if (own) { if (own.x != null) { tx = own.x; ty = own.y; sp = own.sp; } }
   else if (P.id === 'lyra' && foe && Math.sqrt(fd) < 2.2) {
     // Lyra is a teacher, not a fighter: she backs away from anything that gets close, towards you
@@ -274,7 +287,7 @@ function partyTick(dt) {
   }
   if (own && own.face != null) e.facing = own.face;
   // too far behind, or stuck on a willow: catch up the way companions do in old games
-  if (P.order === 'follow' && !(own && own.run) && (dPlayer > 9 || (e.stuckT || 0) > 1.2)) {
+  if (P.order === 'follow' && !(own && own.run) && (dPlayer > (partyIt(P.id) ? 14 : 9) || (e.stuckT || 0) > 1.2)) {
     const b = P.trail.length > 3 ? P.trail[P.trail.length - 4] : [c.x - Math.cos(c.dir), c.y - Math.sin(c.dir)];
     if (!solidAt(b[0], b[1])) { e.x = b[0]; e.y = b[1]; } e.stuckT = 0; P.trail = [];
   }
@@ -300,7 +313,7 @@ function partyTick(dt) {
       if (o.kind !== 'enemy' || o.dead || o.hidden || o.state !== 'chase' || o.stun > 0 || ownFight(o)) continue;
       const de = Math.hypot(o.x - e.x, o.y - e.y);
       if (de < o.def.reach + 0.3 && de < Math.hypot(o.x - c.x, o.y - c.y) && Math.random() < 0.6) {
-        if (W) W.struck(e, o);
+        if (W && !partyIt(P.id)) W.struck(e, o);
         if (partyHurt(rndi(o.def.dmg[0], o.def.dmg[1]))) return;
         break;
       }
@@ -323,12 +336,13 @@ function partyStruck(x, y, r, lo, hi) {
 }
 // (Phase 229) what it costs whoever is with you: true when that put them down. Not on one knee with his arm locked (js/pair229.js)
 function partyHurt(n) {
-  const P = G.party, W = pair229(); P.hp -= n; if (W && W.spared(partyEnt())) P.hp = Math.max(1, P.hp);
+  const P = G.party, W = pair229(); P.hp -= n; if (W && !partyIt(P.id) && W.spared(partyEnt())) P.hp = Math.max(1, P.hp);
   if (P.hp < partyMax(P.id) * 0.35) partyBark('selfhurt'); if (P.hp <= 0) { partyDowned(); return true; } return false;
 }
 function partyDowned() {
   const P = G.party, n = COMPANIONS[P.id].name.split(' ')[0], id = P.id;
   P.downed[id] = true; P.hp = 1;
+  if (partyIt(id)) { SIDE237.fell(partyEnt()); msg(SIDE237.TX.down, 'bad', 7000); partyDismiss(true); return; }
   msg(`${n} goes down in the moss. You get ${id === 'kaelen' ? 'him' : 'her'} back to the camp fire, somehow. ${id === 'kaelen' ? 'He' : 'She'} will not be fit to go anywhere until you have both rested.`, 'bad', 7000);
   if (pair229() && P.map === G.mapId) pair229().fell(partyEnt());   // (Phase 229) and is seen to: a figure is left there for a moment
   partyDismiss(true);
@@ -354,7 +368,7 @@ function partyHud() {
   el.classList.toggle('low', P.hp < mx * 0.35);
   el.classList.toggle('ready', !(P.cd > 0));
   const img = el.querySelector('.pp'); if (img.dataset.id !== P.id) { img.src = `img/p_${(typeof FACES124 !== 'undefined' && FACES124.portrait ? FACES124.portrait(C) : C.portrait)}.jpg`; img.dataset.id = P.id; }
-  el.querySelector('.pn').textContent = C.name.split(' ')[0] + (P.map !== G.mapId ? ' (elsewhere)' : '');
+  el.querySelector('.pn').textContent = partyShort(P.id) + (P.map !== G.mapId ? ' (elsewhere)' : '');
   el.querySelector('.pbar i').style.width = Math.max(0, Math.min(100, P.hp / mx * 100)) + '%';
   el.querySelector('.po').textContent = 'G · ' + PARTY_ORDER_NAME[P.order];
   el.querySelector('.pa').textContent = 'X · ' + C.ability.name + (P.cd > 0 ? ` ${Math.ceil(P.cd)}s` : '');

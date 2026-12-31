@@ -203,7 +203,7 @@ const MOVES203 = (() => {
   function setOn(v, key) { for (const F of FIGS) if (!key || F.key === key) { F.on = !!v; if (!v) clearF(F); } }
   const usable = () => usableF(LEG);
   const on = () => onF(LEG);
-  const figOf = (e) => { if (!e) return null; for (const F of FIGS) if (e.sprite === F.sprite && (e.kind === 'enemy' || (e.kind === 'deco' && e.m203die && (e.m203fig || ID) === F.key))) return F; return null; };
+  const figOf = (e) => { if (!e) return null; for (const F of FIGS) if (e.sprite === F.sprite && (e.kind === 'enemy' || ((e.kind === 'deco' || e.companion) && e.m203die && (e.m203fig || ID) === F.key))) return F; return null; };
   const byKey = (k) => { for (const F of FIGS) if (F.key === (k || ID)) return F; return null; };
   // ---------------------------------------------------------------- frames
   // A frame is painted the first time it is needed and kept (least recently used dropped past the cap). At most a few

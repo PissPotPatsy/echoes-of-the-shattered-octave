@@ -200,6 +200,7 @@ const CUTTER68 = (function () {
     stern: S('He stood at the stern for a long time looking back toward the Cloister road.'),
     twentyOneB: S('"Twenty-one," he said, to the dark. He had got into the habit of saying it out loud, lately. "And four hundred and thirty-two. And one screaming."'),
     twentyOne0: S('"Twenty-one," he said, to the dark. He had got into the habit of saying it out loud, lately. "And four hundred and thirty-two."'),
+    rest: S('It was a while before he got the rest of it out.'), benches: S('"And forty-seven," said Vane. "On the benches."'), benchesN: S('"And {0}," said Vane. "On the benches."'),
     sleep: S('In the hold beneath him, patiently, four hundred and thirty-two people went on talking in their sleep.'),
     downGo: S('The Deep Woods'),
     jDone: S('An Office cutter hunted us by sound out of the south, by the four hundred and thirty-two murmuring in our own hold. Vane flew the willow-tops at forty feet, would not cut the hook, and put the cutter into the crown of a silver willow. A courier made of light asked the way east. The number-three tank is weeping; we came down nine miles north-east, by the Mausoleum of Chords.'),
@@ -450,9 +451,15 @@ const CUTTER68 = (function () {
     card(TX.courierTitle, [sab() ? TX.boyS : TX.boy0, TX.light, TX.seventeen, TX.road, BOTH(bet(), sab(), TX.eastBS, TX.eastB, TX.eastS, TX.east0), TX.gone, sab() ? TX.sableCourier : ''],
       [{ t: TX.courierGo, f: () => downCard() }], VO.courier.concat(sab() ? VO.courierS : []));
   }
+  // (Phase 237) and the last of his count (l.5924, 5926): those who did not get up. Not where the benches had been emptied
+  function benches() {
+    let n = 47; try { if (typeof MALTING61 !== 'undefined' && MALTING61.count) n = MALTING61.count() | 0; } catch (e) { n = 47; } if (n < 1) return [];
+    const ones = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'], w = n < 20 ? ones[n] : ['twenty', 'thirty', 'forty', 'fifty'][Math.floor(n / 10) - 2] + (n % 10 ? '-' + ones[n % 10] : '');
+    return [TX.rest, n === 47 ? TX.benches : TX.benchesN.replace('{0}', w)];
+  }
   function downCard() {
     card(TX.downTitle, [TX.down, TX.tank, TX.clearing, sab() ? TX.mausoleum : '', BOTH(bet(), aeg(), TX.walkBA, TX.walkB, TX.walkA, TX.walk0), TX.stern,
-      bet() ? TX.twentyOneB : TX.twentyOne0, TX.sleep], [{ t: TX.downGo, f: () => finish() }], (sab() ? VO.downS : []).concat(bet() ? VO.twentyOneB : VO.twentyOne0));
+      bet() ? TX.twentyOneB : TX.twentyOne0, ...benches(), TX.sleep], [{ t: TX.downGo, f: () => finish() }], (sab() ? VO.downS : []).concat(bet() ? VO.twentyOneB : VO.twentyOne0));
   }
   function finish() {
     if (stage() !== 7) return;

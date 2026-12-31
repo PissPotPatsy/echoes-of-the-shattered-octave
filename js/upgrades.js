@@ -975,8 +975,8 @@ function partyApproval(delta, reason) {
   const P = G.party; if (!P || !P.id) return;
   P.approval = clamp((P.approval == null ? 50 : P.approval) + delta, 0, 100);
   const nm = COMPANIONS[P.id].name.split(' ')[0];
-  if (delta > 0) msg(`${nm} approves (+${delta}${reason ? ': ' + reason : ''}).`, 'good', 2500);
-  else if (delta < 0) msg(`${nm} disapproves (${delta}${reason ? ': ' + reason : ''}).`, 'warn', 2500);
+  if (delta > 0) msg(`${nm} thinks the better of you${reason ? ', for ' + reason : ''}.`, 'good', 2500);   // (Phase 237: no number)
+  else if (delta < 0) msg(`${nm} thinks less of you${reason ? ', for ' + reason : ''}.`, 'warn', 2500);
 }
 
 // ============================================================

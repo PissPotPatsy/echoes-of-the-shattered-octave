@@ -73,7 +73,7 @@ const SCENES229 = (() => {
     // (l.6462). He sits turned from her ("not looking at Lyra", the game's own words; the wreck behind him)
     'npc:kaelen_dw': (e) => {
       const dawn = F().herald_come && !F().herald_answered;
-      return { k: dawn ? 'dawn' : 'sits', keep: 'sit', face: talking(e) ? null : -0.4, round: dawn ? 11 : 19, loop: [[4, 'string', 4]], far: dawn ? 0 : 3 };
+      return { k: dawn ? 'dawn' : 'sits', keep: 'sit', face: talking(e) ? null : -0.4, round: dawn ? 11 : 19, loop: [[4, 'string', 4]], far: dawn || M(() => SIDE237.liked('kaelen')) ? 0 : 3 };   // (Phase 237: nor from somebody he thinks well of)
     },
 
     // ---- 2 · the Greening (Day 11): js/greening44.js

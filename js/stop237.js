@@ -167,3 +167,225 @@ const STOP237 = (function () {
   return { S, B, TX, TEXTS, WITH, WITHOUT, begin, close, near, side, live, played, beat, reset, draw, target, looks, validate };
 })();
 if (typeof window !== 'undefined') window.STOP237 = STOP237;
+
+// ================================================================ SIDE237: the calmed Aegis beside you, and the camp after
+//  THE AEGIS (js/party.js holds the party; this is what it does). It "defends the singers": whoever sings is one, and so you are when you hum it its line
+//  [PROPOSED]. It keeps between you, or your partner, or Lyra when she sings in the choir, and what comes; it does not run after anything. "It was
+//  not a fight. There was no exchange" (l.5806): one step in, and the arm (l.4718), slow, and what it hits is thrown. X: the chord (l.4730 to 4734), that puts
+//  on the ground all who are before it, and you if you are. Its light goes to a thread when it is told not now. Down, it sits on the cracked knee, and is
+//  at the bow again. While it still has the red cloak it stays at the bow with it: its hands are full (with nobody at the fire to give it to, it comes).
+//  APPROVAL (js/companion-talk.js keeps what talk has earned): somebody who thinks well of you lets you do one thing for them, and says two more things. No number.
+//  THE CAMP: Tobiah on the hatch-coaming with the stair he has lost (l.5910 to 5918); the list on the beam, from the first night (l.6640), and Hetty, who
+//  was asked for the names (l.6660).
+//  Flags: p237_ap (bits: 1 Kaelen's string, 2 Lyra's rag, 4 Sable's line, 8 the place on her right), p237_hatch (1 to be heard, 2 heard, 3 spoken of), p237_names.
+//  SIDE237.may() · tick(e, dt, o) · chord(e) · fell(e) · left() · liked(who) · TX
+const SIDE237 = (function () {
+  const TEXTS = [], S_ = (t) => { TEXTS.push(t); return t; };
+  const warned = {}, warnOnce = (k, e) => { if (!warned[k]) { warned[k] = true; try { console.warn('side237: ' + k + ' failed', e); } catch (_) { /* none */ } } };
+  const hasG = () => typeof G !== 'undefined' && !!G && !!G.player && !!G.flags && !!G.map, F = () => G.flags, hyp = Math.hypot;
+  const guest = () => { try { return typeof SYNC19 !== 'undefined' && !!SYNC19 && !!SYNC19.isGuest(); } catch (e) { return false; } };
+  const say = (t, c, ms) => { try { msg(t, c === undefined ? 'voice' : c, ms || 5500); } catch (e) { /* no HUD */ } };
+  const TX = {
+    ask: S_('Hum it the alto line, and walk.'), holds: S_('It has the red cloak over the fingers of its left hand. It does not put that down to walk with anybody.'),
+    join: S_('You hum it the alto line of Hymn 9, as much of it as you have. The bronze head comes round. The lilac light goes to your mouth, and stays there for some time. Then the Aegis takes one step, and the moss sinks under it, and it is standing between you and the trees.'),
+    leave: S_('The Aegis goes back to the bow of the Kestrel, and turns round, and faces the way you came.'),
+    follow: S_('It comes after you. You can feel each step through the ground.'), wait: S_('It stops where it is, and turns its back to the place, and faces out.'), quiet: S_('The light in its helm goes down to a thread. It will not lift a hand.'),
+    ring: S_('The Aegis stops. Then it goes back through the trees to the others, where Lyra said that all of you were to be.'),
+    stair: S_('The stair was not made for nine feet of bronze. It stands at the foot of it, and faces out.'),
+    down: S_('Something in the cracked knee goes, and the Aegis sits down on it, slowly, with one hand on the ground. It will get itself back to the bow of the ship. It will walk no further than that until you have rested.'),
+    notYet: S_('It is standing with its weight on one leg. It will not come away from the ship tonight.'),
+    louvres: S_('The plates of its chest begin to lift, one after another. Get behind it.'), out: S_('Its chest opens, and a bronze chord puts everything before it on the ground.'), none: S_('Its chest opens, and a bronze chord goes out between the trees, and there is nobody before it.'),
+    dumb: S_('Its chest opens, and nothing comes out. Not here.'), fells: S_('The Aegis puts {0} down, and opens its hand, and looks at the palm.'),
+    rain: S_('The rain comes on. Nine feet up, a bronze hand opens and is put out over your head, and the drops ring on the back of it.'),
+    // approval [PROPOSED]
+    stringAsk: S_('"Give me the end of that."'),
+    string: S_('He looks at the string, and at you. Then he gives you the end of it, and you hold it at the point of his shoulder while he counts the knots down. He counts them twice. He does not say what they come to. You do not ask, and he nods, as if that had been the right answer.'),
+    ragAsk: S_('"Let me do that."'),
+    rag: S_('She has one end of the rag in her teeth. You take it from her and tie it off, across the back of the hand, not too tight. She turns it over and looks at the knot. "He tied it like that," she says.'),
+    ragSlate: S_('She has one end of the rag in her teeth. You take it from her and tie it off, across the back of the hand, not too tight. She turns it over and looks at the knot. Then she writes: <b>HE TIED IT LIKE THAT.</b>'),
+    lineAsk: S_('"What is that line for?"'),
+    line: S_('Sable turns the Ledger round so that you can see it. The page is ruled, and full, and on the last of the lines there is nothing. "I do not enter the living," she says. "I have ruled it. I have left it empty. I intend that it should go on being empty for a very long time, and I look at it most nights, to be sure."'),
+    right: S_('She turns her head as you come up, and moves along the crate, and pats the place on her right. "This side," she says. "I can hear you on this side." So you sit there.'),
+    // the camp
+    h0: S_('Tobiah Marsh is sitting on the hatch-coaming beside the glass man, with a hand to the side of his neck.'),
+    h1: S_('Tobiah: "Only I had it on the tip of my tongue, sir. I was telling you about a stair."'),
+    h2: S_('Kaelen, after a time: "You used to go and hear the choir. On the Pilgrims\' Stair, at dawn. Your mother took you."'),
+    h3: S_('Tobiah: "Did she?" He thinks about it. "That was nice of her."'),
+    hatch: S_('The hatch-coaming, with a piece of the deck still on it'), tobiah: S_('Tobiah Marsh'), kaelen: S_('Kaelen Vance'),
+    stairAfter: S_('He has written something small in chalk along the seam of the tank. HEARD THE CHOIR. DAWN. PILGRIMS\' STAIR. MOTHER. "Mr. Vance gave it me back," he says. "I thought I\'d better put it where I\'ll see it. It doesn\'t feel like mine yet. It\'s a nice one, though."'),
+    names: S_('"He came and asked me who they were," Hetty says. "On the rope. Above his father." She does not look up from the pot. "Nan Ambry. The Purleys, Eli and Sam. Joan Loveday, and Esau Lidgett. And Harrow, at the gate. He\'s only Harrow. I never heard him called anything else." She goes back to her pots.'),
+  };
+  const WELL = {
+    kaelen: [S_('If the arm goes, get behind me and not beside me. I\'d say that to Lyra. I\'m saying it to you.'), S_('Sleep. If it\'s anything I can\'t break, I\'ll wake you.')],
+    lyra: [S_('You breathe before you speak. Most people don\'t. It\'s how I know it\'s you.'), S_('Wake me if you dream. I\'d rather know.')],
+    sable: [S_('Entry: I have stopped walking behind you. I note it only because I do not remember deciding to.'), S_('I read your line last, before I sleep. It is still empty.')],
+  };
+  // what it does, told: it says nothing (js/party.js asks for these by the same names as for the others)
+  const BARK = {
+    'map:mausoleum': S_('The Aegis stops inside the door. The tombs are holding a chord under the floor, and it chimes back at them, very softly: the alto line.'),
+    hound: S_('The lilac light goes along the hounds, one after another, and comes back to you.'), dirge: S_('The Aegis turns its head to the Dirge, and listens to it, and does not take it for a singer.'),
+    horn: S_('The Aegis steps between you and the listening-horn, and the horn turns to it, and ticks.'), broodmother: S_('The small faces all open their mouths at once. The Aegis looks from one to the next, and there are a great many of them.'),
+    rest: S_('It does not sleep. When you wake it is standing where it stood, facing the other way.'), selfhurt: S_('Something grinds in its knee.'),
+  };
+  const CHAT = [S_('The Aegis chimes four notes, and waits, and chimes them again, as if somebody ought to have come in.'), S_('It lifts its feet over the roots one at a time, like a man carrying somebody asleep.'), S_('Its head turns toward the camp every time a child laughs there.'), S_('It stops by a footprint in the moss, a small one, and goes round it.')];
+  const BOSS = [S_('The Aegis opens its hand, and looks at the palm, and shuts it.'), S_('The Aegis turns its back on what is left, and faces out again.')];
+  try { PARTY_BARKS.aegis = BARK; PARTY_CHAT.aegis = CHAT; PARTY_BOSS.aegis = BOSS; } catch (e) { warnOnce('lines', e); }
+
+  // ---------------------------------------------------------------- the Aegis: every number [PROPOSED]
+  const B = { turn: 1.9, walk: 2.1, arc: 0.95, front: 0.5, reach: 1.8, from: 1.75, guard: 5.6, leash: 7, post: 1.25, stepIn: 0.36, stride: 0.85, arm: 0.55, at: 0.36, settle: 1.05, dmg: [13, 21], fling: 1.1, flung: 0.24, stun: 0.7,
+    louvres: 1.4, chord: 0.5, chordAt: 0.25, shut: 1.1, hear: 7, you: 6, before: 1.75, down: 3.4, big: 1.35 };
+  const A = { k: '', t: 0, hit: false, ph: 0, x: null, y: null, u: 0, mv: 'stepIn', thrown: [], ghost: null, rainDay: -1, st: { blows: 0, hits: 0, chords: 0, floored: 0 } };
+  const busy = () => { try { return typeof HERALD66 !== 'undefined' && HERALD66.active(); } catch (e) { return false; } };
+  const may = () => { if (!hasG()) return false; const f = F(); return !!(f.part4 && f.aegis_follow && !(f.ring_go && !f.coda_done) && !busy()); };
+  const free = () => { const f = F(); return !!(f.cloak_given || !f.sable_with); };
+  const partner = () => { try { const p = OFFICE221.kit.PS(); return p && !p.paused && !p.down && p.map === G.mapId ? p : null; } catch (e) { return null; } };
+  // the singers: you, your partner, and Lyra where she is singing
+  function wards() { const L = [Engine.cam]; const p = partner(); if (p) L.push(p); if (F().coda_fight && !F().requiem_done) { const l = G.ents.find((e) => e.id === 'lyra_dw' && !e.hidden); if (l) L.unshift(l); } return L; }
+  const ok = (o) => !!o && o.kind === 'enemy' && !o.dead && !o.hidden && G.ents.indexOf(o) >= 0;
+  function threat(e) {
+    let best = null, bd = 1e9; const W = wards();
+    for (const o of G.ents) { if (!ok(o) || o.state !== 'chase' || o.ring) continue; for (let i = 0; i < W.length; i++) { const w = W[i], d = hyp(o.x - w.x, o.y - w.y); if (d > B.guard) continue; const v = d + 0.35 * hyp(o.x - e.x, o.y - e.y) - (i === 0 && W.length > 1 ? 1.5 : 0); if (v < bd && Math.abs(gz(o.x, o.y) - gz(w.x, w.y)) < 1.2) { bd = v; best = { o, w, d }; } } }
+    return best;
+  }
+  const gz = (x, y) => { try { return G.map.lvls || G.map.smooth ? G.map.groundAt(x, y) : 0; } catch (e) { return 0; } };
+  const go = (k) => { A.k = k; A.t = 0; A.hit = false; };
+  // asked by js/party.js before its own walking: null (follows, as they all do), or where it goes and which way it faces
+  function tick(e, dt, o) {
+    const P = G.party, quiet = P.order === 'quiet'; fling(dt); if (A.x == null) { A.x = e.x; A.y = e.y; } A.t += dt;
+    if (A.k) { const r = acts(e, dt); pic(e, dt); return r; }
+    const h = quiet ? null : threat(e); let out = null;
+    if (h) {
+      const d = hyp(h.o.x - e.x, h.o.y - e.y), a = Math.atan2(h.o.y - e.y, h.o.x - e.x), off = turn(e, a, dt), far = hyp(e.x - h.w.x, e.y - h.w.y) > B.leash;
+      if (d <= B.from + 0.12 * ((h.o.scale || 1) - 1) && off < B.front && Math.abs(gz(h.o.x, h.o.y) - gz(e.x, e.y)) < 0.8) { go('stepIn'); A.st.blows++; sfx('swing', { twoHanded: true }); pic(e, dt); return { face: e.facing }; }
+      // near enough to its singer, it goes for it; otherwise it goes to stand between them
+      const near = h.d < 3.4 && !far, q = Math.atan2(h.o.y - h.w.y, h.o.x - h.w.x), tx = near ? h.o.x : h.w.x + Math.cos(q) * B.post, ty = near ? h.o.y : h.w.y + Math.sin(q) * B.post, dd = hyp(tx - e.x, ty - e.y);
+      out = off > 1.1 && dd < 2 ? { face: e.facing } : dd < 0.25 ? { face: e.facing } : { x: tx, y: ty, sp: Math.max(B.walk, dd > 3 ? o.sp : 0), face: near ? e.facing : undefined };
+    } else if (P.order === 'wait') { if (A.out == null) A.out = Math.atan2(e.y - Engine.cam.y, e.x - Engine.cam.x); turn(e, A.out, dt); out = { face: e.facing }; }
+    if (P.order !== 'wait') A.out = null; if (!h && P.order === 'follow') rain(e, o);
+    pic(e, dt); return out;
+  }
+  function turn(e, a, dt) { const d = normAng(a - (e.facing || 0)), s = B.turn * dt; e.facing = Math.abs(d) <= s ? normAng(a) : normAng((e.facing || 0) + Math.sign(d) * s); return Math.abs(normAng(a - e.facing)); }
+  const sfx = (k, ...a) => { try { Audio_.sfx[k](...a); } catch (e) { /* silent */ } };
+  function acts(e, dt) {
+    const f = e.facing || 0;
+    if (A.k === 'stepIn') { if (A.t >= B.stepIn) go('arm'); return { x: e.x + Math.cos(f), y: e.y + Math.sin(f), sp: B.stride / B.stepIn, face: f }; }
+    if (A.k === 'arm') { if (!A.hit && A.t >= B.arm * B.at) { A.hit = true; sweep(e); } if (A.t >= B.arm) go('settle'); return { face: f }; }
+    if (A.k === 'settle') { if (A.t >= B.settle) go(''); return { face: f }; }
+    if (A.k === 'louvres') { if (A.t >= B.louvres) go('chord'); return { face: f }; }
+    if (A.k === 'chord') { if (!A.hit && A.t >= B.chord * B.chordAt) { A.hit = true; sound(e); } if (A.t >= B.chord) go('shut'); return { face: f }; }
+    if (A.k === 'shut') { if (A.t >= B.shut) go(''); return { face: f }; }
+    go(''); return { };
+  }
+  // the arm goes across in front of it: whatever is there
+  function sweep(e) {
+    let any = 0; const lv = Math.floor(((G.player && G.player.level) || 1) / 2);
+    for (const o of G.ents.slice()) {
+      if (!ok(o) || o.ring || o.state === 'passive') continue; const d = hyp(o.x - e.x, o.y - e.y); if (d > B.reach + 0.2 * ((o.scale || 1) - 1) || Math.abs(normAng(Math.atan2(o.y - e.y, o.x - e.x) - e.facing)) > B.arc || !los(e.x, e.y, o.x, o.y)) continue;
+      any++; A.st.hits++; const n = rndi(B.dmg[0], B.dmg[1]) + lv, a = Math.atan2(o.y - e.y, o.x - e.x) - 0.35, large = !!o.def.boss || (o.scale || o.def.scale || 1) >= B.big; partyHit(o, n, true);
+      if (ok(o)) { o.stun = Math.max(o.stun || 0, large ? 0.2 : B.stun); if (!large) A.thrown.push({ o, x: Math.cos(a), y: Math.sin(a), t: 0 }); }
+    }
+    partyNoise(1.6); return any;
+  }
+  function fling(dt) { for (const q of A.thrown.slice()) { if (!ok(q.o) || (q.t += dt) >= B.flung) { A.thrown.splice(A.thrown.indexOf(q), 1); continue; } const s = B.fling / B.flung * dt; try { moveWithSlide(q.o, q.x * s, q.y * s, q.o); } catch (e) { A.thrown.length = 0; } } }
+  // X
+  function chord(e) { if (A.k && A.k !== 'settle') return; G.party.cd = COMPANIONS.aegis.ability.cd; go('louvres'); say(TX.louvres, 'warn', 2800); sfx('hit', { metal: true }); }
+  function sound(e) {
+    A.st.chords++; let hushed = false; try { hushed = OFFICE221.hushed(e.x, e.y); } catch (err) { /* none */ } if (G.mutedT > 0 || hushed) { say(TX.dumb, 'warn', 3500); return; }
+    sfx('press'); sfx('bell'); partyNoise(4); try { HUNTERS13.startWave(e.x, e.y); } catch (err) { /* no wave */ }
+    const front = (x, y, r) => hyp(x - e.x, y - e.y) <= r && Math.abs(normAng(Math.atan2(y - e.y, x - e.x) - e.facing)) <= B.before && los(e.x, e.y, x, y); let n = 0;
+    for (const o of G.ents) if (ok(o) && !o.ring && o.state !== 'passive' && !o.def.quiet && !o.def.hushkin && front(o.x, o.y, B.hear)) { n++; o.stun = Math.max(o.stun || 0, o.def.boss ? 1.4 : 3.4); }
+    A.st.floored += n; say(n ? TX.out : TX.none, n ? 'good' : '', 4000);
+    try { if (front(Engine.cam.x, Engine.cam.y, B.you)) MACHINES222.fall(false); const p = partner(); if (p && front(p.x, p.y, B.you)) MACHINES222.fall(true); } catch (err) { warnOnce('fall', err); }
+  }
+  // how it is seen: js/figs222.js's figure, told what to show (as js/pair229.js tells it at the ring). Standing about with the cloak, its painting
+  function pic(e, dt) {
+    const m = hyp(e.x - A.x, e.y - A.y); A.x = e.x; A.y = e.y; if (m < 1) A.ph += m; A.mvT = m > 0.2 * dt ? 0 : (A.mvT || 0) + dt;
+    if (A.k) { A.mv = A.k; A.u = Math.min(1, A.t / B[A.k]); } else if (A.mvT < 0.15) { A.mv = 'walk'; A.u = (A.ph / 1.5) % 1; } else { A.mv = 'stepIn'; A.u = 0; }
+    show(e, A.mv, A.u); if (A.mv === 'walk') { const n = Math.floor(A.ph / 0.75); if (n !== A.foot) { A.foot = n; if (hyp(e.x - Engine.cam.x, e.y - Engine.cam.y) < 9) try { SPATIAL.current = e; Audio_.sfx.enemy(ENEMIES.aegis, 'step'); } catch (err) { /* silent */ } finally { try { SPATIAL.current = null; } catch (err) { /* none */ } } } }
+  }
+  function show(e, mv, u) { const f = F(), holds = f.aegis_follow && !f.cloak_given && Engine.sprites.aegis_cloak && mv === 'stepIn' && u === 0 && (A.mvT || 0) > 1; e.sprite = holds ? 'aegis_cloak' : 'aegis'; e.m203die = !holds; e.m203fig = 'aegis'; e.m203as = mv; e.m203u = u; e.animSkew = e.animLift = 0; }
+  function rain(e, o) {
+    if (A.rainDay === G.day || !G.map.outdoor || o.d > 2.4 || !F().cloak_given) return; let r = 0; try { r = typeof WEATHER183 !== 'undefined' && WEATHER183.here ? (WEATHER183.here() || {}).rain || 0 : Weather.state === 'rain' || Weather.state === 'storm' ? 1 : 0; } catch (err) { r = 0; }
+    if (r > 0.25) { A.rainDay = G.day; say(TX.rain, 'voice', 6500); }
+  }
+  // it sits down on the knee, and is seen to, a while; then it is at the bow
+  function fell(e) { go(''); A.thrown.length = 0; if (!e || G.ents.indexOf(e) < 0) return; ghostOff(); const g = { kind: 'deco', sprite: 'aegis', x: e.x, y: e.y, scale: e.scale, facing: e.facing, solid: true, radius: 0.4, transient: true, nopick: true, m203die: true, m203fig: 'aegis', m203as: 'kneel', m203u: 0, _p237g: true }; try { hydrate(g); } catch (err) { /* as it is */ } A.ghost = { g, t: 0 }; G.ents.push(g); }
+  function ghostOff() { if (!A.ghost) return; const g = A.ghost.g; A.ghost = null; for (const id in G.maps) { const L = G.maps[id].entities, i = L.indexOf(g); if (i >= 0) L.splice(i, 1); } campBow(); }
+  function campBow() { const m = G.maps && G.maps.deepwoods; if (!m) return; for (const e of m.entities) if (e.id === 'aegis_dw') { if (A.ghost) { e.hidden = true; e._p237hid = true; } } if (!A.ghost) try { partyCampNpcs(); } catch (e) { warnOnce('bow', e); } }
+  function frame(dt) { const q = A.ghost; if (!q) return; q.t += dt; q.g.m203u = Math.min(1, q.t / 1.6); campBow(); if (q.t > 20 && (hyp(q.g.x - Engine.cam.x, q.g.y - Engine.cam.y) > 9 || q.t > 90)) ghostOff(); }
+  let leftSaid = '';
+  function left() { if (G.party && G.party.id === 'aegis' && leftSaid !== G.mapId) { leftSaid = G.mapId; if (G.mapId === 'belfry') say(TX.stair, 'voice', 5500); } }
+
+  // ---------------------------------------------------------------- who thinks well of you, and what they let you do
+  const LIKE = 6;
+  const liked = (who) => { try { return COMPANION_TALK.bankOf(who) >= LIKE; } catch (e) { return false; } };
+  const done = (b) => !!((F().p237_ap | 0) & b), mark = (b) => { F().p237_ap = (F().p237_ap | 0) | b; };
+  const DEEDS = { kaelen_dw: ['kaelen', 1, 'stringAsk', () => TX.string], lyra_dw: ['lyra', 2, 'ragAsk', () => (F().lyra_voice ? TX.rag : TX.ragSlate)], sable_dw: ['sable', 4, 'lineAsk', () => TX.line] };
+  function deed(id, r) {
+    const D = DEEDS[id]; if (!D || !hasG() || !F().part4 || done(D[1]) || !liked(D[0]) || busy() || (id === 'sable_dw' && !F().sable_with)) return r;
+    const own = (r && r.choices) || []; if (own.length && !own.some((c) => /Come with me/.test(c.t))) return r;   // (never among the story's own choices)
+    const c = { t: TX[D[2]], f: () => { mark(D[1]); return D[3](); } }; return { text: r ? r.text : '', choices: [c].concat(own.length ? own : []) };
+  }
+
+  // ---------------------------------------------------------------- the camp
+  const HATCH = { x: 25.6, y: 46.3 }, KEYS = ['tobiah', 'kaelen'];
+  const C = { t: -1, i: 0 }, LINES = [[0, 'h0'], [5, 'h1'], [10.5, 'h2'], [17, 'h3']];
+  const hatchDue = () => hasG() && F().part4 && (F().p237_hatch | 0) === 1 && !F().ring_night && !F().herald_come;
+  function hatchOn(m) {
+    if (!m || m.id !== 'deepwoods' || !hatchDue() || m.entities.some((e) => e && e._p237h)) return;
+    const P = (k, o) => { const e = Object.assign({ kind: 'deco', solid: false, radius: 0.28, transient: true, _decor: true, _p237h: k, use: 'p237_hatch' }, o); try { hydrate(e); } catch (x) { /* as it is */ } e.solid = !!o.solid; m.entities.push(e); return e; };
+    P('coaming', { sprite: Engine.sprites.p178_board ? 'p178_board' : 'crates', x: HATCH.x, y: HATCH.y, scale: 0.6, label: TX.hatch, use: undefined });
+    let sat = 'tobiah'; try { if (typeof LIVED160 !== 'undefined' && LIVED160.seatedSprite) sat = LIVED160.seatedSprite('tobiah', true) || sat; } catch (e) { warnOnce('sat', e); }
+    P('tobiah', { sprite: sat, x: HATCH.x + 0.36, y: HATCH.y + 0.12, scale: 0.94, facing: Math.PI * 0.75, label: TX.tobiah }); const k = P('kaelen', { sprite: 'kaelen', x: HATCH.x - 0.36, y: HATCH.y + 0.1, scale: 1, facing: Math.PI * 0.6, label: TX.kaelen });
+    try { if (typeof PEOPLE229 !== 'undefined' && PEOPLE229) PEOPLE229.keep(k, 'sit'); } catch (e) { warnOnce('kaelen', e); }
+    hide2(m, true); C.t = -1; C.i = 0;
+  }
+  function hide2(m, v) { for (const e of m.entities) if (e && (e.id === 'tobiah_dw' || e.id === 'kaelen_dw')) { if (v) { e.hidden = true; e._p237hh = true; } else if (e._p237hh) { delete e._p237hh; e.hidden = false; } } }
+  function hatchOff() { const m = G.maps && G.maps.deepwoods; if (!m) return; let n = 0; for (let i = m.entities.length - 1; i >= 0; i--) { const e = m.entities[i]; if (e && e._p237h && e._p237h !== 'coaming') { m.entities.splice(i, 1); n++; } } if (n) { hide2(m, false); try { partyCampNpcs(); } catch (e) { warnOnce('camp', e); } } }
+  const hear = () => { if (C.t < 0) { C.t = 0; C.i = 0; } };
+  function hatchTick(dt) {
+    if (G.mapId !== 'deepwoods' || !G.map.entities.some((e) => e && e._p237h === 'tobiah')) return; const d = hyp(Engine.cam.x - HATCH.x, Engine.cam.y - HATCH.y);
+    if ((F().p237_hatch | 0) !== 1) { if (d > 6.5) hatchOff(); return; } if (F().ring_night || F().herald_come) { hatchOff(); return; } if (C.t < 0) { if (d < 3.8) hear(); return; }
+    C.t += dt; while (C.i < LINES.length && C.t >= LINES[C.i][0]) say(TX[LINES[C.i++][1]], 'voice', 6500); if (C.t > 21) F().p237_hatch = 2;
+  }
+  function useHatch(e) { if (!e || e.use !== 'p237_hatch') return false; if ((F().p237_hatch | 0) === 1 && C.t >= 0 && C.i < LINES.length) return true; if ((F().p237_hatch | 0) === 1 && C.t < 0) { hear(); return true; } F().p237_hatch = Math.max(2, F().p237_hatch | 0); const id = e._p237h + '_dw'; hatchOff(); const n = G.ents.find((q) => q.id === id && !q.hidden); if (n) talk(n); return true; }
+
+  // ---------------------------------------------------------------- co-op: how the Aegis beside the host is to be drawn (its figure is on the guest's page already)
+  const MV = ['stepIn', 'arm', 'settle', 'walk', 'louvres', 'chord', 'shut', 'kneel'], q2 = (v) => Math.round(v * 100) / 100; const cast = new Set();
+  function sent() { if (A.ghost) return [q2(A.ghost.g.x), q2(A.ghost.g.y), 7, q2(A.ghost.g.m203u), q2(normAng(A.ghost.g.facing || 0))]; if (!hasG() || !G.party || G.party.id !== 'aegis') return 0; const e = partyEnt(); if (!e || e.hidden || G.ents.indexOf(e) < 0 || !e.m203die) return 0; return [q2(e.x), q2(e.y), Math.max(0, MV.indexOf(e.m203as)), q2(e.m203u || 0), q2(normAng(e.facing || 0))]; }
+  function told(v) {
+    const a = Array.isArray(v) && v.length === 5 && v.every((n) => typeof n === 'number' && Number.isFinite(n)) ? v : null; let q = null;
+    if (a && G.ents) { let bd = 3; for (const e of G.ents) if (e._mirror19 && e.kind === 'deco' && e.sprite === 'aegis' && !e.hidden) { const d = hyp(e.x - a[0], e.y - a[1]); if (d < bd) { bd = d; q = e; } } if (q) { Object.assign(q, { m203die: true, m203fig: 'aegis', m203as: MV[a[2]] || 'stepIn', m203u: Math.max(0, Math.min(1, a[3])), facing: a[4], animSkew: 0, animLift: 0 }); cast.add(q); } }
+    for (const e of Array.from(cast)) if (e !== q) { cast.delete(e); e.m203die = false; e.m203u = null; }
+  }
+
+  function validate(f) { for (const [k, m] of [['p237_ap', 15], ['p237_hatch', 3], ['p237_names', 1]]) { const v = f[k]; if (v !== undefined && !(Number.isInteger(v) && v >= 0 && v <= m)) f[k] = 0; } }
+  function wire() {
+    const _u = update; update = function (dt) { const r = _u.apply(this, arguments); try { if (hasG() && !guest() && G.state === 'play') { frame(dt); hatchTick(dt); } } catch (e) { warnOnce('tick', e); } return r; };
+    const clean = () => { go(''); A.x = null; A.thrown.length = 0; A.out = null; A.ghost && ghostOff(); };
+    const _l = loadMap; loadMap = function (id) { try { clean(); if (id !== 'belfry') leftSaid = ''; } catch (e) { warnOnce('leave', e); } const r = _l.apply(this, arguments); try { if (!guest()) hatchOn(G.map); } catch (e) { warnOnce('hatch', e); } return r; };
+    const _r = restoreGame; restoreGame = function () { try { clean(); } catch (e) { warnOnce('clean', e); } const r = _r.apply(this, arguments); try { if (hasG()) { validate(F()); if (!guest()) hatchOn(G.map); } } catch (e) { warnOnce('restore', e); } return r; };
+    if (typeof part4Land === 'function') { const _p = part4Land; part4Land = function () { try { if (hasG() && (Number(F().r235) || 0) >= 8 && !F().p237_hatch) F().p237_hatch = 1; } catch (e) { warnOnce('land', e); } return _p.apply(this, arguments); }; }
+    const _ud = useDeco; useDeco = function (e) { try { if (useHatch(e)) return undefined; } catch (err) { warnOnce('use', err); } return _ud.apply(this, arguments); };
+    if (typeof NPCS !== 'undefined') {
+      const wrap = (id, fn) => { const n = NPCS[id]; if (!n) return; const q = n.quest; n.quest = function (g) { const r = q ? q.apply(this, arguments) : null; try { return guest() ? r : fn(r, g); } catch (e) { warnOnce('quest ' + id, e); return r; } }; };
+      wrap('kaelen_dw', (r) => deed('kaelen_dw', r)); wrap('sable_dw', (r) => deed('sable_dw', r));
+      wrap('lyra_dw', (r) => { // while her left side is gone she brings the other round to you, once
+        let deaf = false; try { deaf = EAR237.lost(); } catch (e) { /* none */ } if (deaf && F().coda_done && !done(8) && F().lyra_voice) { mark(8); const t = liked('lyra') ? TX.right : EAR237.TX.lyra; return { text: t + (r && r.text ? '<br><br>' + r.text : ''), choices: r && r.choices }; } return deed('lyra_dw', r); });
+      wrap('tobiah_dw', (r) => { if ((F().p237_hatch | 0) === 2 && !(r && r.choices && r.choices.length)) { F().p237_hatch = 3; return { text: TX.stairAfter + (r && r.text ? '<br><br>' + r.text : '') }; } return r; });
+      wrap('aegis_dw', (r) => {
+        if (!F().part4 || !may() || !r) return r; const P = G.party || {}, own = r.choices || []; if (P.downed && P.downed.aegis) return own.length ? r : { text: r.text + '<br><br>' + TX.notYet };
+        if (!free()) return { text: r.text + '<br><br>' + TX.holds, choices: own }; return { text: r.text, choices: own.concat([{ t: TX.ask, f: () => partyJoin('aegis') }]) };
+      });
+    }
+    // Hetty, at her pots, after the ring
+    if (typeof talk === 'function') { const _t = talk; talk = function (e) { try { if (e && e.id === 'p156_hetty' && hasG() && !guest() && F().coda_done && !F().p237_names) { F().p237_names = 1; say(TX.names, 'voice', 12000); return undefined; } } catch (err) { warnOnce('hetty', err); } return _t.apply(this, arguments); }; }
+    // two more things that somebody who thinks well of you says: on the road, and at the fire
+    if (typeof partyChat === 'function') { const _c = partyChat; partyChat = function () { try { const P = G.party, id = P && P.id; if (id && WELL[id] && liked(id) && !P.said[id + ':well']) { P.said[id + ':well'] = true; partySay(WELL[id][0]); return undefined; } } catch (e) { warnOnce('chat', e); } return _c.apply(this, arguments); }; }
+    if (typeof doRest === 'function') { const _d = doRest; doRest = function () { const r = _d.apply(this, arguments); try { const P = G.party, id = P && P.id; if (id && WELL[id] && liked(id) && P.said['' + id + ':rest'] && !P.said[id + ':wellrest']) { P.said[id + ':wellrest'] = true; setTimeout(() => { try { if (G.party && G.party.id === id) partySay(WELL[id][1]); } catch (e) { /* gone */ } }, 2600); } } catch (e) { warnOnce('rest', e); } return r; }; }
+    if (typeof SYNC19 === 'object' && SYNC19 && SYNC19.extend) SYNC19.extend('s237', { host: sent, guest: told });
+  }
+  try { wire(); } catch (e) { warnOnce('wiring', e); }
+  return { A, B, TX, TEXTS, WELL, C, HATCH, may, free, tick, chord, fell, left, liked, threat, wards, sent, told, hatchOn, hatchOff, validate, MV, LIKE };
+})();
+if (typeof window !== 'undefined') window.SIDE237 = SIDE237;

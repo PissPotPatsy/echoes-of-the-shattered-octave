@@ -92,7 +92,7 @@ const HERALD66 = (function () {
     noSable: S('There is a man in the clearing, in white, under a parley flag, with a writ for Kaelen Vance, and he is going to read it aloud whether or not anyone comes, because the form requires it to be read aloud and witnessed.'),
     colGo: S('Out to the clearing'),
     jColumn: S('At dawn Kaelen measured his tideline on the keel-block with the string and the knots: four and a half fingers from the point of the shoulder, three inches from the notch of the throat. He wrote it on the deck-beam under the last of the names: 1 · 2½ · 3 · 3½ · 4 · 4½. Six weeks, perhaps eight.'),
-    lookBeam: S('The deck-beam'),
+    lookBeam: S('The deck-beam'), leaveBeam: S('Leave it.'),
     lookBeamBefore: S('Charcoal on the deck-beam, under the last of the names: 1 · 2½ · 3 · 3½ · 4.'),
     lookBeamText: S('Charcoal on the deck-beam, under the last of the names: 1 · 2½ · 3 · 3½ · 4 · 4½.'),
     // 1 the writ
@@ -275,7 +275,7 @@ const HERALD66 = (function () {
   function stageMap(m) {
     if (!m || m.id !== MAP || !hasG() || !F().part4) return;
     const f = F(), s = stage();
-    if (f.herald_come) { R.map = m; put(m, 'beam', { kind: 'deco', sprite: 'sign', x: BEAM[0], y: BEAM[1], scale: 0.7, solid: true, radius: 0.25, facing: Math.PI, use: 'h66_beam', nopick: false, label: TX.lookBeam }); }
+    if (f.part4) { R.map = m; put(m, 'beam', { kind: 'deco', sprite: 'sign', x: BEAM[0], y: BEAM[1], scale: 0.7, solid: true, radius: 0.25, facing: Math.PI, use: 'h66_beam', nopick: false, label: TX.lookBeam }); }
     const beam = keyed(m, 'beam'); if (beam) beam.look = f.h66_column || s >= 1 ? TX.lookBeamText : TX.lookBeamBefore;
     const { out, hide } = layout(s);
     for (const k of Object.keys(out)) {
@@ -409,6 +409,13 @@ const HERALD66 = (function () {
     const names = NAMES.filter((n) => n !== HALDER || !F().halder_safe).map((n) => '<i>' + n + '</i>').join('<br>');
     card(TX.listTitle, P(TX.l1, names, TX.l3, TX.l4), [{ t: TX.endGo, f: finish }]);
   }
+  // (Phase 237) the list as it stands, for anybody who reads it: the first night with those he had; after the ring with the eight from the carriage file and
+  // the five from the rope, whose names he had of Hetty Bram (l.6656, 6660). The column of his own numbers is under it
+  const LATER = [7, 8, 9, 10];
+  function readBeam() {
+    const f = F(), names = NAMES.filter((n, i) => (n !== HALDER || !f.halder_safe) && (f.coda_done || !LATER.includes(i))).map((n) => '<i>' + n + '</i>').join('<br>');
+    card(TX.lookBeam, P(names, f.h66_column || stage() >= 1 ? TX.lookBeamText : TX.lookBeamBefore), [{ t: TX.leaveBeam, f: null }]);
+  }
   function finish() {
     if (stage() !== 9) return;
     setStage(10);
@@ -434,7 +441,7 @@ const HERALD66 = (function () {
   function tick(dt) {
     if (!hasG() || G.state !== 'play' || G.mapId !== MAP || !F().part4) return;
     const s = stage(), f = F(), c = Engine.cam;
-    if (f.herald_come && R.map !== G.map) stageMap(G.map);
+    if (R.map !== G.map) stageMap(G.map);
     if (s === 2) {
       R.t += dt;
       if (dist(c.x, c.y, TREES.at[0], TREES.at[1]) < NEAR_TREES) trees(true); else if (R.t > FAR_TREES) trees(false);
@@ -445,7 +452,7 @@ const HERALD66 = (function () {
   }
   function useOwn(e) {
     if (!e || !e._h66) return false;
-    if (e.use === 'h66_beam') { if (list()) return true; say(e.look || e.label, '', 6000); return true; }
+    if (e.use === 'h66_beam') { if (list()) return true; if (stage() === 0 || stage() === 1) { readBeam(); return true; } say(e.look || e.label, '', 6000); return true; }
     if (e.use === 'h66_look') { if (e._h66 === 'vane' && stage() === 8) { vaneSeen(); return true; } say(e.look || e.label, '', 4000); return true; }
     return false;
   }

@@ -339,7 +339,7 @@ const MACHINES222 = (() => {
       if (typeof PARTNER19 === 'object' && PARTNER19 && typeof PARTNER19.input === 'function') { const _in = PARTNER19.input; PARTNER19.input = function (cmd) { if (G2.floor && cmd && (cmd.t === 'attack' || cmd.t === 'song')) return { ok: false, reason: 'floor' }; return _in.apply(this, arguments); }; }
     } catch (e) { warnOnce('co-op', e); }
   }
-  const api = { step, landed, lastWords, show, code, heard, kneel, floored, low, steam, risersOf, onRisers, reset, carries, cloak, S, G2, B, TX, LISTS, DUR, kindOf };
+  const api = { fall, step, landed, lastWords, show, code, heard, kneel, floored, low, steam, risersOf, onRisers, reset, carries, cloak, S, G2, B, TX, LISTS, DUR, kindOf };
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return api;
 })();
