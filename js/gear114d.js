@@ -211,7 +211,7 @@ const GEAR114D = (function () {
       if (e.kind !== 'enemy' || e.dead || e.hidden || !e.def || !e.def.cacophony) continue;
       const dx = e.x - c.x, dy = e.y - c.y, dd = Math.sqrt(dx * dx + dy * dy);
       if (dd > w.reach || Math.abs(normAng(Math.atan2(dy, dx) - c.dir)) > 0.55 || !los(c.x, c.y, e.x, e.y)) continue;
-      let dmg = rndi(w.dmg[0], w.dmg[1]); if (typeof ownTakes === 'function') dmg = ownTakes(e, dmg); e.hp -= dmg; e.stun = Math.max(e.stun || 0, 3);   // (Phase 226: what a foe with a fight of its own takes of it)
+      let dmg = rndi(w.dmg[0], w.dmg[1]); if (typeof ownTakes === 'function') dmg = ownTakes(e, dmg); hurtEnemy(e, dmg, { by: 'host', kind: 'gear', id: 'p114g_bell', x: c.x, y: c.y }); e.stun = Math.max(e.stun || 0, 3);   // (Phase 226: what a foe with a fight of its own takes of it)
       e.flash = true; setTimeout(() => { e.flash = false; }, 90); n++;
       if (e.state === 'idle' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
       if (e.hp <= 0) killEnemy(e, false);
@@ -228,7 +228,7 @@ const GEAR114D = (function () {
     if (id === 'p114g_jar' && d.cacophony) extra = dealt * 0.5;
     if (id === 'glass' && d.armored && wearing('a_p114g_vambrace')) extra = dealt * 0.6;
     if (id === 'p114g_driver' && d.armored) extra = dealt / 3;
-    if (extra > 0) { extra = Math.max(1, Math.round(extra)); e.hp -= extra; stats.bonus += extra; }
+    if (extra > 0) { extra = Math.max(1, Math.round(extra)); hurtEnemy(e, extra, { by: 'host', kind: 'gear', id }); stats.bonus += extra; }
     if (id === 'p114g_mallet') e.stun = Math.max(e.stun || 0, 0.8);
     if (id === 'p114g_maul') { e.stun = Math.max(e.stun || 0, 1.0); try { Audio_.sfx.bell(); } catch (er) { /* */ } }
     if (id === 'p114g_rammer') {

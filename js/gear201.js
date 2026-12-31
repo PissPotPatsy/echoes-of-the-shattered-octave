@@ -473,7 +473,7 @@ const GEAR201 = (function () {
     if (g === 'volt' && isVolt(e)) extra = base;
     if (g === 'caco' && d.cacophony) extra = base * 0.67;
     if (g === 'nth') { const k = (st.hits.get(e) || 0) + 1; st.hits.set(e, k); if (k % w.n === 0) extra = base; }
-    if (extra > 0) { extra = Math.max(1, Math.round(extra)); e.hp -= extra; stats.bonus += extra; }
+    if (extra > 0) { extra = Math.max(1, Math.round(extra)); hurtEnemy(e, extra, { by: 'host', kind: 'gear', id }); stats.bonus += extra; }
     if (g === 'stagger') e.stun = Math.max(e.stun || 0, 0.8);
     if (g === 'stagarm') e.stun = Math.max(e.stun || 0, 1.0);
     if (g === 'ring' && d.cacophony) { e.stun = Math.max(e.stun || 0, 1.0); try { Audio_.sfx.bell(); } catch (er) { /* */ } }
@@ -627,7 +627,7 @@ const GEAR201 = (function () {
     // what a spark or a bill's cut goes on doing for a moment
     if (st.burning.length) for (let i = st.burning.length - 1; i >= 0; i--) {
       const b = st.burning[i]; b.t -= dt; b.acc += dt;
-      if (!b.e.dead && b.acc >= 1) { const n = Math.floor(b.acc); b.acc -= n; b.e.hp -= n; stats.bonus += n; if (b.e.hp <= 0) killEnemy(b.e, false); }
+      if (!b.e.dead && b.acc >= 1) { const n = Math.floor(b.acc); b.acc -= n; hurtEnemy(b.e, n, { by: 'host', kind: 'gear' }); stats.bonus += n; if (b.e.hp <= 0) killEnemy(b.e, false); }
       if (b.t <= 0 || b.e.dead) st.burning.splice(i, 1);
     }
     if (wg.any) {

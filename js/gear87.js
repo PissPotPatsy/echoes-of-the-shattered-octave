@@ -238,7 +238,7 @@ const GEAR87 = (function () {
         try {
           if (G.player && G.player.hp < hp0 && special('ring')) {   // the bell-plate rings: the Cacophony near you takes 3
             const c = Engine.cam;
-            for (const e of G.ents) if (e && e.kind === 'enemy' && !e.dead && !e.hidden && e.def && e.def.cacophony && Math.hypot(e.x - c.x, e.y - c.y) < 2.6) { e.hp -= 3; e.flash = true; if (e.hp <= 0 && typeof killEnemy === 'function') killEnemy(e, false); }
+            for (const e of G.ents) if (e && e.kind === 'enemy' && !e.dead && !e.hidden && e.def && e.def.cacophony && Math.hypot(e.x - c.x, e.y - c.y) < 2.6) { hurtEnemy(e, 3, { by: 'host', kind: 'gear', id: 'ring', x: c.x, y: c.y }); e.flash = true; if (e.hp <= 0 && typeof killEnemy === 'function') killEnemy(e, false); }
           }
         } catch (er) { warnOnce('ring', er); }
         return r;
@@ -258,7 +258,7 @@ const GEAR87 = (function () {
             let k = 0;
             if (e.type === 'golem' && special('golem')) k += 0.3;
             if (FLINT.includes(wid) && special('flint')) k += 0.15;
-            if (k) { e.hp -= Math.max(1, Math.round((hp - e.hp) * k)); if (e.hp <= 0 && !e.dead && typeof killEnemy === 'function') killEnemy(e, false); }
+            if (k) { hurtEnemy(e, Math.max(1, Math.round((hp - e.hp) * k)), { by: 'host', kind: 'gear', id: wid }); if (e.hp <= 0 && !e.dead && typeof killEnemy === 'function') killEnemy(e, false); }
           }
           if (w.ranged && special('deck') && G.attack && !(t0 > 0) && G.attack.t > 0) { G.attack.t *= 0.67; G.attack.dur = G.attack.t; }
         } catch (er) { warnOnce('strike', er); }
