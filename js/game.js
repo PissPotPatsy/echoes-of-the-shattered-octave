@@ -2379,8 +2379,9 @@ function update(dt) {
   if (G.fadeT > 0) G.fadeT -= dt;
   // movement: a short ramp up and down so steps feel weighted rather than twitchy
   const runHeld = (G.opts.alwaysRun ? !k.shift : !!k.shift) || G.touch.run;
-  const running = runHeld && p.fat > 0 && !G.dragBody;
-  const spd = (2.6 + p.attrs.Speed / 60) * (running ? 1.7 : 1) * (G.webT > 0 ? 0.55 : 1) * (G.dragBody ? 0.5 : 1);
+  const guard = typeof GUARD230 === 'object' ? GUARD230.pace() : 1;   // (Phase 230) guard up: a slow walk, no run, no breath back
+  const running = runHeld && p.fat > 0 && !G.dragBody && guard === 1;
+  const spd = (2.6 + p.attrs.Speed / 60) * (running ? 1.7 : 1) * (G.webT > 0 ? 0.55 : 1) * (G.dragBody ? 0.5 : 1) * guard;
   let fwd = G.touch.fy, str = G.touch.fx;
   if (k.w || k.arrowup) fwd += 1;
   if (k.s || k.arrowdown) fwd -= 1;
@@ -2436,7 +2437,7 @@ function update(dt) {
     G.bobPhase += dt * (running ? 13 : 9) * pace; c.bob = Math.sin(G.bobPhase) * 2 * pace;
     if (running) p.fat = Math.max(0, p.fat - dt * 3 * ((typeof Weather !== 'undefined' && G.map.outdoor) ? Weather.exposure() : 1));
     if (G.time - G.lastStep > (running ? 0.28 : 0.45) / Math.max(0.5, mag)) { G.lastStep = G.time; Audio_.sfx.step(); }
-  } else { c.bob *= Math.exp(-13 * dt); p.fat = Math.min(fatCap(), p.fat + dt * 2 * needsRecovery()); }
+  } else { c.bob *= Math.exp(-13 * dt); if (guard === 1) p.fat = Math.min(fatCap(), p.fat + dt * 2 * needsRecovery()); }
   G.map.visited[(c.y | 0) * G.map.w + (c.x | 0)] = 1;
   for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = (c.x | 0) + dx, yy = (c.y | 0) + dy; if (xx >= 0 && yy >= 0 && xx < G.map.w && yy < G.map.h) G.map.visited[yy * G.map.w + xx] = 1; }
   // doors animate
@@ -2509,7 +2510,7 @@ function drawHUD() {
     if (G.attack.t > 0 && G.song.t <= 0 && G.songFx <= 0) {
       const pose = animWeaponPose(w, 1 - G.attack.t / G.attack.dur, G.attack.dirLabel);
       ax = pose.x; ay = pose.y; rotation = pose.rotation; zoom = pose.scale;
-    }
+    } else if (G.song.t <= 0 && G.songFx <= 0 && typeof GUARD230 === 'object') { const g = GUARD230.pose(w); if (g) { ax = g.x; ay = g.y; rotation = g.rotation; zoom = g.scale; } }   // (Phase 230) the guard, held
     if (G.song.t > 0) { ay = -Math.sin((1 - G.song.t / 0.7) * Math.PI) * 30; }
     const bob = (Engine.cam.bob || 0) + (G.attack.t > 0 ? 0 : Math.sin(performance.now() / 900) * 1.4);
     const bx = w.img === 'fp_hands' || G.song.t > 0 || G.songFx > 0 ? VW / 2 - iw / 2 : w.center ? VW / 2 - iw / 2 + 22 : VW - iw - 10;

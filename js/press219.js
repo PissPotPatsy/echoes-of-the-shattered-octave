@@ -171,7 +171,7 @@ const PRESS219 = (() => {
       const guest = guestTurn(), R = guest ? G2 : S; c.hit = true;
       if (R.by === e) return undefined;
       if (e.p219d) {
-        const ps = PS(), parry = guest ? !!(ps && ps.blockT > 0) : typeof UPG !== 'undefined' && UPG.blocking && UPG.parryWindow > 0;
+        const parry = GUARD230.turns(e, guest ? 'guest' : 'host');   // (Phase 230: from in front)
         if (parry) { e.p219d = false; S.st.fails++; e.p219miss = true; return _dp.apply(this, arguments); }    // turned aside, as any blow is
         if (!R.by && !(R.grace > 0) && !seized(guest) && !G.dead && !(guest ? false : hostDown())) { take(e, guest); return undefined; }
         return _dp.apply(this, arguments);                                                 // someone else has you already, or you have only just torn loose: the rod again

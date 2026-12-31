@@ -120,13 +120,13 @@ const OFFICE221 = (() => {
     if (d.press && p.glassed && !guestTurn()) { G.glassLock = 8; say('The proctor strikes your glass with a hand-press tuned to 741. Your arm locks rigid, ringing flat.'.replace('The proctor', nm), 'bad'); sfx('press'); }
     const q = parries(), s0 = e.stun || 0, ps = guestTurn() ? PS() : null; sfx('enemy', d, 'attack');
     damagePlayer(dmg, d.name);
-    if (parries() > q || (ps && ps.blockT > 0)) { if (o.light) e.stun = s0; if (!ps) { try { MOTION10.parry.fire({ x: e.x, y: e.y, kind: 'parry' }); } catch (err) { /* no sparks */ } } return 'turned'; }
+    if (parries() > q || (ps && GUARD230.turns(e, 'guest'))) { if (o.light) e.stun = s0; if (!ps) { try { MOTION10.parry.fire({ x: e.x, y: e.y, kind: 'parry' }); } catch (err) { /* no sparks */ } } return 'turned'; }
     return 'hit';
   }
   // the other traveller too, when something of his falls on both: done after his step (js/partner19.js alsoOn), as a blow is
   const others = [];
   const also = (e, fn) => { if (PS()) others.push([guestTurn() ? 'host' : 'guest', e, fn]); };
-  function doOthers() { while (others.length) { const [who, e, fn] = others.shift(); let g = null, was = false; try { g = GUARD.state; was = g.inMelee; g.inMelee = true; } catch (err) { g = null; } try { PARTNER19.alsoOn(who, e, fn); } catch (err) { warnOnce('also', err); } finally { if (g) g.inMelee = was; } } }
+  function doOthers() { while (others.length) { const [who, e, fn] = others.shift(); let g = null, was = false, foe = null; try { g = GUARD.state; was = g.inMelee; foe = g.foe; g.inMelee = true; g.foe = e; } catch (err) { g = null; } try { PARTNER19.alsoOn(who, e, fn); } catch (err) { warnOnce('also', err); } finally { if (g) { g.inMelee = was; g.foe = foe; } } } }
   const heading = (e) => Math.atan2(Engine.cam.y - e.y, Engine.cam.x - e.x);
   const walk = (e, a, k, dt) => moveWithSlide(e, Math.cos(a) * e.def.speed * (e.slowed ? 0.6 : 1) * k * dt, Math.sin(a) * e.def.speed * (e.slowed ? 0.6 : 1) * k * dt, e);
   // whoever he is after is moved by him (hauled in, shoved off), as far as walls let them

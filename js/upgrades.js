@@ -280,11 +280,7 @@ function spawnHitParticles(e, style) {
 
 function triggerBlock() {
   if (G.state !== 'play' || G.dead) return;
-  if (UPG.parryCool > 0) return;
-  UPG.blocking = true;
-  UPG.parryWindow = 0.28 + (G.player && G.player.perks && G.player.perks.parry ? 0.12 : 0);
-  UPG.parryCool = 0.55;
-  Audio_.sfx.swing();
+  GUARD230.raise();   // (Phase 230) the rule is js/guard230.js; this stays the door everybody knocks at
 }
 
 // ============================================================
@@ -321,7 +317,7 @@ const CLASS_DISADVANTAGES = [
 const PERK_LIST = [
   { id: 'bellbreaker', name: 'Bell-Breaker', desc: '+25% damage against Legionnaires, Wardens, Golems and armoured foes.' },
   { id: 'silentstep', name: 'Keeper of the Narrow', desc: 'Your resting noise floor stays safely at 2.0; Unwriting takes twice as long.' },
-  { id: 'parry', name: 'Riposte of Fortis', desc: 'Parry window is 40% wider and a successful parry restores 8 Fatigue and stuns for 2.5s.' },
+  { id: 'parry', name: 'Riposte of Fortis', desc: 'Parry window is 40% wider and a successful parry restores 8 Fatigue and staggers the foe for 1.5s.' },
   { id: 'resonant_lung', name: 'Cantor\'s Lung', desc: '+15 Max Voice and Voice regenerates twice as fast.' },
   { id: 'glass_drinker', name: 'Heartglass Temper', desc: 'Glass kills heal +8 HP and reduce your glassing tideline by 2%.' },
   { id: 'surgeon', name: 'Grafter\'s Anatomy', desc: 'Tonics and bandages heal +50% more and critical hits cause Bleeding.' },
@@ -1633,14 +1629,14 @@ function lesson(id, text) {
     if (pads) for (let i = 0; i < pads.length; i++) if (pads[i] && pads[i].connected) { gp = pads[i]; break; }
     const prev = gamepadTick.prev || (gamepadTick.prev = []);
     if (!gp) {
-      if (gamepadTick.had) { G.touch.fx = 0; G.touch.fy = 0; G.touch.run = false; gamepadTick.had = false; }
+      if (gamepadTick.had) { GUARD230.release('pad'); G.touch.fx = 0; G.touch.fy = 0; G.touch.run = false; gamepadTick.had = false; }
       for (let i = 0; i < 32; i++) prev[i] = false;
       return;
     }
     gamepadTick.had = true;
     const dz = (v) => Math.abs(v) < 0.18 ? 0 : v;
     const ax = dz(gp.axes[0] || 0), ay = dz(gp.axes[1] || 0);
-    G.touch.fx = ax; G.touch.fy = ay;
+    G.touch.fx = ax; G.touch.fy = -ay;   // (Phase 230) a stick pushed up gives -1; the game walks forward on +: it walked backwards
     G.touch.run = Math.abs(ax) + Math.abs(ay) > 1.25;
     const now = performance.now();
     if (gamepadTick.t == null) gamepadTick.t = now;
@@ -1650,6 +1646,7 @@ function lesson(id, text) {
     const btn = (i) => !!(gp.buttons[i] && gp.buttons[i].pressed);
     const edge = (i) => btn(i) && !prev[i];
     const play = G.state === 'play' && !G.dead;
+    if (!btn(GBTN.lt)) GUARD230.release('pad');
     if (['arrest', 'prison', 'wanted', 'theft', 'stable'].includes(G.openPanel)) {
       const actions = { arrest: ['crime-pay', 'crime-flee', 'crime-jail', 'crime-bribe', 'crime-threat'], prison: ['prison-serve', 'law-leave', 'prison-pay'], wanted: ['law-leave', 'law-leave', 'law-leave'], theft: ['crime-take', 'crime-leave', 'crime-leave'], stable: ['stable-rent', 'stable-leave', 'stable-return'] }[G.openPanel];
       if (edge(GBTN.a)) $('#' + actions[0])?.click();
@@ -1721,7 +1718,7 @@ function lesson(id, text) {
     }
     if (play) {
       if (edge(GBTN.a)) interact();
-      if (edge(GBTN.b)) attack('swing');
+      if (edge(GBTN.b)) attack('slash right');   // (Phase 230: 'swing' is a cut nobody knows, and a partner's was refused by the host)
       if (edge(GBTN.x)) castSong('murmur');
       if (edge(GBTN.y)) {
         if (pickpocketTarget()) openPickpocket();
@@ -1732,7 +1729,7 @@ function lesson(id, text) {
       if (edge(GBTN.back)) openDisguise();
       if (edge(GBTN.lstick)) openBody();
       if (edge(GBTN.rstick)) openDistractions();
-      if (btn(GBTN.lt)) triggerBlock();
+      if (edge(GBTN.lt)) GUARD230.press('pad');   // (Phase 230) held: one press, one guard; let go below
       if (edge(GBTN.rt)) attack('thrust');
       if (edge(GBTN.dup)) castSong('tending');
       if (edge(GBTN.ddown)) castSong('root');
