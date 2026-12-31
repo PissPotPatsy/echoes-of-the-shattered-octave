@@ -36,7 +36,7 @@ const RAID235 = (() => {
   const B = {
     BOLT: 3, KAELEN_BOLT: 24, OTHERS: 9,                       // a bolt drawn; Kaelen does it himself; the rest come out one by one
     UP: 5, LIFT: 0.12, LIFT_YOU: 0.32, LIFT_GUEST: 0.16, SINK: 0.6, HELD: 4.3,   // feet, and feet a second; what letting go costs; what one boy can hold
-    WALK: 0.05, WALK_YOU: 0.05, LOW: 0.3, CART: 2.3,
+    WALK: 0.05, WALK_YOU: 0.05, LOW: -1.4, CART: 1.8,
     ROPE_NEAR: 1.9, BOLT_NEAR: 1.7, REACH: 2.1, SLEEVE: 0.62, BACK: 0.85, OFF: 1, OFFS: 3,
     TALK: 1, NUDGE: 14, AGAIN: 32, BELL: 2.4, HOT: 1.6, HOT_LEFT: 0.35,
   };
@@ -167,6 +167,7 @@ const RAID235 = (() => {
     load: { h: 0, along: 0, hold: [], run: false }, bolts: [false, false, false, false, false, false, false, false], work: { host: null, guest: null }, hold: { host: false, guest: false }, ft: -1, pt: 0,
   };
   let i = 0;                       // the beat, in its stage
+  let fresh = false;               // just come in: whoever is here is where he is about it, not on his way there
   const hears = [];
   const num = (s) => (typeof s === 'string' ? (s in NUM ? NUM[s] : -1) : Number.isFinite(+s) ? +s | 0 : -1);
   let far = null;                  // on the guest's page: what the host last said
@@ -188,13 +189,13 @@ const RAID235 = (() => {
     const n = stage(); S.stage = n; i = 0; S.k = ''; S.t = 0; S.count = 0; S.pt = 0; hush(); idle = 0; off = { t: 0, n: 0 };
     if (again) { drop(); for (const q in led) delete led[q]; }
     if (n !== NUM.bolts && n !== NUM.archive) { S.work.host = S.work.guest = null; }
-    const L = S.load; L.run = false;
-    if (n <= NUM.smoke) { L.h = 0; L.along = 0; } else if (n === NUM.tackle && again) { L.h = 0; L.along = 0; } else if (n >= NUM.lame && n <= NUM.rope) { if (again) L.h = B.UP; L.along = 0.5; } else if (n >= NUM.cart && again) { L.h = B.LOW; L.along = 0.5; }
-    if (again) S.bolts.fill(n >= NUM.archive); if (n === NUM.archive) S.bolts.fill(false, 1); if (n >= NUM.archive) S.bolts[0] = true; if (n >= NUM.smoke) S.bolts.fill(true);
+    const L = S.load; L.run = n === NUM.rope && !!again;
+    if (n <= NUM.smoke) { L.h = 0; L.along = 0; } else if (n === NUM.tackle && again) { L.h = 0; L.along = 0; } else if (n >= NUM.lame && n <= NUM.rope) { if (again) L.h = B.UP; L.along = 0.5; } else if (n >= NUM.cart && again) { L.h = B.LOW; L.along = 0.5; } if (n === NUM.cart && !F().press_taken) L.run = true;
+    if (again || n <= NUM.bolts) S.bolts.fill(n >= NUM.archive); if (n === NUM.archive) S.bolts.fill(false, 1); if (n >= NUM.archive) S.bolts[0] = true; if (n >= NUM.smoke) S.bolts.fill(true);
     if (n < NUM.forty) S.ft = -1; else if (again || S.ft < 0) S.ft = n === NUM.forty ? 0 : 60;
     if (n === NUM.cart && again && F().press_taken) i = beats().findIndex((b) => b.k === 'name');
     doors(n);
-    if (here()) { people(again); open(); }
+    if (here()) { people(again || fresh); open(); }
     tell(n, from, again);
   }
   const doors = (n) => { ask('KILN235', 'open', 'inner', n >= NUM.lame); ask('KILN235', 'open', 'hatch', n >= NUM.second); ask('KILN235', 'open', 'archive', n >= NUM.archive || (n === NUM.bolts && S.k === 'gone')); };
@@ -218,6 +219,7 @@ const RAID235 = (() => {
 
   // ================================================================ the beats. Each: k, lines said as it begins, each(dt, t), done(t). A beat never ends with somebody still speaking
   let idle = 0, off = { t: 0, n: 0 };
+  const ring = (dt, t) => { if (Math.floor(t / 1.15) !== Math.floor((t - dt) / 1.15)) sfx('press'); };      // it goes on ringing in his fist
   const you = () => S.hold.host, both = () => (S.hold.host ? 1 : 0) + (S.hold.guest ? 1 : 0);
   const BEATS = {
     bolts: [
@@ -244,8 +246,8 @@ const RAID235 = (() => {
     ],
     lame: [
       { k: 'frame', says: () => [TX.inner], enter: () => sfx('door'), done: (t) => t > 3 },
-      { k: 'strike', says: () => [TX.hinge, both() ? TX.aloneYou : TX.alone].concat(G.player.glassed ? [TX.glass] : []), enter: () => { sfx('press'); if (G.player.glassed) G.glassLock = Math.max(G.glassLock, 8); }, done: (t) => t > 4 },
-      { k: 'shot', says: () => [TX.shot], enter: () => { sfx('shot'); try { addNoise(3); } catch (e) { /* none */ } }, done: (t) => t > 5 },
+      { k: 'strike', says: () => [TX.hinge, both() ? TX.aloneYou : TX.alone].concat(G.player.glassed ? [TX.glass] : []), enter: () => { sfx('press'); if (G.player.glassed) G.glassLock = Math.max(G.glassLock, 8); }, each: ring, done: (t) => t > 4 },
+      { k: 'shot', says: () => [TX.shot], enter: () => { sfx('shot'); try { addNoise(3); } catch (e) { /* none */ } }, each: ring, done: (t) => t > 5 },
       { k: 'feet', says: () => [TX.feet], done: (t) => t > 3 },
     ],
     forty: [
@@ -260,19 +262,19 @@ const RAID235 = (() => {
       { k: 'sir', says: () => [LINES.sir, TX.hatch], done: () => true },
       { k: 'count', enter: () => { S.pt = 0; S.count = 0; sfx('press'); }, each: (dt) => {
         if (off.t > 0) { off.t -= dt; return; }                                       // the press is off him: nothing is counted, and nothing is taken back
-        const p0 = S.pt; S.pt = Math.min(4, S.pt + dt); S.count = Math.min(4, 1 + Math.floor(S.pt));
+        const p0 = S.pt; ring(dt, S.pt + dt); S.pt = Math.min(4, S.pt + dt); S.count = Math.min(4, 1 + Math.floor(S.pt));
         for (const [at, l] of [[1.25, LINES.let1], [2.3, LINES.let2]]) if (p0 < at && S.pt >= at) say(l, 'voice', 0.9);
       }, done: () => S.pt >= 4 },
     ],
     rope: [
-      { k: 'runs', says: () => (both() ? [TX.runs, TX.hands] : [TX.runs]), enter: () => { S.count = 0; drop(); S.load.run = true; sfx('swing'); }, each: (dt, t) => { const L = S.load; L.h = Math.max(B.LOW, L.h - dt * (3 + 9 * t)); if (L.h <= B.LOW && L.run) { L.run = false; sfx('crack'); } }, done: (t) => t > 3 },
+      { k: 'runs', says: () => (both() ? [TX.runs, TX.hands] : [TX.runs]), enter: () => { S.count = 0; drop(); S.load.run = true; sfx('swing'); }, each: (dt, t) => { const L = S.load; const h0 = L.h; L.h = Math.max(B.LOW, L.h - dt * (3 + 9 * t)); if (L.h <= B.LOW && h0 > B.LOW) sfx('crack'); }, done: (t) => t > 3 },
       { k: 'hung', says: () => [TX.hung, TX.boy], done: (t) => t > 9 },
       { k: 'still', done: (t) => t > 2.5 },
     ],
     cart: [
       { k: 'ladder', says: () => [TX.block], done: (t) => t > 4 },
       { k: 'strokes', says: () => [TX.strokes], each: (dt, t) => { for (const a of AXE) if (t >= a + 0.45 && t - dt < a + 0.45) sfx('hit'); }, done: (t) => t > AXE[2] + 1.4 },
-      { k: 'under', says: () => [TX.under], nudge: TX.take, each: (dt, t) => { if (t > 4) S.load.h = Math.min(B.CART, S.load.h + dt * (B.LIFT * 3 + (you() ? B.LIFT_YOU : 0) + (S.hold.guest ? B.LIFT_GUEST : 0))); }, done: (t) => t > 9 && S.load.h >= B.CART - 1e-6 },
+      { k: 'under', says: () => [TX.under], enter: () => { S.load.run = false; }, nudge: TX.take, each: (dt, t) => { if (t > 4) S.load.h = Math.min(B.CART, S.load.h + dt * (B.LIFT * 3 + (you() ? B.LIFT_YOU : 0) + (S.hold.guest ? B.LIFT_GUEST : 0))); }, done: (t) => t > 9 && S.load.h >= B.CART - 1e-6 },
       { k: 'on', enter: () => { drop(); taken(); }, done: (t) => t > 2 },
       { k: 'name', says: () => [TX.marks, LINES.name, LINES.tobiah, TX.frown, LINES.right], done: () => true },
       { k: 'step', says: () => [withBettis() ? TX.bettis : TX.sable, LINES.step, TX.floor], enter: () => sfx('door'), done: (t) => t > 6 },
@@ -346,7 +348,7 @@ const RAID235 = (() => {
   let hot = 0, felt = false;
 
   // ================================================================ the people. Both pages work out the same from the stage, the beat and its time; only a led Hollow is told
-  const SPRITE = { lame: 'proctor', second: 'proctor', bettis: 'hollow', small: 'hollow', oldman: 'hollow' };
+  const PROPS = new Set(['bolt', 'rope', 'press']), SPRITE = { lame: 'proctor', second: 'proctor', bettis: 'hollow', small: 'hollow', oldman: 'hollow' };
   const ent = (key, n) => (here() ? G.ents.find((e) => e && e._r235 === key && !e.hidden && (n == null || (e.r235 && e.r235.i === n))) || null : null);
   const toward = (x, y, p) => Math.atan2(p[1] - y, p[0] - x);
   const inMalt = (n) => n >= NUM.forty;
@@ -420,6 +422,8 @@ const RAID235 = (() => {
   // the second proctor, from the loops to the block: along the tiles on his back, then up, feet first
   function hang(put, t) {
     const T0 = 0.25, T1 = 0.8, T2 = 1.35, bl = BLOCK(), from = A('behind'), u = cl((t - T0) / (T1 - T0), 0, 1), up = cl((t - T1) / (T2 - T1), 0, 1);
+    const m = load && load.taken ? load.taken() : null;
+    if (m && t < 9) { put('second', [m.x, m.y], m.up || m.u >= 0.98 ? 'hung' : 'dragged', [bl[0], bl[1] - 2], 1, true); hungUp = m.up || m.u >= 0.98 ? 1 : 0; return; }
     put('second', [from[0] + (bl[0] - from[0]) * u, from[1] + (bl[1] - from[1]) * u], up > 0 ? 'hung' : 'dragged', [bl[0], bl[1] - 2], 1, true); hungUp = up;
   }
   let hungUp = 0;
@@ -427,11 +431,12 @@ const RAID235 = (() => {
   const POS = {};                                            // where each is, and since when he does what he does
   function people(again) { if (!here()) return; if (again) for (const k in POS) delete POS[k]; place(0, !!again); }
   function figure(key, n, sprite) {
-    const e = { kind: 'deco', sprite, x: 0, y: 0, scale: key === 'small' ? 0.62 : 1, solid: false, radius: 0.28, facing: 0, yOff: 0, transient: true, _decor: true, _fx19: true, _own19: true, _r235: key, r235: { act: 'stand', t: 0, i: n }, use: 'r235', label: '' };
+    const e = { kind: 'deco', sprite, x: 0, y: 0, scale: key === 'small' && sprite === 'hollow' ? 0.62 : 1, solid: false, radius: 0.28, facing: 0, yOff: 0, transient: true, _decor: true, _fx19: true, _own19: true, _r235: key, r235: { act: 'stand', t: 0, i: n }, use: 'r235', label: '' };
     G.map.entities.push(e); return e;
   }
+  const LIKE = (k, other) => { const m = mod('FIGS235'), q = m && typeof m.make === 'function' ? ask('FIGS235', 'make', k, 0, 0) : null; return q && q.sprite && Engine.sprites && Engine.sprites[q.sprite] ? q.sprite : other; };
   const drawn = new Map();                                   // key -> its entity on this map
-  function up(key, n, sprite) { const id = key + ':' + n; let e = drawn.get(id); if (!e || !G.ents.includes(e)) { e = figure(key, n, sprite); drawn.set(id, e); } return e; }
+  function up(key, n, sprite) { const id = key + ':' + n; let e = drawn.get(id); if (!e || !G.ents.includes(e)) { e = figure(key, n, PROPS.has(key) ? sprite : LIKE(key, sprite)); drawn.set(id, e); } return e; }
   function clear(m) { drawn.clear(); const L = m && m.entities; if (!L) return; for (let q = L.length - 1; q >= 0; q--) if (L[q] && L[q]._r235) L.splice(q, 1); }
   // on foot, and round the stone
   function walkTo(p, to, v, dt) {
@@ -464,8 +469,9 @@ const RAID235 = (() => {
   function rows() {
     const m = mod('KILN235'), R = m && typeof m.rows === 'function' ? ask('KILN235', 'rows') : null, out = [];
     const L = Array.isArray(R) && R.length ? R : Array.from({ length: 12 }, (_, q) => { const y = 5.2 + q * 0.95; return y > 9.2 && y < 11.8 ? { y, x0: 2, x1: 5.9 } : { y, x0: y < 7 ? 3 : 2, x1: 12.2 }; });
-    const total = L.reduce((a, r) => a + (r.x1 - r.x0), 0), gap = total / 38; let at = gap / 2;
-    for (const r of L) { const w = r.x1 - r.x0; while (at < w && out.length < 38) { out.push([r.x0 + at, r.y]); at += gap; } at -= w; }
+    const parts = []; for (const q of L) if (q.gap) { parts.push({ y: q.y, x0: q.x0, x1: q.gap[0] }, { y: q.y, x0: q.gap[1], x1: q.x1 }); } else parts.push(q);
+    const total = parts.reduce((a, r) => a + (r.x1 - r.x0), 0), gap = total / 38; let at = gap / 2;
+    for (const r of parts) { const w = r.x1 - r.x0; while (at < w && out.length < 38) { out.push([r.x0 + at, r.y]); at += gap; } at -= w; }
     while (out.length < 38) out.push([3 + (out.length % 9), 14]);
     // [0] the old man, over the grate in the very middle; [1] the small one, at the corner of the stone; then the rest, the far rows first
     homes = [[7.35, 12.3], [8.75, 9.65]].concat(out.map((h) => (dist(h[0], h[1], 7.35, 12.3) < 0.55 ? [h[0] - 0.8, h[1] + 0.3] : dist(h[0], h[1], 8.75, 9.65) < 0.55 ? [h[0] + 0.8, h[1] - 0.3] : h)));
@@ -514,6 +520,20 @@ const RAID235 = (() => {
       e.x = x; e.y = y; e.facing = f; doing(e, a, dt); if (a === 'sweep' || a === 'take') e.r235.t = h.t;
       e.label = n === 1 ? TX.lSmall : led[n] && led[n].by === me() ? TX.lSleeveMine : TX.lSleeve;
     }
+    if (dt > 0) hushes();
+  }
+  // "The wooden blades went along the floor, hush, and over, and hush" (l.5440): the nearest three, each at his own stroke; softer the farther off
+  let noise = null; const strokes = new Map();
+  function hushes() {
+    try {
+      const c = cam(), L = []; for (const [id, e] of drawn) if (!e.hidden && /^(hollow|small|oldman):/.test(id) && /^(sweep|kept)$/.test(e.r235.act)) { const d = dist(e.x, e.y, c.x, c.y); if (d < 6) L.push([d, id, e]); } L.sort((a, b) => a[0] - b[0]);
+      for (const [d, id, e] of L.slice(0, 3)) {
+        const q = ask('FIGS235', 'beat', e.r235.i, e.r235.t), v = q && Number.isFinite(q.n) ? q.n : Math.floor(e.r235.t / (2.6 + (e.r235.i * 5 % 7) * 0.12)); if (strokes.get(id) === v) continue; const first = !strokes.has(id); strokes.set(id, v); if (first || e.r235.act === 'kept') continue;
+        const x = Audio_.ctx; if (!x || Audio_.muted) continue; if (!noise || noise.sampleRate !== x.sampleRate) { noise = x.createBuffer(1, x.sampleRate, x.sampleRate); const D = noise.getChannelData(0); let z = 235; for (let k = 0; k < D.length; k++) { z = (z * 16807) % 2147483647; D[k] = z / 1073741823.5 - 1; } }
+        const s = x.createBufferSource(), f = x.createBiquadFilter(), g = x.createGain(), t = x.currentTime; s.buffer = noise; s.loop = true; f.type = 'bandpass'; f.frequency.value = 900 + (e.r235.i * 37 % 11) * 40; f.Q.value = 0.6; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.05 / (1 + d), t + 0.25); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.95);
+        s.connect(f); f.connect(g); g.connect(Audio_.sfxBus || Audio_.master); s.start(t, (e.r235.i % 9) / 10); s.stop(t + 1);
+      }
+    } catch (e) { warnOnce('the sweeping', e); }
   }
   const me = () => (guest() ? 'guest' : 'host');
 
@@ -527,7 +547,7 @@ const RAID235 = (() => {
     mk('p235_grip', 12, 60, 0.62, (x, y) => { const s = 5.5 + Math.sin(y / 9) * 1.2, r = Math.abs(x - s); if (r > 2.6) return null; const tw = ((x + y) % 5) < 2 ? -26 : 0, n = g(x, y); return [168 + tw + n - r * 14, 140 + tw + n - r * 14, 96 + tw + n - r * 12]; });
   }
   function thing(key, n, sprite, at, label, o) { const e = up(key, n, sprite); e.sprite = sprite; e.x = at[0]; e.y = at[1]; e.label = label; e.hidden = false; if (o) Object.assign(e, o); return e; }
-  let load = null, cartWas = '';
+  let load = null, cartWas = ''; const was = { load: null, gone: null };
   function things() {
     const s = S.stage, L = S.load, w = S.work[me()], bolts = s >= NUM.bolts && s <= NUM.archive;
     for (let n = 0; n < 8; n++) { const id = 'bolt:' + n; if (!bolts || S.bolts[n] || (s === NUM.bolts && n)) { const e = drawn.get(id); if (e) e.hidden = true; } else thing('bolt', n, 'p235_box', A('bolts')[n], w && w.n === n ? TX.lBolting : n || s > NUM.bolts ? TX.lBolt : TX.lBolt1, { yOff: -0.02 }); }
@@ -536,10 +556,13 @@ const RAID235 = (() => {
     const gone = s >= NUM.yard || (s === NUM.cart && ['on', 'name', 'step', 'strap', 'out', 'ready'].includes(S.k)), M = mod('LOAD235');
     if (M && (M.press || M.hang)) {
       try {
-        if (!load && s > 0) load = M.press ? M.press() : M.hang({ id: 'r235', beam: mod('KILN235') && mod('KILN235').BEAM, x: 0, len: 1.5, kg: 180, sprite: 'press', haul: [A('ring')[0], A('ring')[1], 0.6] });
-        if (load) { if (load.gone) load.gone(gone); if (!gone && load.set) load.set(L); }
+        if (!load && s > 0 && s < NUM.yard) load = M.press ? M.press() : M.hang({ id: 'r235', beam: mod('KILN235') && mod('KILN235').BEAM, x: 0, len: 1.5, kg: 180, sprite: 'press', haul: [A('ring')[0], A('ring')[1], 0.6] });
+        if (load) {
+          const fresh = was.load !== load; was.load = load; if ((fresh || was.gone !== gone) && load.gone) { load.gone(gone, gone ? [A('cartUnder')[0], A('cartUnder')[1], 0.42] : undefined); was.gone = gone; }
+          if (!gone) { if (fresh && load.put) load.put(L); else if (load.set) load.set(L); }
+        }
       } catch (e) { warnOnce('the load', e); }
-    } else if (s > 0) { const e = up('press', 0, 'press'); e.hidden = gone; e.x = A('bed')[0]; e.y = yAt(L.along); e.yOff = -((L.along ? 0 : 0.3) + L.h * FOOT()); e.scale = 0.95; e.label = TX.kPress && 'The press'; e.use = ''; e.nopick = true; }
+    } else if (s > 0) { const e = up('press', 0, 'press'); e.hidden = gone; e.x = A('bed')[0]; e.y = yAt(L.along); e.yOff = -Math.max(0.06, 0.3 + L.h * FOOT()); e.scale = 0.95; e.label = TX.kPress && 'The press'; e.use = ''; e.nopick = true; }
     const cart = s === 0 || s >= NUM.yard ? null : s === NUM.cart && S.k !== 'ladder' && S.k !== 'strokes' ? (S.k === 'out' || S.k === 'ready' ? { at: S.k === 'ready' ? A('cart') : between(A('cartUnder'), A('cart'), S.t / 5), load: true } : { at: S.k === 'under' ? between(A('cart'), A('cartUnder'), (S.t - 5) / 3) : A('cartUnder'), load: gone }) : null;
     const key = cart ? cart.at.map((v) => v.toFixed(2)) + cart.load : ''; if (key !== cartWas) { cartWas = key; ask('KILN235', 'cart', cart ? { x: cart.at[0], y: cart.at[1], dir: -HALF, load: cart.load } : null); }
   }
@@ -554,6 +577,7 @@ const RAID235 = (() => {
     const to = (v, w, r) => v + cl(w - v, -r * dt, r * dt); S.fire = dt > 0 ? to(S.fire, f, 0.5) : f; S.smoke = dt > 0 ? to(S.smoke, m, 0.25) : m;
     const now3 = [f, m, stand, rake, steam], names = ['fire', 'smoke', 'draught', 'raker', 'steam'];
     now3.forEach((v, q) => { if (sent[q] !== v && (Math.abs((sent[q] == null ? 9 : sent[q]) - v) > 0.04 || v === 0 || v === 1)) { sent[q] = v; if (q === 0 && !(dt > 0)) ask('KILN235', 'fire', v, true); else ask('KILN235', names[q], v); } });
+    const q235 = s === NUM.forty && (k === 'queue' || k === 'rake') ? 'up' : 'sit'; if (sent.queue !== q235) { sent.queue = q235; ask('KILN235', 'queue', q235); }
     const out = S.bolts.filter(Boolean).length; if (sent.bolts !== out) { sent.bolts = out; ask('KILN235', 'boltsOut', S.bolts.slice()); }
     const up235 = s >= NUM.forty && s !== NUM.yard ? 0 : 40, hung = up235 || (S.ft < 40 ? Math.max(0, 40 - Math.floor(Math.max(0, S.ft - 6) * 2)) : 0); if (sent.nails !== hung) { sent.nails = hung; ask('KILN235', 'shovels', hung); }
   }
@@ -634,12 +658,12 @@ const RAID235 = (() => {
 
   function arrive(m0) {
     if (m0 && m0.id === map() && m0 !== G.map) clear(m0);
-    sent = []; cartWas = ''; mirror.on = false; hush(); hot = 0; felt = false; load = null; for (const n in led) delete led[n]; drop(); hungUp = 0; near1 = -1; homes = null;
+    sent = []; cartWas = ''; mirror.on = false; hush(); hot = 0; felt = false; load = was.load = null; for (const n in led) delete led[n]; strokes.clear(); drop(); hungUp = 0; near1 = -1; homes = null;
     if (guest()) { if (here()) { paint(); clear(G.map); } return; }
     const s = stage(), f = F();
     if (here()) {
       paint(); clear(G.map);
-      if (s === 0 && plan()) { if (!(Number(f.p61) > 0)) f.p61 = 2; try { journal('main', TX.jGo); } catch (e) { /* none */ } go('bolts'); }
+      if (s === 0 && plan()) { if (!(Number(f.p61) > 0)) f.p61 = 2; try { journal('main', TX.jGo); } catch (e) { /* none */ } fresh = true; go('bolts'); fresh = false; }
       else if (s) begin(s, true); else S.stage = 0;
       weather(0); return;
     }

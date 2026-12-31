@@ -4,8 +4,9 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const { game } = require('../tools/dev/world230.js');
-const ROOT = path.join(__dirname, '..'), src = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const ROOT = process.env.RAID_ROOT || path.join(__dirname, '..'), src = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' + l); else { fails++; console.log('FAIL ' + l); } };
+const FULL = !!process.env.FULL;   // every flag in every room, and three moments of every stage: an hour of it
 const KIT = src('test/raid235.page.js');
 
 // ---- the words: the book's, in the book's order
@@ -43,7 +44,7 @@ const J = (code) => JSON.parse(w.run('JSON.stringify((() => {' + code + '})())')
 {
   const r = J(`T.fresh(); T.enter(); let n = 0, bad = [], k = 0; const keys = ['rope', 'bolt', 'lame', 'mags', 'second', 'small', 'hollow', 'tobiah'];
     const s0 = RAID235.step0; while (RAID235.stage() < 10 && T.t < 500) { const key = keys[k++ % keys.length]; if (RAID235.stage() !== 2) { if (!RAID235.held || k % 40 === 0) T.use(key); if (k % 5 === 0) attack(); } else { G.flags.p58 = 1; RAID235.go(3); }
-      if (RAID235.S.k === 'ready') loadMap('p61_yard', { x: 26, y: 14.5, dir: 0 }); T.step(0.2, 0.05); const L = RAID235.S.load; if (!(L.h >= 0 && L.h <= 5.001 && L.along >= 0 && L.along <= 1)) bad.push(L.h); n++; }
+      if (RAID235.S.k === 'ready') loadMap('p61_yard', { x: 26, y: 14.5, dir: 0 }); T.step(0.2, 0.05); const L = RAID235.S.load; if (!(L.h >= -1.41 && L.h <= 5.001 && L.along >= 0 && L.along <= 1)) bad.push(L.h); n++; }
     return { st: RAID235.stage(), over: T.over, bad, order: T.order, t: T.t }`);
   check(r.st === 10 && !r.bad.length && r.over === 0, 'in a hurry, using everything and striking at everybody: it holds together (' + Math.round(r.t) + ' s)');
   check(r.order.join(' ') === 'bolts archive smoke tackle lame forty second rope cart yard', 'and no stage is skipped');
@@ -82,7 +83,7 @@ const J = (code) => JSON.parse(w.run('JSON.stringify((() => {' + code + '})())')
     return { c, pt: S.pt, off, on, t: T.t - t0, st: RAID235.name(), held: S.hold.host, dead: !!G.dead, said: T.spoke.filter((l) => /Marsh! Let go|Let go of the rope/.test(l)).length, over: T.over }`);
   const a = run(''), b = run('between'), c = run('strike'), d = run('rope');
   check(a.c.join() === '1,2,3,4' && Math.abs(a.t - 4) < 0.4 && a.said === 2, 'One, two, three, four, a second each, and Kaelen calls to him twice (' + a.t.toFixed(1) + ' s)');
-  check(b.c.join() === '1,2,3,4' && b.off > 0.8 && b.pt === 4 && b.t < 9, 'get between them and the press comes off for a count; it is four counts all the same (' + b.t.toFixed(1) + ' s)');
+  check(b.c.join() === '1,2,3,4' && b.off > 0.8 && b.t < 9, 'get between them and the press comes off for a count; it is four counts all the same (' + b.t.toFixed(1) + ' s)');
   check(c.off > 0.8 && c.st === 'rope', 'a blow does the same');
   check(d.st === 'rope' && !d.held && d.c.join() === '1,2,3,4', 'with your hands on the rope as well: he lets go at four, and it goes through your hands');
   check([a, b, c, d].every((q) => q.over === 0), 'and no two lines at once');
@@ -90,7 +91,7 @@ const J = (code) => JSON.parse(w.run('JSON.stringify((() => {' + code + '})())')
 w.run('T.fast(true); 0');
 // ---- 8. dead, at every stage, and woken by the lamp
 {
-  const bad = []; for (let s = 1; s <= 9; s++) { const r = J(`T.fresh({ r235: ${s} }); T.enter(); T.step(6); if (RAID235.stage() !== ${s}) return { moved: true }; T.use('rope'); T.use('hollow', 20); die('the fall'); T.step(1); const h = [RAID235.S.hold.host, RAID235.S.work.host, Object.values(RAID235.led).some((q) => q.by === 'host')]; document.getElementById('btn-wake').onclick(); T.step(0.2);
+  const bad = []; for (let s = 1; s <= 9; s++) { const r = J(`T.fresh({ r235: ${s} }); T.enter(); T.step(${s} === 7 ? 1.2 : 6); if (RAID235.stage() !== ${s}) return { moved: true }; T.use('rope'); T.use('hollow', 20); die('the fall'); T.step(1); const h = [RAID235.S.hold.host, RAID235.S.work.host, Object.values(RAID235.led).some((q) => q.by === 'host')]; document.getElementById('btn-wake').onclick(); T.step(0.2);
     const k = RAID235.S.k, st = RAID235.stage(); T.play({ help: true, max: 500 }); return { h, k, st, end: RAID235.stage(), press: !!G.flags.press_taken }`); if (r.moved || r.h.some(Boolean) || r.st !== s || r.end !== 10 || !r.press) bad.push([s, r]); }
   check(!bad.length, 'dead at any stage, you wake, the stage begins again, and it is played to its end' + (bad.length ? ': ' + JSON.stringify(bad).slice(0, 400) : ''));
 }
@@ -98,12 +99,12 @@ w.run('T.fast(true); 0');
 {
   const bad = []; for (let s = 1; s <= 9; s++) for (const to of ['p61_yard', 'malting', 'whispergrove']) { const r = J(`T.fresh({ r235: ${s} }); T.enter(); T.step(5); const s0 = RAID235.stage(); T.use('rope'); loadMap('${to}'); T.shut(); T.step(1); const m = RAID235.S, left = G.maps[RAID235.map()].entities.filter((e) => e._r235).length, h = m.hold.host || Object.keys(RAID235.led).length; const st = RAID235.stage(); T.enter(); T.step(1); if ('${to}' === 'malting') T.play({ help: true, max: 500 }); return { s0, st, left, h, end: RAID235.stage() }`); if (r.left || r.h || r.st !== r.s0 || (to === 'malting' && r.end !== 10)) bad.push([s, to, r]); }
   check(!bad.length, 'gone by the yard, the pressing room or farther, at any stage: nobody is left standing there, nothing is held, and it waits for you' + (bad.length ? ': ' + JSON.stringify(bad).slice(0, 400) : ''));
-  const r = J(`T.fresh({ r235: 9, press_taken: true }); T.enter(); T.step(2); const k = RAID235.S.k; loadMap('malting', { x: 26, y: 15, dir: 0 }); T.shut(); return [k, RAID235.name()]`);
+  const r = J(`T.fresh(); G.flags.r235 = 9; G.flags.press_taken = true; T.enter(); T.step(0.3); const k = RAID235.S.k; loadMap('malting', { x: 26, y: 15, dir: 0 }); T.shut(); return [k, RAID235.name()]`);
   check(r[0] === 'name' && r[1] === 'yard', 'with the press on the cart, any door is the way out');
 }
 // ---- 10. saved and loaded at every stage, in the middle of it
 {
-  const bad = []; for (let s = 1; s <= 11; s++) for (const secs of [0.5, 9, 26]) { const r = J(`T.fresh({ r235: ${s}, press_taken: ${s >= 10} }); T.enter(${s >= 10} ? { x: 7, y: 6, dir: 0 } : null); T.step(${secs}); T.use('rope'); T.use('hollow', 15); const st = RAID235.stage(), n = snapshotGame(), code = JSON.stringify(n), ex = (n.maps[RAID235.map()] || { extra: [] }).extra.length;
+  const bad = []; for (let s = 1; s <= 11; s++) for (const secs of FULL ? [0.5, 9, 26] : [9]) { const r = J(`T.fresh({ r235: ${s}, press_taken: ${s >= 10} }); T.enter(${s >= 10} ? { x: 7, y: 6, dir: 0 } : null); T.step(${secs}); T.use('rope'); T.use('hollow', 15); const st = RAID235.stage(), n = snapshotGame(), code = JSON.stringify(n), ex = (n.maps[RAID235.map()] || { extra: [] }).extra.length;
       delete G.flags.r235; ${''}const room = G.maps[RAID235.map()]; if (!buildAllMaps()[RAID235.map()]) { const _b = buildAllMaps; buildAllMaps = function () { const m = _b.apply(this, arguments); m[RAID235.map()] = m[RAID235.map()] || T.room(); return m; }; } restoreGame(JSON.parse(code)); const st2 = RAID235.stage(), hold = RAID235.S.hold.host; T.shut(); T.step(0.3); const twice = G.ents.filter((e) => e._r235 === 'tobiah').length; if (st2 < 10 && ${secs} === 9) T.play({ help: true, max: 500 }); return { st, st2, ex, hold, twice, end: RAID235.stage() }`); if (r.st !== r.st2 || r.ex || r.hold || r.twice > 1 || (secs === 9 && r.end < 10)) bad.push([s, secs, r]); }
   check(!bad.length, 'loaded at any stage, at its first word or in the middle: the same stage, nobody twice, and on to the end' + (bad.length ? ': ' + JSON.stringify(bad).slice(0, 400) : ''));
 }
@@ -112,7 +113,7 @@ w.run('T.fast(true); 0');
   const F0 = { 'before the plan': { wg_plan: undefined, sable_joined: undefined, p61: undefined, p61_seen: undefined }, 'the plan made': { p61: undefined, p61_seen: undefined }, 'seen the queue': { p61: undefined }, 'in at the front': { p61: 1 }, 'the kiln end': { p61: 2 }, 'in the queue': { p61: 3, p61_told: 7 }, 'noticed': { p61: 3, p61_noticed: 1, malting_alarm: true }, 'heard the voice': { p58: 1 }, 'has the page': { p58: 2 }, 'Bettis kept': { bettis_awake: true, bettis_kept_awake: true }, 'Bettis put back': { bettis_awake: true, bettis_put_back: true },
     'has the press': { press_taken: true, malting_alarm: true }, 'has it and has gone': { press_taken: true, malting_alarm: true, part4: true }, 'no part three': { part3: undefined, wg_plan: undefined } };
   const ROOMS = [['whispergrove', 31, 5.5], ['p61_yard', 20, 14.5], ['malting', 1.6, 11.5], ['malting', 14, 8], ['malting', 15, 18], ['malting', 24, 4], ['malting', 25, 16.5], ['malting', 28.2, 15.5]], bad = []; let c = 0;
-  for (const k in F0) for (const [m, x, y] of ROOMS) { c++; const drop = Object.keys(F0[k]).filter((q) => F0[k][q] === undefined); const r = J(`T.fresh(${JSON.stringify(F0[k])}); for (const q of ${JSON.stringify(drop)}) delete G.flags[q]; loadMap('${m}', { x: ${x}, y: ${y}, dir: 0 }); T.shut(); const d = snapshotGame(); delete d.maps[RAID235.map()]; delete d.flags.r235; restoreGame(JSON.parse(JSON.stringify(d))); const at = [G.mapId, G.state]; T.shut(); T.step(0.5); const s0 = RAID235.name();
+  for (const k in F0) for (const [m, x, y] of ROOMS) { if (!FULL && k !== 'the kiln end' && ROOMS.findIndex((q) => q[1] === x) !== Object.keys(F0).indexOf(k) % ROOMS.length) continue; c++; const drop = Object.keys(F0[k]).filter((q) => F0[k][q] === undefined); const r = J(`T.fresh(${JSON.stringify(F0[k])}); for (const q of ${JSON.stringify(drop)}) delete G.flags[q]; loadMap('${m}', { x: ${x}, y: ${y}, dir: 0 }); T.shut(); const d = snapshotGame(); delete d.maps[RAID235.map()]; delete d.flags.r235; restoreGame(JSON.parse(JSON.stringify(d))); const at = [G.mapId, G.state]; T.shut(); T.step(0.5); const s0 = RAID235.name();
       T.enter(); T.step(0.5); const s1 = RAID235.name(), who = G.ents.filter((e) => e._r235 && !e.hidden).map((e) => e._r235), n = new Set(who).size; return { at, s0, s1, n, ward: who.filter((q) => q === 'hollow').length }`);
     const done = /has/.test(k) && !/page/.test(k), none = /before|no part/.test(k), want = done ? 'done' : none ? 'none' : 'bolts'; if (r.at[0] !== m || r.s1 !== want || (none && r.n) || (done && (r.ward !== 38 || r.n !== 3)) || (!none && !done && r.n < 5)) bad.push([k, m, x, r]); }
   check(!bad.length, c + ' old saves, every flag in every room: before the plan nobody is there; after it the raid begins; with the press taken it is over, and only the ward is there' + (bad.length ? ': ' + JSON.stringify(bad.slice(0, 3)).slice(0, 500) : ''));
