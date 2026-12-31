@@ -226,6 +226,14 @@ const WAITING = {
     "the Tanner twins died",
     "But he is past seventy, and he is forty feet up a rope",
     "with his back against the deckhouse, and his legs stretched out in front of him",
+    "There are two lines to the close. The upper one goes up, and waits",
+    "<i>Now</i>, she thought. <i>Kael.</i>",
+    "Nothing came.",
+    "Kaelen pulled, once, and his ribs folded him over it.",
+    "It put up its hand then. It had the place where a hand would be",
+    "She had no breath to whistle with. She sang the last line in what voice she had",
+    "The great hand opened.",
+    "She heard it once. It had laid its hand on the left side of her face",
   ],
   'the story scenes (Phase 229 D)': [
     "There are twenty-two of them on deck and nowhe",
@@ -275,7 +283,12 @@ const WAITING = {
   ],
 };
 const ALL = Object.values(WAITING).flat();
-const WHOLE = new Set(["At fifteen", "Nan Ambry", "Eli Purley. Sam Purley.", "Joan Loveday. Esau Lidgett. Harrow, at the gate.", "The sixth milestone.", "The seventh milestone.", "The eighth milestone.", "\"Lyra-lark.\"", "Lyra-lark.", "\"Lyra-lark. Is that you?\"", "Through the grey thorn, a man's voice: \"Lyra-lark.\"", "The harbourmaster", "A fire of water-reed", "The Valley of Velocity is not wide.", "Leave him to it."]);
+const WHOLE = new Set(["At fifteen", "Nan Ambry", "Eli Purley. Sam Purley.", "Joan Loveday. Esau Lidgett. Harrow, at the gate.", "The sixth milestone.", "The seventh milestone.", "The eighth milestone.", "\"Lyra-lark.\"", "Lyra-lark.", "\"Lyra-lark. Is that you?\"", "Through the grey thorn, a man's voice: \"Lyra-lark.\"", "The harbourmaster", "A fire of water-reed", "The Valley of Velocity is not wide.", "Leave him to it.", "Nothing came.", "The great hand opened.", "<i>Now</i>, she thought. <i>Kael.</i>"]);
 const plain = (t) => String(t).replace(/\s+/g, ' ').trim();
 const waits = (t) => ALL.some((w) => (w.length < 40 && WHOLE.has(w) ? plain(t) === w : plain(t).includes(w)));
-module.exports = { WAITING, waits };
+// Recordings that no scene plays now, because the book's words changed on 30 Dec 2026: all voice work waits for the very end (the owner, that
+// night at 21:51). By name, so that nothing else can go silent unnoticed: a suite takes these from its list of the unheard, and no others.
+const SILENT = {
+  rite43: ['aldric_tube.rite.c10', 'aldric_tube.rite.c5', 'aldric_tube.rite.c2'],   // (at eleven the tube stops counting)
+};
+module.exports = { WAITING, waits, SILENT };

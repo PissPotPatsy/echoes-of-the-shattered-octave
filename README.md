@@ -20,6 +20,39 @@ Explore Oakhaven and the land past the Hedge, then sail the Drift-Kestrel to Whi
 
 > **What is still to be done, and where the books and the World Bible are kept:** [`HANDOVER.md`](HANDOVER.md).
 
+## Read the books
+
+<p align="center">
+  <a href="https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/"><img src="screenshots/readme/btn-read.png" alt="Read the books" height="64"></a>
+  &nbsp;
+  <a href="https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/downloads/shattered-octave-reader.html"><img src="screenshots/readme/btn-download.png" alt="Download the app as one file" height="64"></a>
+</p>
+
+<p align="center"><a href="https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/"><img src="screenshots/readme/reader-shelf.jpg" alt="The reading app's shelf: five coloured plates, one for each book, each with its own figure in sand" width="880"></a></p>
+
+All five books in one reading app: **[pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/)**. Each book is a metal plate, and the sand on it settles into its figure as you read. Scroll or turn pages, change the type and colours, search, highlight, keep notes, or have it read aloud. It keeps your place.
+
+**Put it on your phone or Chromebook.** Open the link in Chrome and press **Install the app**. If the button isn't there:
+
+- Android: Chrome's ⋮ menu, then *Add to Home screen*, then *Install*.
+- Chromebook: Chrome's ⋮ menu, then *Cast, save and share*, then *Install page as app*.
+
+After that it opens from its own icon, with no internet. Your place is kept on each device; to carry it to another, use *Settings*, *Save my place and notes to a file*, and load that file there.
+
+**Download the books**
+
+| Book | E-book, for any reading app |
+| --- | --- |
+| One, *The Silenced Province* | [Download](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/downloads/shattered-octave-book-1.epub) |
+| Two, *The Great Discord* | [Download](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/downloads/shattered-octave-book-2.epub) |
+| Three, *The Hall of Carriage* | [Download](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/downloads/shattered-octave-book-3.epub) |
+| Four, *The Relief Shift* | [Download](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/downloads/shattered-octave-book-4.epub) |
+| Five, *The Resonant Accord* | [Download](https://pisspotpatsy.github.io/echoes-of-the-shattered-octave/reader/downloads/shattered-octave-book-5.epub) |
+
+The one-file app is a web page with everything inside it: save it, then open it in Chrome. The app lives in [`reader/`](reader/). When a book changes, run `python3 story/tools/build_reader.py` and commit the result.
+
+<p align="center"><img src="screenshots/readme/reader-phone.jpg" alt="The reading app on a phone: the shelf, a chapter's opening plate, and a page of text" width="720"></p>
+
 ## See it move
 
 <table>
@@ -69,7 +102,25 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: a shift, a door, and three fights changed
+## New: Kaelen and Lyra, as the books have them
+
+<table>
+<tr>
+<td width="42%"><img src="screenshots/p229-coat.jpg" alt="Lyra: small, dark-haired, a rag round her right hand, in a captain's long coat too big for her"></td>
+<td width="58%"><img src="screenshots/p229-kaelen.jpg" alt="Kaelen in the scenes of the story, his left arm of glass bare and glowing"></td>
+</tr>
+<tr>
+<td>Lyra is painted new: small, dark, a rag round the hand her slate cut, and a captain's coat after the ring.</td>
+<td>Kaelen fights "like a man breaking up a wall", and his arm answers what is near.</td>
+</tr>
+</table>
+
+- **Both of them move, fight and follow in ways of their own,** and do in every scene what the book has them do.
+- **The Stray hunts.** It comes looking for you by what it sees and hears, and can be lost.
+- **The words match the books,** which were strengthened on 30 December: about 115 places. Changed lines are silent until the voices are made, at the very end.
+- **Sharper paint** on seven figures, cut from their full-size paintings at no cost in speed.
+
+## Also new: a shift, a door, and three fights changed
 
 Six workers of black slag walk their last shift in the Nine Hundred's Wall, and each has a tool to give you. The shut vault has a door in Oakhaven's burying ground. And three of the last voices no longer fight like anything else: the floor opens where you have stood, a Stray lets you fall in beside it, and a Wearer's voice is never where the Wearer is.
 

@@ -144,7 +144,7 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
         const rig = PAINTFOLK.rigFor('proctor', Engine.sprites.proctor), q = PIXELFOLK.pose('legionnaire', 'idle', 0);
         return { has: PIXELFOLK.has('proctor') || PIXELFOLK.has('proctor214'), auto: rig && rig.auto, ids: PAINTFOLK.ids().join(','), grip: q.wp.grip, len: q.P.armR.len, render: PIXELFOLK.render('proctor214', 'idle', 0, 0) };
       });
-      assert.equal(r.has, false); assert.equal(r.auto, 'robe'); assert.equal(r.ids, 'kaelen,townsman,legionnaire,lyra');
+      assert.equal(r.has, false); assert.equal(r.auto, 'robe'); assert.equal(r.ids, 'kaelen,townsman,legionnaire');   // (Phase 229: Lyra is a figure of her own, js/figs229b.js)
       assert.equal(r.grip, undefined); assert.equal(r.len, undefined); assert.equal(r.render, null);
     });
 

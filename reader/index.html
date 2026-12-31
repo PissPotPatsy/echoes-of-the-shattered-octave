@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Echoes of the Shattered Octave</title>
+<meta name="claude:search" content="An e-book reader for the five-book fantasy series Echoes of the Shattered Octave. It opens on a shelf of five coloured plates with sand figures that settle as each book is read. A person reads by scrolling or turning pages, highlights lines, leaves notes, searches, listens, and changes the type and colours. The place in each book is kept in step between devices.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#8a3022">
+</head>
+<body>
+
+<main id="shelf" class="view">
+  <header class="top">
+    <h1>Echoes of the Shattered Octave</h1>
+    <nav>
+      <a href="#search">Search</a>
+      <a href="#notes">Notes</a>
+      <button type="button" data-do="settings">Settings</button>
+    </nav>
+  </header>
+  <div id="bands"></div>
+</main>
+
+<main id="book" class="view" hidden></main>
+
+<main id="read" class="view" hidden>
+  <header id="rtop" class="bar">
+    <a id="rback" class="ic" aria-label="Contents" title="Contents"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <a id="rwhere"></a>
+    <button id="rlisten" class="ic" type="button" data-do="listen" aria-label="Read aloud" title="Read aloud" hidden><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/></svg></button>
+    <button class="ic aa" type="button" data-do="settings" aria-label="Type and colours" title="Type and colours">Aa</button>
+  </header>
+  <div id="pager"><article id="text"></article></div>
+  <footer id="rfoot" class="bar"><span id="rleft"></span><span id="rpage"></span><i id="rline"></i></footer>
+</main>
+
+<main id="notes" class="view plain" hidden></main>
+
+<main id="search" class="view plain" hidden>
+  <header class="top"><a class="ic" href="#" aria-label="Shelf" title="Shelf"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Search</h1></header>
+  <form id="sform">
+    <input id="sq" type="search" placeholder="A word or a phrase" aria-label="Search for" autocomplete="off">
+    <select id="sb" aria-label="Where to search"><option value="0">All five books</option><option value="1">Book One</option><option value="2">Book Two</option><option value="3">Book Three</option><option value="4">Book Four</option><option value="5">Book Five</option></select>
+    <button class="btn">Search</button>
+  </form>
+  <p id="sinfo" class="soft" role="status"></p>
+  <div id="sres"></div>
+</main>
+
+<div id="selbar" hidden><button type="button" data-do="mark">Highlight</button><button type="button" data-do="note">Add a note</button></div>
+<div id="talk" hidden><button type="button" data-do="talkback" aria-label="Back a paragraph"><svg viewBox="0 0 24 24"><path d="M18 6l-8 6 8 6zM6 6v12"/></svg></button><button type="button" data-do="talkpause" id="talkpause">Pause</button><button type="button" data-do="talknext" aria-label="On a paragraph"><svg viewBox="0 0 24 24"><path d="M6 6l8 6-8 6zM18 6v12"/></svg></button><button type="button" data-do="talkstop">Stop</button></div>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="noteDlg" aria-label="Note"><form method="dialog">
+  <blockquote id="nquote"></blockquote>
+  <textarea id="ntext" rows="5" placeholder="What did you think here?" aria-label="Your note"></textarea>
+  <div class="row"><button type="button" class="quiet" id="ndel">Remove</button><span class="gap"></span><button type="button" class="quiet" id="ncancel">Cancel</button><button class="btn" id="nsave">Save note</button></div>
+</form></dialog>
+
+<dialog id="setDlg" aria-label="Settings">
+  <div class="dhead"><h2>Settings</h2><button type="button" class="ic" data-do="closeset" aria-label="Close" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="setBody"></div>
+</dialog>
+
+<script src="sand.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

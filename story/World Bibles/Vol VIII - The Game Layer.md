@@ -1,6 +1,6 @@
 # World Bible Vol VIII — The Game Layer
 
-### What the Book One game adds to the world: what the owner has ruled, what follows the book, what was decided on the owner's behalf, and what is still only proposed. Compiled 29 October 2026; kept current phase by phase since (last: Phase 228, 29 December 2026).
+### What the Book One game adds to the world: what the owner has ruled, what follows the book, what was decided on the owner's behalf, and what is still only proposed. Compiled 29 October 2026; kept current phase by phase since (last: Phase 229, 30 December 2026).
 
 ---
 
@@ -2532,6 +2532,12 @@ Record: `story/Game Layer/Phase 146 - The Weeping Canopy over the Grove and unde
   - The Cordon (Synod containment, "restorative administration", four checkpoints, no one admitted, no one leaving because no one thinks to); Reyes (m, 40s, Synod) rotating his troops every three weeks because longer they stop eating, filing honest reports that are not read, and offering them; the field manual on the Hollows ("do not establish eye contact; do not respond to looping speech; withdraw"); the Synod's iron-grey and bronze. Status: **canon** (Vol II; Vol I; Book Two).
   - Which checkpoint (left unnamed; Phase 89's "north is Reyes's" never ruled, and Phase 90's recall order in his reports at the north checkpoint left for later); the road through the woods; the barrier, brush, hut, brazier and mess; the board of rotations; the four troopers and Trooper Hale; Reyes's further words; his weekly return of the fifth of Harvestmonth 419, ending with the question he asks at the end of every one. Status: **approved** (the owner, 7 Dec: the invented text accepted).
   - Non-hostile by the owner's condition ("so long as that does not affect anything negatively"): the design's alarm was dropped. Status: **ruled** (7 Dec).
+
+#### Phase 229: Kaelen and Lyra, the Stray that hunts, and the words of the changed books (30 Dec; `story/Game Layer/Phase 229 - Kaelen and Lyra, the Stray that hunts, and the words of the changed books (record).md`)
+- **Ruled (the owner, 30 Dec; `Rulings of 30 Dec 2026.md`):** the Stray comes looking for you; the sexton is Orrin Pale, as this volume has it; Lyra is painted new, by the book; the whetstone goes. Voice work waits until the game is complete.
+- **Canon it is built on:** Lyra, "small and dark and plainly dressed, with a rag wrapped round her right hand"; Kaelen, who "did not fight like a soldier. He fought like a man breaking up a wall"; his arm dark after hounds, then blazing; the Aegis that stops his blow at the ring because it hears two of her; the white shift, the thin gold gorget and the combed hair of the Rite; Captain Vane's coat after it (all Book One, as strengthened on 30 Dec 2026).
+- **Followed from the changed books:** the names on Kaelen's list; fifteen on the rope; "Lyra-lark"; the Tanner twins; Hew Callan, who stops, says his name once and goes back to the pump; the harbourmaster of the Tiers, who has no name.
+- **Invented [PROPOSED]:** the order of Kaelen's three blows; how long his arm is dark; that a press struck near him locks it for three seconds; the days his felt sleeve is worn; where a Stray goes when it has neither seen nor heard you.
 
 #### Phase 228: the slag-ghast, the vault's door, and four pairs parted (29 Dec; `story/Game Layer/Phase 228 - The slag-ghast, the vault's own door, and four pairs parted (record).md`)
 - **Ruled (the owner, 29 Dec, 19:23; `Rulings of 29 Dec 2026.md`):** painting 1 is the slag-ghast; the last of the nine is the sexton's mother; Muty may be quiet for a day; **one** bell escaped the Synod, and the rest of "every bell in the Reach" (Book One, l.410) went; the ember-blind may be shown before Nullday; the shut vault has a door in Oakhaven's burying ground; the second part of the office is not sung to Lyra before Book Two; most of an iron blow goes through a Quiet until it leans; the four near-alike pairs are changed.

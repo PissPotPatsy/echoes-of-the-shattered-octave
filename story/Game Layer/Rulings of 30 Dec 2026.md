@@ -44,3 +44,5 @@ What follows from it:
 - Nothing of the ending until he has read it.
 
 **21:09:** "when you are done there lets move on from paintings for now and get the rest of the game built". So: the hound and Lyra's white shift are finished, then no new paintings; what would want one is built with the pictures there are and listed for later. The rest of the game is built beside the rest of combat.
+
+**21:51**, asked whether the voice tool might be downloaded for fourteen changed lines: "we will do any voice work at the very end when the game is complete". So: nothing is downloaded and nothing recorded until then. New and changed lines are silent, with their words on the screen, and are listed for the end (`story/Game Layer/Voices to make at the end.md`).
