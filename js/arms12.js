@@ -241,8 +241,7 @@ const ARMS12 = (() => {
       say(`You drive the shield into ${nm}. It does not so much as shift.`, '', 2000);
       return true;
     }
-    const dmg = rndi(BAL.bash.dmg[0], BAL.bash.dmg[1]);
-    hurtEnemy(e, dmg, { by: 'host', kind: 'bash', x: Engine.cam.x, y: Engine.cam.y }); e.flash = true; setTimeout(() => { e.flash = false; }, 90);
+    const dmg = hurtEnemy(e, rndi(BAL.bash.dmg[0], BAL.bash.dmg[1]), { by: 'host', kind: 'bash', x: Engine.cam.x, y: Engine.cam.y }); e.flash = true; setTimeout(() => { e.flash = false; }, 90);
     try { if (typeof HUD11 === 'object' && HUD11.addNumber) HUD11.addNumber('hit', dmg, e); } catch (er) { /* presentation only */ }
     try { if (typeof FLOURISH11 === 'object' && FLOURISH11.hitstop) FLOURISH11.hitstop.fire(60, 'bash'); } catch (er) { /* presentation only */ }
     if (e.hp <= 0) { say(`Your shield-rim breaks ${nm}.`, '', 1800); killEnemy(e, false); return true; }

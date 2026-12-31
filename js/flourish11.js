@@ -116,20 +116,12 @@ const FLOURISH11 = (() => {
     HS.left = Math.max(HS.left, ms / 1000); HS.count++; HS.last = why; stats.hitstops++;
     return true;
   }
-  function isCrit(w, dmg) {
-    const p = G.player, bonus = Math.floor(((p && p.attrs && p.attrs.Strength) || 0) / 25);
-    return !!w && Array.isArray(w.dmg) && dmg > 0 && dmg >= w.dmg[1] + bonus;
-  }
   function wireCombat() {
     if (typeof attack === 'function') {
       const _attack = attack;
       attack = function () {
-        let before = 0, w = null;
-        try { w = currentWeapon(); before = BLOW230.mark(); } catch (e) { w = null; }
-        const r = _attack.apply(this, arguments);
-        try {
-          if (w) for (const dmg of BLOW230.foes(before).values()) if (dmg > 0 && isCrit(w, dmg)) { hitStop(HS.CRIT_MS, 'crit'); break; }
-        } catch (e) { console.warn('flourish11 crit read failed', e); }
+        const before = BLOW230.mark(), r = _attack.apply(this, arguments);
+        try { if (BLOW230.since(before).some(BLOW230.best)) hitStop(HS.CRIT_MS, 'crit'); } catch (e) { console.warn('flourish11 crit read failed', e); }
         return r;
       };
     }
@@ -616,7 +608,7 @@ const FLOURISH11 = (() => {
 
   return {
     settings: set, setSwitch, stats, on: { flourishes: flOn, hitstop: hsOn },
-    hitstop: { state: HS, fire: hitStop, isCrit },
+    hitstop: { state: HS, fire: hitStop },
     trail: { points: trailPoints, draw: drawTrail, materialOf, TINT, state: TRAIL },
     level: { fire: levelFlourish, state: LV, arpeggio: playArpeggio },
     banner: { enqueue: enqueueQuest, queue: BN.queue, state: BN, TABLE, nameFromJournal, scan: scanFlags, pump: bannerPump },

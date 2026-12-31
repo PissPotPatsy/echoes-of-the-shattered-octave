@@ -144,15 +144,9 @@ const NINETEEN226 = (() => {
   function before(e) { const c = cam(); if (!guestTurn()) { HV.x = c.x; HV.y = c.y; } const o = e.m226; if (o && held(e)) { if (/^(lean|heave)$/.test(o.k)) next(e); else if (o.k === 'reach') act(e, 'tramp'); } }
 
   // ---------------------------------------------------------------- struck: bent over the chain, a blow counts twice
-  // yours, and your partner's (js/game.js ownTakes, which tells the number)
-  function takes(e, dmg) { if (!spent(e)) return dmg; st.doubled++; once('twice', () => both(TX.twice, 'good')); return dmg * B.open; }
-  // a companion's, which tells none: while fn deals it their health stands at half, so every rule of a kill is the game's own
   const spent = (e) => alive(e) && !!e.m226 && e.m226.k === 'slack' && !(e.stun > 0);
-  let within = false;
-  function doubled(fn) {
-    if (within || isGuest() || !G.ents) return fn(); const L = G.ents.filter(spent); if (!L.length) return fn(); const was = L.map((e) => e.hp); for (const e of L) e.hp /= B.open; within = true;
-    try { return fn(); } finally { within = false; L.forEach((e, i) => { const hit = e.hp < was[i] / B.open - 1e-9; if (!e.dead) e.hp *= B.open; if (hit) { st.doubled++; if (!e.dead) once('twice', () => both(TX.twice, 'good')); } }); }
-  }
+  const open = (e) => (spent(e) ? B.open : 0);                     // (js/blow230.js: yours, your partner's and a companion's)
+  const struck = (b) => { if (b.how.open > 0 && kindOf(b.e)) { st.doubled++; if (b.e.hp > 0) once('twice', () => both(TX.twice, 'good')); } };
 
   // ---------------------------------------------------------------- to the ear, on each page by what they are doing
   function from(e, fn) { let was = null, k = false; try { was = SPATIAL.current; SPATIAL.current = e; k = true; } catch (err) { /* not placed */ } try { fn(); } finally { if (k) SPATIAL.current = was; } }
@@ -194,7 +188,7 @@ const NINETEEN226 = (() => {
       if (alive(e)) { try { before(e); if ((e.state === 'idle' || e.state === 'investigate') && !held(e)) { e.wanderT = 1; delete e.investigation; e.state = 'idle'; goes(e, dt); if (e.state === 'chase') return undefined; } } catch (err) { warnOnce('before', err); } } return _eu.apply(this, arguments);
     };
     const _up = update; update = function (dt) { const r = _up.apply(this, arguments); try { if (dt > 0 && G.state === 'play' && G.map && G.player) tick(dt); } catch (e) { warnOnce('tick', e); } return r; };
-    if (typeof partyHit === 'function') { const _ph = partyHit; partyHit = function () { const a = arguments; return doubled(() => _ph.apply(this, a)); }; }
+    BLOW230.listen(struck);
     if (typeof QUIET224 !== 'undefined' && QUIET224 && QUIET224.pace) { const _p = QUIET224.pace; QUIET224.pace = (host) => _p(host) * ((host ? W.guest > 0 : isGuest() && far && far.w) ? B.pace : 1); }
     const _dh = drawHUD; drawHUD = function () { try { draw(); } catch (e) { warnOnce('draw', e); } return _dh.apply(this, arguments); };   // (before the hands: the floor is behind them)
     const sy = SY(), q2 = (v) => Math.round(v * 100) / 100, num = (v) => typeof v === 'number' && Number.isFinite(v); if (sy && sy.extend) sy.extend('s226d', {
@@ -204,7 +198,7 @@ const NINETEEN226 = (() => {
     const _lm = loadMap; loadMap = function () { reset(); return _lm.apply(this, arguments); };
     const _rg = restoreGame; restoreGame = function () { reset(); return _rg.apply(this, arguments); };
   }
-  FIGHTS225.add('nineteen', { step, code, heard, show, takes, LISTS });
+  FIGHTS225.add('nineteen', { step, code, heard, show, open, LISTS });
   try { wire(); } catch (e) { warnOnce('wiring', e); }
   return { lines, onLine, weighed, dim, bones, show, code, heard, reset, kindOf, B, TX, LISTS, DUR, st };
 })();

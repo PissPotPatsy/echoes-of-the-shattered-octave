@@ -779,9 +779,9 @@ function behindMult(e, w, fx, fy, who) {
   const p = who || G.player;
   return (w.behind === 4 || (p.advantages && p.advantages.backstabber) || (p.perks && p.perks.backstabber)) ? 4 : 3;
 }
-// (Phase 226) what a foe with a fight of its own takes of a blow that has landed (js/wearer226.js: what it has learned; js/nineteen226.js:
-// twice, over the slack chain). Asked here, before the blow is told, so that the number told is the number taken; js/partner19.js asks too
-function ownTakes(e, dmg) { const f = dmg > 0 && e.def && e.def.own && typeof FIGHTS225 !== 'undefined' ? FIGHTS225.of(e) : null; return f && f.takes ? f.takes(e, dmg) : dmg; }
+// (Phase 226) what a foe with a fight of its own takes of whatever hurts it (js/wearer226.js: what it has learned; js/slag228.js: hot, the half;
+// js/quiet226.js: what does not go through it). Asked in one place, hurtEnemy (js/blow230.js), for every blow, Song and fire alike
+function ownTakes(e, dmg, how) { const f = dmg > 0 && e.def && e.def.own && typeof FIGHTS225 !== 'undefined' ? FIGHTS225.of(e) : null; return f && f.takes ? f.takes(e, dmg, how || {}) : dmg; }
 function attack(dirLabel) {
   const p = G.player; const w = currentWeapon(); if (G.attack.t > 0 || G.song.t > 0) return;
   if (w.type === 'glass' && G.glassLock > 0) { msg('Your glass arm is locked rigid, ringing flat.', 'bad', 1500); return; }
@@ -825,17 +825,16 @@ function attack(dirLabel) {
   else if (d.armored && w.type !== 'glass') dmg = Math.max(1, dmg - 3);
   const behind = behindMult(e, w); if (behind > 1) dmg *= behind;
   if (d.coda) dmg = codaShield(e, dmg);
-  dmg = ownTakes(e, dmg);
-  const how = { by: 'host', kind: w.ranged ? 'shot' : 'swing', w, id: p.weapons[p.weapon], dir: dirLabel, x: c.x, y: c.y, behind };
-  hurtEnemy(e, dmg, how); e.flash = true; setTimeout(() => e.flash = false, 90);   // (Phase 230) the one place a blow is dealt: js/blow230.js
-  if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, c.x, c.y, false) && e.hp > 0) hurtEnemy(e, e.hp, how);   // (Phase 222) at its knee
+  const id = p.weapons[p.weapon], cx = { p, by: 'host', w, id, e, n: dmg, base: dmg / behind, behind, x: c.x, y: c.y };
+  const how = { by: 'host', kind: w.ranged ? 'shot' : 'swing', w, id, dir: dirLabel, x: c.x, y: c.y, behind, n0: dmg, best: w.dmg[1] > w.dmg[0] ? w.dmg[1] + Math.floor(p.attrs.Strength / 25) : 0 };
+  dmg = hurtEnemy(e, dmg + BLOW230.adds(cx), how); e.flash = true; setTimeout(() => e.flash = false, 90);   // (Phase 230) the one place a blow is dealt: js/blow230.js
+  if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, c.x, c.y, false) && e.hp > 0) hurtEnemy(e, e.hp, Object.assign({}, how, { kind: 'knee', n0: e.hp, best: 1 }));   // (Phase 222) at its knee
   if (w.type === 'glass') Audio_.sfx.glasshit(); else if (w.type === 'bronze') { Audio_.sfx.hit(e, w); Audio_.sfx.bell(); } else Audio_.sfx.hit(e, w);   // (Phase 207) what was struck, and with what
   Audio_.sfx.enemy(d, 'hurt');
   if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
-  const told = d.own && typeof FIGHTS225 !== 'undefined' ? FIGHTS225.told(e, dmg) : dmg;   // (Phase 226) what it takes of the blow, when that is not all of it
-  if (dmg > 0) msg(w.type === 'bolt' ? `Your bolt takes ${theName(d.name, false)} for ${told}.` : w.type === 'shot' ? `Your shot breaks on ${theName(d.name, false)} for ${told}.` : `Your ${dirLabel || 'blow'} lands on ${theName(d.name, false)} for ${told}.`, '', 1800);
+  if (dmg > 0) msg(w.type === 'bolt' ? `Your bolt takes ${theName(d.name, false)} for ${dmg}.` : w.type === 'shot' ? `Your shot breaks on ${theName(d.name, false)} for ${dmg}.` : `Your ${dirLabel || 'blow'} lands on ${theName(d.name, false)} for ${dmg}.`, '', 1800);
   if (behind > 1 && dmg > 0) msg(behind >= 4 ? 'From behind, unseen: four times the blow.' : 'From behind, unseen: three times the blow.', 'good', 2200);
-  if (e.hp <= 0) killEnemy(e, w.type === 'glass');
+  if (e.hp <= 0) killEnemy(e, w.type === 'glass'); else if (dmg > 0) BLOW230.then(cx);
 }
 
 // ---------------------------------------------------------------- songs

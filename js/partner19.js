@@ -512,14 +512,12 @@ const PARTNER19 = (function () {
     let behind = 1; if (typeof behindMult === 'function') behind = behindMult(e, w, S.x, S.y, p);   // (Phase 200) the blow from behind is the partner's too
     if (behind > 1) dmg *= behind;
     if (d.coda && typeof codaShield === 'function') dmg = withRng(() => codaShield(e, dmg));
-    if (typeof ownTakes === 'function') dmg = ownTakes(e, dmg);   // (Phase 226) and what a foe with a fight of its own takes of it (js/game.js)
     const how = { by: 'guest', kind: w.ranged ? 'shot' : 'swing', w, id: p.weapons[p.weapon], dir: label, x: S.x, y: S.y, behind };
-    hurtEnemy(e, dmg, how); e.flash = true; setTimeout(() => { e.flash = false; }, 90);
-    if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, S.x, S.y, true) && e.hp > 0) hurtEnemy(e, e.hp, how);   // (Phase 222) at its knee
-    threat(e, 1, dmg);
+    dmg = hurtEnemy(e, dmg, how); e.flash = true; setTimeout(() => { e.flash = false; }, 90);
+    if (d.machine && dmg > 0 && typeof MACHINES222 !== 'undefined' && MACHINES222 && MACHINES222.landed(e, w, S.x, S.y, true) && e.hp > 0) hurtEnemy(e, e.hp, Object.assign({}, how, { kind: 'knee', n0: e.hp, best: 1 }));   // (Phase 222) at its knee
     try { Audio_.sfx.hit(e, w); Audio_.sfx.enemy(d, 'hurt'); } catch (x) { /* sound only */ }   // (Phase 207) what was struck, and with what
     if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; e.p19t = 'guest'; e.p19r = B.AGGRO_RETHINK; }
-    if (dmg > 0) feed(fmt(TX.gLand, theName(d.name, false), d.own && typeof FIGHTS225 !== 'undefined' ? FIGHTS225.told(e, dmg) : dmg));
+    if (dmg > 0) feed(fmt(TX.gLand, theName(d.name, false), dmg));
     if (e.hp <= 0) partnerKill(e);
     return { ok: true, hit: true, dmg, target: e.type };
   }
@@ -1286,11 +1284,9 @@ const PARTNER19 = (function () {
     attack = function () {
       if (!S.active) return _at.apply(this, arguments);
       if (S.hostDown) return undefined;
-      const before = BLOW230.mark();
-      const r = _at.apply(this, arguments);
-      for (const [e, n] of BLOW230.foes(before)) if (n > 0) threat(e, 0, n);
-      return r;
+      return _at.apply(this, arguments);
     };
+    BLOW230.listen((b) => { if (S.active && (b.how.by === 'host' || b.how.by === 'guest')) threat(b.e, b.how.by === 'guest' ? 1 : 0, b.n); });   // (Phase 230) whatever either of you takes off it, a Song and a shield too
     const _cs = castSong;
     castSong = function () { if (S.active && S.hostDown) return undefined; return _cs.apply(this, arguments); };
     const _ia = interact;

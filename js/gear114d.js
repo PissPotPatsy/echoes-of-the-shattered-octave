@@ -191,7 +191,7 @@ const GEAR114D = (function () {
   const fint = (k) => { const v = Number(flags()[k]); return Number.isFinite(v) ? v : 0; };
   const player = () => (typeof G !== 'undefined' && G && G.player) || null;
   const heldId = () => { const p = player(); return p && Array.isArray(p.weapons) ? p.weapons[p.weapon] : null; };
-  const wearing = (id) => { const p = player(), a = ARMOR_DEFS[id]; return !!(p && a && p.armor && p.armor[a.slot] === id); };
+  const wearing = (id, who) => { const p = who || player(), a = ARMOR_DEFS[id]; return !!(p && a && p.armor && p.armor[a.slot] === id); };
   const callingOf = () => { const p = player(), c = p && p.cls && p.cls.id; return CALLINGS.includes(c) ? c : 'corsair'; };
   const pairFor = (keeper, calling) => (PAIRS[keeper] || {})[calling || callingOf()] || null;
   function quietNear() { if (typeof G === 'undefined' || !G.ents || typeof Engine === 'undefined') return false; const c = Engine.cam; for (const e of G.ents) if (e.kind === 'enemy' && !e.dead && !e.hidden && e.def && e.def.quiet && dist2(e.x, e.y, c.x, c.y) < 16) return true; return false; }
@@ -211,7 +211,7 @@ const GEAR114D = (function () {
       if (e.kind !== 'enemy' || e.dead || e.hidden || !e.def || !e.def.cacophony) continue;
       const dx = e.x - c.x, dy = e.y - c.y, dd = Math.sqrt(dx * dx + dy * dy);
       if (dd > w.reach || Math.abs(normAng(Math.atan2(dy, dx) - c.dir)) > 0.55 || !los(c.x, c.y, e.x, e.y)) continue;
-      let dmg = rndi(w.dmg[0], w.dmg[1]); if (typeof ownTakes === 'function') dmg = ownTakes(e, dmg); hurtEnemy(e, dmg, { by: 'host', kind: 'gear', id: 'p114g_bell', x: c.x, y: c.y }); e.stun = Math.max(e.stun || 0, 3);   // (Phase 226: what a foe with a fight of its own takes of it)
+      hurtEnemy(e, rndi(w.dmg[0], w.dmg[1]), { by: 'host', kind: 'gear', id: 'p114g_bell', x: c.x, y: c.y }); e.stun = Math.max(e.stun || 0, 3);
       e.flash = true; setTimeout(() => { e.flash = false; }, 90); n++;
       if (e.state === 'idle' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
       if (e.hp <= 0) killEnemy(e, false);
@@ -220,26 +220,28 @@ const GEAR114D = (function () {
     msg(n === 0 ? TX.bellNone : n === 1 ? TX.bellOne : TX.bellSome.replace('{0}', String(n)), n ? 'good' : '', 3000);
     void p;
   }
-  // after a blow: the piece's own effect on what it hit
-  function afterHit(e, dealt, id) {
-    if (!e || e.dead || !(dealt > 0)) return;
-    const d = e.def || {}; let extra = 0;
-    if (id === 'p114g_tile' && d.cacophony) extra = dealt * 0.6;
-    if (id === 'p114g_jar' && d.cacophony) extra = dealt * 0.5;
-    if (id === 'glass' && d.armored && wearing('a_p114g_vambrace')) extra = dealt * 0.6;
-    if (id === 'p114g_driver' && d.armored) extra = dealt / 3;
-    if (extra > 0) { extra = Math.max(1, Math.round(extra)); hurtEnemy(e, extra, { by: 'host', kind: 'gear', id }); stats.bonus += extra; }
-    if (id === 'p114g_mallet') e.stun = Math.max(e.stun || 0, 0.8);
-    if (id === 'p114g_maul') { e.stun = Math.max(e.stun || 0, 1.0); try { Audio_.sfx.bell(); } catch (er) { /* */ } }
-    if (id === 'p114g_rammer') {
-      e.stun = Math.max(e.stun || 0, 1.6);
-      try { const c = Engine.cam, dx = e.x - c.x, dy = e.y - c.y, l = Math.hypot(dx, dy) || 1; if (typeof moveWithSlide === 'function') moveWithSlide(e, dx / l, dy / l, e); } catch (er) { /* a wall is in the way */ }
-    }
-    if (e.hp <= 0 && !e.dead) killEnemy(e, id === 'glass');
-  }
+  // a swing of it that lands: what the piece adds, and what it does to a foe left standing (js/blow230.js, for either of you)
+  const piece = {
+    adds({ e, id, n, p }) {
+      const d = e.def || {}; let extra = 0;
+      if (id === 'p114g_tile' && d.cacophony) extra = n * 0.6;
+      if (id === 'p114g_jar' && d.cacophony) extra = n * 0.5;
+      if (id === 'glass' && d.armored && wearing('a_p114g_vambrace', p)) extra = n * 0.6;
+      if (id === 'p114g_driver' && d.armored) extra = n / 3;
+      if (extra > 0) stats.bonus += Math.max(1, Math.round(extra)); return extra;
+    },
+    then({ e, id, x, y }) {
+      if (id === 'p114g_mallet') e.stun = Math.max(e.stun || 0, 0.8);
+      if (id === 'p114g_maul') { e.stun = Math.max(e.stun || 0, 1.0); try { Audio_.sfx.bell(); } catch (er) { /* */ } }
+      if (id === 'p114g_rammer') {
+        e.stun = Math.max(e.stun || 0, 1.6);
+        try { const dx = e.x - x, dy = e.y - y, l = Math.hypot(dx, dy) || 1; if (typeof moveWithSlide === 'function') moveWithSlide(e, dx / l, dy / l, e); } catch (er) { /* a wall is in the way */ }
+      }
+    },
+  };
 
   function wire() {
-    defs();
+    defs(); BLOW230.piece(piece);
     if (typeof attack === 'function') { const _a = attack; attack = function () {
       let id = null, w = null; try { id = heldId(); w = (typeof WEAPONS !== 'undefined' && id) ? WEAPONS[id] : null; } catch (e) { return _a.apply(this, arguments); }
       const mine = !!(id && WEAPON_DEFS[id]) || (id === 'glass' && wearing('a_p114g_vambrace'));
@@ -254,10 +256,8 @@ const GEAR114D = (function () {
       }
       let swapped = null;
       if (id === 'p114g_rcarbine' && foeWithin(1.6)) { swapped = WEAPONS[id]; WEAPONS[id] = BAYONET; msg(TX.bayonet, '', 1200); }
-      const before = BLOW230.mark();
       let r;
       try { r = _a.apply(this, arguments); } finally { if (swapped) WEAPONS[id] = swapped; }
-      try { for (const [e, n] of BLOW230.foes(before)) if (n > 0) { afterHit(e, n, swapped ? 'bayonet' : id); break; } } catch (e) { warnOnce('hit', e); }
       return r;
     }; }
     // a Lead Brother's Hood: Songs make half the noise; the Listening-Jar: Songs cost a third less Voice

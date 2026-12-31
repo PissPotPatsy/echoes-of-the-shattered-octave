@@ -248,22 +248,16 @@ const GEAR87 = (function () {
     if (typeof attack === 'function') {
       const _at = attack;
       attack = function () {
-        const t0 = G.attack && G.attack.t, before = BLOW230.mark();
+        const t0 = G.attack && G.attack.t;
         const r = _at.apply(this, arguments);
         try {
           const wid = G.player.weapons[G.player.weapon], w = WEAPONS[wid] || {};
-          for (const [e, n] of BLOW230.foes(before)) {
-            if (e.dead || !(n > 0)) continue;
-            let k = 0;
-            if (e.type === 'golem' && special('golem')) k += 0.3;
-            if (FLINT.includes(wid) && special('flint')) k += 0.15;
-            if (k) { hurtEnemy(e, Math.max(1, Math.round(n * k)), { by: 'host', kind: 'gear', id: wid }); if (e.hp <= 0 && !e.dead && typeof killEnemy === 'function') killEnemy(e, false); }
-          }
           if (w.ranged && special('deck') && G.attack && !(t0 > 0) && G.attack.t > 0) { G.attack.t *= 0.67; G.attack.dur = G.attack.t; }
         } catch (er) { warnOnce('strike', er); }
         return r;
       };
     }
+    BLOW230.piece({ adds: (c) => (c.e.type === 'golem' && special('golem', c.p) ? c.n * 0.3 : 0) + (FLINT.includes(c.id) && special('flint', c.p) ? c.n * 0.15 : 0) });   // (Phase 230) counted in the blow, and in its number
     // Synod cover: three Registry pieces (or three of the Proctors') are taken for a clerk, as the robes are
     if (typeof wearingDisguise === 'function') {
       const _wd = wearingDisguise;

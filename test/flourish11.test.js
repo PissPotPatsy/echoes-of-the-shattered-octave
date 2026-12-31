@@ -111,7 +111,8 @@ const SHOTS = process.env.SHOTS || '';
       reset(); G.player.hpMax = G.player.hp = 100; UPG.blocking = false; UPG.parryWindow = 0; UPG.parryCool = 0; GUARD.state.inMelee = true; damagePlayer(5, 'Test foe'); GUARD.state.inMelee = false;
       check(S.left === 0, 'an unguarded hit does not freeze'); check(G.player.hp === 95, 'and still hurts');
       // a landed non-critical blow does not freeze; a critical one does
-      reset(); const w = WEAPONS.sword, top = w.dmg[1] + Math.floor(G.player.attrs.Strength / 25); check(!FLOURISH11.hitstop.isCrit(w, top - 1) && FLOURISH11.hitstop.isCrit(w, top) && !FLOURISH11.hitstop.isCrit(w, 0), 'critical = the top of the weapon range');
+      reset(); const w = WEAPONS.sword, top = w.dmg[1] + Math.floor(G.player.attrs.Strength / 25); const hard = (n, open) => BLOW230.best({ n, how: { best: top, n0: n, open: open || 0 } });   // (Phase 230) js/blow230.js answers it for all
+      check(!hard(top - 1) && hard(top) && !hard(0) && hard(2, 1.5) && !BLOW230.best({ n: top, how: { best: top, n0: 3, open: 0 } }), 'a hard blow = the top of the weapon range, or one at something that stood open; never what a piece adds');
       // reduce motion: no freeze, the clock keeps running
       reset(); GFX.reduceMotion = true; check(FLOURISH11.hitstop.fire(80, 'x') === false && S.left === 0, 'Reduce motion: no freeze'); GFX.reduceMotion = false;
       // switch off: no freeze

@@ -424,8 +424,8 @@ const GEAR201 = (function () {
   // which gifts are worn: worked out again only when a worn piece changes (asked many times a frame)
   const SLOTS = ['head', 'body', 'hands', 'feet', 'shield', 'cape'], NONE = Object.freeze({ any: false });
   let wKey = [], wMemo = NONE, wFor = null;
-  function wornG() {
-    const p = player(), a = p && p.armor; if (!a) return NONE;
+  function wornG(who) {
+    const p = who || player(), a = p && p.armor; if (!a) return NONE;
     let same = p === wFor; for (let i = 0; same && i < 6; i++) if (wKey[i] !== a[SLOTS[i]]) same = false;
     if (same) return wMemo;
     wFor = p; let out = null;
@@ -462,36 +462,38 @@ const GEAR201 = (function () {
     msg(n === 0 ? TX.coneNone : n === 1 ? TX.coneOne : TX.coneSome.replace('{0}', String(n)), n ? 'good' : '', 3000);
   }
   function hurtLine(e) { const full = Number(e.def && e.def.hp) || 0; if (!(full > 0) || e.dead) return; const k = e.hp / full; msg(k > 0.75 ? TX.hurt0 : k > 0.5 ? TX.hurt1 : k > 0.25 ? TX.hurt2 : TX.hurt3, '', 1800); }
-  // after a blow has landed: the piece's own effect on what it hit
-  function afterHit(e, dealt, id, w, behind) {
-    if (!e || e.dead || !(dealt > 0)) return;
-    const d = e.def || {}, g = w && w.g, wg = wornG(); let extra = 0;
-    const base = dealt / (behind > 1 ? behind : 1);
-    if (g === 'unblunt' && d.armored && !w.blunt) extra = 3;
-    // twice against the armoured, in all: the game already gives a blunt weapon half as much again (js/game.js attack)
-    if (g === 'arm2' && d.armored) extra = w.blunt ? base / 3 : base;
-    if (g === 'volt' && isVolt(e)) extra = base;
-    if (g === 'caco' && d.cacophony) extra = base * 0.67;
-    if (g === 'nth') { const k = (st.hits.get(e) || 0) + 1; st.hits.set(e, k); if (k % w.n === 0) extra = base; }
-    if (extra > 0) { extra = Math.max(1, Math.round(extra)); hurtEnemy(e, extra, { by: 'host', kind: 'gear', id }); stats.bonus += extra; }
-    if (g === 'stagger') e.stun = Math.max(e.stun || 0, 0.8);
-    if (g === 'stagarm') e.stun = Math.max(e.stun || 0, 1.0);
-    if (g === 'ring' && d.cacophony) { e.stun = Math.max(e.stun || 0, 1.0); try { Audio_.sfx.bell(); } catch (er) { /* */ } }
-    if (g === 'smoke') { e.stun = Math.max(e.stun || 0, 0.8); if (e.state === 'chase') { e.state = 'idle'; e.alertT = 0; } }
-    if (g === 'knock') { e.stun = Math.max(e.stun || 0, 1.6); try { const c = Engine.cam, dx = e.x - c.x, dy = e.y - c.y, l = Math.hypot(dx, dy) || 1; if (typeof moveWithSlide === 'function') moveWithSlide(e, dx / l * 0.5, dy / l * 0.5, e); } catch (er) { /* a wall is in the way */ } }
-    if (g === 'hook') { try { const c = Engine.cam, dx = c.x - e.x, dy = c.y - e.y, l = Math.hypot(dx, dy) || 1, step = Math.min(1.2, Math.max(0, l - 0.9)); if (step > 0 && typeof moveWithSlide === 'function') { moveWithSlide(e, dx / l * step, dy / l * step, e); msg(TX.hooked, '', 1400); } } catch (er) { /* a wall is in the way */ } e.stun = Math.max(e.stun || 0, 0.4); }
-    if (g === 'burn') { const b = st.burning.find((q) => q.e === e); if (b) b.t = 2; else st.burning.push({ e, t: 2, acc: 0 }); }   // one burn on a foe at a time
-    if (wg.flintStagger && FLINT.includes(id)) e.stun = Math.max(e.stun || 0, 0.8);
-    if (e.hp <= 0 && !e.dead) { killEnemy(e, id === 'glass'); return; }
-    if (wg.hurtSeen) hurtLine(e);
-  }
+  // a swing of it that lands: what the piece adds, and what it does to a foe left standing (js/blow230.js, for either of you)
+  const piece = {
+    adds({ e, id, n, base }) {
+      const w = WEAPON_DEFS[id], d = e.def || {}, g = w && w.g; let extra = 0;
+      if (g === 'unblunt' && d.armored && !w.blunt) extra = 3;
+      // twice against the armoured, in all: the game already gives a blunt weapon half as much again (js/game.js attack)
+      if (g === 'arm2' && d.armored) extra = w.blunt ? base / 3 : base;
+      if (g === 'volt' && isVolt(e)) extra = base;
+      if (g === 'caco' && d.cacophony) extra = base * 0.67;
+      if (g === 'nth') { const k = (st.hits.get(e) || 0) + 1; st.hits.set(e, k); if (k % w.n === 0) extra = base; }
+      if (extra > 0) stats.bonus += Math.max(1, Math.round(extra)); void n; return extra;
+    },
+    then({ e, id, p, by, x, y }) {
+      const w = WEAPON_DEFS[id], d = e.def || {}, g = w && w.g, wg = wornG(p);
+      if (g === 'stagger') e.stun = Math.max(e.stun || 0, 0.8);
+      if (g === 'stagarm') e.stun = Math.max(e.stun || 0, 1.0);
+      if (g === 'ring' && d.cacophony) { e.stun = Math.max(e.stun || 0, 1.0); try { Audio_.sfx.bell(); } catch (er) { /* */ } }
+      if (g === 'smoke') { e.stun = Math.max(e.stun || 0, 0.8); if (e.state === 'chase') { e.state = 'idle'; e.alertT = 0; } }
+      if (g === 'knock') { e.stun = Math.max(e.stun || 0, 1.6); try { const dx = e.x - x, dy = e.y - y, l = Math.hypot(dx, dy) || 1; if (typeof moveWithSlide === 'function') moveWithSlide(e, dx / l * 0.5, dy / l * 0.5, e); } catch (er) { /* a wall is in the way */ } }
+      if (g === 'hook') { try { const dx = x - e.x, dy = y - e.y, l = Math.hypot(dx, dy) || 1, step = Math.min(1.2, Math.max(0, l - 0.9)); if (step > 0 && typeof moveWithSlide === 'function') { moveWithSlide(e, dx / l * step, dy / l * step, e); if (by === 'host') msg(TX.hooked, '', 1400); } } catch (er) { /* a wall is in the way */ } e.stun = Math.max(e.stun || 0, 0.4); }
+      if (g === 'burn') { const b = st.burning.find((q) => q.e === e); if (b) { b.t = 2; b.by = by; } else st.burning.push({ e, t: 2, acc: 0, by }); }   // one burn on a foe at a time
+      if (wg.flintStagger && FLINT.includes(id)) e.stun = Math.max(e.stun || 0, 0.8);
+      if (wg.hurtSeen && by === 'host') hurtLine(e);
+    },
+  };
 
   function wire() {
-    defs();
+    defs(); BLOW230.piece(piece);
     if (typeof attack === 'function') { const _a = attack; attack = function () {
       let id = null, w = null, wg = NONE; try { id = heldId(); w = id ? WEAPON_DEFS[id] : null; wg = wornG(); } catch (e) { return _a.apply(this, arguments); }
       const glass = id === 'glass';
-      if (!w && !(wg.any && (wg.flintStagger || wg.hurtSeen || wg.quietBlows || (glass && (wg.glassQuiet || wg.glassSure))))) return _a.apply(this, arguments);
+      if (!w && !(wg.any && (wg.quietBlows || (glass && (wg.glassQuiet || wg.glassSure))))) return _a.apply(this, arguments);
       if (G.attack.t > 0 || G.song.t > 0) return undefined;
       const p = G.player;
       if (w && w.sung) {
@@ -511,14 +513,8 @@ const GEAR201 = (function () {
       // copper strikes no spark: in the magazines its shot is not the Watch's forbidden shot (js/rift100.js)
       let typed = null; const live = w && w.noSpark && typeof WEAPONS !== 'undefined' ? WEAPONS[id] : null;
       if (live && /^p100_halls$/.test(String(G.mapId || ''))) { typed = live.type; live.type = 'copper'; }
-      const before = BLOW230.mark();
       let r;
       try { r = _a.apply(this, arguments); } finally { st.noiseK = 1; if (sure && p.attrs) p.attrs.Agility = agi; if (typed != null) live.type = typed; }
-      try {
-        const L = BLOW230.since(before); for (const [e, n] of BLOW230.foes(before)) if (n > 0) {
-          const b = L.find((q) => q.e === e && q.how.behind); afterHit(e, n, id, w, b ? b.how.behind : 1); break;   // (what the game's own blow from behind made of it, Phase 200, is written on the blow)
-        }
-      } catch (e) { warnOnce('hit', e); }
       return r;
     }; }
     // Songs: the mufflers, the Reed's ward, the Cradle-Bell, the Powder-Grey Hood
@@ -624,7 +620,7 @@ const GEAR201 = (function () {
     // what a spark or a bill's cut goes on doing for a moment
     if (st.burning.length) for (let i = st.burning.length - 1; i >= 0; i--) {
       const b = st.burning[i]; b.t -= dt; b.acc += dt;
-      if (!b.e.dead && b.acc >= 1) { const n = Math.floor(b.acc); b.acc -= n; hurtEnemy(b.e, n, { by: 'host', kind: 'gear' }); stats.bonus += n; if (b.e.hp <= 0) killEnemy(b.e, false); }
+      if (!b.e.dead && b.acc >= 1) { const n = Math.floor(b.acc); b.acc -= n; hurtEnemy(b.e, n, { by: b.by || 'host', kind: 'gear', id: 'burn' }); stats.bonus += n; if (b.e.hp <= 0) killEnemy(b.e, false); }
       if (b.t <= 0 || b.e.dead) st.burning.splice(i, 1);
     }
     if (wg.any) {
