@@ -22,6 +22,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const hit = (dmg, parry) => { UPG.blocking = true; UPG.parryCool = 0.4; UPG.parryWindow = parry ? 0.2 : 0; GUARD.state.inMelee = true; try { damagePlayer(dmg, 'A test foe'); } finally { GUARD.state.inMelee = false; UPG.blocking = false; UPG.parryCool = 0; UPG.parryWindow = 0; } };
     p.armor = {}; p.hp = p.hpMax; p.fat = 20; hit(8, false); out.block = 20 - p.fat;
     p.fat = 20; hit(8, true); out.parry = 20 - p.fat;
+    p.fat = 3; hit(8, false); out.beaten = GUARD230.broken() && p.fat === 0; GUARD230.reset(); p.hp = p.hpMax;   // (Phase 230) the last of it spent: the guard is beaten down
     const ars = GEAR87.BY_ID.arsenal; p.armor = {}; for (const a of ars.armor) { const id = [].concat(a)[0]; p.armor[ARMOR[id].slot] = id; } if (!p.weapons.includes('longsword')) p.weapons.push('longsword'); p.weapon = p.weapons.indexOf('longsword');
     p.fat = 20; hit(8, false); out.kite = 20 - p.fat; out.kiteFull = GEAR87.special('kiteblock');
     p.armor = {}; p.fat = 0; UPG.parryCool = 0; triggerBlock(); out.winded = !UPG.blocking; p.fat = 20; triggerBlock(); out.guard = UPG.blocking; UPG.blocking = false; UPG.parryCool = 0; UPG.parryWindow = 0; p.hp = p.hpMax;
@@ -58,6 +59,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     return out;
   });
   check(r.block >= 4 && r.parry === 1, 'a full block costs fatigue (' + r.block + '), a parry a little (' + r.parry + ')');
+  check(r.beaten, 'a block that takes the last of your fatigue beats the guard down');
   check(r.kiteFull && r.kite === 0, 'the Synod Arsenal in full: blocks with the kite shield cost no fatigue');
   check(r.winded && r.guard, 'with no fatigue left you cannot raise your guard; with some, you can');
   check(r.leftBehind && r.came, 'a chasing enemy close by follows you through the door (named, still chasing); one far off does not');

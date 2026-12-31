@@ -349,9 +349,10 @@ const SHOTS = process.env.SHOTS || '';
         const hp0 = G.player.hp, f0 = SPK.stats.fired; Math.random = () => r; enemyUpdate(e1, 1 / 60); Math.random = rnd0;
         return { hurt: hp0 - G.player.hp, fired: SPK.stats.fired - f0, kind: SPK.list.length ? SPK.list[SPK.list.length - 1].kind : null };
       };
-      const slip = attempt(0, true), hit = attempt(0.999, true), noGuardSlip = attempt(0, false), noGuardHit = attempt(0.999, false), block = attempt(0, true, true);
-      check(slip.fired === 1 && slip.kind === 'parry' && slip.hurt === 0, 'a blow slipped inside the parry window sparks as a parry');
-      check(block.fired === 1 && block.kind === 'block' && block.hurt === 0, 'a blow slipped after the window, guard still up, sparks as a block');
+      const slip = attempt(0, true), hit = attempt(0.999, true), noGuardSlip = attempt(0, false), noGuardHit = attempt(0.999, false), block = attempt(0.999, true, true);
+      // (Phase 230) the parry's spark only on a parry: a blow you slipped never met the guard, and a blocked one is no parry (both sparked)
+      check(slip.fired === 0 && slip.hurt === 0, 'a blow slipped inside the parry window met no guard: no spark');
+      check(block.fired === 0 && block.hurt > 0 && block.hurt < noGuardHit.hurt, 'a blow blocked after the window does not spark as a parry');
       // with js/guard.js a blow that would land inside the parry window is turned aside instead: a parry, no damage
       check(hit.hurt === 0 && hit.fired === 1 && hit.kind === 'parry', 'a blow that would land inside the window is parried (guard.js)');
       check(noGuardHit.fired === 0 && noGuardHit.hurt > 0, 'a blow that lands sparks nothing');
@@ -367,11 +368,15 @@ const SHOTS = process.env.SHOTS || '';
       UPG.parryCool = 0; UPG.blocking = false; triggerBlock(); check(UPG.blocking && UPG.parryCool > 0 && UPG.parryWindow > 0, 'F raises the guard'); for (let i = 0; i < 40; i++) update(1 / 60);
       check(!UPG.blocking && UPG.parryCool === 0 && UPG.parryWindow === 0, 'the guard timers count down');
       // the documented key
-      G.state = 'play'; G.openPanel = null; UPG.parryCool = 0; UPG.blocking = false; window.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', bubbles: true })); check(UPG.blocking, 'the F key raises the guard');
+      G.state = 'play'; G.openPanel = null; UPG.parryCool = 0; UPG.blocking = false; window.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', bubbles: true })); check(UPG.blocking, 'the F key raises the guard'); window.dispatchEvent(new KeyboardEvent('keyup', { key: 'f', bubbles: true }));
       UPG.parryCool = 0; UPG.blocking = false; G.state = 'panel'; window.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', bubbles: true })); check(!UPG.blocking, 'not while a panel is open'); G.state = 'play';
+      // (Phase 230) and it raises it with the sparks switched off, and in the Original preset: the guard is not a look setting
+      const byKey = () => { GUARD230.reset(); window.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', bubbles: true })); const u = GUARD230.up(); window.dispatchEvent(new KeyboardEvent('keyup', { key: 'f', bubbles: true })); GUARD230.reset(); return u; };
+      MOTION10.setSwitch('parry', false); check(byKey(), 'the F key raises the guard with the sparks off'); MOTION10.setSwitch('parry', true);
+      PRESETS.apply('original'); check(byKey(), 'the F key raises the guard in the Original preset'); PRESETS.apply('medium');
       // the switch
-      MOTION10.setSwitch('parry', false); const off = attempt(0, true); check(off.fired === 0, 'parry sparks off: none'); MOTION10.setSwitch('parry', true);
-      PRESETS.apply('original'); const orig = attempt(0, true); check(orig.fired === 0, 'Original preset: none'); PRESETS.apply('medium');
+      MOTION10.setSwitch('parry', false); const off = attempt(0.999, true); check(off.fired === 0, 'parry sparks off: none'); MOTION10.setSwitch('parry', true);
+      PRESETS.apply('original'); const orig = attempt(0.999, true); check(orig.fired === 0, 'Original preset: none'); PRESETS.apply('medium');
       out.parry = { slip, block, hit };
 
       // ---- what the sparks look like: material, counts, noFlash, reduced motion, pixels, sound

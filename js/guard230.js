@@ -224,7 +224,7 @@
     try {
       if (ev.repeat || ev.ctrlKey || ev.metaKey || ev.altKey || !has() || !ev.key || typing(ev.target)) return;
       if (G.state !== 'play' || G.openPanel || G.dead || UPG.rebinding || ev.key.toLowerCase() !== key()) return;
-      st.code = ev.code || key(); press('key');
+      release('key'); st.code = ev.code || key(); press('key');   // (a key that comes down again was let go, wherever that was)
     } catch (e) { warnOnce('key', e); }
   });
   window.addEventListener('keyup', (ev) => { try { if (st.src.has('key') && ((ev.code && ev.code === st.code) || (ev.key && ev.key.toLowerCase() === key()))) { st.code = null; release('key'); } } catch (e) { warnOnce('key', e); } });
