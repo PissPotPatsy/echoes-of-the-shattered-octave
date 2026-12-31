@@ -343,7 +343,7 @@ const COURIERS = (function () {
     try {
       stamp();
       if (state.lastDay === null) state.lastDay = G.day;
-      else if (G.day !== state.lastDay) { state.lastDay = G.day; tryDeliver('day'); }
+      else if (G.day !== state.lastDay && canDeliverNow()) { state.lastDay = G.day; tryDeliver('day'); }
     } catch (e) { console.warn('couriers: tick failed', e); }
   }
 
