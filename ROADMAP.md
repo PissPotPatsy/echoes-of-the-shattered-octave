@@ -1520,9 +1520,9 @@ Festivals: kept, as a second layer under the Eight Feasts. Festivals follow the 
 - `[x]` **Foraging, Fishing & Harvesting**: Gather willow-bark, reed-pith, and moon-moss; fish at the Flume crossing and sunken pools; harvest raw Light-glass shards from glassrock veins.
 
 ### 2. Combat
-- `[x]` **Directional Melee (Daggerfall-style)**: Drag the mouse to choose **Thrust** (high accuracy, armor-piercing), **Slash Left/Right** (wide arc, bonus vs unarmored), or **Chop Down / Cut Up** (high damage, bonus stagger, lower accuracy).
+- `[x]` **Four cuts**: Drag the mouse and the weapon goes that way: thrust, slash, chop, cut up. It is the picture only; the *weapon* decides what a blow does. (Struck on 30 Dec 2026, Phase 230: a bonus for each cut. It was never built, and a phone or a controller could not choose.)
 - `[x]` **Blocking & Parrying (`Right-Click` / `F`)**: Raise your weapon or shield to block; time it within the parry window during an enemy's `_a1` wind-up frame to deflect the blow and stagger the attacker.
-- `[x]` **Enemy Weak Points**: Aim high or thrust accurately to strike the Steam Golem's open furnace, the Aegis Sentinel's violet chest-core, or a Proctor's hand-press.
+- `[x]` **Weak places**: Reached by where you stand and when, never by aiming high or low: a Steam Golem's knee and the Aegis's (Phase 222), a Chord-Warden's elbow (Phase 225), a bell's grille once it has stopped, a proctor's knee, and his hand while the press is in it (Phase 230). (Struck: the Golem's furnace and the Aegis's chest-core. Nobody strikes either in any book.)
 - `[x]` **Status Effects**:
   - **Bleeding**: Damage over time until bandaged or tended.
   - **Deafened**: Cannot cast Songs or hear enemy audio cues.
@@ -1530,7 +1530,7 @@ Festivals: kept, as a second layer under the Eight Feasts. Festivals follow the 
   - **Frightened**: Reduced attack accuracy and trembling view.
 - `[x]` **Expanded Ranged Weapons**: Rust Coast Crossbow, Glass-Shot Pistol, and **Throwing Knives** (silent, fast, retrievable).
 - `[x]` **Stealth Kills**: Backstab unaware (`idle`) enemies from behind for 3× critical damage (4× with Carder's Knife or throwing knives).
-- `[x]` **Enemy Morale**: Humanoid enemies call nearby allies on alert, flee at low health, and may surrender (offering sovereigns, lore, or their name for the Ledger).
+- `[x]` **Allies called**: Humanoid enemies call others near them on alert. (Struck on 30 Dec 2026: fleeing at low health, surrender, and buying it with coin, lore or a name. Nobody in the four books asks for quarter, and Legionnaires never run.)
 - `[x]` **Boss Phases**: The Wearer, the Requiem, the Phantom Weaver, and the Brood-Mother shift tactics, summon aid, or alter frequencies at 50% health.
 - `[x]` **Elite Named Enemies**: Veteran Legionnaires, Arch-Proctors, and Elder Hounds with distinct names, golden aura tint, higher stats, and guaranteed rare loot.
 - `[x]` **Arena / Trial of the Narrow**: Challenge room in the Under-hedge / Deep Woods with waves of enemies for unique rewards and titles.
