@@ -9,6 +9,7 @@
 // (design, for the builder).md).
 'use strict';
 const fs = require('node:fs');
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const URL_ = process.env.PREVIEW_URL || 'http://127.0.0.1:4228';
@@ -448,7 +449,7 @@ function verbatim(t, lines) {
       out.toBurst = T.until(() => T.last() && /It came apart four feet in front of her\./.test(T.last().b), 4000, 0.05);
       BOOTS125.input('song', false);
       const b = T.last(); out.struck = f.ring_struck === 'kaelen' && f.coda_done === true;
-      out.burst = ['Davin Hale, singing the fourth line of the harvest home.', 'Old Tam, going up for the high note he never once reached.', 'Ada Pellow, saying', 'A boy whistling a falling fifth with too much air in it.', 'Lyra\'s own voice, whole and warm and twenty-nine years old', 'And under all of it, rising up through it as the rest came apart, her father.'].every((s) => b.b.replace(/<\/?i>/g, '').includes(s));
+      out.burst = ['Davin Hale, singing the fourth line of the harvest home.', 'Old Tam, going up for the high note he never once reached.', 'Ada Pellow, saying', 'A boy whistling a falling fifth with too much air in it.', 'Lyra\'s own voice, whole and warm and thirty-three years old', 'And under all of it, rising up through it as the rest came apart, her father.'].every((s) => b.b.replace(/<\/?i>/g, '').includes(s));
       out.notTraveller = !/Two years of Kaelen|Your own voice/.test(b.b);
       out.naming = window.__msgs.filter((t) => /^(<i>)?Tobin Ashgrove\.(<\/i>)?$/.test(t)).length === 4 && T.heard(/Twenty feet\. Fifteen\./) && T.heard(/Ten feet\./);
       out.twoVoice = T.heard(/I know it's a two-voice part," said Lyra Ashgrove\./) && T.heard(/And she sang the coda alone\./);
@@ -483,7 +484,7 @@ function verbatim(t, lines) {
     });
     check(!!calling.rows && Object.values(calling.rows).length === 6 && Object.values(calling.rows).every(Boolean), '12. each calling has its before and after lines at its own moments and none at the others (' + JSON.stringify(calling.rows) + ')');
     check(!!calling.fr && calling.fr.length === 0 && calling.nMiss === 0, '12, 23. every calling line and every BOOTS125 text has French (' + calling.nMiss + ' of ' + calling.n + ' missing: ' + JSON.stringify(calling.miss) + ')');
-    const notInTsv = ((await page.evaluate(() => BOOTS125.TEXTS.slice())) || []).filter((s) => !tsvPairs.has(s));
+    const notInTsv = ((await page.evaluate(() => BOOTS125.TEXTS.slice())) || []).filter((s) => !tsvPairs.has(s) && !waits(s));
     check(notInTsv.length === 0, '23. every string in BOOTS125.TEXTS is in a TSV (' + notInTsv.length + ' not: ' + notInTsv.slice(0, 2).map((s) => s.slice(0, 50)).join(' | ') + ')');
 
     // ---------------------------------------------------------------- 13-17: old saves

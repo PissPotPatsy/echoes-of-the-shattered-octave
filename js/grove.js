@@ -23,10 +23,10 @@ function startPart3() {
   if (played) L.push(ASH50.TX.part3);
   else if (G.has('charts')) L.push('Kaelen reads Tobiah\'s charts by the binnacle lamp, and the margin of Revision Seven twice. That night he starts a list of names on a deck-beam, and understands that everyone who ever kept one before him was the Catalogue.');
   else L.push('That night Kaelen starts a list of names on a deck-beam, and understands that everyone who ever kept one before him was the Catalogue.');
-  L.push('On the third day the Spectral Woods come up out of the mist: silver willows, phosphorescent pools, lilac air. Under them is a marble city that never fell down, sunk a foot under its own lit water. Whisper-Grove, at dusk. The Kestrel holds at mast-height over the south landing and lets down a hundred feet of ladder.');
+  L.push('On the third day the Spectral Woods come up out of the mist: silver willows, phosphorescent pools, lilac air. Under them is a marble city that never fell down, sunk two feet under its own lit water. Whisper-Grove, at dusk. The Kestrel holds at mast-height over the south landing and lets down a hundred feet of ladder.');
   showEvent('Part Three — The Forgetting', L.join('<br><br>'), [{ t: 'Climb down into the water.', f: () => {
     journal('main', 'Part Three: The Forgetting. The Kestrel has put down over Whisper-Grove, the drowned capital of the Spectral Woods, where seventy-four thousand people forgot themselves in a few days in 416. Find the Veil scribe: she will be in the Sunken Court, north up the causeway, where the names are thickest.');
-    msg('A foot of warm, lit water. The Hollows walk their loops through it, and do not look up.', 'voice', 7000);
+    msg('Two feet of warm, lit water. The Hollows walk their loops through it, and do not look up.', 'voice', 7000);
   } }]);
 }
 
@@ -261,9 +261,9 @@ function talkBettis(e) {
   const f = G.flags;
   if (f.bettis_put_back) { msg('She sets the coat that is not there over her arm, and lifts it, and sets it down again. She is very peaceful about it.', 'voice', 5000); return; }
   if (f.bettis_kept_awake) { msg('They have carried Bettis Renn to the Kestrel.', 'voice', 4000); return; }
-  if (!f.sable_joined) { msg('A Hollow woman in a Whisper-Grove apron three years filthy stands by the press with a basket at her feet. Her hands keep making one small gesture, setting something down and picking it up again. The tag on her wrist reads WG-40,102.', 'voice', 7000); return; }
+  if (!f.sable_joined) { msg('A Hollow woman in a Whisper-Grove apron that has not been washed in three years stands by the press with a basket at her feet. Her hands keep making one small gesture, setting something down and picking it up again. The tag on her wrist reads WG-40,102.', 'voice', 7000); return; }
   const fr = sableFragments(G);
-  showEvent('A Hollow with a basket', `A woman of about forty stands by the press in a Whisper-Grove apron three years filthy, a basket at her feet, and her hands make one small gesture over and over: setting something down and picking it up again, the gesture of a woman putting a coat over her arm. The tag on her wrist reads WG-40,102. Sable knows it before she reads it. "Bettis Renn," she says. "Forty thousand one hundred and two. Her core is in the long-term rack, because her husband's was requisitioned and the pair were broken up, and the Office does not like to break a pair." She has ${fr} fragment${fr === 1 ? '' : 's'} left. "The press took it. The press can return it. Nobody in the Office ever has. Nobody ever put one back."`, [
+  showEvent('A Hollow with a basket', `A woman of about forty stands by the press in a Whisper-Grove apron that has not been washed in three years, a basket at her feet, and her hands make one small gesture over and over: setting something down and picking it up again, the gesture of a woman putting a coat over her arm. The tag on her wrist reads WG-40,102. Sable knows it before she reads it. "Bettis Renn," she says. "Forty thousand one hundred and two. Her core is in the long-term rack, because her husband's was requisitioned and the pair were broken up, and the Office does not like to break a pair." She has ${fr} fragment${fr === 1 ? '' : 's'} left. "The press took it. The press can return it. Nobody in the Office ever has. Nobody ever put one back."`, [
     { t: 'Ask her to put Bettis back. (It will cost her a fragment.)', f: () => {
       f.bettis_awake = true; e.name = 'Bettis Renn'; questXp(60);
       showEvent('Bettis Renn', 'They sit her on the stool. Sable seats the core and reads the entry out of the Ledger in the flat clear voice of a woman reading a will: <i>Entry forty thousand, one hundred and two. Bettis Renn. Thirty-eight. Wife of Ivo Renn, cooper, of Ashlane. Taken on the fourth day of the harvest, in the sixth hour. She asked to go second.</i> She strikes the lever, and something leaves her that she will never be able to identify. And then Bettis Renn begins to scream. <b>The Hollow was awake the whole time.</b> She remembers all three years: the queue, the benches, the kind clerk, the eight seconds, and every day since, the baskets and the rain and the standing. She comes off the stool at Sable with her nails, and the words in among the screaming are <i>put it back, put it back, put it back.</i> Sable holds her on the floor and says into her hair, "I\'m sorry. I\'m here. Bettis. Your husband is on a ship four miles from here, he is in the third stack, he is whole."', [
@@ -408,7 +408,7 @@ function wgUse(e) {
     return true;
   }
   if (e.use === 'wick_table') {
-    msg(f.halder_dead ? 'A table for four, set in a foot of lit water. Nobody sits at it.' : 'A table for four, set in a foot of water. One of the plates is blue.', '', 4000);
+    msg(f.halder_dead ? 'A table for four, set in two feet of lit water. Nobody sits at it.' : 'A table for four, set in two feet of water. One of the plates is blue.', '', 4000);
     return true;
   }
   return wgUse1(e);

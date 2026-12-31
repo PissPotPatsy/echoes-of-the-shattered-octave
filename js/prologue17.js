@@ -12,7 +12,7 @@
 //  Books Two to Four is this one. Everything after Dorran's "You'd best come and see the Governor" is left to the book.
 //
 //    * Two maps, registered from this module ONLY while the extra runs (a Book One game never builds them):
-//        p17p_road  The Greenroot road from the second milestone to the grey Hedge, the North Gate (sealed), the path
+//        p17p_road  The Greenroot road from the fifth milestone to the grey Hedge, the North Gate (sealed), the path
 //                   along the outside of the Hedge, the river and the river gate. Graves along the verges, set the Reach
 //                   way (stone on the tongue, stone on the stone); some bare. The oaks do not ring.
 //        p17p_wood  Oakhaven inside the river gate: the river street, leaves a foot deep and silent, great grey trunks
@@ -30,7 +30,7 @@
 //  GAMEPLAY TABLE (B below): wading in the leaves x0.82 speed; companions keep about 1.2 u behind each other along your
 //  own trail; Dorran walks at 1.35 u/s and waits if you are more than 4.5 u behind; companions set a stone on a bare
 //  grave near them every 7 s once the Aegis has begun; the Song key whistles once per 6 s; time of day runs from
-//  afternoon at the second milestone to dusk at the Hedge (by how far up the road you are) and is night in the wood.
+//  afternoon at the fifth milestone to dusk at the Hedge (by how far up the road you are) and is night in the wood.
 //
 //  STATE: G.flags under p17p_ only, small validated integers (FLAGS). Transient run state (RUN) is never saved.
 //  Every invented name, place and fact is marked [PROPOSED]; the dialogue is the author's, from Book Four.
@@ -49,7 +49,7 @@ const PROLOGUE17 = (function () {
   // ---------------------------------------------------------------- balance and timing, one table
   const B = {
     DAY: 73,                       // G.day 0 is Nullday the sixth of Harvestmonth 419; 73 is Rootday the nineteenth of Frostmonth
-    TOD_ROAD: [0.64, 0.752],       // afternoon at the second milestone, dusk at the Hedge (Book Four: "in the dusk")
+    TOD_ROAD: [0.64, 0.752],       // afternoon at the fifth milestone, dusk at the Hedge (Book Four: "in the dusk")
     ROAD_Y: [92, 19],              // the stretch of road the clock is spread over
     TOD_WOOD: 0.83,                // "in the dark"
     LAMP_FROM: 0.735,              // Lyra's lantern is lit from about here on the road
@@ -95,8 +95,8 @@ const PROLOGUE17 = (function () {
       title: S('Rootday the nineteenth of Frostmonth'),
       p: [
         S('An extra — after Book One. It is set two months after the Greening, and it spoils how Book One ends.'),   // [PROPOSED]
-        S('There is snow on the Greenroot road. There has never been snow on the Greenroot road in your life.'),
-        S('The Kestrel set you down at Greenroot Hamlet on Memoryday, on its way to the Woods and the Coast. You have walked for two days. The snow began on the first night.'),
+        S('There is snow on the Greenroot road. There has been snow on the Greenroot road once before in your life.'),
+        S('The Kestrel set you down on the Greenroot road, two days out, on Memoryday, because the snow had shut every field nearer. You have been walking since. It snowed again on the first night.'),
         S('You are Lyra Ashgrove, Cantor of Oakhaven. You have no voice. There is a slate on a cord round your neck and chalk in your pocket, and your burned hand is bound in clean linen.'),
       ],
       go: S('Walk on.'),
@@ -107,14 +107,14 @@ const PROLOGUE17 = (function () {
       oak: S('An iron-bark oak, bare and grey, with the snow along its limbs. It does not ring.'),
       woods: S('Iron-bark oaks, close and grey, with the snow lying on them.'),
       knock: S('A dull wet knock. No bell.'),
-      m2: S('The second milestone.'), m3: S('The third milestone.'), m4: S('The fourth milestone.'), m5: S('The fifth milestone.'),
-      limbFall: S('At the second milestone a branch comes down in the wind, an oak-limb as thick as your thigh, ten yards ahead. It strikes the frozen ground with a dull wet crack.'),
+      m2: S('The fifth milestone.'), m3: S('The sixth milestone.'), m4: S('The seventh milestone.'), m5: S('The eighth milestone.'),
+      limbFall: S('At the fifth milestone a branch comes down in the wind, an oak-limb as thick as your thigh, ten yards ahead. It strikes the frozen ground with a dull wet crack.'),
       noBell: S('No bell. In the Reach, since 417, any blow on wood has rung. An oak-limb falling should have tolled like struck bronze, and brought every hound for a mile. It lies across the road in the snow and is only wood.'),
       isThat: S('"Is that—" Seraphina looks at the limb, then at you. You nod.'),
       isGood: S('"Is that good?" You do not know how to answer. You have no slate free: your good hand is holding your coat shut at your throat, and your burned hand is in your armpit for the warmth.'),
-      limb: S('An oak-limb as thick as your thigh, across the road. Grey, and dead, and silent.'),
+      limb: S('An oak-limb as thick as your thigh, across the road in the snow. It is only wood.'),
       graves: S('There are graves along the road. Low mounds of turned earth under the snow, a stride long, some shorter.'),
-      count: S('You stop counting at the fourth milestone, at sixty. They go on.'),
+      count: S('You stopped counting at the fourth milestone, at sixty. They go on.'),
       graveDone: S('A grave, set the Reach way: a stone at its head, flat side up, with a smaller stone on top. Stone on the tongue, stone on the stone. This one is quiet, and the next person along the road will not dig.'),
       graveBare: S('A grave with a stone at its head, and nothing on it. Whoever buried this one had no time to do it properly. Or had no stone. Or did not know how.'),
       needStone: S('You have no stone to set. There are flat stones under the snow at the side of the road.'),
@@ -124,45 +124,44 @@ const PROLOGUE17 = (function () {
       childTitle: S('A small grave'),
       child: S('A child\'s. A stone at the head, and nothing on it. Whoever buried this one had not had time to do it properly. Or had not had a stone. Or had not known how. Or had been the last of their family on the road, and buried the child alone, and walked on.'),
       kneel: S('Kneel, and put your good hand flat on the turned earth.'),
-      kneelText: S('It is frozen hard. Nothing comes up through it. No hum. No growth. You had braced for it, for the person in the ground still growing. There is nothing at all: cold earth, and a small shape under it that has stopped. You do not know whether to be glad.'),
+      kneelText: S('It is frozen hard. You had braced for it, for the person in the ground still growing. There is nothing at all. There is cold earth, and a small shape under it that has stopped. You do not know whether to be glad.'),
       setBtn: S('Set a stone on the marker.'),
       goBtn: S('Go on.'),
       aegis: S('Behind you the Aegis\'s knee grinds as it bends, and iron clicks on stone. It has found a stone too. It has set it on the next bare grave along.'),
       others: S('After a while Seraphina begins to do it too, and then Ignatius Crane with his one good hand, and at the last, without looking at any of you, Solenne.'),
       helped: S('Iron clicks on stone behind you: another bare grave has its stone.'),   // [PROPOSED] wording
-      rise: S('The Hedge is grey. It was green, always; even in the Greening it was green. Now the thorn is bare and grey and the wool between the roots is grey and sodden, and the whole long wall of it curves away round the hill in the dusk, under the snow, like the spine of something dead.'),
+      rise: S('The Hedge is grey. It was green, always; even in the Greening it was green. Now the thorn is bare and the wool between the roots is sodden, and the whole long wall of it curves away round the hill in the dusk, under the snow, like the spine of something dead.'),
       hedge: S('The Hedge: blackthorn and briar three men deep, with raw wool packed between the roots to swallow the town\'s sounds. It is grey now. The wind goes through the bare thorn and does not even whistle.'),
       gate: S('The North Gate. A great iron grille in an arch of stone, rusted shut, with the thorn grown through it. It has been sealed since the Greening, only two months. It looks as if it had been shut a hundred years.'),
       post: S('A gatepost of the North Gate, capped with snow.'),
-      ada: S('This is where Ada Pellow went in, on the day of the Greening, with the town going under the oaks behind you. The Hedge spoke out of the thorn in the voices of Oakhaven\'s dead, and she heard your father\'s voice, and climbed in toward it. You had sixty people behind you. You kept walking.'),
-      good: S('The Hedge is grey and silent in the snow. Good, you think.'),
+      ada: S('This is where Ada Pellow went in, on the day of the Greening. The Hedge spoke out of the thorn in the voices of Oakhaven\'s dead, and she climbed into it toward one of them, with you standing on the mounting-block screaming at her not to answer. It was your father\'s voice.'),
+      good: S('The wind goes through the bare thorn and does not even whistle. Good, you think.'),
       round: S('The river gate is round to the east, along the outside of the Hedge. You know the way.'),
       riverGate: S('The river gate, where the river goes in under the Hedge.'),
       noTravel: S('Not tonight. The road goes one way.'),   // [PROPOSED]
       noRest: S('Not here. Not yet.'),                       // [PROPOSED]
     },
     voice: {
-      title: S('"Lyra-love."'),
+      title: S('"Lyra-lark."'),
       p1: S('You do not turn round.'),
       p2: S('You stand in the road with your back to the Hedge and your hand at your throat, and you do not turn round, and you do not breathe.'),
-      q1: S('"Lyra-love. Is that you?"'),
+      q1: S('"Lyra-lark. Is that you?"'),
       listen: S('Listen.'),
       still: S('Do not turn round.'),
-      l1: S('Low. Warm. A little hoarse, the way it always was at the end of the day, from singing in the orchards. A man\'s voice. Your father\'s, as it was before they took him.'),
-      l2: S('The Hedge was planted to swallow sound. Everything Oakhaven said for two years went into the thorn and was kept there: every word, every cry, every song. Your father never stood inside it. They took him at the Pellow farm in the spring, before there was any thorn. But a week later the voice began at the edge of the fields, and when there was a Hedge it came to the Hedge, and it has said your name there every evening since.'),
-      q2: S('"Lyra-love. Come round where I can see you."'),
+      l1: S('It is low, and warm, and a little hoarse, as it always was at the end of the day, from singing in the orchards. It is your father\'s, as it was before the dark took him.'),
+      l2: S('The Hedge was planted to swallow sound. Everything Oakhaven said for two years went into the thorn and was kept there: every word, every cry, every song. Your father never stood inside it. But for forty-one nights a thing sat on the other side of this thorn, at the dead hour, and said your name the way he used to say it across the reed-rows. The Hedge was listening.'),
+      q2: S('"Lark. Come round where I can see you."'),
       whoTitle: S('Who is that?'),
       w1: S('Seraphina comes up beside you in the snow, and stops. Behind you, the Aegis\'s knee grinds.'),
       w2: S('"Lyra," says Seraphina, very low. "Who is that?"'),
       write: S('Take up the slate, and write.'),
       nbTitle: S('NOBODY'),
-      nb1: S('You lift the slate on its cord and find the chalk in your pocket. Your fingers are stiff with cold. It takes you a long time to write it.'),
+      nb1: S('You lift the slate on its cord and find the chalk in your pocket. Your fingers are stiff with cold. It takes you some time to write it.'),
       nb2: S('NOBODY.'),
-      nb3: S('You hold it up. Then you walk away from the North Gate along the outside of the Hedge, toward the river gate, in the dusk. You do not look back. Behind you, very faint, through the grey thorn, the voice says your name once more, the way it always said it, with the little fall at the end.'),
-      nb4: S('Lyra-love.'),
-      nb5: S('Like a question.'),
+      nb3: S('You hold it up. Then you walk away from the North Gate along the outside of the Hedge, toward the river gate, and do not look back. Behind you, through the grey thorn, the voice says your name once more, as it always said it, with the little fall at the end.'),
+      nb4: S('Lyra-lark.'),
       go: S('Walk on.'),
-      heard: S('Through the grey thorn, a man\'s voice: "Lyra-love."'),
+      heard: S('Through the grey thorn, a man\'s voice: "Lyra-lark."'),
     },
     wood: {
       name: S('Oakhaven'),
@@ -171,7 +170,7 @@ const PROLOGUE17 = (function () {
       in3: S('The leaves are gone. Every one. They lie a foot deep in the street under the snow, brown and grey and black, and frozen, and they do not rustle when you wade through them.'),
       when: S('"When?" says Seraphina. Her breath smokes. "When did they fall? They\'d fall slowly. In autumn. It\'s not—"'),
       dunno: S('You do not know.'),
-      nullday: S('"Nullday," says a voice from the dark. "Nullday night. Last night but one, at the dead hour. All at once."'),
+      nullday: S('"Nullday," says a voice from the dark. "Nullday night. Last night. At the dead hour. All at once."'),
       trunk: S('An iron-bark oak, grey, as thick as a tower. It came up through the cobbles and the cellars and the floors of houses, and carried the houses up with it.'),
       cottage: S('A cottage turned on its side in the crown of an oak above the river street, with its chimney pointing at the river.'),
       shop: S('A shop-front sixty feet up in the snow, the painted board still over the door: HALE & DAUGHTER, CORDWAINERS.'),
@@ -185,22 +184,22 @@ const PROLOGUE17 = (function () {
     dorran: {
       name: S('Dorran Sedge'),
       d1: S('An old man comes out of the trees on the far side of the river street with a lantern of his own, wading through the leaves. He stops, and holds the lantern up, and looks at you all: at the Aegis, nine feet of iron with DEFEND THE SINGERS on its chest and the rosy light in its helm; at the knight in white with the Sun-Blade; at the tall woman with the wings; at the priest with the translucent hand, in a woman\'s apron. And at you.'),
-      d2: S('His face does a thing. "Cantor," he says.'),
+      d2: S('The lantern shakes. He puts his other hand to it. "Cantor," he says.'),
       d3: S('You know him. It takes you a moment. He is thinner than he was, and his beard has gone white. Dorran Sedge, who kept the river gate for twenty years and the reed-beds at Reedside before that. He has a wife called Mabbie and a voice like a bullfrog, and he sang bass in the orchard choir every Longest Night you can remember, before 417.'),
       hand: S('Lift your good hand.'),
-      e1: S('"Cantor," says Dorran Sedge again. He does not move. He stands in the leaves with the lantern held up and looks at you as if he is afraid that if he moves you will not be there. "Cantor Ashgrove. They said— The ones that walked out. Harvestmonth. They said you\'d gone up in the airship and the airship\'d gone down in the Woods. They said the Church had you. They said—"'),
+      e1: S('"Cantor," says Dorran Sedge again. He stands in the leaves with the lantern held up, as if he is afraid that if he moves you will not be there. "Cantor Ashgrove. They said— The ones that walked out. Harvestmonth. They said you\'d gone up in the airship and the airship\'d gone down in the Woods. They said the Church had you. They said—"'),
       e2: S('He stops. He has seen the slate round your neck, and the way you are holding your throat.'),
-      e3: S('He comes across the river street to you through the leaves. He is a big man, and he has always been slow. He looks at your throat for a long moment, and then, very carefully, the way you lift something that might break, he puts his free hand on your shoulder.'),
+      e3: S('He comes across the river street to you through the leaves. He is a big man, and he has always been slow. He stands in front of you, breathing, and then, as you lift something that might break, he puts his free hand on your shoulder.'),
       e4: S('"Does it ring?" says Dorran Sedge.'),
       e5: S('The oldest thing in the Reach. Are you well. You have said it a thousand times, to the burl-sick in the Hollow, to women in labour, to old men in the orchard, to children who had fallen out of trees.'),
       answer: S('Answer him.'),
       writeBtn: S('Write on the slate.'),
-      a1: S('You open your mouth. Nothing comes out. Only breath, and a long raw pull low in your throat where the torn place is. You shut your mouth. You stand there.'),
+      a1: S('You open your mouth. Nothing comes out but breath, and a long raw pull low in your throat where the torn place is. You shut your mouth.'),
       noTitle: S('NO'),
-      n1: S('You take up the slate and write on it, very slowly, with your stiff fingers, in the square capitals you have been writing for two months.'),
+      n1: S('You take up the slate and write on it, with your stiff fingers, in the square capitals you have been writing for two months.'),
       n2: S('NO.'),
-      n3: S('Dorran Sedge looks at it for a long time.'),
-      n4: S('"No," he says. "No. Nor me." He takes his hand off your shoulder. "Nobody says it now, Cantor. Not since Nullday. Nobody\'s said true enough since the leaves came down."'),
+      n3: S('Dorran Sedge reads it. It is only the two letters.'),
+      n4: S('"No," he says. "No. Nor me." He takes his hand off your shoulder. "Nobody\'s said it today, Cantor. I\'ve been to every door. Nobody\'s said true enough since the leaves came down."'),
       n5: S('He turns, and holds his lantern up toward the dark at the top of the river street, toward the square. "You\'d best come and see the Governor. Before you see anything else. He\'s been asking for you. He\'s been asking every night." He stops. "He doesn\'t ask so loud now. You\'ll have to go close."'),
       follow: S('Follow him.'),
       lead: S('Follow Dorran Sedge up the river street.'),
@@ -209,7 +208,7 @@ const PROLOGUE17 = (function () {
     },
     end: {
       title: S('The Grove'),
-      p1: S('It is called the Grove now. Dorran tells you that on the way up the river street, wading. The ones at Reedside have called it that since Ashfall, and the name has stuck. The Grove. As if there were no other.'),
+      p1: S('It is called the Grove now. Dorran tells you that on the way up the river street, wading. The ones at Reedside have called it that since Ashfall, and the name has stuck.'),
       p2: S('Here the prologue ends. What is at the top of the river street, the books will tell.'),   // [PROPOSED]
       stones: S('Stones you set on the stone, on the Greenroot road: {0}.'),
       btn: S('Return'),
@@ -229,7 +228,7 @@ const PROLOGUE17 = (function () {
       stoneDesc: S('A flat stone the size of your palm, from under the snow. For a grave that has none on its marker.'),
     },
     jour: {
-      start: S('Rootday the nineteenth of Frostmonth. Two days on foot from Greenroot Hamlet, where the Kestrel set us down. There is snow on the Greenroot road, and the oaks do not ring.'),   // [PROPOSED] Lyra's own log lines
+      start: S('Rootday the nineteenth of Frostmonth. Two days on foot since the Kestrel set us down on the Greenroot road. There is snow on the Greenroot road, and the oaks do not ring.'),   // [PROPOSED] Lyra's own log lines
       graves: S('Graves all along the Greenroot road, set the Reach way: stone on the tongue, stone on the stone. Some have no second stone. I set them where I could.'),
       voice: S('At the North Gate the Hedge said my name in my father\'s voice. I wrote NOBODY, and went round to the river gate.'),
       wood: S('Oakhaven is a wood. The houses are up in the trees, and every leaf in the town is on the ground.'),
@@ -715,7 +714,7 @@ const PROLOGUE17 = (function () {
   // ---------------------------------------------------------------- the maps
   // The road: walls everywhere, then the road, the verges and the clearing under the Hedge carved out.
   const MILES = [[30.3, 86.5, 'm2'], [30.3, 68.5, 'm3'], [30.3, 50.5, 'm4'], [30.3, 32.6, 'm5']];
-  const BARE = [[23.35, 31.4, true], [29.7, 30.2], [23.3, 28.9], [29.65, 27.6], [23.4, 26.1], [29.7, 24.9], [23.3, 23.6], [29.6, 22.3], [23.4, 21.0], [29.7, 20.0]];   // index 0 is the child's, at the fifth milestone
+  const BARE = [[23.35, 31.4, true], [29.7, 30.2], [23.3, 28.9], [29.65, 27.6], [23.4, 26.1], [29.7, 24.9], [23.3, 23.6], [29.6, 22.3], [23.4, 21.0], [29.7, 20.0]];   // index 0 is the child's, at the eighth milestone here (the sixth in Book Four; this road is short)
   const STONES = [[22.7, 32.6], [30.4, 28.5], [22.6, 25.0], [30.4, 21.6], [22.7, 19.6], [30.4, 34.6]];
   const ROAD_COMP = [[25.6, 95.8], [27.4, 96.2], [25.4, 97.0], [27.6, 97.1]];
   function carve(m, x0, y0, x1, y1, f) { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { m.set(x, y, null); m.setFloor(x, y, f); } }
@@ -740,7 +739,7 @@ const PROLOGUE17 = (function () {
     }
     for (let x = 33.5; x < 47; x += 3.4) m.deco('p17p_oak', x + r() * 0.6, 17.6, { scale: 3.4 + r() * 0.6, radius: 0.28, label: TX.road.oak, p17pWood: true });
     for (const [x, y, k] of MILES) m.deco('p17p_milestone', x, y, { scale: 0.55, radius: 0.18, label: TX.road[k] });
-    // graves: done all along; bare ones only from the fifth milestone on (Book Four: "She saw the first at the fifth milestone")
+    // graves: done all along; bare ones only from the last milestone on (Book Four: "She saw the first at the sixth milestone")
     const g = rng(1747);
     for (let y = 90.5, side = 0; y > 33.5; y -= 1.55 + g() * 0.9, side ^= 1) {
       if (MILES.some(([, my]) => Math.abs(my - y) < 1.1)) continue;
@@ -860,7 +859,7 @@ const PROLOGUE17 = (function () {
     showEvent(esc(TX.voice.title), body([TX.voice.p1, TX.voice.p2, { i: TX.voice.q1 }]), [{ t: esc(TX.voice.listen), f: listen }, { t: esc(TX.voice.still), f: who }]);
   }
   function nobody() {
-    showEvent(esc(TX.voice.nbTitle), body([TX.voice.nb1, { b: TX.voice.nb2 }, TX.voice.nb3, { i: TX.voice.nb4 }, TX.voice.nb5]), [{ t: esc(TX.voice.go), f: () => {
+    showEvent(esc(TX.voice.nbTitle), body([TX.voice.nb1, { b: TX.voice.nb2 }, TX.voice.nb3, { i: TX.voice.nb4 }]), [{ t: esc(TX.voice.go), f: () => {
       if (fint('voice') === 1) return;
       setf('voice', 1); setf('stage', 3); journal('main', TX.jour.voice); say(TX.road.round, 'warn', 6000);
     } }]);

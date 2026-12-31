@@ -260,7 +260,7 @@ const MOVES214 = (() => {
   const PR_DRAW = Object.assign(T(0.35, 0.25, 0.9), { wpn: R0D([-8, 18, 104], [0.06, 0.12, 0.99], 30), armL: L0([25, 12, 106], [0.9, -0.3, -0.4]), twC: 0.2, lean: -0.02, headPitch: 0.08, legL: { a: 0.2, k: 0.15, f: 0 }, legR: { a: -0.15, k: 0.1, f: 0 } });
   const PR_STRIKE = Object.assign(T(-0.62, 0.05, 0.78), { wpn: R0D([-10, 20, 104], [0.02, 0.1, 0.99], 30), armL: L0([12, 23, 110], [0.9, -0.2, -0.4]), twC: -0.1, lean: 0.06, fwd: 2, headPitch: 0.15, legL: { a: 0.25, k: 0.2, f: 0 }, legR: { a: -0.2, k: 0.1, f: 0 } });
   const PR_HOLD = Object.assign(T(0.12, 0.4, 0.91), { wpn: R0D([-17, 10, 96], [-0.02, 0.2, 0.97], 30), armL: L0([24, 21, 114], [0.9, -0.2, -0.4]), twC: -0.05, lean: 0.1, fwd: 4, headPitch: 0.18, legL: { a: 0.4, k: 0.35, f: 0 }, legR: { a: -0.3, k: 0.1, f: -0.1 } });
-  // (Phase 219) the press drawn: "with his rod up and his fork low, the way they were trained" (B3/P2:1317). The rod upright
+  // (Phase 219) the press drawn: "with his rod up and his fork low, as they were trained" (B3/P2:1313). The rod upright
   // before his right shoulder, the press low in the left hand, its tines toward you
   const READY_P = Object.assign(T(0.05, 0.72, 0.69), { wpn: R0D([-15, 12, 108], [-0.1, 0.12, 0.98], 45, POLE_R0), armL: L0([17, 17, 96], [0.9, -0.3, -0.4]), twC: -0.12, lean: 0.07, headPitch: 0.12 }, STANCE);
   // drawn back low by his hip as he steps; then up and past the side of your head to the back of your neck, he close over

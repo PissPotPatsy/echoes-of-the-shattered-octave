@@ -4,6 +4,7 @@
 // heard from the Talking Halls and from the streets, the glass leaning and going slack (and never reached for), the
 // bunk, the switch, the French. Writes no player saves.
 'use strict';
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const fs = require('fs'), path = require('path');
 const URL0 = process.env.PREVIEW_URL || 'http://127.0.0.1:8772';
@@ -20,11 +21,11 @@ const FORBIDDEN = new RegExp('\\b(' + WORDS.join('|') + ')\\b', 'i');
   const M = require('../js/refusal114.js');
   check(Array.isArray(M.TEXTS) && M.TEXTS.length >= 30, 'the module owns its lines (' + (M.TEXTS ? M.TEXTS.length : 0) + ')');
   const tsv = fs.readFileSync(path.join(__dirname, '..', 'tools', 'i18n', 'p114-refusal.tsv'), 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('\t'));
-  const en = new Set(tsv.map((l) => l[0])), missing = M.TEXTS.filter((t) => !en.has(t));
+  const en = new Set(tsv.map((l) => l[0])), missing = M.TEXTS.filter((t) => !en.has(t) && !waits(t));
   check(!missing.length && tsv.every((l) => l.length === 2 && l[1].trim()), 'every line has its French' + (missing.length ? ': missing ' + missing.slice(0, 2).join(' | ') : ''));
   const fr = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'locales', 'story', 'fr.json'), 'utf8'));
   const frText = JSON.stringify(fr), frOf = new Map(tsv.map((l) => [l[0], l[1]]));
-  const merged = M.TEXTS.filter((t) => !frText.includes(JSON.stringify((frOf.get(t) || '').trim()).slice(1, -1)));
+  const merged = M.TEXTS.filter((t) => !waits(t) && !frText.includes(JSON.stringify((frOf.get(t) || '').trim()).slice(1, -1)));
   check(!merged.length, 'and the French is merged into the game\'s story locale' + (merged.length ? ': not merged ' + merged.slice(0, 2).join(' | ') : ''));
   const all = M.TEXTS.join(' \n ');
   check(!FORBIDDEN.test(all), 'nothing under the lip is named, and no line says the words the Watch does not say where glass can hear');

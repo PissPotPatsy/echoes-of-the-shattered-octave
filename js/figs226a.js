@@ -30,8 +30,8 @@
 //
 //  A Quiet: "the eye does with them what the ear does: it invents" (Book Two, Part One, l.121). The smoke-shadow the owner ruled
 //  on 25 Dec, the same smoke folding downward: "It hung in the air over the chair for a moment, the way smoke hangs. Then it
-//  settled." "Its fringe went over Bridie's shoulders and down, the way a shawl goes over a woman's shoulders" (Book Three, Part
-//  Three, l.987, 991). It has no hands here, and nothing of it is ever raised to strike. The painting gives it its body; each
+//  settled." "Its fringe went over Bridie's shoulders and down, like a shawl." (Book Three, Part
+//  Three, l.974). It has no hands here, and nothing of it is ever raised to strike. The painting gives it its body; each
 //  finished picture is then smoked over again from its own outline, by the painting's own rings and colours, thin at the edge.
 //    settle hangs over you by 0.4, and comes down by the end.   lean: it lies closer; and then goes on for as long as you let it (`leaning`)
 //    swell  the same, filling and filling (it goes round).   pinned: "It flinched along its whole length", drawn off, and held in the place

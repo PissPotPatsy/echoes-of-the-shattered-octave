@@ -6,7 +6,7 @@
 //  him yourself") with the chapter, in the book's words:
 //    0  THE COLUMN (optional). Kaelen on the keel-block in the grey light with the string and the knots: four fingers and
 //       a half. Hold the end of the string for him, or (glassed) measure your own with it [PROPOSED]. He writes the number
-//       on the deck-beam under the nine names: 1 · 2½ · 3 · 4 · 4½. Sable at the hatch: "Engineer." Missing it changes
+//       on the deck-beam under the last of the names: 1 · 2½ · 3 · 3½ · 4 · 4½. Sable at the hatch: "Engineer." Missing it changes
 //       nothing but the deck-beam and one line of the end card.
 //    1  THE WRIT. The herald reads it aloud in the middle of the clearing, the crew round him in a loose and extremely
 //       unfriendly ring (staged figures stand in for the camp): Dissonant, the Justiciar nine days out, grace offered
@@ -78,28 +78,28 @@ const HERALD66 = (function () {
     kaelenKeel: S('He is sitting on the keel-block in the grey light with the string and the knots.'),
     colTitle: S('Four fingers and a half'),
     col: S('Four fingers and a half.<br><br>He measured it sitting on the keel-block in the grey light with the string and the knots, and then he measured it again because the first answer was wrong, and the second answer was the same.'),
-    colHist: S('At midsummer it had been one finger from the point of the shoulder. On Rootday, in his father\'s hall, two and a half. On Massday, after he drank a Legionnaire\'s bell in a depot at the quarry, three. Four at the casing, after a Steam Golem and a boiler\'s worth of working noise.'),
+    colHist: S('At midsummer it had been one finger from the point of the shoulder. On Rootday, in his father\'s hall, two and a half. On Massday, after he drank a Legionnaire\'s bell in a depot at the quarry, three. Three and a half at the casing, after a Steam Golem and a boiler\'s worth of working noise. Four at the Cloister, which was the number he had not told anybody.'),
     colLast: S('And now four and a half, because last night he had put his fist through a thing that had eaten five people and two years of sound, and the glass had taken all of it, and he had felt it go in like a man drinking in a doorway.'),
     colLastNo: S('And now four and a half.'),
-    colThroat: S('Four and a half fingers from the point of the shoulder puts the tideline past the collarbone, across the top of the chest, and three inches from the notch of the throat.<br><br>The heart is deeper than that and further over. He had worked out the distance in the second winter with a piece of chalk on the hut wall, and had then not looked at the sum for seven years, which was its own kind of arithmetic.'),
+    colThroat: S('Four and a half fingers from the point of the shoulder puts the tideline past the collarbone, across the top of the chest, and three inches from the notch of the throat.<br><br>The heart is deeper than that and further over. He had worked out the distance in the second winter with a piece of chalk on the hut wall, and had then not looked at the sum since, which was its own kind of arithmetic.'),
     colHold: S('Hold the end of the string for him'),
     colOwn: S('Measure your own tideline with his string'),
     colLeave: S('Leave him to it'),
     colHeld: S('You hold the end of the string at the point of his shoulder while he counts the knots, and he counts them twice. Four and a half.'),
     colOwnText: S('He hands you the string without a word, and you lay it from the point of your own shoulder and count the knots. {0} fingers.'),
-    colBeam: S('He wrote the number on the deck-beam under the nine names, in charcoal, and sat looking at the column.<br><br><i>1 · 2½ · 3 · 4 · 4½</i><br><br>Six weeks, he thought. Perhaps eight, if nothing came at them. Nothing had failed to come at them in nineteen days.'),
+    colBeam: S('He wrote the number on the deck-beam under the last of the names, in charcoal, and sat looking at the column.<br><br><i>1 · 2½ · 3 · 3½ · 4 · 4½</i><br><br>Six weeks, he thought. Perhaps eight, if nothing came at them. Nothing had failed to come at them in eighteen days.'),
     sableHatch: S('"Engineer."<br><br>Sable was at the hatch with the Ledger at her elbow and her arm out of its sling, which Bettany had forbidden.<br><br>"There is a man in the clearing," she said, "in white, under a parley flag, and he says he has a writ for Kaelen Vance, and he is going to read it aloud whether or not anyone comes, because the form requires it to be read aloud and witnessed."'),
     noSable: S('There is a man in the clearing, in white, under a parley flag, with a writ for Kaelen Vance, and he is going to read it aloud whether or not anyone comes, because the form requires it to be read aloud and witnessed.'),
     colGo: S('Out to the clearing'),
-    jColumn: S('At dawn Kaelen measured his tideline on the keel-block with the string and the knots: four and a half fingers from the point of the shoulder, three inches from the notch of the throat. He wrote it on the deck-beam under the nine names: 1 · 2½ · 3 · 4 · 4½. Six weeks, perhaps eight.'),
+    jColumn: S('At dawn Kaelen measured his tideline on the keel-block with the string and the knots: four and a half fingers from the point of the shoulder, three inches from the notch of the throat. He wrote it on the deck-beam under the last of the names: 1 · 2½ · 3 · 3½ · 4 · 4½. Six weeks, perhaps eight.'),
     lookBeam: S('The deck-beam'),
-    lookBeamBefore: S('Charcoal on the deck-beam, under the nine names: 1 · 2½ · 3 · 4.'),
-    lookBeamText: S('Charcoal on the deck-beam, under the nine names: 1 · 2½ · 3 · 4 · 4½.'),
+    lookBeamBefore: S('Charcoal on the deck-beam, under the last of the names: 1 · 2½ · 3 · 3½ · 4.'),
+    lookBeamText: S('Charcoal on the deck-beam, under the last of the names: 1 · 2½ · 3 · 3½ · 4 · 4½.'),
     // 1 the writ
     writTitle: S('The writ'),
     w1: S('He was about twenty-five, and he had walked nine miles through the Spectral Woods at night alone to do this, which told you something about the Arbiterium\'s training or about what they had on him.'),
-    w1ring: S('He stood in the middle of the clearing in a white herald\'s tabard with the scales on the breast, holding a staff with a white rag knotted to it, with a nine-foot Office automaton eleven feet away and a skyship crew around him in a loose and extremely unfriendly ring, and he read from a sealed sheet with a black ribbon in a clear carrying voice, and his hands shook the entire time and he did not let it get into his reading, and Kaelen found that he respected him enormously.'),
-    w1ringNo: S('He stood in the middle of the clearing in a white herald\'s tabard with the scales on the breast, holding a staff with a white rag knotted to it, with a skyship crew around him in a loose and extremely unfriendly ring, and he read from a sealed sheet with a black ribbon in a clear carrying voice, and his hands shook the entire time and he did not let it get into his reading, and Kaelen found that he respected him enormously.'),
+    w1ring: S('He stood in the middle of the clearing in a white herald\'s tabard with the scales on the breast, holding a staff with a white rag knotted to it, with a nine-foot Office automaton eleven feet away and a skyship crew around him in a loose and extremely unfriendly ring, and he read from a sheet with a black ribbon and the ink hardly dry, in a clear carrying voice, and his hands shook the entire time and he did not let it get into his reading, and Kaelen found that he respected him enormously. The words had come down the chime to the Malting in the night, he said, and he had been told where to walk before anybody at the Malting knew there was a ship there.'),
+    w1ringNo: S('He stood in the middle of the clearing in a white herald\'s tabard with the scales on the breast, holding a staff with a white rag knotted to it, with a skyship crew around him in a loose and extremely unfriendly ring, and he read from a sheet with a black ribbon and the ink hardly dry, in a clear carrying voice, and his hands shook the entire time and he did not let it get into his reading, and Kaelen found that he respected him enormously. The words had come down the chime to the Malting in the night, he said, and he had been told where to walk before anybody at the Malting knew there was a ship there.'),
     writ1: S('<i>"By the Arbiterium of the Iron Synod, under the hand of the Supreme Arbiter, at the Organum, the seventeenth day of Leaffall, 419.</i>'),
     writ2: S('<i>"Be it known: the persons styled Kaelen Vance, late Chief Resonant Engineer, badge four-oh-eight-A; Lyra Ashgrove, Cantor, of Oakhaven; the carrier styled Vane, of registry OK-114; and the scribe styled Sable, formerly of the Office of the Catalogue — are declared Dissonant. Their goods are forfeit. Their testimony is void in any court of the Synod. The Church of the Pure Note has entered a claim upon the Cantor, which claim the Arbiterium has stayed, for now."</i>'),
     hetty: S('Hetty Bram said something short under her breath. The herald did not look up.'),
@@ -170,13 +170,13 @@ const HERALD66 = (function () {
     // 8 the hold, and the beam
     holdHint: S('Vane has gone to the crates, alone.'),
     vaneHold: S('He said it in a perfectly ordinary voice, and went below, and stood in the hold among the crates in the dark for a while with his hand flat on the third one.'),
-    vaneCourse: S('Then he came up and set a course west-south-west, for the coast, which he had sworn for five years he would never do.'),
+    vaneCourse: S('Then he came up and set a course west-south-west, for the coast, which he had sworn in the spring he would never do again.'),
     beamHint: S('That night Kaelen goes down to the deck-beam with a lantern and a nub of charcoal.'),
     lookVane: S('Captain Vane'),
     listTitle: S('Not yet'),
     l1: S('That night Kaelen went down into the hold with a lantern and a nub of charcoal and read his own list on the beam, which had got longer.'),
-    l3: S('He had added the eight from the carriage file, which had been exactly where Vaelen said it would be, and he had thought about that for a long time afterward and had still written them down.'),
-    l4: S('He sat with his back against the third crate with the murmur going on around him, four hundred and thirty-two people talking in their sleep, and through the glass — faint, a week and a hundred miles behind them, with a hole in it, still going — he could hear the Chorister of Growth losing the tune of a five-note lullaby and starting again from the beginning.<br><br><i>Somebody has to hold it.</i><br><br>He had been pushing the thought away for a week, the way you push a dog off a bed.<br><br>He stopped pushing it, and looked at it, and found it looking back.<br><br>Then Kaelen Vance picked up the charcoal, and under the last name on the list, in the hold of a stolen skyship flying west toward a coast he had never seen, he wrote two words that were not a name and were not a number, and that he could not have explained to anybody aboard:<br><br><i>Not yet.</i>'),
+    l3: S('He had added the eight from the carriage file, which had been exactly where Vaelen said it would be, and he had thought about that for a long time afterward and had still written them down.<br><br>The four after those were the ones on the rope above his father, and the fifth was the old man in the knitted cap, who had held his breath. He had asked Hetty Bram who they were. She had told him, and gone back to her pots. Harrow was only Harrow. She had never heard him called anything else.'),
+    l4: S('He sat with his back against the third crate with the murmur going on around him, four hundred and thirty-two people talking in their sleep, and through the glass — faint, a week and a hundred miles behind them, with a hole in it, still going — he could hear the Chorister of Growth losing the tune of a five-note lullaby and starting again from the beginning.<br><br><i>Somebody has to hold it.</i><br><br>He had been pushing the thought away for a week, the way you push a dog off a bed.<br><br>He stopped pushing it, and looked at it, and found it looking back.<br><br>Then Kaelen Vance picked up the charcoal, and under the last name on the list, in the hold of a skyship flying west toward a coast he had never seen, he wrote two words that were not a name and were not a number, and that he could not have explained to anybody aboard:<br><br><i>Not yet.</i>'),
     endGo: S('End Book One.'),
     // the people in the ring
     nKaelen: S('Kaelen Vance'), nLyra: S('Lyra Ashgrove'), nHetty: S('Hetty Bram'), nPennick: S('Pennick, on his crutch'), nMags: S('Mags Tennant'),
@@ -189,9 +189,9 @@ const HERALD66 = (function () {
   // Kaelen's list on the beam (l. 6347), one name to a line; Halder Wick is not on it if he is alive
   const NAMES = [
     S('Tamsin Reed'), S('Aldric Vance'), S('Davin Hale'), S('Tam — (no surname. ASK.)'), S('Orla Hale'), S('Hob Wendle'), S('Ada Pellow'),
-    S('8 men at the pumps — Edders. Ruhl. Caine. Ott. Sennet. Vey. Marrow. Hale, B. (no relation)'), S('Halder Wick'), S('Coralie — (no surname. There is no one to ask.)'),
+    S('8 men at the pumps — Edders. Ruhl. Caine. Ott. Sennet. Vey. Marrow. Hale, B. (no relation)'), S('Nan Ambry'), S('Eli Purley. Sam Purley.'), S('Joan Loveday. Esau Lidgett. Harrow, at the gate.'), S('Halder Wick'), S('Coralie — (no surname. There is no one to ask.)'),
   ];
-  const HALDER = NAMES[8];
+  const HALDER = NAMES[11];
 
   // ================================================================ the voices (voices/script.json, source herald66.js)
   const VO = {

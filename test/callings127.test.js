@@ -1,7 +1,7 @@
 // PREVIEW_URL=http://127.0.0.1:4232 PLAYWRIGHT_MODULE=/opt/npm-tools/node_modules/playwright node test/callings127.test.js
 // Phase 127: the callings, part two, "the quarry" (js/callings127.js, js/quarrywork127.js). Two more callings register in
 // Phase 126's table (CALLINGS126.register), and the quarry is at work between its scenes:
-//   Catalogue Clerk (archivist): the serial stamped in the bronze beside every Legionnaire's grille (MS 4828), the name
+//   Catalogue Clerk (archivist): the serial stamped in the bronze beside every Legionnaire's grille (MS 4948), the name
 //                       lit above a bell once it is in your book, a proctor's blank plate (MS 4411); "Copy it off the
 //                       bronze" (the name into the ledger without killing the bell; the bell hears you, and the Factor).
 //   Quarry-Hand (quarry): sound and unsound timber, the line a glass-rock face would split on, the loads a hand could
@@ -798,16 +798,16 @@ async function startGame(browser, block) {
       check(all.filter((t) => /Dissonant Blade|Archivist of the Veil|Consecrated/.test(t)).length === 0, '31. none says "Dissonant Blade", "Archivist of the Veil" or "Consecrated"');
       const TX = r.TX || {}, WX = r.WX || {};
       const BOOK = [
-        [TX.stampBody, 'where the core sits', [4828]],
-        [TX.stampBody, 'in the Office\'s blocky numerals', [4828]],
-        [TX.copied, 'clerk\'s hand', [2698]],
+        [TX.stampBody, 'where the core sits', [4948]],
+        [TX.stampBody, 'in the Office\'s blocky numerals', [4948]],
+        [TX.copied, 'clerk\'s hand', [2728]],
         [r.said, 'The bell does not move. It does not need to.', null],
         [TX.copied, 'The bell does not move. It does not need to.', null],
-        [WX.clerkText, 'ink on his cuffs', [2598]],
-        [WX.clerkText, 'Consortium drab', [2598]],
-        [WX.clerkText, 'for a long moment at', [1707]],
+        [WX.clerkText, 'ink on his cuffs', [2628]],
+        [WX.clerkText, 'Consortium drab', [2628]],
+        [WX.clerkText, 'for a long moment at', [1743]],
         [WX.bark, 'There\'s glass in them', null],
-        [WX.bark, 'channels', [1715]],
+        [WX.bark, 'channels', [1751]],
       ];
       const notBook = BOOK.filter(([t, piece, lines]) => !(t && norm(t).includes(norm(piece)) && (!lines || msText(lines).includes(norm(piece)))));
       check(notBook.length === 0, '31. the §5 lines from the book are found at their manuscript lines (' + BOOK.length + ' pieces; not found: ' + notBook.map((b) => b[1]).join(' | ') + ')');

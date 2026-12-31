@@ -8,6 +8,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const ROOT = path.join(__dirname, '..');
 const src = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -157,7 +158,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       T.reset(); f = G.flags; ROPE45.begin(); T.pick(/Stay at the foot/);
       out.staged = G.mapId === 'oakhaven' && !!T.ent('aldric') && !!T.ent('queue0') && T.heard(/Put them on the knots/);
       useDeco(T.ent('queue0')); useDeco(T.ent('queue1')); useDeco(T.ent('queue2'));
-      out.four = f.r45_count === 4 && T.heard(/From forty feet up, Vane, counting them onto the deck: "Four\."/);
+      out.four = f.r45_count === 4 && T.heard(/From up at the rail, Vane, counting them onto the deck: "Four\."/);
       let n = 0; while (ROPE45.stage() === 1 && n < 900) { T.step(1, 0.1); n++; }
       const c = T.last(); out.eighteen = /At eighteen/.test(c.t) && /They fall at your feet/.test(c.b) && /white-hot wick/.test(c.b);
       T.first(); const l = T.last();
@@ -179,7 +180,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       return out;
     });
     if (process.env.DEBUG) console.log('foot', JSON.stringify(foot));
-    check(foot.staged && foot.four && foot.eighteen, 'stay at the foot of the line: put them on the knots with Aldric; the count from forty feet up; at eighteen the old man\'s hands fall at your feet, and Kaelen\'s light on the rail');
+    check(foot.staged && foot.four && foot.eighteen, 'stay at the foot of the line: put them on the knots with Aldric; the count from up at the rail; at eighteen the old man\'s hands fall at your feet, and Kaelen\'s light on the rail');
     check(foot.up && foot.noEcho && foot.end, 'Aldric puts your hands on the knot under Lyra\'s, wordless; the count in Vane\'s boots; the end card says you loaded with him');
     check(foot.saved && foot.you, 'a save at the drum keeps you aboard, staged once; hold the jitter at the rail yourself and Kaelen still takes it out of the air, as the book has it');
 
@@ -190,7 +191,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const tsv = src('tools/i18n/p45-rope.tsv').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'));
     const pairs = new Map(tsv.map((r) => [r[0], r[1]]));
     const texts = await page.evaluate(() => ROPE45.TEXTS.slice());
-    const noFr = texts.filter((t) => !pairs.has(t) || !(fr.s[hash(norm(t))] || fr.p.some((p) => p[0] === norm(t))));
+    const noFr = texts.filter((t) => !waits(t) && (!pairs.has(t) || !(fr.s[hash(norm(t))] || fr.p.some((p) => p[0] === norm(t)))));
     check(texts.length >= 70 && noFr.length === 0 && tsv.every((r) => r.length === 2), 'every registered string has a French pair in p45-rope.tsv and locales/story/fr.json (' + noFr.length + ' missing' + (noFr.length ? ': ' + noFr[0].slice(0, 60) : '') + ')');
     check(!tsv.some((r) => /\b(Le Hush|les Hollows|Cantor\b|the Hedge|the Narrow|Hearthday|Greening)\b/.test(r[1])) && texts.some((t) => /Pennick/.test(t)) && !texts.some((t) => /\bthe engineer\b/i.test(t)), 'the French follows the glossary; the engineer is Pennick, as ch. 12 names him');
 

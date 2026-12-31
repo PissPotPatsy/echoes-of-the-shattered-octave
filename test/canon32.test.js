@@ -92,7 +92,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const js = ['js/game.js', 'js/grove.js', 'js/data.js', 'js/sidequests.js', 'js/maps.js', 'js/dreams.js'].map(src2).join('\n');
     check(/Forty-one\. Forty\./.test(js) && !/three\. Two\. For Oakhaven/.test(js), 'Aldric counts sixty seconds, "Forty-one. Forty.", not "three, two, for Oakhaven"');
     check(/Emory Wain\. Twenty-six\. Of Cooper\\'s Rise/.test(js) && !/Ansel Grey/.test(js), 'Sable stops the proctor by reading Emory Wain\'s surrendered name');
-    check(/Madders on Nullday/.test(js) && !/Madders on Massday/.test(js) && !/Essa, in the Cascade year/.test(js), 'the Madder girl is born on Nullday; the bees are told Essa died the year the old king went into the glass');
+    check(/Madders on Nullday/.test(js) && !/Madders on Massday/.test(js) && !/Essa, in the Cascade year/.test(js) && /old king of the Peaks went into the glass/.test(js), 'the Madder girl is born on Nullday; the bees are told Essa died the year the old king of the Peaks went into the glass');
     check(/Nobody searches the supervising engineer/.test(js) && !/searches me at the casing/.test(js), 'Kaelen\'s coil goes in your bag by choice: nobody searches the supervising engineer\'s toolbag');
     check(!/Corwin Aye' \}\)/.test(js) && !/blue jug on the sill/.test(js), 'the quarry barracks Legionnaire is not Corwin Aye; the pump Hollow does not borrow the blue jug');
 

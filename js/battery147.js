@@ -10,10 +10,10 @@
 //
 //  CANON. Battery Six (Book Three, Part One, ch. 3, 1119 to 1171): "a round room of obsidian at the top of Tower Six,
 //  open to the east under its lead hood. It held one gun: the great flared brass mouth, nine feet across, mounted on an
-//  iron carriage on a rail that ran round the room, pointing out over the edge of the world. Behind it, a nest of pipes
-//  and valves and a long brass cylinder like a ship's boiler, and a crew of twelve in lead coats. All of them talking. A
-//  sergeant at the breech. Another at the elevation-wheel. Two men at the bellows, which were enormous, leather, the size
-//  of a cart, and pumped by a treadle. A woman at a little brass desk of dials" ... "Elevation four and a quarter" ...
+//  iron carriage on a rail that ran round the room, pointing out over the edge of the world. Behind it was a nest of pipes
+//  and valves and a long brass cylinder like a ship's boiler, and a crew of twelve in lead coats: a sergeant at the breech,
+//  another at the elevation-wheel, two men at the treadle of a leather bellows the size of a cart, and to one side, at a
+//  little brass desk with a row of dials, a woman with a pair of ear-cups made of lead ... All of them talking." ... "Elevation four and a quarter" ...
 //  "The woman at the dials took off the lead ear-cups and looked at them and put them on again." The wall is the crews'
 //  at the Refusal (Phase 114a, approved 5 Dec): the battery is registered with REFUSAL114 as theirs for the half-hour.
 //  The Sermon (Vol II, Null-Watch): "Chaplain of the Hollow Sermon (name expunged, executed 318). Dead three hundred

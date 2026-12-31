@@ -3,6 +3,7 @@
 // SHOTS=<dir> writes screenshots there (Medium and Cinematic).
 'use strict';
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const URL = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
 const SHOTS = process.env.SHOTS || '';
 const fs = require('fs'), path = require('path');
@@ -62,7 +63,7 @@ async function boot(browser, viewport, opts) {
     const tsv = fs.readFileSync(path.join(__dirname, '..', 'tools', 'i18n', 'p16-kestrel.tsv'), 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'));
     const pairs = new Map(tsv.map((r) => [r[0], r[1]]));
     const texts = await ev(() => KESTREL16.TEXTS);
-    const noFr = texts.filter((t) => !pairs.get(t));
+    const noFr = texts.filter((t) => !waits(t) && (!pairs.get(t)));
     check(noFr.length === 0 && tsv.every((r) => r.length === 2), 'every registered string has a French pair (' + noFr.length + ' missing)');
     check(!tsv.some((r) => /\b(Le Hush|les Hollows|Cantor\b|the Hedge|the Narrow)\b/.test(r[1])), 'the French follows the glossary terms');
 
