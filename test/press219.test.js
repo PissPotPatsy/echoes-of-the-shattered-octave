@@ -96,7 +96,7 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
     await step('what is drawn: the rod blow and the draw, the rod up and the press low, the wind-up, the reach, the hold; and the miss that puts it away', async () => {
       const r = await Q(() => { const see = (f, n) => { __stage(); STRIKE200.setOn(true); PRESETS.apply('cinematic'); const e = __pro(), seen = []; let t = ANIM.T; const _p = performance.now; let vt = _p.call(performance); performance.now = () => vt; for (let i = 0; i < n; i++) { f && f(e, i); vt += 1000 / 60; update(1 / 60); animFrame(); const m = e._m203 && e._m203.mv; if (m && seen[seen.length - 1] !== m) seen.push(m); if (G.dead) break; } performance.now = _p; return seen.join(' '); };
         return { hold: see(null, 420), miss: see((e) => { G.player.attrs.Agility = e.p219d ? 9999 : 0; }, 420) }; });
-      assert.ok(/strikeDraw[SW] readyP windNeck strikeNeck holdNeck/.test(r.hold), r.hold); assert.ok(/strikeDraw[SW] readyP windNeck strikeNeckMiss ready /.test(r.miss), r.miss);
+      assert.ok(/strikeDraw[SW] (readyP )?windNeck strikeNeck holdNeck/.test(r.hold), r.hold); assert.ok(/strikeDraw[SW] (readyP )?windNeck strikeNeckMiss ready /.test(r.miss), r.miss);   // (Phase 230: a grab gives 0.9 s of warning, js/strike200.js, so the reach may begin as soon as the press is out, with no standing between)
       await Q(() => { if (G.dead) document.querySelector('#btn-wake').click(); });
     });
 

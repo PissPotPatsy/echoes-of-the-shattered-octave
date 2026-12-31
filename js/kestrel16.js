@@ -357,12 +357,12 @@ const KESTREL16 = (function () {
         give: S('Give him the bench in the hold.'),
         later: S('Not yet.'),
         done: S('He sets a lantern on the bench, in a window that is not there, and turns it so the light goes the right way. "Bring me what is worn. I will see to the edge."'),
-        doneMsg: S('Jabez has the bench in the hold: once a game day he will put an edge on your readied blade, and it will strike 1 harder for a day.'),
+        doneMsg: 'Jabez has the bench in the hold: once a game day he will put an edge on your readied blade, and it will strike 1 harder for a day.',   // (Phase 230)
         j: S('Jabez Barker has the bench in the Kestrel\'s hold. Once a day he will see to the edge of whatever I carry.'),
         mend: S('Ask him to see to your weapon.'),
         mendGot: S('He takes it, turns it once in the lantern light, draws it twice along a strip of hide and hands it back. It is as good as it has been.'),
         mendNone: S('"It has had its turn today," he says. "Come back when the day has."'),
-        mendBlunt: S('"There is no edge on that," he says, "and never was."'),
+        mendBlunt: '"There is no edge on that," he says, "and never was."',   // (Phase 230: in English only for now, as the owner has it)
         mendNoWeapon: S('"There is nothing in your hand," he says, "but your hand."'),
         d: [
           S('Every hide I cure aboard smells of the Reach. I leave the hatch open. It is not for the smell.'),
