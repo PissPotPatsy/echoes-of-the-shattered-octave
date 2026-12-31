@@ -146,7 +146,7 @@
     tick(dt) { for (let i = 0; i < loads.length; i++) loads[i].tick(dt); } });
 
   // ================================================================ the raid's own load
-  A.press = () => { const K = window.KILN235, B = K && K.BEAM; if (!B) return null; return loads.find((l) => l.id === 'p235_press') || hang({ id: 'p235_press', map: K.MAP, beam: { x0: B.x, y0: B.y0, x1: B.x, y1: B.y1, z: B.z }, x: B.y0 - K.AT.bed[1], ends: [B.y0 - K.AT.bed[1], B.y0 - 3.6], len: 0.9, kg: 200, bed: K.BED.z, tall: 0.55, haul: [K.AT.ring[0] - 0.12, K.AT.ring[1], 0.52], loops: [13.25, 10.5], take: K.AT.behind, sprite: 'press' }); };
+  A.press = () => { const K = window.KILN235, B = K && K.BEAM; if (!B) return null; return loads.find((l) => l.id === 'p235_press') || hang({ id: 'p235_press', map: K.MAP, beam: { x0: B.x, y0: B.y0, x1: B.x, y1: B.y1, z: B.z }, x: B.y0 - K.AT.bed[1], ends: [B.y0 - K.AT.bed[1], B.y0 - 3.6], len: 0.9, kg: 200, bed: K.BED.z, tall: 0.55, haul: [K.AT.ring[0] - 0.12, K.AT.ring[1], 0.52], loops: [13.25, 10.5], take: K.AT.behind, sprite: 'press', wide: 1.25 }); };
 
   // ================================================================ a mesh kit
   // Points in cells, heights in the game's (a person is 1); radii in cells. Kept in GL space, 12 floats a corner: place, normal, colour, stuff, u, v.
@@ -213,7 +213,7 @@ void main() {
   else if (m == 1) a *= 0.86 + 0.2 * h2(q * 91.0) * near + 0.06 * sin(vUV.x * 420.0) * near;
   else if (m == 6) a *= 0.78 + 0.26 * n2(q * 9.0) + 0.14 * h2(q * 71.0) * near;
   else if (m == 7) {
-    vec2 b = vUV / vec2(0.21, 0.075); float row = floor(b.y); b.x += 0.5 * mod(row, 2.0); vec2 id = vec2(floor(b.x), row), f = fract(b); float r = h2(id + 3.1), mj = 1.0 - smoothstep(0.02, 0.06, min(min(f.x, 1.0 - f.x) * 0.36, min(f.y, 1.0 - f.y))) ;
+    vec2 b = vUV / vec2(0.125, 0.044); float row = floor(b.y); b.x += 0.5 * mod(row, 2.0); vec2 id = vec2(floor(b.x), row), f = fract(b); float r = h2(id + 3.1), mj = 1.0 - smoothstep(0.05, 0.13, min(min(f.x, 1.0 - f.x) * 2.8, min(f.y, 1.0 - f.y))) ;
     vec3 br = a * (0.7 + 0.5 * r) * (r < 0.12 ? vec3(0.62, 0.58, 0.62) : vec3(1.0)) * (0.86 + 0.22 * h2(floor(vUV * 60.0)) * near); a = mix(br, vec3(0.46, 0.43, 0.38) * (0.7 + 0.3 * n2(q * 20.0)), mj * mix(0.35, 1.0, near));
     a = mix(a, vec3(0.7, 0.68, 0.61) * (0.8 + 0.25 * n2(q * 6.0)), smoothstep(0.5, 0.62, n2(vUV * vec2(1.1, 2.3) + 7.0)) * 0.5 * (1.0 - smoothstep(0.9, 1.2, vPos.z)));   // old limewash, worn through
   }
@@ -224,7 +224,7 @@ void main() {
   else if (m == 4) { float r = n2(q * 11.0) * 0.6 + n2(q * 37.0) * 0.4; a = mix(a, vec3(0.3, 0.16, 0.09), smoothstep(0.62, 0.85, r) * 0.6); gloss = 22.0; spec = 0.9 * (1.0 - smoothstep(0.55, 0.8, r)); met = 0.5; }
   else if (m == 14) { a *= 0.9 + 0.12 * h2(q * 50.0) * near; gloss = 60.0; spec = 1.7; met = 0.8; }
   else if (m == 5) { float r = n2(q * 9.0); a *= 0.84 + 0.24 * r; a = mix(a, vec3(0.2, 0.17, 0.09), smoothstep(0.7, 0.9, n2(q * 5.0 + 3.0)) * 0.5); gloss = 48.0; spec = 1.6; met = 0.85; }
-  else if (m == 10) { gloss = 90.0; spec = 2.2; em = 0.35; }
+  else if (m == 10) { gloss = 90.0; spec = 1.2; em = 0.16; a *= 0.8 + 0.3 * sin(vUV.y * 40.0 + uR235.w * 0.8); }
   else if (m == 3) em = 1.0;
   if (uR235.x > 0.0 && m != 3 && m != 10) a *= mix(1.0, 0.36, uR235.x * smoothstep(uR235.y, uR235.y + 1.1, vPos.z + 0.35 * n2(vPos.xy * 1.7 + vPos.z)));   // three hundred years of kiln-smoke, darker as it goes up
   vec3 V = normalize(uEye.xyz - vPos); if (dot(n, V) < 0.0 && m != 9) n = -n;
@@ -235,13 +235,13 @@ void main() {
     c = r3dShade(s);
     if (spec > 0.0) {
       vec3 add = vec3(0.0), r = reflect(-V, n);
-      for (int i = 0; i < 4; i++) { if (i >= uL21LN) break; vec4 A = uL21LA[i], C = uL21LC[i]; vec3 to = C.w > 1.5 ? vec3(mix(A.xy, vPos.xy + r.xy * 0.8, 0.75), -0.25) - vPos : A.xyz - vPos; float d2 = dot(to, to); vec3 l = to / sqrt(d2 + 1e-4);
+      for (int i = 0; i < 6; i++) { if (i >= uL21LN) break; vec4 A = uL21LA[i], C = uL21LC[i]; vec3 to = C.w > 1.5 ? vec3(mix(A.xy, vPos.xy + r.xy * 0.8, 0.75), -0.25) - vPos : A.xyz - vPos; float d2 = dot(to, to); vec3 l = to / sqrt(d2 + 1e-4);
         add += C.rgb * A.w * (pow(max(0.0, dot(n, normalize(l + V))), gloss) * 1.5 + pow(max(0.0, dot(r, l)), 5.0) * 0.22) / (0.6 + (C.w > 1.5 ? 0.0 : d2 * 0.5)); }
       c += add * spec * mix(vec3(0.5), vCol * 1.5, met) * (uL21Sm.x > 0.0 ? exp(-length(uEye.xyz - vPos) * uL21Sm.x * 0.3) : 1.0);
     }
     if (em > 0.0) c += a * em * (0.8 + 0.2 * sin(uR235.w * 1.7));
   }
-  oColor = vec4(c, 1.0); oAux = vec4((em > 0.3 ? 8.0 : 4.0) / 255.0, em > 0.9 ? 1.0 : em * 0.6, 0.0, 1.0);
+  oColor = vec4(c, 1.0); oAux = vec4((em > 0.1 ? 8.0 : 4.0) / 255.0, em > 0.9 ? 1.0 : em, 0.0, 1.0);
 }`;
   const DVS = `layout(location=0) in vec3 aPos; uniform mat4 uM; uniform mat4 uLV; void main() { vec4 p = uM * vec4(aPos, 1.0); gl_Position = uLV * vec4(p.xy, p.z / 0.61875, 1.0); }`;
   const DFS = 'layout(location=0) out vec4 o; void main() { o = vec4(1.0); }';
@@ -258,7 +258,7 @@ void main() {
   A.draw = (gl, P, b, M) => { if (!b || !b.n) return; gl.uniformMatrix4fv(P.u.uM, false, M || A.ID); gl.bindVertexArray(b.vao); gl.drawArrays(gl.TRIANGLES, 0, b.n); };
 
   // ================================================================ the meshes
-  const C = { iron: [0.2, 0.2, 0.22], ironD: [0.13, 0.13, 0.15], brass: [0.72, 0.52, 0.2], brassD: [0.5, 0.36, 0.15], wood: [0.36, 0.25, 0.15], oak: [0.44, 0.31, 0.19], rope: [0.62, 0.5, 0.31], lilac: [0.62, 0.46, 0.86], leather: [0.24, 0.15, 0.09] };
+  const C = { iron: [0.2, 0.2, 0.22], ironD: [0.13, 0.13, 0.15], brass: [0.72, 0.52, 0.2], brassD: [0.5, 0.36, 0.15], wood: [0.36, 0.25, 0.15], oak: [0.44, 0.31, 0.19], rope: [0.42, 0.335, 0.215], lilac: [0.5, 0.33, 0.78], leather: [0.24, 0.15, 0.09] };
   A.C = C;
   A.MESH = {
     // the big press: "four hundred pounds of frame and fork and ampoule socket"
@@ -311,15 +311,16 @@ void main() {
   }
   function update3(gl, L) {
     const v = view(gl, L), s = L.inner, st = L.state(), quiet = calm(), q = quiet ? 0 : 1, bz = L.blockZ() * ZK, bx = L.px(), by = L.py(), sw = [st.swing[0] * q, st.swing[1] * q], hookAt = L.tall + 0.15;
-    v.gone = st.phase === 'cart'; v.show = true;
+    v.gone = st.phase === 'cart';
     place(v.mu, bx, by, bz, sw[0] * 0.4, sw[1] * 0.4, 0, Math.PI / 2); place(v.ms, bx, by, (L.beam.z) * ZK, 0, 0, 0, 0);
     const drop = v.gone ? 0 : bz - (st.z + hookAt) * ZK - 0.17 * ZK * 0.2, turn = quiet ? 0.5 : st.turn;
     if (v.gone) { place(v.ml, st.x, st.y, st.z * ZK, 0, 0, 0, 0.12); place(v.mw, bx, by, bz, 0, 0, 0.42, 0.5); }
     else { place(v.ml, bx, by, bz, sw[0], sw[1], bz - st.z * ZK, turn); place(v.mw, bx, by, bz, sw[0], sw[1], Math.max(0.02, drop - 0.09), turn * 0.6 + 0.4); }
+    if (L.opt.wide) for (let i = 0; i < 3; i++) { v.ml[i] *= L.opt.wide; v.ml[4 + i] *= L.opt.wide; }
     const K = new Kit(), P = L.points, w = v.mw, low = [w[12], w[13], w[14] / ZK], pts = [];
     for (const d of [-0.04, 0, 0.04]) K.rod([bx, by + d, L.blockZ() - 0.02], [low[0] + d * Math.sin(turn * 0.6), low[1] + d * Math.cos(turn * 0.6), low[2] + 0.02], 0.0105, 0.0105, C.rope, 8, 5, false);
     for (let i = 0; i < N; i++) pts.push([P[i * 3], P[i * 3 + 1], P[i * 3 + 2] / ZK]);
-    if (!v.gone) { K.tube(pts, 0.0125, C.rope, 8, 5); if (s.phase !== 'run' && s.phase !== 'caught' && s.phase !== 'down') { const h = L.haulAt; K.tube([[h[0], h[1], h[2]], [h[0] + 0.1, h[1] + 0.02, h[2] - 0.12], [h[0] + 0.24, h[1] + 0.05, 0.16], [h[0] + 0.33, h[1] + 0.2, 0.02], [L.loops[0] - 0.33, L.loops[1] + 0.45, 0.02]], 0.0125, C.rope, 8, 5); } }
+    if (!v.gone) { K.tube(pts, 0.0105, C.rope, 8, 5); if (s.phase !== 'run' && s.phase !== 'caught' && s.phase !== 'down') { const h = L.haulAt; K.tube([[h[0], h[1], h[2]], [h[0] + 0.1, h[1] + 0.02, h[2] - 0.12], [h[0] + 0.24, h[1] + 0.05, 0.16], [h[0] + 0.33, h[1] + 0.2, 0.02], [L.loops[0] - 0.33, L.loops[1] + 0.45, 0.02]], 0.0125, C.rope, 8, 5); } }
     const f = K.f32(); A.fill(gl, v.fall, f, '', true); S.corners = f.length / 12;
     const n = Math.round(st.slack * 8) / 8, run = s.phase === 'run', key = run ? 'r' + s.t : 'n' + n; if (v.loops.key !== key) { const Q = new Kit(); if (n > 0) loopsOf(Q, L, n, run && !quiet ? 1 : 0, s.t); A.fill(gl, v.loops, Q.f32(), key, true); }
   }

@@ -69,7 +69,7 @@
   K.TX = TX; K.TEXTS = TEXTS;
 
   function build() {
-    const m = new GameMap(MAP, TX.name, W, H, { floor: 't_p235tile', floorTextures: ['t_p235tile', 't_cobble', 't_flag'], ceil: 't_wood', fogDist: 26, ambient: 0.2, fogColor: [0, 0, 0], music: 'dungeon', danger: 0, spawn: { x: 7.5, y: 1.6, dir: Math.PI / 2 } });
+    const m = new GameMap(MAP, TX.name, W, H, { floor: 't_p235tile', floorTextures: ['t_p235tile', 't_cobble', 't_flag'], ceil: 't_wood', fogDist: 26, ambient: 0.34, fogColor: [0, 0, 0], music: 'dungeon', danger: 0, spawn: { x: 7.5, y: 1.6, dir: Math.PI / 2 } });
     m.border('t_brick'); m.rect(0, 1, 5, 3, 't_brick'); m.rect(9, 1, 14, 3, 't_brick');                                    // the freight doorway: three cells of the north wall, and the apron outside it
     for (let x = 0; x < W; x++) for (const y of [17, 18]) m.set(x, y, WALL('t_brick')); for (let x = 6; x <= 8; x++) m.set(x, 18, null);   // the passage behind the inner door
     for (const x of [6, 7, 8]) { m.set(x, 0, DOOR({ portal: { map: 'p61_yard', x: 26.3, y: 14.5, dir: Math.PI }, label: TX.toYard })); for (const y of [1, 2, 3]) m.setFloor(x, y, 1); m.setFloor(x, 18, 2); }
@@ -139,15 +139,16 @@
 
   // ================================================================ 3. the picture
   // ---------------------------------------------------------------- the lamps
-  const FIRE = [1.0, 0.43, 0.13], LAMP = [1.0, 0.7, 0.36];
+  const FIRE = [1.0, 0.43, 0.13], LAMP = [1.0, 0.79, 0.52];
   const wob = (t, a) => Math.sin(t * 7.3 + a) * 0.5 + Math.sin(t * 11.9 + a * 2.1) * 0.3 + Math.sin(t * 3.1 + a * 0.7) * 0.6;
-  const LQ = { lamps: [{}, {}, {}, {}], holes: { n: 8, r: 0.034 }, smoke: { rgb: [0, 0, 0] }, reach: 8.2, top: 5.4 };
+  const LQ = { lamps: [{}, {}, {}, {}, {}, {}], holes: { n: 12, r: 0.0215 }, smoke: { rgb: [0, 0, 0] }, reach: 8.2, top: 5.4 };
   function lamps(F) {
-    const t = S.t, q = calm() ? 0.15 : 1, f = S.fire, fl = 1 + wob(t, 0) * 0.075 * q, day = clamp(((F.env && F.env.skyDay) == null ? 1 : F.env.skyDay), 0.12, 1), sway = Math.sin(t * 1.3) * 0.035 * q;
-    LQ.lamps[0] = { x: 7.1 + wob(t, 1) * 0.05 * q, y: 9.9 + wob(t, 4) * 0.05 * q, z: -1.45, rgb: FIRE, k: f * f * 1.9 * fl, floor: true, cast: true };
-    LQ.lamps[1] = { x: 8.7 + sway, y: 12.2 + Math.cos(t * 0.9) * 0.02 * q, z: 1.86, rgb: LAMP, k: S.lantern * 1.25 * (1 + wob(t, 2) * 0.02 * q), cast: true, dir: -1 };
-    LQ.lamps[2] = { x: 7.5, y: 2.7, z: 1.25, rgb: [0.62, 0.72, 0.82], k: 1.5 * day };
+    const t = S.t, q = calm() ? 0.15 : 1, f = S.fire, fl = 1 + wob(t, 0) * 0.075 * q, day = clamp(((F.env && F.env.skyDay) == null ? 1 : F.env.skyDay) * 1.6, 0.12, 1), sway = Math.sin(t * 1.3) * 0.035 * q;
+    LQ.lamps[0] = { x: 5.3 + wob(t, 1) * 0.07 * q, y: 8.7 + wob(t, 4) * 0.07 * q, z: -0.72 + wob(t, 9) * 0.02 * q, rgb: FIRE, k: f * f * 2.3 * fl, floor: true, cast: f >= 0.3 };
+    LQ.lamps[1] = { x: 8.7 + sway, y: 12.2 + Math.cos(t * 0.9) * 0.02 * q, z: 1.86, rgb: LAMP, k: S.lantern * (2.3 - 1.35 * f) * (1 + wob(t, 2) * 0.02 * q), cast: f < 0.3, dir: -1 };
+    LQ.lamps[2] = { x: 7.5, y: 3.0, z: 1.3, rgb: [0.62, 0.72, 0.84], k: 4.4 * day, wide: 1 };
     LQ.lamps[3] = { x: 1.5, y: 5.0, z: -0.15, rgb: FIRE, k: f * 0.85 * (1 + wob(t, 6) * 0.1 * q) };
+    LQ.lamps[4] = { x: 3.35, y: 16.55, z: 1.5, rgb: LAMP, k: S.lantern * (1.0 - 0.5 * f) }; LQ.lamps[5] = { x: 13.72, y: 8.7, z: 1.5, rgb: LAMP, k: S.lantern * (0.95 - 0.45 * f) };   // two Office lamps on their brackets
     const m = LQ.smoke; m.k = 0.035 + S.smoke * 0.92 + S.steam * 0.25; m.t = calm() ? t * 0.25 : t; m.lean = S.draught; m.top = 4.6; m.fire = f * 0.85 * fl; const g = 0.035 + 0.05 * S.smoke + 0.07 * S.steam; m.rgb[0] = g * 1.05; m.rgb[1] = g; m.rgb[2] = g * 0.98;
     return LQ;
   }
@@ -187,18 +188,18 @@
     // depth 3 (row 0): the orchard's trees, and the wall Vane will watch her go over
     x.save(); for (let i = 0; i < 13; i++) { const px = 30 + i * 80 + hash(i, 1, 1) * 40, h = 120 + hash(i, 2, 1) * 60; put('oak', px, 232, h * 1.15, 0.62); } x.fillStyle = 'rgba(84,80,72,1)'; x.fillRect(0, 214, YW, 26); for (let i = 0; i < 90; i++) { x.fillStyle = i % 2 ? 'rgba(70,66,60,1)' : 'rgba(98,93,84,1)'; x.fillRect(i * 12 + hash(i, 3, 3) * 4, 214 + (i % 3) * 8, 11, 7); } x.restore();
     // depth 2 (row 1): the end of the tarred shelter, two benches
-    x.save(); x.translate(0, YH); const px0 = 560, px1 = 1010; x.fillStyle = '#241f19'; for (const p of [px0, px0 + 150, px0 + 300, px1 - 8]) x.fillRect(p, 40, 10, 200); x.beginPath(); x.moveTo(px0 - 24, 62); for (let i = 0; i <= 12; i++) { const u = i / 12; x.lineTo(px0 - 24 + u * (px1 - px0 + 60), 36 + Math.sin(u * Math.PI * 3) * 6); } x.lineTo(px1 + 36, 10); x.lineTo(px0 - 4, 8); x.closePath(); x.fillStyle = '#1b1a18'; x.fill(); x.strokeStyle = '#3a372f'; x.lineWidth = 2; for (let i = 1; i < 8; i++) { x.beginPath(); x.moveTo(px0 - 4 + i * 58, 10); x.lineTo(px0 - 16 + i * 60, 56); x.stroke(); }
+    x.save(); x.translate(0, YH); const px0 = 545, px1 = 1015, top = 122; x.fillStyle = '#241f19'; for (const p of [px0, px0 + 154, px0 + 308, px1 - 8]) x.fillRect(p, top, 7, 124); x.fillStyle = '#1b1a18'; x.beginPath(); x.moveTo(px0 - 20, top + 14); for (let i = 0; i <= 24; i++) { const u = i / 24; x.lineTo(px0 - 20 + u * (px1 - px0 + 50), top + 8 + Math.abs(Math.sin(u * Math.PI * 3)) * 7); } x.lineTo(px1 + 30, top - 14); x.lineTo(px0 - 2, top - 16); x.closePath(); x.fill(); x.strokeStyle = '#3a372f'; x.lineWidth = 1.5; for (let i = 1; i < 9; i++) { x.beginPath(); x.moveTo(px0 - 2 + i * 52, top - 15); x.lineTo(px0 - 14 + i * 54, top + 8); x.stroke(); }
     const folk = ['p60_man_a', 'p60_wom_c', 'p60_man_b', 'townswoman', 'p60_wom_b', 'p60_man_c', 'townsman', 'p60_wom_a']; const seat = (n) => { try { return LIVED160.seatedSprite(n) || n; } catch (e) { return n; } };
-    for (let b = 0; b < 2; b++) { const y = 176 + b * 40; for (let i = 0; i < 6; i++) { const up = q === 'up' && (b * 6 + i === 2 || b * 6 + i === 7 || b * 6 + i === 9), n = folk[(i * 3 + b * 5) % 8]; if (q !== 'none') put(up ? n : seat(n), 600 + i * 66 + b * 20, up ? y + 26 : y + 22, up ? 118 : 92, 0.28); } x.fillStyle = '#4a3a28'; x.fillRect(576 + b * 20, y + 2, 420, 8); for (let i = 0; i < 4; i++) x.fillRect(590 + b * 20 + i * 124, y + 8, 8, 26); if (q !== 'none') for (let i = 0; i < 6; i++) { x.fillStyle = ['#6b5a40', '#54503f', '#7a6547'][i % 3]; x.beginPath(); x.ellipse(612 + i * 66 + b * 20, y + 30, 13, 9, 0, 0, TAU); x.fill(); } }
+    for (let b = 0; b < 2; b++) { const y = 236 + b * 9; for (let i = 0; i < 7; i++) { const id = b * 7 + i, up = q === 'up' && (id === 2 || id === 8 || id === 11), n = folk[(i * 3 + b * 5) % 8]; if (q !== 'none') put(up ? n : seat(n), 584 + i * 60 + b * 26, y, up ? 73 : 58, 0.3 - b * 0.1); } x.fillStyle = b ? '#4a3a28' : '#3c3023'; x.fillRect(560 + b * 26, y - 20, 424, 5); for (let i = 0; i < 4; i++) x.fillRect(572 + b * 26 + i * 130, y - 16, 5, 17); if (q !== 'none') for (let i = 0; i < 7; i++) { x.fillStyle = ['#6b5a40', '#54503f', '#7a6547'][i % 3]; x.beginPath(); x.ellipse(584 + i * 60 + b * 26, y - 2, 9, 6, 0, 0, TAU); x.fill(); } }
     x.restore();
     // depth 1 (row 2): the crates and the butt near the door, a lantern-post
-    x.save(); x.translate(0, YH * 2); put('crates', 170, 244, 92, 0.3); put('crates', 235, 248, 70, 0.35); x.fillStyle = '#2b2620'; x.fillRect(330, 40, 9, 204); x.fillRect(322, 40, 46, 6); x.fillStyle = '#3b3a38'; x.fillRect(356, 46, 16, 24); x.restore();
+    x.save(); x.translate(0, YH * 2); put('crates', 170, 246, 74, 0.3); put('crates', 232, 248, 56, 0.35); x.fillStyle = '#2b2620'; x.fillRect(330, 40, 9, 204); x.fillRect(322, 40, 46, 6); x.fillStyle = '#3b3a38'; x.fillRect(356, 46, 16, 24); x.restore();
     return c;
   }
 
   // ---------------------------------------------------------------- the room's mesh
   const C0 = () => LOAD235.C, mul = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
-  const OAK = [0.34, 0.235, 0.145], DEAL = [0.62, 0.5, 0.33], BRICK = [0.46, 0.255, 0.18], STONE = [0.5, 0.47, 0.42], SOOTB = [0.2, 0.155, 0.115];
+  const OAK = [0.38, 0.28, 0.185], DEAL = [0.62, 0.5, 0.33], BRICK = [0.5, 0.31, 0.235], STONE = [0.5, 0.47, 0.42], SOOTB = [0.2, 0.155, 0.115];
   const PLATE = 2.42, TOP = 5.35, LV = 0.85;   // the wall-plate, the louvre's sill, and half its width
   const roofZ = (x, y) => { const d = Math.min(x - 1, 14 - x, y - 4, 17 - y); return PLATE + (TOP - PLATE) * clamp(d / (6.5 - LV), 0, 1); }; K.roofZ = roofZ;
   // a squared timber from p to q, w across and h deep
@@ -261,6 +262,7 @@
     M.lathe(2.55, 6.95, [[0, 0.085], [0.2, 0.11], [0.201, 0.1], [0.15, 0.095], [0.151, 0.001]], c.iron, 4, 12); M.box(6.0, 9.6, 0, 6.42, 9.86, 0.02, c.leather, 13); for (let i = 0; i < 5; i++) M.rod([6.05 + i * 0.075, 9.63, 0.035], [6.06 + i * 0.075, 9.83, 0.035], 0.009, 0.007 + 0.003 * (i % 2), c.iron, 14, 6);
     // the storm-lantern on its hanger from the tie
     M.rod([8.7, 12.2, 2.0], [8.7, 13.6, 2.4], 0.007, 0.007, c.iron, 4, 5); M.rod([8.7, 12.2, 1.94], [8.7, 12.2, 2.02], 0.006, 0.006, c.iron, 4, 5); M.lathe(8.7, 12.2, [[1.74, 0.05], [1.77, 0.05], [1.775, 0.034]], c.iron, 4, 10); M.lathe(8.7, 12.2, [[1.87, 0.032], [1.9, 0.052], [1.95, 0.012]], c.iron, 4, 10); for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + 0.4; M.rod([8.7 + Math.cos(a) * 0.045, 12.2 + Math.sin(a) * 0.045, 1.76], [8.7 + Math.cos(a) * 0.045, 12.2 + Math.sin(a) * 0.045, 1.89], 0.004, 0.004, c.iron, 4, 4); }
+    for (const [x, y, dx, dy] of [[3.35, 16.98, 0, -1], [13.98, 8.7, -1, 0]]) { const a = x + dx * 0.24, b = y + dy * 0.24; M.rod([x, y, 1.62], [a, b, 1.66], 0.01, 0.01, c.iron, 4, 5); M.rod([x, y, 1.45], [x + dx * 0.16, y + dy * 0.16, 1.63], 0.007, 0.007, c.iron, 4, 5); M.lathe(a, b, [[1.44, 0.034], [1.46, 0.034], [1.465, 0.024]], c.iron, 4, 8); M.lathe(a, b, [[1.55, 0.024], [1.58, 0.038], [1.64, 0.008]], c.iron, 4, 8); }
     // the apron: cobbles, the bay's brick cheeks and its boarded lid
     M.q([6, 1, 0.004], [9, 1, 0.004], [9, 3.02, 0.004], [6, 3.02, 0.004], [0, 0, 1], [0.44, 0.43, 0.4], 12, [[6, 1], [9, 1], [9, 3.02], [6, 3.02]]); for (const [x, n] of [[6.008, 1], [8.992, -1]]) M.q([x, 1, 0], [x, 4, 0], [x, 4, 1.95 * ZK], [x, 1, 1.95 * ZK], [n, 0, 0], BRICK, 7, [[1, 0], [4, 0], [4, 1.95 * ZK], [1, 1.95 * ZK]]); M.q([6, 1, 1.94 * ZK], [9, 1, 1.94 * ZK], [9, 3, 1.94 * ZK], [6, 3, 1.94 * ZK], [0, 0, -1], OAK, 9, [[0, 0], [3, 0], [3, 2], [0, 2]]);
     M.q([6, 3, 1.74 * ZK], [9, 3, 1.74 * ZK], [9, 4, 1.74 * ZK], [6, 4, 1.74 * ZK], [0, 0, -1], OAK, 9, [[0, 0], [3, 0], [3, 1], [0, 1]]);
@@ -272,7 +274,7 @@
     for (let i = 0; i < D.shovels; i++) { const n = nail(i), y = n[1], z = n[2] + 0.02, k = 0.85 + 0.25 * hash(i, 3, 3), col = mul(beech, k), l = 0.02 * (hash(i, 5, 5) - 0.5); M.tube([[1.075, y - 0.03, z - 0.03], [1.075, y, z + 0.01], [1.075, y + 0.03, z - 0.03]], 0.009, col, 0, 5); M.rod([1.07, y, z - 0.03], [1.07, y + l, z - 0.52], 0.011, 0.012, col, 0, 6, false); M.box(1.05, y + l - 0.072, z - 0.86, 1.066, y + l + 0.072, z - 0.5, col, 0); for (const s of [-1, 1]) M.box(1.05, y + l + s * 0.072 - 0.006, z - 0.86, 1.092, y + l + s * 0.072 + 0.006, z - 0.52, mul(col, 0.9), 0); }
     AT.bolts.forEach(([x, y], i) => { const z = BED.z; M.box(x - 0.045, y - 0.045, z, x + 0.045, y + 0.045, z + 0.012, c.iron, 4); if (!D.bolts[i]) { M.lathe(x, y, [[z + 0.012, 0.03], [z + 0.05, 0.03], [z + 0.051, 0.001]], c.iron, 14, 6); M.lathe(x, y, [[z + 0.05, 0.014], [z + 0.085, 0.014], [z + 0.086, 0.001]], c.iron, 14, 7); } else { M.lathe(x, y, [[z + 0.013, 0.02], [z + 0.0135, 0.001]], [0.02, 0.02, 0.02], 2, 8); const a = i * 1.1, bx = 5.75 + (i % 4) * 0.12, by = 11.35 + (i >> 2) * 0.16; M.rod([bx, by, 0.03], [bx + Math.cos(a) * 0.13, by + Math.sin(a) * 0.13, 0.03], 0.013, 0.013, c.iron, 14, 7); M.rod([bx - Math.cos(a) * 0.02, by - Math.sin(a) * 0.02, 0.032], [bx, by, 0.032], 0.027, 0.027, c.iron, 4, 6); } });
     { const up = S.hatch * 1.12; for (let i = 0; i < 9; i++) { const z0 = 0.05 + i * 0.128 + up; M.box(13.965, 10.0, z0, 13.985, 11.0, z0 + 0.12, mul(OAK, 0.9 + 0.3 * hash(i, 1, 1)), 0); } for (const y of [10.15, 10.85]) M.box(13.955, y - 0.03, 0.07 + up, 13.968, y + 0.03, 1.18 + up, c.iron, 4); }
-    if (S.lantern > 0.02) { M.lathe(8.7, 12.2, [[1.775, 0.034], [1.82, 0.04], [1.87, 0.032]], [1.0, 0.78, 0.42], 3, 10); }
+    if (S.lantern > 0.02) { M.lathe(8.7, 12.2, [[1.775, 0.034], [1.82, 0.04], [1.87, 0.032]], [1.0, 0.78, 0.42], 3, 10); for (const [x, y] of [[3.35, 16.74], [13.74, 8.7]]) M.lathe(x, y, [[1.465, 0.024], [1.5, 0.029], [1.55, 0.024]], [1.0, 0.78, 0.42], 3, 8); }
     return M;
   }
   function cartMesh() {   // a hand-cart: two wheels, a bed at the height the page needs ("five feet up to clear the side of the cart"), shafts to the south
@@ -300,15 +302,15 @@ float kn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
 float kf(vec2 p) { return kn(p) * 0.55 + kn(p * 2.1 + 3.7) * 0.3 + kn(p * 4.3 + 9.1) * 0.15; }`;
   const FSF = `in vec3 vPos; in vec3 vNrm; in vec3 vCol; in vec2 vUV; uniform vec4 uK; uniform vec4 uK2; layout(location=0) out vec4 oColor; layout(location=1) out vec4 oAux;
 ${NOISE}
-const float PER = 8.0; const float RAD = 0.034; const float THICK = 0.075; const float DEEP = 1.08;
-vec3 heat(float t) { return vec3(1.55, 0.0, 0.0) * smoothstep(0.02, 0.45, t) + vec3(0.0, 0.85, 0.0) * smoothstep(0.2, 0.85, t) + vec3(0.0, 0.0, 0.42) * smoothstep(0.62, 1.05, t); }
+const float PER = 12.0; const float RAD = 0.0215; const float THICK = 0.05; const float DEEP = 1.08;
+vec3 heat(float t) { return vec3(1.55, 0.0, 0.0) * smoothstep(0.02, 0.45, t) + vec3(0.0, 0.92, 0.0) * smoothstep(0.03, 0.95, t) + vec3(0.0, 0.0, 0.42) * smoothstep(0.62, 1.05, t); }
 // what is under the tiles, along a ray that has come out below them at p (z = -THICK): the grate over the coals, the kiln's brick throat, somebody raking
 vec3 below(vec3 p, vec3 d) {
   float f = uK.x, T = uK.y, zg = -DEEP; float s = (zg - p.z) / min(d.z, -0.02); vec3 g = p + d * s;
   vec2 lo = vec2(1.15, 4.15), hi = vec2(13.85, 16.85);
   vec2 c = clamp(g.xy, lo, hi); float out1 = length(g.xy - c);
   if (out1 > 0.0) {   // the throat's wall, lit from its foot
-    vec2 tt = (mix(lo, hi, step(vec2(0.0), d.xy)) - p.xy) / d.xy; float tw = min(tt.x, tt.y); vec3 w = p + d * tw; float hgt = clamp((w.z - zg) / DEEP, 0.0, 1.0); float a = abs(w.x - lo.x) < 0.02 || abs(w.x - hi.x) < 0.02 ? w.y : w.x; vec2 b = vec2(a / 0.21 + 0.5 * mod(floor(w.z / 0.075), 2.0), w.z / 0.075); vec2 fb = fract(b); float mj = step(0.06, fb.x) * step(0.12, fb.y);
+    vec2 tt = (mix(lo, hi, step(vec2(0.0), d.xy)) - p.xy) / d.xy; float tw = min(tt.x, tt.y); vec3 w = p + d * tw; float hgt = clamp((w.z - zg) / DEEP, 0.0, 1.0); float a = abs(w.x - lo.x) < 0.02 || abs(w.x - hi.x) < 0.02 ? w.y : w.x; vec2 b = vec2(a / 0.125 + 0.5 * mod(floor(w.z / 0.044), 2.0), w.z / 0.044); vec2 fb = fract(b); float mj = step(0.06, fb.x) * step(0.12, fb.y);
     return vec3(0.42, 0.22, 0.14) * (0.5 + 0.5 * kh(floor(b))) * mix(0.5, 1.0, mj) * (vec3(1.0, 0.42, 0.13) * f * (0.25 + 1.6 * exp(-hgt * 3.0)) + 0.015);
   }
   float bed = kf(g.xy * 2.6 + vec2(T * 0.05, 0.0)), lick = kn(g.xy * 6.0 + vec2(T * 0.7, -T * 1.1)), clump = kn(g.xy * 9.0);
@@ -322,22 +324,22 @@ vec3 below(vec3 p, vec3 d) {
 }
 // the stokehole stair: brick cheeks and steep iron treads going down to the light
 vec3 stair(vec3 p, vec3 d, float f, float T) {
-  float t = 0.0; vec3 q = p; vec3 col = vec3(0.0); for (int i = 0; i < 56; i++) { t += 0.022 + t * 0.018; q = p + d * t; if (q.x < 1.0 || q.x > 2.0) { vec2 b = vec2(q.y / 0.21 + 0.5 * mod(floor(q.z / 0.075), 2.0), q.z / 0.075); col = vec3(0.4, 0.22, 0.15) * (0.55 + 0.45 * kh(floor(b))) * (0.55 + 0.45 * step(0.1, fract(b.y))); break; } if (q.y < 4.0) { col = vec3(0.2, 0.12, 0.09); break; }
+  float t = 0.0; vec3 q = p; vec3 col = vec3(0.0); for (int i = 0; i < 56; i++) { t += 0.022 + t * 0.018; q = p + d * t; if (q.x < 1.0 || q.x > 2.0) { vec2 b = vec2(q.y / 0.125 + 0.5 * mod(floor(q.z / 0.044), 2.0), q.z / 0.044); col = vec3(0.4, 0.22, 0.15) * (0.55 + 0.45 * kh(floor(b))) * (0.55 + 0.45 * step(0.1, fract(b.y))); break; } if (q.y < 4.0) { col = vec3(0.2, 0.12, 0.09); break; }
     float n = floor((6.5 - q.y) / 0.2) + 1.0, h = -n * 0.115; if (q.z < h) { float lip = smoothstep(0.03, 0.0, h - q.z - 0.0); col = mix(vec3(0.08), vec3(0.2, 0.19, 0.19), lip) * (0.7 + 0.5 * kh(floor(q.xy * 40.0))); break; } if (q.y > 6.5) { col = vec3(0.05); break; } }
-  float dep = clamp(-q.z / 1.3, 0.0, 1.0), fl = 0.85 + 0.15 * sin(T * 8.0) * sin(T * 5.3); vec3 L = vec3(1.0, 0.43, 0.13) * f * (0.25 + 2.6 * dep * dep) * fl + vec3(0.05, 0.045, 0.04) * (1.0 - dep) ; return col * L * 1.5 + vec3(1.0, 0.4, 0.1) * f * pow(dep, 4.0) * 0.5;
+  float dep = clamp(-q.z / 1.3, 0.0, 1.0), fl = 0.85 + 0.15 * sin(T * 8.0) * sin(T * 5.3); vec3 L = vec3(1.0, 0.43, 0.13) * f * (0.75 + 3.4 * dep * dep) * fl + vec3(0.05, 0.045, 0.04) * (1.0 - dep) ; return col * L * 2.4 + vec3(1.0, 0.4, 0.1) * f * (0.06 + pow(dep, 3.0) * 0.9);
 }
 void main() {
   vec3 V = vPos - uEye.xyz; vec3 d = normalize(V); vec2 p = vPos.xy; float f = uK.x, T = uK.y; float px = max(length(dFdx(p)), length(dFdy(p)));
   if (p.x < 2.0 && p.y < 6.5) { vec3 c = l21Smoke(stair(vPos, d, f, T), vPos); oColor = vec4(c, 1.0); oAux = vec4(4.0 / 255.0, f * 0.25, 0.0, 1.0); return; }
   // the tile
-  vec2 tp = p * 2.0, id = floor(tp), u = fract(tp) - 0.5; float r = kh(id + 7.0), r2 = kh(id * 1.7 + 2.0); vec2 e2 = abs(u); float edge = 0.5 - max(e2.x, e2.y), w2 = px * 2.0;
+  vec2 tp = p * 3.0, id = floor(tp), u = fract(tp) - 0.5; float r = kh(id + 7.0), r2 = kh(id * 1.7 + 2.0); vec2 e2 = abs(u); float edge = 0.5 - max(e2.x, e2.y), w2 = px * 3.0;
   float joint = 1.0 - smoothstep(0.012, 0.03 + w2, edge); vec2 q = floor(p * 64.0) / 64.0; float near = 1.0 - smoothstep(0.006, 0.03, px);
-  vec3 clay = mix(vec3(0.42, 0.235, 0.15), vec3(0.5, 0.315, 0.2), r) * (r2 < 0.09 ? vec3(0.62, 0.58, 0.6) : r2 > 0.94 ? vec3(1.18, 1.12, 1.0) : vec3(1.0));
+  vec3 clay = mix(vec3(0.4, 0.27, 0.19), vec3(0.47, 0.345, 0.245), r) * (r2 < 0.09 ? vec3(0.8, 0.77, 0.79) : r2 > 0.94 ? vec3(1.18, 1.12, 1.0) : vec3(1.0));
   clay *= 0.8 + 0.3 * kf(q * 3.0) + (0.14 * kh(q * 31.0) - 0.07) * near;
   float worn = smoothstep(1.3, 0.2, abs(p.x - 7.5 - 0.35 * sin(p.y * 0.9))) * step(3.9, p.y) + smoothstep(1.0, 0.3, abs(p.x - 2.4)) * 0.8; clay *= 1.0 + 0.16 * clamp(worn, 0.0, 1.0);
-  float soot = smoothstep(0.42, 0.75, kf(p * 0.62 + 11.0)); clay *= 1.0 - 0.42 * soot;
+  float soot = smoothstep(0.42, 0.75, kf(p * 0.62 + 11.0)); clay *= 1.0 - 0.2 * soot;
   // a crack across one in fourteen; a corner gone here and there
-  float crk = r2 > 0.86 ? 1.0 - smoothstep(0.004, 0.016 + w2, abs(u.x * (r - 0.5) * 2.2 + u.y + 0.07 * sin(u.x * 21.0 + r * 9.0))) : 0.0; clay *= 1.0 - 0.7 * crk * near;
+  float crk = r2 > 0.94 ? 1.0 - smoothstep(0.002, 0.01 + w2, abs(u.x * (r - 0.5) * 2.2 + u.y + 0.018 * sin(u.x * 27.0 + r * 9.0) + 0.012 * sin(u.x * 61.0))) : 0.0; clay *= 1.0 - 0.55 * crk * near;
   float chip = r > 0.8 ? 1.0 - smoothstep(0.0, 0.03, dot(e2, vec2(0.7)) - 0.0 < 0.62 ? 1.0 : 0.0) : 0.0; clay *= 1.0 - 0.45 * chip * step(0.0, u.x * (r - 0.9));
   // the brewers' stamp in one tile in eleven: a ring with a cross, or a barley ear
   float st = 0.0; if (r2 > 0.4 && r2 < 0.49) { vec2 m = u; if (r > 0.5) st = max(1.0 - smoothstep(0.0, 0.014 + w2, abs(length(m) - 0.26)), (1.0 - smoothstep(0.004, 0.018 + w2, min(abs(m.x), abs(m.y)))) * step(length(m), 0.26)); else { float ear = 1.0 - smoothstep(0.004, 0.016 + w2, abs(m.x)); float g = abs(fract((m.y + abs(m.x) * 0.8) * 9.0) - 0.5); ear = max(ear, (1.0 - smoothstep(0.1, 0.22, g)) * step(abs(m.x), 0.13) * step(-0.12, m.y)); st = ear * step(abs(m.y), 0.36); } }
@@ -348,18 +350,19 @@ void main() {
   vec3 malt = mix(vec3(0.5, 0.36, 0.16), vec3(0.72, 0.56, 0.29), gr * near + 0.5 * (1.0 - near)) * (0.8 + 0.2 * kn(p * 40.0));
   clay = mix(clay * (1.0 - 0.45 * joint), malt, dust * 0.8);
   // the holes
-  vec2 hp = fract(p * PER) - 0.5, hc = (floor(p * PER) + 0.5) / PER; float hr = length(hp) / PER, wob = 0.0025 * (kh(floor(p * PER)) - 0.5); float rad = RAD + wob; float plug = step(0.965, kh(floor(p * PER) + 5.0));   // (one in thirty is stopped with old meal)
-  float in1 = (1.0 - smoothstep(rad - px * 0.7, rad + px * 0.7, hr)) * (1.0 - plug); float lip = (1.0 - smoothstep(rad, rad + 0.018 + px, hr)) * (1.0 - in1);
+  vec2 hp = fract(p * PER) - 0.5, hc = (floor(p * PER) + 0.5) / PER; float hr = length(hp) / PER, wob = 0.0018 * (kh(floor(p * PER)) - 0.5); float rad = RAD + wob; float plug = step(0.965, kh(floor(p * PER) + 5.0));   // (one in thirty is stopped with old meal)
+  float in1 = (1.0 - smoothstep(rad - px * 0.7, rad + px * 0.7, hr)) * (1.0 - plug); float lip = (1.0 - smoothstep(rad, rad + 0.011 + px, hr)) * (1.0 - in1);
   vec3 n = vec3(0.0, 0.0, 1.0); n.xy += hp / max(length(hp), 0.01) * -lip * 0.55 * near; vec2 bev = sign(u) * step(0.44, e2) * vec2(step(e2.y, e2.x), step(e2.x, e2.y)); n.xy += bev * 0.35 * near; n = normalize(n);
   R3DSurf s; s.albedo = mix(clay, malt * 0.8, plug * (1.0 - smoothstep(rad, rad + px, hr))); s.pos = vPos; s.nrm = n; s.side = 1.0; s.mat = 5.0; s.emissive = 0.0; s.fi = 1.0; s.ladd = vec3(0.0); s.kind = 0;
   vec3 c = r3dShade(s);
   // down the hole: across the thickness of the tile, then out into the kiln
-  float inv = 1.0 / max(-d.z, 0.02); vec2 o = p - hc, dd = d.xy * inv; float A = dot(dd, dd), B = dot(o, dd), Cc = dot(o, o) - rad * rad, sx = A > 1e-6 ? (-B + sqrt(max(0.0, B * B - A * Cc))) / A : 1e3; vec3 h; float glow = 0.0;
-  if (sx >= THICK) { h = below(vec3(p + dd * THICK, -THICK), d); glow = f * 0.7; } else { float dpt = sx / THICK; h = clay * 0.55 * (vec3(1.0, 0.43, 0.13) * f * (0.06 + 2.6 * dpt * dpt) + 0.03) + vec3(1.0, 0.36, 0.08) * f * 0.55 * pow(dpt, 3.0); glow = f * 0.45 * dpt; }
-  h = l21Smoke(h, vPos);
+  float farK = smoothstep(0.024, 0.085, px), inv = 1.0 / max(-d.z, 0.02), glow = 0.0; vec3 h = vec3(0.0);
+  if (in1 * (1.0 - farK) > 0.003) { vec2 o = p - hc, dd = d.xy * inv; float A = dot(dd, dd), B = dot(o, dd), Cc = dot(o, o) - rad * rad, sx = A > 1e-6 ? (-B + sqrt(max(0.0, B * B - A * Cc))) / A : 1e3;
+  if (sx >= THICK) { h = below(vec3(p + dd * THICK, -THICK), d) * 1.5; glow = f * 0.9; } else { float dpt = sx / THICK, up = exp(-(1.0 - dpt) * 1.5); h = clay * 0.55 * (vec3(1.0, 0.43, 0.13) * f * 0.6 * up + 0.03) + heat(f * (0.42 + 0.5 * dpt * dpt)) * (0.55 + 0.85 * up) * (0.82 + 0.36 * kn(hc * 1.7 + vec2(T * 0.4, -T * 0.23))); glow = f * 0.6 * up; }
+  h = l21Smoke(h, vPos); }
   // far off: what a square foot of it comes to
-  float tan1 = length(d.xy) * inv, thru = clamp(1.0 - THICK * tan1 / (2.0 * RAD), 0.0, 1.0); vec3 mean = mix(clay * 0.05 + vec3(1.0, 0.38, 0.1) * f * 0.55, heat(f * 0.72) * 0.85 + 0.012, thru); mean = l21Smoke(mean, vPos); float cov = 3.14159 * RAD * RAD * PER * PER, farK = smoothstep(0.018, 0.05, px);
-  c = mix(c + vec3(1.0, 0.4, 0.12) * f * lip * 0.1, h, in1 * (1.0 - farK)); c = mix(c, mix(c, mean, cov * 1.25), farK);
+  float tan1 = length(d.xy) * inv, thru = clamp(1.0 - THICK * tan1 / (2.0 * RAD), 0.0, 1.0); vec3 mean = mix(clay * 0.04 + heat(f * 0.62) * 1.0, heat(f * 0.85) * 1.2 + 0.012, thru); mean = l21Smoke(mean, vPos); float cov = 3.14159 * RAD * RAD * PER * PER; mean *= 0.55 + 0.85 * kf(p * 0.8 + vec2(T * 0.05, 0.0)) + 0.25 * kn(p * 2.3 - vec2(0.0, T * 0.3));
+  c = mix(c + vec3(1.0, 0.4, 0.12) * f * lip * 0.1, h, in1 * (1.0 - farK)); c = mix(c, mix(c, mean, min(cov * 1.7, 1.0)), farK);
   // the warmth that stands on the tiles over a fire
   oColor = vec4(c, 1.0); oAux = vec4(5.0 / 255.0, clamp(mix(in1 * glow, cov * f * 0.35, farK), 0.0, 1.0), 0.0, 1.0);
 }`;
@@ -370,7 +373,7 @@ void main() {   // uY: day, clock, 1 the hatch (the yard's other side), -
   vec3 sky = mix(fog, vec3(0.42, 0.48, 0.55), smoothstep(0.0, 0.5, d.z)) * (0.94 + 0.12 * kf(vec2(d.x * 3.0 + uY.y * 0.01, d.z * 6.0))), c = sky; float inv = 1.0 / min(d.y, -0.03);
   if (d.z < -0.005) { float s = -e.z / d.z; vec2 g = e.xy + d.xy * s; float far = -(g.y - 1.0); vec2 b = g / 0.17; b.x += 0.5 * mod(floor(b.y), 2.0); float r = kh(floor(b) + 9.0), px = clamp(far * 0.12, 0.0, 1.0); vec3 cob = vec3(0.4, 0.395, 0.375) * (0.72 + 0.4 * mix(r, 0.5, px)) * (1.0 - 0.5 * smoothstep(0.34, 0.5, max(abs(fract(b.x) - 0.5), abs(fract(b.y) - 0.5))) * (1.0 - px)); vec3 gr = vec3(0.24, 0.28, 0.17) * (0.8 + 0.4 * kn(g * 6.0)); cob = mix(cob, gr, smoothstep(6.0, 7.4, far + kn(g * 1.3) * 1.4)); cob += vec3(0.5, 0.54, 0.58) * 0.2 * smoothstep(0.55, 0.8, kn(g * 0.8)); c = mix(cob * 0.95, fog, 1.0 - exp(-far * 0.085)); }
   for (int i = 0; i < 3; i++) { float dep = i == 0 ? 10.5 : i == 1 ? 5.2 : 1.7, wide = i == 0 ? 26.0 : i == 1 ? 14.0 : 9.0, high = wide / 1024.0 * 256.0; float s = -(dep) * inv; vec3 q = e + d * s; vec2 t = vec2((q.x - 7.5) / wide + 0.5, 1.0 - (q.z + high * 0.05) / high); if (t.x > 0.002 && t.x < 0.998 && t.y > 0.004 && t.y < 0.996) { vec4 a = texture(uYard, vec2(t.x, (t.y + float(i)) / 3.0)); float k = smoothstep(0.35, 0.65, a.a); c = mix(c, mix(a.rgb / max(a.a, 0.01) * 0.8, fog, 1.0 - exp(-dep * 0.095)), k); } }
-  float m = kf(vec2(d.x * 5.0 - uY.y * 0.04, d.z * 9.0)); c = mix(c, fog, 0.14 + 0.18 * m * smoothstep(0.25, -0.05, d.z)); c *= mix(0.12, 1.12, day) * mix(vec3(0.7, 0.8, 1.15), vec3(1.0), day);
+  float m = kf(vec2(d.x * 5.0 - uY.y * 0.04, d.z * 9.0)); c = mix(c, fog, 0.14 + 0.18 * m * smoothstep(0.25, -0.05, d.z)); c *= mix(0.12, 1.55, day) * mix(vec3(0.7, 0.8, 1.15), vec3(1.0), day);
   oColor = vec4(l21Smoke(c, vPos), 1.0); oAux = vec4(4.0 / 255.0, 0.05, 0.0, 1.0);
 }`;
   // the threads: no buffer at all. An instance is a hole (near you) or a tile (farther off); its strip is nine steps up.
@@ -379,21 +382,21 @@ void main() {   // uY: day, clock, 1 the hatch (the yard's other side), -
 ${NOISE}
 void main() {   // uT: smoke, clock, draught, fire · uT2: grid step, side, 1 a hole each / 0 a tile each, how much of it may move · uT3: the window's corner, the ring between near and far
   float id = float(gl_InstanceID), side = uT2.y, k = float(gl_VertexID >> 1) / ${(SEG - 1).toFixed(1)}, lr = float(gl_VertexID & 1) * 2.0 - 1.0; vec2 g = uT3.xy + vec2(mod(id, side), floor(id / side)); vec2 h = (g + 0.5) * uT2.x; float r = kh(g + 3.0), r2 = kh(g * 1.3 + 17.0);
-  if (uT2.z < 0.5) h = (floor(h * 8.0) + 0.5) / 8.0;
+  if (uT2.z < 0.5) h = (floor(h * 12.0) + 0.5) / 12.0;
   vec2 to = h - uEye.xy; float ds = length(to); float a = uT2.z > 0.5 ? 1.0 - smoothstep(uT3.z - 0.5, uT3.z, ds) : smoothstep(uT3.z - 0.6, uT3.z + 0.2, ds);
   a *= step(1.05, h.x) * step(h.x, 13.95) * step(4.03, h.y) * step(h.y, 16.95); if (h.x < 2.1 && h.y < 6.6) a = 0.0; vec2 b = max(vec2(6.68, 9.9) - h, h - vec2(8.32, 11.1)); if (max(b.x, b.y) < 0.0) a = 0.0;
   float s = uT.x, on = smoothstep(r * 0.55, r * 0.55 + 0.25, s); a *= on;
   float tall = (0.28 + 0.95 * s) * (0.55 + 0.75 * r2), z = k * tall; float mv = uT2.w, t = uT.y * mix(0.35, 1.0, mv);
   vec2 chim = vec2(7.5, 10.5) - h; vec2 lean = normalize(chim + vec2(0.0, 3.2) + 1e-3) * (0.32 + 0.22 * sin(t * 0.55 + h.y * 0.35 + r)) * uT.z; float sw = mix(0.35, 1.0, uT.z) * mix(0.3, 1.0, mv);
-  vec2 p = h + lean * pow(k, 1.45) * tall + vec2(sin(k * 6.5 - t * 1.9 + r * 20.0 + h.x * 0.8), cos(k * 5.3 - t * 1.55 + r2 * 20.0 + h.y * 0.7)) * 0.045 * k * (0.6 + k) * sw;
-  vec2 rt = normalize(vec2(-(p.y - uEye.y), p.x - uEye.x) + 1e-5); float w = (uT2.z > 0.5 ? 0.02 : 0.034) * (0.65 + 2.3 * k * (0.6 + 0.5 * r));
-  vP = vec3(p + rt * lr * w, 0.004 + z); vS = vec2(lr, k); vR = r + r2 * 7.0; vA = a * (uT2.z > 0.5 ? 1.0 : 1.35) * smoothstep(0.25, 0.7, ds); gl_Position = a < 0.004 ? vec4(2.0, 2.0, 2.0, 1.0) : uViewProj * vec4(vP, 1.0);
+  vec2 p = h + lean * pow(k, 1.45) * tall + vec2(sin(k * 6.5 - t * 1.9 + r * 20.0 + h.x * 0.8), cos(k * 5.3 - t * 1.55 + r2 * 20.0 + h.y * 0.7)) * 0.032 * k * (0.5 + k) * sw;
+  vec2 rt = normalize(vec2(-(p.y - uEye.y), p.x - uEye.x) + 1e-5); float w = (uT2.z > 0.5 ? 0.0095 : 0.02) * (0.7 + 3.0 * k * (0.6 + 0.5 * r));
+  vP = vec3(p + rt * lr * w, 0.004 + z); vS = vec2(lr, k); vR = r + r2 * 7.0; vA = a * (uT2.z > 0.5 ? 1.0 : 1.35) * smoothstep(0.5, 1.5, ds); gl_Position = a < 0.004 ? vec4(2.0, 2.0, 2.0, 1.0) : uViewProj * vec4(vP, 1.0);
 }`;
   const FST = `in vec2 vS; in float vA; in vec3 vP; flat in float vR; uniform vec4 uT; layout(location=0) out vec4 oColor; layout(location=1) out vec4 oAux;
 ${NOISE}
 void main() {
   float x = abs(vS.x), k = vS.y, core = exp(-x * x * mix(5.0, 2.6, k)) - 0.06; if (core <= 0.0) discard; float st = kn(vec2(vS.x * 1.6 + vR, k * 6.0 - uT.y * 1.6 + vR * 3.0)); float a = vA * core * (0.45 + 0.75 * st) * mix(0.62, 0.0, smoothstep(0.35, 1.0, k)) * smoothstep(0.0, 0.05, k);
-  vec3 L = l21Lamps(vP, vec3(0.0, 0.0, 0.0), 0.5, 0) * 0.32 + 0.045; vec3 c = vec3(0.7, 0.68, 0.66) * L + vec3(1.0, 0.42, 0.12) * uT.w * (1.15 * exp(-k * 5.5) + 0.12); a = clamp(a, 0.0, 0.8); c = l21Smoke(c, vP); oColor = vec4(c * a, a); oAux = vec4(0.0);
+  vec3 L = l21Lamps(vP, vec3(0.0, 0.0, 0.0), 0.5, 0); L = mix(vec3(dot(L, vec3(0.33))), L, 0.45) * 0.5 + 0.06 + vec3(0.42, 0.2, 0.08) * uT.w; vec3 c = mix(vec3(1.0, 0.5, 0.18) * (0.15 + uT.w * 1.1), vec3(0.74, 0.72, 0.7) * L, smoothstep(0.0, 0.3, k + 0.3 * (1.0 - uT.w))); a = clamp(a, 0.0, 0.7); c = l21Smoke(c, vP); oColor = vec4(c * a, a); oAux = vec4(0.0);
 }`;
 
   // ---------------------------------------------------------------- drawing it
@@ -423,20 +426,20 @@ void main() {
       // the floor, over the engine's own
       gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-1, -2); let u = R3D.use(L3.floor).u; gl.uniform4f(u.uK, S.fire, S.t, 0, 0); gl.uniform4f(u.uK2, S.steam, S.raker, clamp((NAILS - D.shovels) / 40, 0, 1), 0); gl.bindVertexArray(L3.b.floor.vao); gl.drawArrays(gl.TRIANGLES, 0, 6); gl.disable(gl.POLYGON_OFFSET_FILL);
       // the yard through the doorway; and through the hatch when it is up
-      u = R3D.use(L3.yard).u; gl.activeTexture(gl.TEXTURE12); gl.bindTexture(gl.TEXTURE_2D, L3.yardT); gl.uniform1i(u.uYard, 12); const day = clamp(F.env && F.env.skyDay != null ? F.env.skyDay : 1, 0, 1); gl.uniform4f(u.uY, day, S.t, 0, 0); gl.bindVertexArray(L3.b.yard.vao); gl.drawArrays(gl.TRIANGLES, 0, 6); if (S.hatch > 0.01) { gl.uniform4f(u.uY, day, S.t, 1, 0); gl.drawArrays(gl.TRIANGLES, 6, 6); }
+      u = R3D.use(L3.yard).u; gl.activeTexture(gl.TEXTURE12); gl.bindTexture(gl.TEXTURE_2D, L3.yardT); gl.uniform1i(u.uYard, 12); const day = clamp((F.env && F.env.skyDay != null ? F.env.skyDay : 1) * 1.6, 0, 1); gl.uniform4f(u.uY, day, S.t, 0, 0); gl.bindVertexArray(L3.b.yard.vao); gl.drawArrays(gl.TRIANGLES, 0, 6); if (S.hatch > 0.01) { gl.uniform4f(u.uY, day, S.t, 1, 0); gl.drawArrays(gl.TRIANGLES, 6, 6); }
       // chalk, brass, paper: laid on (only the colour is blended; what a thing IS stays as under it)
       gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.NONE]); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -4); u = R3D.use(L3.decal).u; gl.activeTexture(gl.TEXTURE12); gl.bindTexture(gl.TEXTURE_2D, L3.sheet); gl.uniform1i(u.uSheet, 12); gl.bindVertexArray(L3.b.decal.vao); gl.drawArrays(gl.TRIANGLES, 0, L3.b.decal.n);
       gl.disable(gl.POLYGON_OFFSET_FILL); gl.depthMask(true); gl.disable(gl.BLEND); gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]); gl.bindVertexArray(null); ST.ms += (performance.now() - t0 - ST.ms) * 0.1;
     },
   };
   const threads = {
-    name: 'kiln235-smoke', order: 51, enabled(F) { return here(F) && S.smoke > 0.01; },
+    name: 'kiln235-smoke', order: 36, enabled(F) { return here(F) && S.smoke > 0.01; },
     draw(gl, F) {
-      if (!L3.thread || L3.gl !== gl) return; const full = typeof GFX === 'undefined' || GFX.cineLight === true || GFX.p21_shadows !== false && (GFX.particles || 0) > 1, near = full ? 40 : 26, ring = near / 16 * 0.95, e = F.eye, fw = F.fwdH || [Math.cos(F.cam.dir), Math.sin(F.cam.dir)];
+      if (!L3.thread || L3.gl !== gl) return; const full = typeof GFX === 'undefined' || GFX.cineLight === true || GFX.p21_shadows !== false && (GFX.particles || 0) > 1, near = full ? 44 : 28, ring = near / 24 * 0.95, e = F.eye, fw = F.fwdH || [Math.cos(F.cam.dir), Math.sin(F.cam.dir)];
       R3D.bindScene(gl, F); gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.NONE]); gl.enable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       const u = R3D.use(L3.thread).u; gl.bindVertexArray(L3.vao); gl.uniform4f(u.uT, S.smoke, S.t, S.draught, S.fire); ST.threads = 0;
       const set = (step, side, hole, cx, cy) => { gl.uniform4f(u.uT2, step, side, hole, calm() ? 0 : 1); gl.uniform4f(u.uT3, cx, cy, ring, 0); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, SEG * 2, side * side); ST.threads += side * side; };
-      set(0.5, 26, 0, 2, 8); set(0.125, near, 1, Math.round((e[0] + fw[0] * ring * 0.75) * 8 - near / 2), Math.round((e[1] + fw[1] * ring * 0.75) * 8 - near / 2));
+      set(0.5, 26, 0, 2, 8); set(1 / 12, near, 1, Math.round((e[0] + fw[0] * ring * 0.75) * 12 - near / 2), Math.round((e[1] + fw[1] * ring * 0.75) * 12 - near / 2));
       gl.bindVertexArray(null); gl.disable(gl.BLEND); gl.depthMask(true); gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
     },
   };

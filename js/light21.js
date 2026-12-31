@@ -433,9 +433,9 @@ vec3 l21Points(vec3 p, vec3 n, float wrap) {
   }
   return s;
 }
-// (Phase 235) up to four lamps of a room's own (LIGHT21.lamps below): a point (kind 1), or a fire under a pierced floor (kind 2: the
+// (Phase 235) up to six lamps of a room's own (LIGHT21.lamps below): a point (kind 1, and up to 1.4 for one that is wide, a doorway), or a fire under a pierced floor (kind 2: the
 // whole floor glows, and the heart of it throws the shadows). One at a time casts: a depth map seen from it, straight up or down.
-uniform vec4 uL21LA[4]; uniform vec4 uL21LC[4]; uniform vec4 uL21LS; uniform vec4 uL21LH; uniform mat4 uL21LVP; uniform int uL21LN;
+uniform vec4 uL21LA[6]; uniform vec4 uL21LC[6]; uniform vec4 uL21LS; uniform vec4 uL21LH; uniform mat4 uL21LVP; uniform int uL21LN;
 uniform highp sampler2DShadow uL21LMap;
 uniform vec4 uL21Sm; uniform vec4 uL21SmC;   // smoke in a room: how thick, its clock, how it leans, its top; its own colour, and how lit from below
 float l21LampShadow(vec3 p, float soft) {
@@ -452,18 +452,18 @@ float l21Holes(vec2 p, float h) {
 }
 vec3 l21Lamps(vec3 p, vec3 n, float wrap, int kind) {
   vec3 sum = vec3(0.0);
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < 6; i++) {
     if (i >= uL21LN) break;
     vec4 A = uL21LA[i], C = uL21LC[i]; vec3 dv = A.xyz - p; float d2 = dot(dv, dv), sh = 1.0;
     vec3 l = dv / sqrt(max(d2, 1e-5));
-    if (float(i) == uL21LS.x && uL21LS.y > 0.0) sh = mix(1.0, l21LampShadow(p + l * (kind == 1 ? 0.3 : 0.02) + n * 0.025, C.w > 1.5 ? 1.7 : 1.15), uL21LS.y);
+    if (float(i) == uL21LS.x && uL21LS.y > 0.0) sh = mix(1.0, l21LampShadow(p + l * (kind == 1 ? 0.3 : 0.02) + n * 0.025, C.w > 1.5 ? 1.2 : 1.1), uL21LS.y);
     if (C.w > 1.5) {
       float h = max(0.0, p.z), face = kind == 1 ? 0.62 : 0.5 - 0.5 * n.z, heart = max(0.0, dot(n, l) * (1.0 - wrap) + wrap);
       vec2 fl = p.xy + dv.xy * clamp(h / max(h - A.z, 0.05), 0.0, 1.0);
-      float far = 1.0 / (1.0 + dot(dv.xy, dv.xy) * 0.022), e = face * (0.35 + 0.65 * sh) * 0.8 / (1.0 + h * 0.55) + heart * sh * 0.75 / (1.0 + h * 0.28);
+      float far = 1.0 / (1.0 + dot(dv.xy, dv.xy) * 0.022), e = face * (0.2 + 0.8 * sh) * 0.66 / (1.0 + h * 0.55) + heart * sh * 1.35 / (1.0 + h * 0.22);
       if (kind == 1) e *= 0.62 + 0.9 * exp(-h * 3.2);
       sum += C.rgb * A.w * e * far * l21Holes(fl, h);
-    } else sum += C.rgb * A.w * sh * (wrap + (1.0 - wrap) * max(0.0, dot(n, l))) / (0.35 + d2 * 0.55 + d2 * d2 * 0.012);
+    } else sum += C.rgb * A.w * sh * (wrap + (1.0 - wrap) * max(0.0, dot(n, l))) / (0.6 + max(0.0, C.w - 1.0) * 5.0 + d2 * 0.32 + d2 * d2 * 0.006);
   }
   return sum;
 }
@@ -477,7 +477,7 @@ vec3 l21Smoke(vec3 c, vec3 p) {
   float T = exp(-L * k * 0.36), z = clamp((p.z + e.z) * 0.5, 0.0, 2.0);
   vec3 air = uL21SmC.rgb * (0.55 + 0.6 * a) + vec3(1.0, 0.42, 0.13) * uL21SmC.w * (0.05 + 0.42 * exp(-z * 2.3)) * (0.6 + 0.8 * b);
   vec3 ring = vec3(0.0);
-  for (int i = 0; i < 4; i++) { if (i >= uL21LN) break; if (uL21LC[i].w > 1.5) continue; vec3 q = uL21LA[i].xyz - e; float s = clamp(dot(q, u), 0.0, L); vec3 v = q - u * s; ring += uL21LC[i].rgb * uL21LA[i].w * 0.2 / (0.09 + dot(v, v) * 3.0); }
+  for (int i = 0; i < 6; i++) { if (i >= uL21LN) break; if (uL21LC[i].w > 1.5) continue; vec3 q = uL21LA[i].xyz - e; float s = clamp(dot(q, u), 0.0, L); vec3 v = q - u * s; float wd = (uL21LC[i].w - 1.0) * 2.5; ring += uL21LC[i].rgb * uL21LA[i].w * mix(0.2, 0.26, wd) / (mix(0.09, 0.8, wd) + dot(v, v) * mix(3.0, 1.0, wd)); }
   float k1 = 1.0 - T; return c * T + air * k1 + ring * min(uL21Sm.x * 0.7 + 0.04, 0.42) * (0.35 + 0.65 * k1);
 }
 vec3 r3dShade(R3DSurf s) {
@@ -554,7 +554,7 @@ vec3 r3dShade(R3DSurf s) {
     if (spr) pts = max(pts, s.ladd);
     if (spr && abs(s.mat - 6.25) < 0.1) pts *= 0.55;
     c = s.albedo * (f * (bright ? 1.04 : 0.86) + pts * 1.15) + pts * 0.06;
-    if (uL21P.z > 1.5 && s.emissive < 0.5) c *= l21Dark(lp);
+    if (uL21P.z > 1.5 && s.emissive < 0.5 && uL21LN == 0) c *= l21Dark(lp);
     if (uL21LN > 0) c += s.albedo * l21Lamps(lp, n, s.kind == 0 ? 0.08 : 0.5, s.kind);   // (Phase 235)
     fogK = 0.0;
     if (bright && s.kind != 1) c = mix(c, uFog.rgb, pow(1.0 - fd, 1.6) * 0.9);
@@ -1270,13 +1270,13 @@ void main() {
   };
 
   // ------------------------------------------------------------------------------------------------ a room's own lamps
-  // (Phase 235) LIGHT21.lamps(map id, fn): fn(F) -> { lamps: [{ x, y, z (heights), rgb, k, floor: true | false, cast: true, dir: 1 | -1 }], holes:
+  // (Phase 235) LIGHT21.lamps(map id, fn): fn(F) -> { lamps: [{ x, y, z (heights), rgb, k, floor: true | false, cast: true, dir: 1 | -1, wide: 0..1 }], holes:
   // { n, r } | null, smoke: { k, t, lean, top, rgb, fire } | null, reach } while that map is drawn indoors. A lamp with `floor` burns under a pierced
   // floor and throws up; the rest are points. Of those that may cast, the strongest does, one at a time: the shadow fades out before it changes
   // hands. Who throws one: every figure (js/sprites21.js), the room's furniture (js/lived160.js), and whatever LIGHT21.caster(fn(gl, vp, F)) draws.
   // The map is 256 wide (512 on Cinematic). None on Low or Original (GFX.p21_shadows), and none while frames are slow: under 24 a second for two seconds,
   // until they are over 34 for four. LIGHT21.lampShadows(true | false | 'auto').
-  const LP = { n: 0, a: new Float32Array(16), c: new Float32Array(16), s: new Float32Array([-1, 0, 0, 0]), h: new Float32Array(4), vp: new Float32Array(16), smoke: new Float32Array(4), smokeC: new Float32Array(4),
+  const LP = { n: 0, a: new Float32Array(24), c: new Float32Array(24), s: new Float32Array([-1, 0, 0, 0]), h: new Float32Array(4), vp: new Float32Array(16), smoke: new Float32Array(4), smokeC: new Float32Array(4),
     tex: null, fb: null, size: 0, dummy: null, by: new Map(), casters: [], mode: 'auto', who: -1, fade: 0, slow: 0, quick: 0, off: false, ms: 0, drawn: 0, list: null };
   function lampDepth(gl, size) {
     const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE13); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, size, size);
@@ -1296,8 +1296,8 @@ void main() {
     LP.n = 0; LP.s[0] = -1; LP.s[1] = 0; LP.smoke[0] = 0; LP.list = null;
     const fn = F.map && !F.outdoor ? LP.by.get(F.map.id) : null; if (!fn) { LP.who = -1; LP.fade = 0; return; }
     let q = null; try { q = fn(F); } catch (e) { warnOnce('lamps', e); } if (!q) return;
-    const L = q.lamps || [], n = Math.min(4, L.length); LP.n = n; LP.list = q;
-    for (let i = 0; i < n; i++) { const l = L[i]; LP.a.set([l.x, l.y, l.z * ZK, l.k], i * 4); LP.c.set([l.rgb[0], l.rgb[1], l.rgb[2], l.floor ? 2 : 1], i * 4); }
+    const L = q.lamps || [], n = Math.min(6, L.length); LP.n = n; LP.list = q;
+    for (let i = 0; i < n; i++) { const l = L[i]; LP.a.set([l.x, l.y, l.z * ZK, l.k], i * 4); LP.c.set([l.rgb[0], l.rgb[1], l.rgb[2], l.floor ? 2 : 1 + 0.4 * (l.wide || 0)], i * 4); }
     LP.h.set(q.holes ? [q.holes.n, q.holes.r, 0, 0] : [0, 0, 0, 0]);
     if (q.smoke && q.smoke.k > 0) { const m = q.smoke; LP.smoke.set([m.k, m.t || 0, m.lean || 0, (m.top || 2) * ZK]); LP.smokeC.set([m.rgb[0], m.rgb[1], m.rgb[2], m.fire || 0]); }
     // who casts
