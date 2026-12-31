@@ -48,6 +48,7 @@
     FULL: 1,                  // [PROPOSED] seconds after which the window is whole again (sooner: in proportion)
     PACE: 0.55,               // of your walk, while it is up
     ARC: Math.PI / 3,         // to either side of the way you look
+    SHARE: 0.5, SHIELD: 0.33, // the part of a blocked blow that comes through, bare and with a shield (js/guard.js share)
     BREAK: 0.8,               // seconds open when it is beaten down
     BACK: 8, STUN: 1.5,       // Riposte of Fortis: tiredness given back, seconds of stagger
     HELD: 0.1,                // UPG.parryCool is kept at this while it is held (old readers ask for > 0)

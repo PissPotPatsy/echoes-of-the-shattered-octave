@@ -13,7 +13,7 @@ const GUARD = (() => {
     try { return typeof worn === 'function' && !!worn('shield') && !(typeof shieldBlocked === 'function' && shieldBlocked()); } catch (e) { return false; }
   }
   // the part of a blocked blow that comes through, for the player or, in co-op, for the partner (js/guard230.js)
-  function share(p) { try { if (p && p !== G.player) return p.armor && p.armor.shield ? 0.33 : 0.5; } catch (e) { /* as below */ } return shieldWorn() ? 0.33 : 0.5; }
+  function share(p) { let s; try { s = p && p !== G.player ? !!(p.armor && p.armor.shield) : shieldWorn(); } catch (e) { s = shieldWorn(); } return s ? GUARD230.B.SHIELD : GUARD230.B.SHARE; }
   function wire() {
     if (typeof enemyUpdate === 'function') {
       const _eu = enemyUpdate;

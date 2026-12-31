@@ -1,0 +1,7 @@
+node tools/dev/_job/phone2.js $PWD hold 'after .5=0;;.4=GUARD230.B.SHARE=0.4' 24 > $OUT/p1.txt 2>&1; cat $OUT/p1.txt
+node tools/dev/_job/phone2.js $PWD hold '1/3=GUARD230.B.SHARE=1/3;;.3=GUARD230.B.SHARE=0.3' 24 > $OUT/p2.txt 2>&1; cat $OUT/p2.txt
+node tools/dev/_job/phone2.js $PWD hold '.25=GUARD230.B.SHARE=0.25;;1/3 dear=GUARD230.B.SHARE=1/3,RULES88.B.BLOCK=5' 24 > $OUT/p3.txt 2>&1; cat $OUT/p3.txt
+node tools/dev/bench230.js run foes=legionnaire,hound,golem,marine,proctor,mites,hushwarden hands=held gear=all seeds=8 minutes=18 out=$OUT/h50.jsonl
+node tools/dev/bench230.js run foes=legionnaire,hound,golem,marine,proctor,mites,hushwarden hands=held gear=all seeds=8 minutes=18 out=$OUT/h40.jsonl 'set=GUARD230.B.SHARE=0.4'
+node tools/dev/bench230.js run foes=legionnaire,hound,golem,marine,proctor,mites,hushwarden hands=held gear=all seeds=8 minutes=18 out=$OUT/h33.jsonl 'set=GUARD230.B.SHARE=1/3,GUARD230.B.SHIELD=0.25'
+node tools/dev/bench230.js run foes=legionnaire,hound,golem,marine,proctor,mites,hushwarden hands=held gear=all seeds=8 minutes=18 out=$OUT/h30.jsonl 'set=GUARD230.B.SHARE=0.3,GUARD230.B.SHIELD=0.2'

@@ -3,7 +3,7 @@
 // writes the fight's trace beside them (trace.json: every step's state). The polish run's fight baseline and every
 // before-and-after film of the combat overhaul are made with it, so two films differ only in what was changed.
 //   foe=legionnaire      the species (ENEMIES id)         calling=2      class button index (0 blade ... 5 quarry)
-//   weapon=sword         the weapon held                  combat=old|new the fight (js/strike200.js; old is test-only since P216)
+//   weapon=sword         the weapon held                  combat=new|old the fight he plays (js/strike200.js); old is the one removed in Phase 216
 //   map=clearing x=16.5 y=9.0 dir=-90 (degrees)           gap=1.6        how far off the foe starts
 //   steps=300            sixtieths to run                 every=3        a frame every this many steps
 //   swing=40             swing every this many steps (0: never), from step swingFrom=30;  dirs=chop down,slash right
@@ -19,7 +19,7 @@
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/node_modules/playwright');
 const fs = require('fs'), path = require('path');
 const out = process.argv[2]; if (!out) { console.error('usage: node tools/dev/fightfilm.js <outdir> [key=value ...]'); process.exit(2); }
-const A = { foe: 'legionnaire', calling: '2', weapon: 'sword', combat: 'old', map: 'clearing', x: '16.5', y: '9.0', dir: '-90', gap: '1.6', steps: '300', every: '3', swing: '40', swingFrom: '30', dirs: 'chop down,slash right', block: '0', back: '0', tod: '0.45', hp: '400', seed: '77', moves: 'on', kill: '0', stun: '0' };
+const A = { foe: 'legionnaire', calling: '2', weapon: 'sword', combat: 'new', map: 'clearing', x: '16.5', y: '9.0', dir: '-90', gap: '1.6', steps: '300', every: '3', swing: '40', swingFrom: '30', dirs: 'chop down,slash right', block: '0', back: '0', tod: '0.45', hp: '400', seed: '77', moves: 'on', kill: '0', stun: '0' };
 for (const kv of process.argv.slice(3)) { const i = kv.indexOf('='); if (i > 0) A[kv.slice(0, i)] = kv.slice(i + 1); }
 A.every = String(Math.max(1, +A.every | 0)); A.steps = String(Math.max(+A.every, +A.steps | 0));
 (async () => {
