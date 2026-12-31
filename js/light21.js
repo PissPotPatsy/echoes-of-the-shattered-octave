@@ -610,6 +610,7 @@ vec3 r3dShade(R3DSurf s) {
       g.uniform1i(u.uL21LN, LP.n); g.activeTexture(g.TEXTURE13); g.bindTexture(g.TEXTURE_2D, LP.tex || lampDummy(g)); g.uniform1i(u.uL21LMap, 13);
       if (LP.n) { g.uniform4fv(u.uL21LA, LP.a); g.uniform4fv(u.uL21LC, LP.c); g.uniform4fv(u.uL21LS, LP.s); g.uniform4fv(u.uL21LH, LP.h); g.uniformMatrix4fv(u.uL21LVP, false, LP.vp); }
       g.uniform4fv(u.uL21Sm, LP.smoke); g.uniform4fv(u.uL21SmC, LP.smokeC);
+      g.activeTexture(g.TEXTURE14);   // (left as it was found: js/body21.js binds its pictures on whatever unit is live)
     }
     if (u.uL21WvN) { g.uniform1i(u.uL21WvN, P.wvN); if (P.wvN) { g.uniform4fv(u.uL21Wv, P.wv); g.uniform4fv(u.uL21WvT, P.wvT); } }
   }

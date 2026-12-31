@@ -237,7 +237,7 @@ void main() {
       vec3 add = vec3(0.0), r = reflect(-V, n);
       for (int i = 0; i < 6; i++) { if (i >= uL21LN) break; vec4 A = uL21LA[i], C = uL21LC[i]; vec3 to = C.w > 1.5 ? vec3(mix(A.xy, vPos.xy + r.xy * 0.8, 0.75), -0.25) - vPos : A.xyz - vPos; float d2 = dot(to, to); vec3 l = to / sqrt(d2 + 1e-4);
         add += C.rgb * A.w * (pow(max(0.0, dot(n, normalize(l + V))), gloss) * 1.5 + pow(max(0.0, dot(r, l)), 5.0) * 0.22) / (0.6 + (C.w > 1.5 ? 0.0 : d2 * 0.5)); }
-      c += add * spec * mix(vec3(0.5), vCol * 1.5, met) * (uL21Sm.x > 0.0 ? exp(-length(uEye.xyz - vPos) * uL21Sm.x * 0.3) : 1.0);
+      c += min(add, vec3(1.1)) * spec * mix(vec3(0.5), vCol * 1.5, met) * (uL21Sm.x > 0.0 ? exp(-length(uEye.xyz - vPos) * uL21Sm.x * 0.3) : 1.0);
     }
     if (em > 0.0) c += a * em * (0.8 + 0.2 * sin(uR235.w * 1.7));
   }
