@@ -197,7 +197,7 @@ const MOVES203 = (() => {
   // (always; tests alone set it, setOn below), MOVES, poseFn, choose(e, dt) -> { mv, i } or null, DIE (its death's seconds), LT (its body's window).
   // The Carillon Legionnaire is the first; js/moves214.js adds the Catalogue Proctor (register()).
   const FIGS = [];
-  const usableF = (F) => { try { return typeof PAINTFOLK !== 'undefined' && typeof PIXELFOLK !== 'undefined' && PIXELFOLK.POSED && PAINTFOLK.riggable(F.id); } catch (e) { return false; } };
+  const usableF = (F) => { try { if (F.ready) return F.ready(); return typeof PAINTFOLK !== 'undefined' && typeof PIXELFOLK !== 'undefined' && PIXELFOLK.POSED && PAINTFOLK.riggable(F.id); } catch (e) { return false; } };
   const onF = (F) => { try { return F.on !== false && usableF(F); } catch (e) { return false; } };
   // tests only (Phase 217): every figure, or the one of that key
   function setOn(v, key) { for (const F of FIGS) if (!key || F.key === key) { F.on = !!v; if (!v) clearF(F); } }

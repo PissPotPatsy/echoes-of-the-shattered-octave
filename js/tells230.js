@@ -233,6 +233,7 @@ const TELLS230 = (() => {
     const c = Engine.cam, E = ENG(), scale = e.scale || 1, ZK = typeof R3D === 'object' && R3D ? R3D.ZK : 0.61875, rx = -Math.sin(c.dir), ry = Math.cos(c.dir), z0 = groundZ(e.x, e.y) - ((e.yOff || 0) - (e.animLift || 0));
     const out = { lines: [], hands: [], mouth: null, scale };
     const F = E && E.figOf(e), m = e._m203;
+    if (F && F.edge) return F.edge(e, m, z0, ZK);                  // (Phase 232) a figure that is no man says for itself
     if (F && m && F.MOVES[m.mv]) {
       const mv = F.MOVES[m.mv], t = mv.n <= 1 ? 0 : m.i / (mv.loop ? mv.n : mv.n - 1), q = E.poseAt(mv, t, F), sh = (M(() => MOVES221.FIGS[F.key]) || {}).sheet || {}, H = sh.h || 160, k = scale / H;
       const yaw = E.octantOf(e, c) * Math.PI / 4 + (q.turn || 0) + (mv.coil && !mv.spin ? mv.coil * E.ease(t) : 0), cy = Math.cos(yaw), sy = Math.sin(yaw), sink = (q.sink || 0) * 0;
