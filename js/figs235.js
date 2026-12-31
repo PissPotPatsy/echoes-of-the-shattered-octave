@@ -378,7 +378,7 @@ const FIGS235 = (() => {
   const own = (i) => ({ secs: 3.15 + 1.35 * hash(i, 17, 235), at: hash(i, 41, 236), look: [0, 1, 0, 2, 0, 1, 2, 0][hash(i, 5, 237) * 8 | 0] });
   const beat = (i, t) => { const q = own(i), v = t / q.secs + q.at, n = Math.floor(v), u = v - n; return { u, n, stroke: u < 0.4 ? 'along' : u < 0.82 ? 'over' : 'back' }; };
   const LOOKS = [[0.98, 0.8, 0.6], [1.95, 1.9, 1.8], [0.55, 0.5, 0.47]];   // hair: brown, white, dark
-  const halves = new Map(), wholes = new Map(), HALVES = 300, WHOLES = 40, stats = { at: -1, made: 0, most: 0, painted: 0, stood: 0, asked: 0, ms: 0 };
+  const halves = new Map(), wholes = new Map(), SMALL_MEM = typeof navigator !== 'undefined' && navigator.deviceMemory && navigator.deviceMemory <= 4, HALVES = SMALL_MEM ? 200 : 300, WHOLES = SMALL_MEM ? 24 : 40, stats = { at: -1, made: 0, most: 0, painted: 0, stood: 0, asked: 0, ms: 0 };
   function dressed(s, look, small) {   // a picture out of the shared one: the hair this one has, and half the size for the far ones
     const p = LOOKS[look], src = s.data, W = s.w, hue = (c) => { if (!HAIR(c)) return c; const v = Math.max(0, (c & 255) - 34); return rgb(v * p[0], v * p[1], v * p[2]); };
     if (!small) { const d = src.slice(); for (let i = 0; i < d.length; i++) if (d[i]) d[i] = hue(d[i]); return Object.assign({}, s, { data: d, emit: null, _mask: null, _half: undefined }); }
