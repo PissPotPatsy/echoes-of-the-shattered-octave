@@ -317,7 +317,7 @@ const CLASS_DISADVANTAGES = [
 const PERK_LIST = [
   { id: 'bellbreaker', name: 'Bell-Breaker', desc: '+25% damage against Legionnaires, Wardens, Golems and armoured foes.' },
   { id: 'silentstep', name: 'Keeper of the Narrow', desc: 'Your resting noise floor stays safely at 2.0; Unwriting takes twice as long.' },
-  { id: 'parry', name: 'Riposte of Fortis', desc: 'Parry window is 40% wider and a successful parry restores 8 Fatigue and stuns for 2.5s.' },
+  { id: 'parry', name: 'Riposte of Fortis', desc: 'Parry window is 40% wider and a successful parry restores 8 Fatigue and staggers the foe for 1.5s.' },
   { id: 'resonant_lung', name: 'Cantor\'s Lung', desc: '+15 Max Voice and Voice regenerates twice as fast.' },
   { id: 'glass_drinker', name: 'Heartglass Temper', desc: 'Glass kills heal +8 HP and reduce your glassing tideline by 2%.' },
   { id: 'surgeon', name: 'Grafter\'s Anatomy', desc: 'Tonics and bandages heal +50% more and critical hits cause Bleeding.' },
