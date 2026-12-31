@@ -37,12 +37,14 @@ const PORTRAITS = (function () {
   // topic set in NPCS (quest givers and companions first, then the town's recurring
   // voices). Townsfolk, the Aegis construct and the Hollow stay neutral.
   const MAJOR = {
-    kaelen: 'Kaelen', lyra: 'Lyra', lyra_coat: 'Lyra' /* from the ship on: js/figs229b.js */, vane: 'Vane', hetty: 'Hetty', sable: 'Sable',
+    kaelen: 'Kaelen', lyra: 'Lyra', vane: 'Vane', hetty: 'Hetty', sable: 'Sable',
     aldric: 'Aldric', halder: 'Halder', harrow: 'Harrow', rooke: 'Rooke', vosk: 'Vosk',
     tobiah: 'Tobiah', mags: 'Mags', quist: 'Quist', flambeau: 'Flambeau', orla: 'Orla',
     pim: 'Pim', wren: 'Pipit', herald: 'The Synod herald', tam: 'Tam', nell: 'Nell',
   };
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const ALSO = { lyra_coat: 'Lyra' };   // (Phase 229) a second portrait of somebody above: Lyra from the ship on (js/figs229b.js asks for it)
+  const known = (id) => has(MAJOR, id) || has(ALSO, id);
 
   // ---------------------------------------------------------------- selection
   // Scored per mood; the highest wins, ties go to the earlier mood here.
@@ -276,7 +278,7 @@ const PORTRAITS = (function () {
   const cache = {};   // id -> { mood: dataURL }
   const pending = {}; // id -> Promise
   function ensure(id) {
-    if (!has(MAJOR, id)) return Promise.resolve(null);
+    if (!known(id)) return Promise.resolve(null);
     if (cache[id]) return Promise.resolve(cache[id]);
     if (pending[id]) return pending[id];
     pending[id] = new Promise(resolve => {
@@ -292,10 +294,10 @@ const PORTRAITS = (function () {
   }
   // Synchronous: the cached data URL, or null while it is still being built or unknown.
   function variant(id, mood) {
-    return has(MAJOR, id) && MOODS.includes(mood) && cache[id] ? cache[id][mood] : null;
+    return known(id) && MOODS.includes(mood) && cache[id] ? cache[id][mood] : null;
   }
   const ready = ids => Promise.all((ids || Object.keys(MAJOR)).map(ensure)).then(() => true);
-  const label = (id, mood) => has(MAJOR, id) ? MAJOR[id] + ', ' + mood : '';
+  const label = (id, mood) => known(id) ? (MAJOR[id] || ALSO[id]) + ', ' + mood : '';
 
   // ---------------------------------------------------------------- dialogue hook
   function apply() {
@@ -335,5 +337,5 @@ const PORTRAITS = (function () {
     // ensure() for them and swaps the face in when they are ready (a few milliseconds, once for each person).
   }
 
-  return { MOODS, MAJOR, FACES, pick, variant, ensure, ready, label, apply, has: id => has(MAJOR, id) };
+  return { MOODS, MAJOR, FACES, pick, variant, ensure, ready, label, apply, has: known };
 })();
