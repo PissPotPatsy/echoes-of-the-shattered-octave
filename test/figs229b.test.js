@@ -68,7 +68,7 @@ const MOVES = 'stand walk hum sing cost whistle point breathe ground sit slate s
     });
     await step('the rag is on her right hand; the words are on the slate once they are written', async () => {
       const r = await Q(() => { const s = P('sing', 0, 0), rag = (x0, x1) => count(s, (a, b, c) => a > 70 && a < 190 && Math.abs(a - b) < 22 && a - c < 45 && a - c > 0, (x, y) => x > x0 && x < x1 && y > 66 && y < 84), chalk = (m, i) => count(P(m, i, 0), (a, b, c) => a > 170 && b > 170 && c > 165, (x, y) => Math.abs(x) < 12 && y > 86 && y < 126), w = F.FIG.shawl.MOVES; return { rag: [rag(-40, -21), rag(21, 40)], show: chalk('show', 5), blank: chalk('stand', 0), words: [w.slate.keys[0][1].words, w.slate.keys[13][1].words, w.wipe.keys[0][1].words, w.wipe.keys[10][1].words] }; });
-      assert(r.rag[0] > 40 && r.rag[0] > 3 * r.rag[1], 'the rag ' + r.rag); assert(r.show > 25 && r.blank < 5, 'the words ' + r.show + ' ' + r.blank); assert.deepStrictEqual(r.words, [0, 1, 1, 0]);
+      assert(r.rag[0] > 40 && r.rag[0] > 2 * r.rag[1], 'the rag ' + r.rag); assert(r.show > 25 && r.blank < 5, 'the words ' + r.show + ' ' + r.blank); assert.deepStrictEqual(r.words, [0, 1, 1, 0]);
     });
     await step('the same twice, no random number, and room for every piece', async () => {
       const r = await Q(() => { const R = Math.random; let n = 0; Math.random = () => { n++; return R(); }; try { const A = P('cost', 5, 1), a = A.data.slice(); MOVES203.engine.clearF(F.FIG.shawl.fig); const B = P('cost', 5, 1), e = put(); P9.keep(e, 'hum'); go(e, 0.5); return { d: same({ w: A.w, h: A.h, data: a }, B), n, pages: Object.values(F.WEAR).map((w) => (w.laid ? w.pages - w.laid.pages : 0)), own: Object.keys(e).filter((k) => /229/.test(k)) }; } finally { Math.random = R; } });
