@@ -219,11 +219,11 @@ const YARD235 = (() => {
     cCores: S_('[the cores murmur, each at its own pace]'), cRise: S_('[the cores rise in pitch, and fall into step]'), cList: S_('[far below, a voice reciting: a pause, a rise, a drop]'), cLost: S_('[it stops at the eighth]'), cBack: S_('[it goes back, and begins again]'), cArm: S_('[a man\'s voice, quietly, out of the glass]'), cChair: S_('[a chair creaks, inside the arm]'), cBell: S_('[the shift-bell, and it does not stop]'), cQuiet: S_('[the glass is quiet]'),
     cShout: S_('[Vane, shouting]'), cGrass: S_('[somebody running in wet grass, further and further off]'), cNothing: S_('[nothing: forty-seven people keeping quiet]'),
   };
-  // how long a line stands before the next: by its length, for a slow reader (thirteen letters a second and two seconds over)
-  const secs = (t) => clamp(2 + t.length / 13, 3, 20);
+  // how long a line stands before the next: by its length. It stays on the strip a good while after (say), so a slow reader has it still
+  const secs = (t) => clamp(1.5 + t.length / 19, 2.4, 14);
   const cap = (n) => n.charAt(0).toUpperCase() + n.slice(1);
   const count = () => { const m = M61(); return m && m.count ? m.count() : 0; }, word = (n) => (M61() ? M61().word(n) : String(n));
-  function say(l, over) { const t = (over || l.t).replace('{n}', word(count())).replace('{N}', cap(word(count()))); try { msg(t, l.who === 'V' || l.who === 'M' || l.who === 'S' || l.who === 'N' || l.who === 'K' || l.who === 'men' || l.who === 'bell' ? 'voice y235' : 'y235', (secs(t) + 7) * 1000); } catch (e) { warnOnce('say', e); } }   // (not the bare word 'voice': js/sync19.js would send that to the guest, whose own page says it)
+  function say(l, over) { const t = (over || l.t).replace('{n}', word(count())).replace('{N}', cap(word(count()))); try { msg(t, l.who === 'V' || l.who === 'M' || l.who === 'S' || l.who === 'N' || l.who === 'K' || l.who === 'men' || l.who === 'bell' ? 'voice y235' : 'y235', (secs(t) * 2 + 6) * 1000); } catch (e) { warnOnce('say', e); } }   // (not the bare word 'voice': js/sync19.js would send that to the guest, whose own page says it)
   function caption(t) {
     try {
       if (typeof ACCESS === 'undefined' || !ACCESS.settings || !ACCESS.settings.cap) return; let b = document.getElementById('ac-captions');
