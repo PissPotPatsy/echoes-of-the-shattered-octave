@@ -111,6 +111,7 @@ function render(src, L) {
 function stageExtra() {
   const out = [];
   for (const d of ['', 'fonts', 'mods/cymatic']) { const dir = path.join(ROOT, d); if (fs.existsSync(dir)) for (const n of fs.readdirSync(dir)) { const rel = d ? d + '/' + n : n; if (STAGE_EXTRA.some((re) => re.test(rel)) && fs.statSync(path.join(ROOT, rel)).isFile()) out.push(rel); } }
+  walk('reader', /./, out);   // the books' own reading app: its own page and its own offline copy (reader/sw.js), so it is in neither list above
   return out;
 }
 function stage(L, dest) {

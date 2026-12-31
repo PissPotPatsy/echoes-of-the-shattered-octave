@@ -38,7 +38,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221) (() => {
         // he whirls the hook at the end of its rope beside his shoulder: the coil in the hand, the hook going round
         const whirl = []; for (let i = 0; i <= 12; i++) { const a = i / 12 * 2 * Math.PI * 2; whirl.push([i / 12, S({ wpn: low, armL: arm(-3 + 2 * Math.sin(a), 8 + 5 * Math.cos(a), 34 + 2 * Math.cos(a), [0.9, -0.2, -0.3]), hf: 1.5 * Math.cos(a), hl: 1.5 * Math.sin(a), twC: -0.25 + 0.12 * Math.sin(a), lean: -0.03, headPitch: 0.02, legL: { a: 0.2, k: 0.2, f: 0 }, legR: { a: -0.22, k: 0.14, f: 0 } })]); }
         const THR = { wpn: low, armL: arm(-12, 27, 28, [0.8, 0.1, -0.5]), hf: 1.45, twC: -0.75, lean: 0.24, fwd: 8, headPitch: 0.12, legL: { a: 0.6, k: 0.55, f: 0 }, legR: { a: -0.4, k: 0.12, f: -0.2 } };
-        // "The first one hit the deck in a crouch, perfectly balanced." (Book One, l.5564)
+        // "The first one hit the deck in a crouch, perfectly balanced." (Book One, l.5816)
         const CROUCH = { wpn: HOLD(F.R(-2, 12, 4), [-0.5, 0.4, 0.75], 0), armL: arm(6, 10, 2), lean: 0.34, headPitch: -0.1, sink: 30, legL: { a: 0.8, k: 1.3, f: 0 }, legR: { a: 0.4, k: 1.3, f: 0 } };
         const HA = { wpn: HOLD([-8, 26, 100], [0.3, 0.25, 0.92], 26, null), armL: arm(-14, 28, 12), hf: 1.2, twC: 0.35, lean: 0.12, fwd: 4, headPitch: 0.12, legL: { a: 0.45, k: 0.5, f: 0 }, legR: { a: -0.35, k: 0.2, f: 0 } };
         const HB = Object.assign({}, HA, { armL: arm(-4, 12, 6), hf: 0.7, twC: -0.35, lean: -0.16, fwd: -2, legL: { a: 0.5, k: 0.35, f: -0.1 }, legR: { a: -0.25, k: 0.45, f: 0 } });

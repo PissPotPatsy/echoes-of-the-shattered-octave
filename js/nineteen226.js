@@ -11,10 +11,10 @@
 //    tramp    round the old capstan and round it, whoever is by. Three lines of slack chain run out over the floor from the bars to
 //             the bones, one after another, and the end they drag lies along the way they have just come. Which bones, goes by the round.
 //    lean     1.8 s. The capstan creaks, and all nineteen lean back. Nothing yet. Get off the chain.
-//    heave    "The chains came up taut and rang like a struck anvil" (Book One, l.3210). Whoever stands on one is struck, and weighs
+//    heave    "The chains came up taut and rang like a struck anvil" (Book One, l.3240). Whoever stands on one is struck, and weighs
 //             four times what he weighs for six seconds (half that in the Yards' harness: js/gear87.js, js/gear201.js).
 //    slack    1.6 s. "Out across the gulf the cable went slack" (Book Two, l.3003). They are bent over it, spent: a blow counts twice.
-//    reach    0.9 s, and "Every lamp on the deck went out" (Book One, l.5618): stand against them between heaves and the men behind
+//    reach    0.9 s, and "Every lamp on the deck went out" (Book One, l.5874): stand against them between heaves and the men behind
 //             take hold, a shock. Step back from it.
 //    Below half the creak comes twice: two heaves, one after the other, and the second on other lines.
 //

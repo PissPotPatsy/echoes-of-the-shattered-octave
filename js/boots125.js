@@ -266,7 +266,7 @@ const BOOTS125 = (function () {
     hide: () => [ent43('kaelen')],
     card: 'n_kneel', go: TX.kneel,
     beats: [
-      // (Phase 134) he "picked up the needle" kneeling (MS l. 3074) and kneels "with the needle in his fingers" (l. 3076):
+      // (Phase 134) he "picked up the needle" kneeling (MS l. 3074) and kneels "with the needle in his fingers" (l. 3094):
       // it is in his right hand from the first beat
       { k: 'turn', cap: ['n_turn'], dur: 5, prop: 'needle' },
       { k: 'closer', cap: ['n_closer'], dur: 4, prop: 'needle' },

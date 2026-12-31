@@ -5,6 +5,7 @@
 // are stopped), Aldric's sixty seconds, twelve men on the pumps (four go up, eight are left, their names for the ledger),
 // forty thousand gallons, and the Greening as game.js has it. Also: saves mid-Rite, every line's French, no page errors.
 'use strict';
+const { waits, SILENT } = require('./waiting229');   // the book's words changed on 30 Dec 2026
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -216,7 +217,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       out.t = R.count; while (R.count > 19) T.step(1, 0.1);   // let the Governor count down past twenty
       out.aldric = T.heard(/Aldric, from the tube: "Forty-one\. Forty\."/) && T.heard(/Aldric: "Thirty\."/) && T.heard(/Twenty\. Get to the cage, boy/);
       out.taken = f.r43_taken === 4 && [8, 9, 10, 11].every((i) => T.ent('pump' + i).hidden) && T.heard(/Lyra takes a man off the handles by the wrist/);
-      out.cage = f.r43_cage === true && T.heard(/the cage goes up: four of them, with the two sisters, and Tobiah, and Abel Garrity/) && T.ent('tobiah').hidden && T.ent('sis0').hidden;
+      out.cage = f.r43_cage === true && T.heard(/the cage goes up: four of them, with the two sisters, and Tobiah with his shoulder under a shift-man with a crushed foot/) && T.ent('tobiah').hidden && T.ent('sis0').hidden;
       out.crane = !T.ent('crane') && T.heard(/Crane comes down the ladder three rungs at a time/);
       out.hpSteady = G.player.hp === hp0; out.hp = [hp0, G.player.hp, G.player.hpMax];   // the Narrow's stillness never bites during the sixty seconds
       T.at(V.cx + 1, V.cy + 1); T.step(400, 0.1);
@@ -298,6 +299,8 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       out.fortunate = (VOICE_ACT.LINES['lyra_fortunate.rite.fortunate'] || {}).d || 0;
       return out;
     });
+    const silent = vo.unheard.filter((id) => SILENT.rite43.includes(id)); vo.unheard = vo.unheard.filter((id) => !SILENT.rite43.includes(id));
+    check(silent.length === SILENT.rite43.length, 'and the three that wait to be recorded again are the three that are silent (' + silent.join(', ') + ')');
     check(vo.missing.length === 0 && vo.unheard.length === 0 && vo.names >= 3, 'the Rite is voiced: every card and spoken message plays its recorded lines (' + (vo.missing.concat(vo.unheard).slice(0, 3).join(', ') || 'all heard') + '); the pump-men say their names');
     check(vo.order === 'ignatius.rite.closer,ignatius.rite.blood,ignatius.rite.speak,lyra_fortunate.rite.fortunate,ignatius.rite.sheis' && vo.fortunate > 3, '"Speak, daughter." "I. Am. Fortunate." (three words held apart) "She is." in the book\'s order');   // (Phase 125b) the fallback card now opens with "Closer, Engineer" (MS 3104)
     check(vo.hushed === 1 && vo.off === 0, 'a choice hushes the lines still to come; with the Voices off nothing plays');
@@ -308,7 +311,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const pairs = new Map(tsv.map((r) => [r[0], r[1]]));
     const texts = await page.evaluate(() => RITE43.TEXTS.slice());
     const WAITING = ['Half the choir comes down Cooper', 'Lyra crosses four yards of platform and puts h', 'Kaelen hits the first one in the knee-joint wi', 'At eleven the tube stops counting. Somebody up', 'Lyra takes a man off the handles by the wrist,', 'Lyra pulls the gate across, and the cage goes ', 'The man with the wedding ring', 'A wedding ring, a scar through his eyebrow. Hi'];   // the book's words changed on 30 Dec 2026 (Phase 229); no French for now (the owner, 16 Dec 2026)
-    const noFr = texts.filter((t) => (!pairs.has(t) || !(fr.s[hash(norm(t))] || fr.p.some((p) => p[0] === norm(t)))) && !WAITING.some((w) => t.startsWith(w)));
+    const noFr = texts.filter((t) => (!pairs.has(t) || !(fr.s[hash(norm(t))] || fr.p.some((p) => p[0] === norm(t)))) && !WAITING.some((w) => t.startsWith(w)) && !waits(t));
     check(texts.length >= 130 && noFr.length === 0   /* (Phase 125b) fewer: the eyeline and lens strings went */ && tsv.every((r) => r.length === 2), 'every registered string has a French pair in p43-rite.tsv and locales/story/fr.json (' + noFr.length + ' missing' + (noFr.length ? ': ' + noFr[0].slice(0, 60) : '') + ')');
     check(!tsv.some((r) => /\b(Le Hush|les Hollows|Cantor\b|the Hedge|the Narrow|Hearthday|Greening)\b/.test(r[1])), 'the French follows the glossary (le Silence, les Creux, Chantre, la Haie, Âtredi, le Verdissement)');
 

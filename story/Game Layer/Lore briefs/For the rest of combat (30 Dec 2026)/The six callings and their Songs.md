@@ -13,7 +13,7 @@ Read-only brief, 30 December 2026, for roadmap items C2, C5, C6, C7, C8, C11 and
 **The six things that matter most**
 
 1. The six callings differ in numbers and starting gear. In a fight only two differ in kind: hounds will not attack a Glass-Hand, and a Clerk can kill by name three times in a whole game.
-2. **"Read the Name" kills outright** (`js/game.js:867`). In the book it stops a man for "perhaps a second and a half" (B1 4407).
+2. **"Read the Name" kills outright** (`js/game.js:867`). In the book it stops a man for "perhaps a second and a half" (B1 4527).
 3. **Five kinds of Song in the game do harm, and no Cantor's Song in the books is a weapon.** They are three notes in the Song composer, Read the Name, and the Cantor's humming weapons (section 2).
 4. **A Glass-Hand who fights with his arm dies of it after about 17 hounds** (from 42, at 3.4 a hound, dead at 100). Nothing in the game brings the glass down except dying (`js/game.js:148, 678, 819, 1712`).
 5. **Timbre and Shatter are already half built under other names.** Most foes given a fight of their own since Phase 221 have an opening. They need one look, one sound and one rule, not a new meter.
@@ -52,14 +52,14 @@ The owner's word: "I also want each class to act and feel different from the oth
 ### 1.1 Glass-Hand
 
 **The books.** The model is Kaelen; the traveller is not him.
-- B1 1590: "He did not fight like a soldier. He fought like a man breaking up a wall."
-- B1 3256: "he did not fight now. He broke things. He had spent ten years learning exactly where machines wish to fail"
-- B1 1586, the arm bared: "Every hound in the tavern flinched." They "flattened itself and shrank from that clean terrible ringing".
-- B1 1855: "He laid his glass hand flat against the side of the bronze" and "felt the glass drink it". B1 1857: "The bell made no sound at all."
-- B1 3262: "He drank the second Golem."
-- B1 484: "The hounds did not touch him."
-- What stops him: B1 4345: "his left arm locked rigid from fingertip to collarbone like a bar of iron". The Aegis's chord does the same (B1 4738).
-- The price, B1 6174: "At midsummer it had been one finger from the point of the shoulder." A bell took him from two and a half to three; a Golem and its boiler to four. A hound is only "the tideline climbing a little" (B2b 671, LATER in the telling).
+- B1 1602: "He did not fight like a soldier. He fought like a man breaking up a wall."
+- B1 3292: "he did not fight now. He broke things. He had spent ten years learning exactly where machines wish to fail"
+- B1 1598, the arm bared: "Every hound in the tavern flinched." They "flattened itself and shrank from that clean terrible ringing".
+- B1 1891: "He laid his glass hand flat against the side of the bronze" and "felt the glass drink it". B1 1893: "The bell made no sound at all."
+- B1 3302: "He drank the second Golem."
+- B1 494: "The hounds did not touch him."
+- What stops him: B1 4465: "his left arm locked rigid from fingertip to collarbone like a bar of iron". The Aegis's chord does the same (B1 4858).
+- The price, B1 6464: "At midsummer it had been one finger from the point of the shoulder." A bell took him from two and a half to three; a Golem and its boiler to four. A hound is only "the tideline climbing a little" (B2b 681, LATER in the telling).
 
 **Today.** The bell is taken from a card, with the world stopped, even while it is fighting you. A Golem cannot be drunk. A hound costs as much glass as a bell (about 3.4 against 3), and the book has it far less.
 
@@ -70,7 +70,7 @@ The owner's word: "I also want each class to act and feel different from the oth
 | First move | **Lay the hand on.** Within reach of a thing that sounds, hold the button: the arm drinks. A Legionnaire's alarm goes dumb and it stands for 3 s. A Golem taken from the side or behind goes dead. Held in a Legionnaire's gauntlets, it frees you without a struggle. **With nothing in reach you bare the arm:** hounds within six paces flatten for 2 s, and you are the loudest thing there. |
 | Strength | Breaks what others chip at. The drink is silent. |
 | Cost | The glass: a hound 1, a bell 3, a Golem 6. After a drink you ring, and what listens can hear you. |
-| Cannot | Be quiet once the arm is bare. Use the arm while a press or a chord has it locked. Shift standing iron: he hit the Aegis and "Kaelen's whole body stop dead" (B1 4726). |
+| Cannot | Be quiet once the arm is bare. Use the arm while a press or a chord has it locked. Shift standing iron: he hit the Aegis and "Kaelen's whole body stop dead" (B1 4846). |
 | Careful way to win | Wait for the slow gauntlets to open, then lay the hand on. No parry needed. |
 
 **A fault to mend with it:** cap the glass at 99 for hounds, as Phase 126 already does for bells ("never Heartglass by this alone", `js/callings126.js:407`). The owner's confirmed thresholds, 15 and 40, are not touched (`Phase 20-21 - Author Rulings.md:126`).
@@ -78,13 +78,13 @@ The owner's word: "I also want each class to act and feel different from the oth
 ### 1.2 Cantor
 
 **The books.** The model is Lyra; her order carries the same things.
-- SB 85: "Lyra never picks up a sword."
-- B1 4359: "She had never in her life hurt anything larger than an apple-grub."
-- B1 4375: "Not a knife. A tuning key: four inches of square steel, heavy in the hand". B1 4377: "She put it into the side of his knee."
-- B1 4379: "she was already moving backward, because she was not a fighter and knew it"
-- B1 4367: "she had spent thirty-three years learning to hear a room the way other people see one". B1 4369: she hears "a man working hard through a mesh mask", at "about eleven feet".
-- B1 3440: "a circle of stillness in a world that had stopped being able to stop — and where she walked, the circle walked with her"
-- B1 1596: "She was being the quietest thing in the room."
+- SB 87: "Lyra never picks up a sword."
+- B1 4479: "She had never in her life hurt anything larger than an apple-grub."
+- B1 4495: "Not a knife. A tuning key: four inches of square steel, heavy in the hand". B1 4497: "She put it into the side of his knee."
+- B1 4499: "she was already moving backward, because she was not a fighter and knew it"
+- B1 4487: "she had spent thirty-three years learning to hear a room the way other people see one". B1 4489: she hears "a man working hard through a mesh mask", at "about eleven feet".
+- B1 3498: "a circle of stillness in a world that had stopped being able to stop — and where she walked, the circle walked with her"
+- B1 1608: "She was being the quietest thing in the room."
 
 **Today.** She has a pistol, which no book gives a Cantor. Her Songs stand still and go off at once. She hears nothing that others do not.
 
@@ -104,13 +104,13 @@ She must not have the Calling-Song: it is Lyra's.
 ### 1.3 Corsair
 
 **The books.** The model is Vane.
-- B1 1560: "Vane had his pistols out." B1 1562: "They were loaded, as they were always loaded now, with glass shot".
-- B1 1568 and 1572: the shot went off "like the end of the world", and "Every other hound in the room turned toward the gunshot."
-- B1 1600: "He had emptied both pistols and there was no time to reload."
-- B1 1602 to 1604: "He threw back his head and laughed." "Both hounds turned from the bar and came for him".
-- He counts: B1 1546: "knew exactly which number came next".
-- He wins by weight and place, not strength: the cutter tied to him "was a terrier tied to a cart-horse" (B1 5592).
-- LATER: one pistol glass and one lead (B2b 1219); in Book One both are glass. Firing behind you to be thrown forward is LATER too: leave it out.
+- B1 1570: "Vane had his pistols out." B1 1572: "They were loaded, as they were always loaded now, with glass shot".
+- B1 1578 and 1582: the shot went off "like the end of the world", and "Every other hound in the room turned toward the gunshot."
+- B1 1612: "He had emptied both pistols and there was no time to reload."
+- B1 1614 to 1616: "He threw back his head and laughed." "Both hounds turned from the bar and came for him".
+- He counts: B1 1556: "knew exactly which number came next".
+- He wins by weight and place, not strength: the cutter tied to him "was a terrier tied to a cart-horse" (B1 5848).
+- LATER: one pistol glass and one lead (B2b 1225); in Book One both are glass. Firing behind you to be thrown forward is LATER too: leave it out.
 
 **Today.** One pistol, fired every 0.9 s until the pouch is empty. No laugh, no count.
 
@@ -128,13 +128,13 @@ She must not have the Calling-Song: it is Lyra's.
 ### 1.4 Catalogue Clerk
 
 **The books.** The model is Sable.
-- B2a 491 (LATER in the telling, true of her always): "she could not fight at all, and that she had just done the only useful thing available to her"
-- B1 4405 to 4407: "The proctor stopped." "It was a full stop, an absolute hitch in a machine, and it lasted perhaps a second and a half".
-- Someone else must use it: B1 4413: "Kaelen got his knee up between them and threw the man off".
-- She holds that name because "the clerk was me" (B1 4411).
-- She reads stamps: "the serial stamped in the bronze beside it" (B1 4828).
-- The price: B1 4125: "to keep a thing, the scribe gives up a thing of her own, and the Ledger decides what".
-- In Book Two reading the law aloud makes one man in eight hesitate (B2a 489 to 491, LATER).
+- B2a 499 (LATER in the telling, true of her always): "she could not fight at all, and that she had just done the only useful thing available to her"
+- B1 4525 to 4527: "The proctor stopped." "It was a full stop, an absolute hitch in a machine, and it lasted perhaps a second and a half".
+- Someone else must use it: B1 4533: "Kaelen got his knee up between them and threw the man off".
+- She holds that name because "the clerk was me" (B1 4531).
+- She reads stamps: "the serial stamped in the bronze beside it" (B1 4948).
+- The price: B1 4245: "to keep a thing, the scribe gives up a thing of her own, and the Ledger decides what".
+- In Book Two reading the law aloud makes one man in eight hesitate (B2a 497 to 499, LATER).
 
 **Today.** Read the Name kills the nearest bell or Office man within four paces, a captain included. It costs one of three fragments, and nothing in the game gives one back. So her trade is three free kills, then nothing.
 
@@ -154,14 +154,14 @@ Her knives and pistol have no book behind them; they are the game's, and can sta
 ### 1.5 Flambeau Penitent
 
 **The books.**
-- B1 2267: "each carrying a fire-stave: a staff of black iron as tall as a man, topped with an iron cage"
-- B1 2271: "a Flambeau on that side raised his stave, and the white-gold fire in its cage flared, and the jitter flinched back into the trees"
-- B1 2329: "The Flambeaux had grounded their staves at the four corners of the square, so that the glass-fire burned in its cages like four small suns"
-- B1 3972: "Glass-fire, in the square, burning a ring in the green."
-- It burns people too: "the fire took the risers" (B1 197).
-- SB 340, of Crane: "His fire is fed by faith, and as his faith dies his flame gutters". The scenes that show it are LATER (B2c 1595; B3b 1771: "burned as long as faith did").
+- B1 2303: "each carrying a fire-stave: a staff of black iron as tall as a man, topped with an iron cage"
+- B1 2307: "a Flambeau on that side raised his stave, and the white-gold fire in its cage flared, and the jitter flinched back into the trees"
+- B1 2365: "The Flambeaux had grounded their staves at the four corners of the square, so that the glass-fire burned in its cages like four small suns"
+- B1 4092: "Glass-fire, by the North Gate, burning a ring in the green."
+- It burns people too: "the fire took the risers" (B1 207).
+- SB 409, of Crane: "His fire is fed by faith, and as his faith dies his flame gutters". The scenes that show it are LATER (B2c 1613; B3b 1901: "burned as long as faith did").
 - It is no help against the Hush: "Glass-fire does not hold it." (V4 102)
-- They wear robes. No book gives a Flambeau armour, a mace or a helm. In Book One the censer is the Inquisitor's alone (B1 2275); every Flambeau has one LATER.
+- They wear robes. No book gives a Flambeau armour, a mace or a helm. In Book One the censer is the Inquisitor's alone (B1 2311); every Flambeau has one LATER.
 
 **Today.** A mace and nothing else. The one calling whose trade is fire has none.
 
@@ -181,11 +181,11 @@ Keep it unlike the Lamplighter of the Seventh Chain, who draws rings of fire and
 ### 1.6 Quarry-Hand
 
 **The books never show a quarryman fight.** I searched all four again. What they do show:
-- B1 3312: "the shift-men ran, and the Church ran, and the Legionnaires walked"
-- B1 3306: "helping a shift-man with a crushed foot toward the cage"
-- B1 3214: "A chain-drum ran away with a shriek", and "came down through the scaffolding, and the scaffolding went with it".
-- B1 2944: they "stood along the rails in their drab with their caps off".
-- LATER, and not quarrymen: "Every structure fails where the load finds it." (B2a 511); "four feet wide is a door, and a door only has to be held by one person at a time" (B2a 479).
+- B1 3348: "the shift-men had run for the service-stair, and the Church had run after them, and the Legionnaires had walked"
+- B1 3362: "a shift-man with a crushed foot, that was all, if anybody asked"
+- B1 3244: "A chain-drum ran away with a shriek", and "came down through the scaffolding, and the scaffolding went with it".
+- B1 2974: they "stood along the rails in their drab with their caps off".
+- LATER, and not quarrymen: "Every structure fails where the load finds it." (B2a 519); "four feet wide is a door, and a door only has to be held by one person at a time" (B2a 487).
 
 So all of this is the game's own, built from the works, as C8 says.
 
@@ -209,23 +209,23 @@ So all of this is the game's own, built from the works, as C8 says.
 
 | It | Line |
 |---|---|
-| brings on and closes: "births and seedlings and wounds that needed closing" | B1 364 |
-| lets down: "Growth can be sung back, a little." | B1 364 |
-| makes a vast thing let go: "it let go of the question" | B1 3240 |
-| calls: "loud enough to go through the fever and find the child" | B1 458 |
-| lures: "a mouth that goes toward a voice" | B1 6080 |
-| warns: "The falling fifth, sharp as a thrown stone" | B1 4383 |
-| stops a machine by its own orders: "The Aegis Sentinel stopped with its arm at the top of its swing." | B1 4792 |
+| brings on and closes: "births and seedlings and wounds that needed closing" | B1 374 |
+| lets down: "Growth can be sung back, a little." | B1 374 |
+| makes a vast thing let go: "it let go of the question" | B1 3276 |
+| calls: "loud enough to go through the fever and find the child" | B1 468 |
+| lures: "a mouth that goes toward a voice" | B1 6332 |
+| warns: "The falling fifth, sharp as a thrown stone" | B1 4503 |
+| stops a machine by its own orders: "The Aegis Sentinel stopped with its arm at the top of its swing." | B1 4912 |
 
 **Four exceptions, all LATER, so that nobody is misled.**
-- The felling-song lets the rooted die, as a mercy: "It was the hardest mercy there was." (B4a 1991)
-- A note a hair flat breaks a unison (B2c 2047), and four of the forty died when the note stopped (B2c 2125 to 2131).
-- Solenne's void voice empties a man (B3b 1727 to 1733). She is no Cantor.
+- The felling-song lets the rooted die, as a mercy: "It was the hardest mercy there was." (B4a 1909)
+- A note a hair flat breaks a unison (B2c 2125, 2153), and four of the forty died when the note stopped (B2c 2167 to 2173).
+- Solenne's void voice empties a man (B3b 1857 to 1863). She is no Cantor.
 - The drowned bells of Book Two call men over the side. That is the enemy's song.
 
-**On singing above the Narrow.** The Series Bible has it in so many words: "singing above the Narrow is a weapon that reinforces the enemy" (SB 87). The manuscripts show *how*, and it is in two ways only:
-1. **More come.** B1 462: "And every hound between the quarry and the Flume heard him." B1 3492: "by then the hounds had heard her".
-2. **Mimics learn it.** B1 2157: it sang "matching her, in her own voice, perfect and sweet and unbroken". B1 6014: "it kept what it learned forever".
+**On singing above the Narrow.** The Series Bible has it in so many words: "singing above the Narrow is a weapon that reinforces the enemy" (SB 89). The manuscripts show *how*, and it is in two ways only:
+1. **More come.** B1 472: "And every hound between the quarry and the Flume heard him." B1 3598: "by then the hounds had heard her".
+2. **Mimics learn it.** B1 2193: it sang "matching her, in her own voice, perfect and sweet and unbroken". B1 6266: "it kept what it learned forever".
 
 I found no scene where a hound grows stronger or heals from a Song. "Feeds" should mean *more of them, and they know you*, not health.
 
@@ -234,11 +234,11 @@ I found no scene where a hound grows stronger or heals from a Song. "Feeds" shou
 | Song | Today | The book |
 |---|---|---|
 | **Murmur** (free) | keeps the Hush off, inside the Narrow | right |
-| **Tending Note** (8 Voice) | +14 health at once | right in kind. The book's is slow, and goes "into" a body (B1 250) |
+| **Tending Note** (8 Voice) | +14 health at once | right in kind. The book's is slow, and goes "into" a body (B1 260) |
 | **Root Note** (10) | for 12 s hounds are afraid of you (`js/game.js:600`) | **not in the books.** Hounds fear glass and glass-fire. See 2.3 |
 | **Falling Fifth** (12) | stops every Cacophony within ten paces, 4.5 s the first time, then less; routs a pack through its leader; then a coin-toss brings a hound 2.5 s later (`js/game.js:858`) | the manuscript never stops a hound with it. Vol II does: "a sustained perfect fifth against the pack leader collapses the whole pack" (V2 463). **Keep it, on the bible's word.** The coin-toss should go |
 | **Read the Name** (6 and a fragment) | **kills** a bell or an Office man | **breaks the book:** a stop of a second and a half |
-| **The Miller's Daughter** (10) | draws every hound to where you sang it | right, and the best Song in the game: Old Tam's end (B1 2185 to 2187) |
+| **The Miller's Daughter** (10) | draws every hound to where you sang it | right, and the best Song in the game: Old Tam's end (B1 2221 to 2223) |
 | **The Last Sheaf** (12) | brings a hound; in the Greening, the second voice | right |
 | **Composed Songs, 396, 528, 741** | "shatter", "sear" and "stun" **take health** from everything near (`js/upgrades.js:126-147`) | **breaks the book** three times |
 | **Composed Songs, 285, 639** | promise armour and speed; both numbers are written and never read | an empty promise, sold for Voice |
@@ -258,11 +258,11 @@ I found no scene where a hound grows stronger or heals from a Song. "Feeds" shou
 **B. Songs let down, blows finish. (Recommended.)** Design A, and more:
 - Every foe has a **note** that holds it together (section 3). **A Song takes from the note and never from the health. A blow takes from the health.** When the note is gone the foe stands open, and one blow then is worth a great deal.
 - So a Cantor's hums do real work and have harmed nobody; the tuning key, a companion or a partner ends it.
-- **Three loudnesses for any Song,** by how long you hold the button: *breath* (into yourself or someone you touch, unheard), *the Narrow* (the circle that walks with you), *full voice* (the whole place). The books use exactly these three: B1 977 "only air in the shape of the note"; B1 366 "In the Narrow. Into the hollow of her own cupped hands"; B1 2151 "It was the loudest sound she had ever made in her life."
+- **Three loudnesses for any Song,** by how long you hold the button: *breath* (into yourself or someone you touch, unheard), *the Narrow* (the circle that walks with you), *full voice* (the whole place). The books use exactly these three: B1 987 "only air in the shape of the note"; B1 376 "In the Narrow. Into the hollow of her own cupped hands"; B1 2187 "It was the loudest sound she had ever made in her life."
 - **Full voice always has its price, never by chance.** One more hound comes, always. You hear and see the side it comes from three seconds before. Any mimic there has the Song from then on (built for the Wearer in Phase 226).
-- **The Root Note, put on book ground:** it goes into your own body as through the jar, "into a body instead of into the air" (B1 250), so for 12 s hounds *lose* you rather than fear you. The player keeps the same 12 s.
+- **The Root Note, put on book ground:** it goes into your own body as through the jar, "into a body instead of into the air" (B1 260), so for 12 s hounds *lose* you rather than fear you. The player keeps the same 12 s.
 
-**C. The loud voice is a weapon, and it feeds them.** The composed Songs keep their harm, as SB 87 literally says, but each at full voice makes every foe that lives through it stronger.
+**C. The loud voice is a weapon, and it feeds them.** The composed Songs keep their harm, as SB 89 literally says, but each at full voice makes every foe that lives through it stronger.
 - It keeps every Song players have made.
 - It goes against the manuscripts, which show no such weapon. It also punishes a player who is already losing. I advise against it.
 
@@ -272,7 +272,7 @@ I found no scene where a hound grows stronger or heals from a Song. "Feeds" shou
 
 Rings on the ground in the colour of the note, one ring for each step it reaches; a sounding foe's own ring breaks when it is let down.
 
-The game has two colour sets that disagree, `js/skies14.js:92-101` and the Organum's glass, `js/organum179.js:348-355`. Use the first for fights: it is nearer the books, with cyan for Light (SB 304, "cyan Light-glass"), cobalt for Velocity (B1 1321) and lilac for Memory (B1 1875). The Organum's is the Church's own window and can stay as it is. The books are silent on Mass and Time. Under No flashes the rings are drawn steady.
+The game has two colour sets that disagree, `js/skies14.js:92-101` and the Organum's glass, `js/organum179.js:348-355`. Use the first for fights: it is nearer the books, with cyan for Light (SB 367, "cyan Light-glass"), cobalt for Velocity (B1 1331) and lilac for Memory (B1 1911). The Organum's is the Church's own window and can stay as it is. The books are silent on Mass and Time. Under No flashes the rings are drawn steady.
 
 ---
 
@@ -285,8 +285,8 @@ The game has two colour sets that disagree, `js/skies14.js:92-101` and the Organ
 
 **What the books support.**
 - The word *timbre* is in none of the books or bibles. *Shatter* is used only of glass and bore-heads, and in the title.
-- The idea is there. V1 451: "Dissonance shatters what sympathy moves." V2 458: they are "forced into a consonant interval until they stop being an error".
-- In Book One a thing has a place or a moment where it lets go, and one blow then is enough: the knee of a Golem (B1 3256), the grille of a bell once it is dumb (B1 1857 to 1861), a man stopped by his name (B1 4407).
+- The idea is there. V1 453: "Dissonance shatters what sympathy moves." V2 458: they are resolved, "a consonant interval until they stop being an error".
+- In Book One a thing has a place or a moment where it lets go, and one blow then is enough: the knee of a Golem (B1 3292), the grille of a bell once it is dumb (B1 1893 to 1897), a man stopped by his name (B1 4527).
 - Breaking a note by singing a hair flat is Book Two's great discovery: LATER. **Do not use it or hint at it.**
 
 **What the game has.** No Timbre, no Breath, no `?`. The bestiary prints a "Weak to" line outright (`js/upgrades.js:997`). But the fights built since Phase 221 are full of openings, each with its own rule:
@@ -321,18 +321,18 @@ A plain name for the player: **its note**, and **open**. Not "Timbre" or "Shatte
 
 | Place | Book | Verdict |
 |---|---|---|
-| Golem's knee | "at the knee, where the steam-line crosses the joint" (B1 3256) | true since Phase 222 |
-| Aegis's knee | "into the back of the Aegis's knee-strut hard enough to bend something" (B1 5572) | true since Phase 222 |
-| A bell's grille | "drew back his fist and put it through the grille" (B1 1859) | make true: only once it is dumb or stopped |
-| A proctor's knee | "She put it into the side of his knee." (B1 4377) | make true for the tuning key and other light, blunt things |
-| A proctor's press | "The press went out of the proctor's hand and skittered away." (B1 4395) | make true: a blow while he reaches for it knocks it away |
+| Golem's knee | "at the knee, where the steam-line crosses the joint" (B1 3292) | true since Phase 222 |
+| Aegis's knee | "into the back of the Aegis's knee-strut hard enough to bend something" (B1 5824) | true since Phase 222 |
+| A bell's grille | "drew back his fist and put it through the grille" (B1 1895) | make true: only once it is dumb or stopped |
+| A proctor's knee | "She put it into the side of his knee." (B1 4497) | make true for the tuning key and other light, blunt things |
+| A proctor's press | "The press went out of the proctor's hand and skittered away." (B1 4515) | make true: a blow while he reaches for it knocks it away |
 | Golem's "open furnace", Aegis's "violet chest-core" (`ROADMAP.md:1525`) | neither is struck in any book | **strike from the text** |
 
 A weak place should be reached by **where you stand and when**, never by aiming high or low with a thumb.
 
 ### 4.2 Thrust, slash, chop and cut up: strike the numbers
 
-- No book names a cut or a style. Kaelen's way "is not a technique" (B1 4393).
+- No book names a cut or a style. Kaelen's way "is not a technique" (B1 4513).
 - The table that gives each a bonus is read by nothing (`js/upgrades.js:446-452`).
 - To make it true would be unfair: a tap on the phone is always a thrust, and a pad can only thrust or swing.
 
@@ -342,14 +342,14 @@ A weak place should be reached by **where you stand and when**, never by aiming 
 
 | Foe | The books | In the game |
 |---|---|---|
-| **Hounds** | flinch from bare glass (B1 1586) and from fire (B1 2271); the last of a pack "broke and fled up the chimney" (B1 1606) | **make true:** the last hound of a pack breaks off and goes |
-| **Legionnaires** | "the Legionnaires walked" (B1 3312) | **never run, never yield** |
-| **Steam Golems** | stop only on the Factor's word (B1 3268 to 3270) | never |
-| **Proctors** | never yield, and make no sound. Boarding, two "had the sense to go for the rope rather than the deck" (B1 5572), though one of them still struck at the Aegis. LATER they go "over the rail after their cutter" (B3b 1727) | never yield. **[PROPOSED] for the Cutter-Men only:** the last one left goes for his line |
-| **The Aegis** | does not yield; kneels to a hymn (B1 4800) | true now |
-| **Flambeaux** | LATER some pull up short (B2c 3019), and one lowers his censer when he is made to look (B4b 1094 to 1096) | never give ground, as approved in Phase 220. Sant's fire going out is the right end |
-| **The Wearer** | "it will simply go away and come back in a week" (B1 6028) | leaves; it never yields |
-| **Hired men** | LATER, on the Rust Coast: one "hesitated" at the law read aloud, then "turned and ran up the stair" (B2a 489, 533) | none in the game yet. If hired men come, they run |
+| **Hounds** | flinch from bare glass (B1 1598) and from fire (B1 2307); the last of a pack "broke and fled up the chimney" (B1 1618) | **make true:** the last hound of a pack breaks off and goes |
+| **Legionnaires** | "the Legionnaires walked" (B1 3348) | **never run, never yield** |
+| **Steam Golems** | stop only on the Factor's word (B1 3306 to 3308) | never |
+| **Proctors** | never yield, and make no sound. Boarding, two "had the sense to go for the rope rather than the deck" (B1 5824), though one of them still struck at the Aegis. LATER they go "over the rail after their cutter" (B3b 1857) | never yield. **[PROPOSED] for the Cutter-Men only:** the last one left goes for his line |
+| **The Aegis** | does not yield; kneels to a hymn (B1 4920) | true now |
+| **Flambeaux** | LATER some pull up short (B2c 3125), and one lowers his censer when he is made to look (B4b 1092 to 1094) | never give ground, as approved in Phase 220. Sant's fire going out is the right end |
+| **The Wearer** | "it will simply go away and come back in a week" (B1 6280) | leaves; it never yields |
+| **Hired men** | LATER, on the Rust Coast: one "hesitated" at the law read aloud, then "turned and ran up the stair" (B2a 497, 541) | none in the game yet. If hired men come, they run |
 
 **Nobody in the four books asks for quarter, that I could find.** So **strike surrender, and the bribe of coin, lore or a name** (`ROADMAP.md:1533`), and strike "Morale & Surrender" from the head of `js/upgrades.js:7-10`.
 

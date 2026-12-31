@@ -16,7 +16,7 @@
 //      Wethers' stile to the hurdle in the thorn (LIFE155.ROUTES).
 //    CROSS POOL. The Low Rings are left empty as the books leave them (Phase 150); the drowned quarter has its salvagers
 //      by day. Two more join the round, and someone sets eel-lines off the weavers' board (the Eel-Run ran late in 419).
-//    THE MALTING. "Eleven staff ... Nine of them are clerks and two of them are proctors" (MS 4904); "Nine clerks looked up"
+//    THE MALTING. "Eleven staff ... Nine of them are clerks and two of them are proctors" (MS 5024); "Nine clerks looked up"
 //      (4916). The game's clerks' hall had its desks and no clerks. Nine clerks now keep its desks, by day, until the
 //      alarm rings or the press is out; by night they are upstairs (the Malting's lit upper windows, Phase 78).
 //    THE CLOISTER. Empty since 416, the door left open, three winters of leaf-mould, eleven small cloaks on the pegs (MS

@@ -161,7 +161,7 @@ const RIFT100 = (function () {
     line3: S('The Stray: "Your father\'s boots are drying by the grate."'),
     lineGap: S('The Stray stops. It waits, with its head a little on one side. Nothing comes. (If you know what comes next, say it: Murmur, N.)'),
     lineAgain: S('It begins again.'),
-    notNow: S('It hears you, and does not stop for you. It is saying the words.'),
+    notNow: S('It hears you. It goes on saying the words.'),
     noWords: S('You do not know what comes next. Somebody on this Watch does: somebody wrote it down.'),
     sayTitle: S('What comes next'),
     sayBody: S('<i>"Your father\'s boots are drying by the grate,"</i> it says, and stops, and waits. What do you say?'),

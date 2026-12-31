@@ -36,7 +36,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
   const paced = (fig, mv, cells, least) => { const ch = fig.choose; fig.choose = (e, dt) => { const r = ch(e, dt), M = e._m; if (!r || r.mv !== mv || !M) return r; const n = fig.MOVES[mv].n; M.lp = (M.lp || 0) + Math.max(least, Math.min(3, e._spd || 0)) * (dt || 0) / cells; return { mv, i: Math.floor((M.lp % 1) * n) % n }; }; };
 
   // ================================================================ a Wearer
-  // "It was his height, and his stoop ... weight on one leg, head a little to one side"; "made of the air" (Book One, l.2101, 2103).
+  // "It was his height, and his stoop ... weight on one leg, head a little to one side"; "made of the air" (Book One, l.2139).
   // It has no blow in any book, so its arms never come up: what reaches for you is its edge.
   {
     const F = FIGS.wearer, fig = F.fig, { S, G, pose } = F, W = MOVES221.WEARER, DOWN = [0, 0.05, -1], PR = [-0.7, -0.45, -0.3], PL = [0.7, -0.45, -0.3];
@@ -46,7 +46,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
     const out = (d, f, u, o) => S(Object.assign({ wpn: F.HOLD(F.R(-d, f, u), DOWN, 0, PR), armL: F.LEFT(F.L(d, f, u), PL) }, o));
     // it goes round you with its face, where the face is not, always to you: the feet part and come together
     const side = (u) => { const a = sin(u * PI2), b = cos(u * PI2); return hang(12 + 2 * a, 10 - 2 * a, { lean: 0.17, sway: 2.2 * a, headYaw: 0.05 * a, roll: 0.1 + 0.03 * b, headPitch: -0.04, legL: { a: 0.16, b: 0.06 + 0.17 * Math.max(0, a), k: 0.16 + 0.3 * Math.max(0, b), f: 0 }, legR: { a: -0.04, b: 0.06 + 0.17 * Math.max(0, -a), k: 0.08 + 0.3 * Math.max(0, -b), f: 0 } }); };
-    // "the thing stopped talking at once and listened, with an attention she could feel on her skin like a hand" (l.5384)
+    // "the thing stopped talking at once and listened, with an attention she could feel on her skin like a hand" (l.5636)
     const EAR = { lean: 0.06, sway: 3, headPitch: 0.05, legL: { a: 0.2, k: 0.34, f: 0 }, legR: { a: -0.05, k: 0.03, f: 0 } };
     const TO = hang(20, 18, { lean: 0.3, fwd: 3, headPitch: -0.12, legL: { a: 0.3, k: 0.3, f: 0 }, legR: { a: -0.2, k: 0.1, f: -0.1 } }), THRU = out(3, -12, 4, { lean: 0.62, fwd: 16, headPitch: -0.3, legL: { a: 0.62, k: 0.5, f: 0 }, legR: { a: -0.6, k: 0.16, f: -0.3 } });
     const BLOWN = out(17, -4, 6, { lean: -0.12, fwd: -3, headPitch: -0.34, legL: { a: 0.2, k: 0.12, f: 0 }, legR: { a: -0.16, k: 0.08, f: 0 } });
@@ -57,9 +57,9 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       take: pose(16, [[0, G({})], [0.3, TO], [0.6, S(Object.assign({}, TO, { lean: 0.36, fwd: 5 }))], [0.72, THRU], [0.86, THRU], [1, G({})]]),
       // it stands with its head hung away from where the voice is, and nothing of it says a word (js/wearer226.js, call)
       call: pose(10, [[0, G({})], [0.3, hang(5, 6, Object.assign({}, EAR, { roll: -0.3, headYaw: -0.12, headPitch: 0.12, lean: 0.12 }))], [0.8, hang(5, 6, Object.assign({}, EAR, { roll: -0.34, headYaw: -0.12, headPitch: 0.12, lean: 0.16 }))], [1, S(Object.assign({}, TO, { lean: 0.22 }))]]),
-      // "It tilted its rippling head the other way. Listening." (l.2125)
+      // "It tilted its rippling head the other way. Listening." (l.2161)
       learn: pose(8, [[0, hang(4, 5, Object.assign({}, EAR, { roll: 0.3 }))], [0.4, hang(4, 5, Object.assign({}, EAR, { roll: -0.58, headYaw: -0.25, sway: -1 }))], [0.8, hang(4, 5, Object.assign({}, EAR, { roll: -0.62, headYaw: -0.28, sway: -1 }))], [1, G({})]]),
-      // "And then, out of the place where its face was not, came a whistle." (l.2125)
+      // "And then, out of the place where its face was not, came a whistle." (l.2161)
       whistle: pose(10, [[0, G({})], [0.25, hang(4, 3, { lean: -0.04, fwd: -2, headPitch: -0.3, legL: { a: 0.12, k: 0.16, f: 0 }, legR: { a: -0.08, k: 0.04, f: 0 } })], [0.5, hang(12, 10, { lean: 0.16, fwd: 3, headPitch: -0.42, legL: { a: 0.26, k: 0.22, f: 0 }, legR: { a: -0.14, k: 0.06, f: 0 } })], [0.85, hang(12, 10, { lean: 0.2, fwd: 4, headPitch: -0.42, legL: { a: 0.26, k: 0.22, f: 0 }, legR: { a: -0.14, k: 0.06, f: 0 } })], [1, G({})]]),
       burst: pose(26, [[0, G({})], [0.1, BLOWN], [1, S(Object.assign({}, BLOWN, { lean: -0.16, headPitch: -0.4 }))]]),
       none: pose(1, [[0, G({})], [1, G({})]]),
@@ -91,7 +91,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       }
       return sized(a, w, h, out2, PAD);
     }
-    // "all of that came out at once, in the space of about three seconds, in a wall of sound" (l.6102): everybody it ever ate, standing out
+    // "all of that came out at once, in the space of about three seconds, in a wall of sound" (l.6392): everybody it ever ate, standing out
     // of it to either side. None has a face. Each: how tall, how broad (minus: turned about), how far it gets, when it starts, how it leans
     const EATEN = [[0.63, 0.7, -92, 0.06, 0.08], [0.94, -0.9, 84, 0.08, -0.05], [0.86, 1.02, -48, 0.16, 0.1], [0.52, -0.62, 44, 0.2, 0.05], [0.97, 0.82, 132, 0.24, 0.1], [0.78, -1, -138, 0.27, -0.1], [0.9, 0.95, 12, 0.4, -0.08]];
     // the line round a body: 1 on its edge, falling away inside
@@ -247,7 +247,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
       heave: pose(9, [[0, S(MORE)], [0.28, S(HAUL)], [0.7, S(Object.assign({}, HAUL, { lean: -0.5 }))], [1, S(Object.assign({}, TAUT, { lean: -0.1, mass: 0, ...legs(0.4, 0.3, 0, 0.4) }))]], { cut: [0, 0.3] }),
       slack: pose(14, [[0, S(Object.assign({}, TAUT, { lean: -0.1, mass: 0, ...legs(0.4, 0.3, 0, 0.4) }))], [0.2, S(SPENT)], [0.45, S(Object.assign({}, SPENT, { lean: 0.46, mass: 0.07, headPitch: 0.24 }))], [0.65, S(Object.assign({}, SPENT, { lean: 0.52, mass: 0.11 }))], [0.82, S(Object.assign({}, SPENT, { lean: 0.44 }))], [1, G({})]]),
       reach: pose(13, [[0, G({})], [0.2, S(Object.assign({}, NEAR, { men: 0.12 }))], [0.68, S(Object.assign({}, NEAR, { men: 1, lean: 0.17 }))], [0.82, S(Object.assign({}, NEAR, { men: 1, lean: 0.17 }))], [1, G({ men: 0 })]]),
-      // they stop. "for a fraction of a second the smearing stopped and there was a face in there" (l.5622)
+      // they stop. "for a fraction of a second the smearing stopped and there was a face in there" (l.5878)
       death: pose(16, [[0, G({ headPitch: -0.1 })], [0.16, S(HOLD)], [1, S(HOLD)]]),
     });
     F.marks = { heave: 0.28, reach: 0.68 }; paced(fig, 'tramp', 1.15, 0.5); fig.LT.lead = 'There is nobody here to search.';
@@ -296,7 +296,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
 
   // ================================================================ the Stray in Magazine Four
   // "Operates normally for weeks, then stops mid-patrol and says a name, or a recipe, or a lullaby" (Vol II, l.508). In the figure of a
-  // Legionnaire, slower; it stops "as though someone had answered" (Book One, l.660). It never dies, is never put off its feet,
+  // Legionnaire, slower; it stops "as though someone had answered" (Book One, l.672). It never dies, is never put off its feet,
   // and nothing it does touches the floor: there is powder on it.
   {
     const M = MOVES203.MOVES, W = E.W, key = 'stray', id = 'stray226', at = (mv, i) => M[mv].keys[i][1], S = (o) => Object.assign({ base: 'stand' }, o);
@@ -325,7 +325,7 @@ if (typeof MOVES221 !== 'undefined' && MOVES221 && MOVES221.WEARER && MOVES221.F
         for (const [o, L] of lots) if (L.length < 60 && lots.some(([q, M2]) => q === o && M2.length > L.length)) for (const i of L) { owner[i] = -1; m.al[i] = 0; }
       };
       const rig = Object.assign({}, base, { pose: 'legionnaire', touch, bones: (T, P, c) => { tilt(T, P, c); if (P.edge && T.weapon) T.weapon = Object.assign({}, T.weapon, { R: c.mm(T.weapon.R, c.rz(P.edge)) }); } }), sheet = { key, sprite: 'p100_stray', faces: true, w: 66, rig, J: base.J };
-      // at its post: the halberd upright and grounded, "Its bell was tilted downward now" (l.1839), a little to one side
+      // at its post: the halberd upright and grounded, "Its bell was tilted downward now" (l.1875), a little to one side
       const L0 = { legL: { a: 0.05, k: 0.05, f: 0 }, legR: { a: -0.04, k: 0.05, f: 0 } }, POST = (o) => S(Object.assign({ wpn: W([-23, 6, 66], [0.02, 0.03, 1], 0, 20, 0), edge: -0.7, headPitch: 0.1, headYaw: 0.08, roll: 0.2 }, L0, o));   // (edge: the blade turned between his front and his left, so that it is a halberd from both)
       const PORT = (o) => S(Object.assign({ wpn: W([-20, 14, 76], [0.12, 0.1, 1], 0, 20, 0), edge: -0.7, headPitch: 0.08, roll: 0.12 }, L0, o)), step = (u, o) => ({ base: 'walk', bph: u, wpn: W([-21, 12, 74], [0.05, 0.08, 1], 0, 20, 0), edge: -0.7, headPitch: 0.1, roll: 0.12, ...o });
       const S_HIT = at('strikeSweep', 2);

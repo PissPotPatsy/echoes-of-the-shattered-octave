@@ -3,6 +3,7 @@
 // Uses a running server (the catalogue is fetched, so file:// cannot work). Screenshots go to
 // STORY_I18N_SHOTS (default: the OS temp dir), never into the repo.
 'use strict';
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -140,7 +141,7 @@ async function boot(browser, viewport) {
           seen.add(v);
           const html = /<\w/.test(v);
           const bits = html ? (() => { const d = document.createElement('div'); d.innerHTML = v; const o = []; const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (/[A-Za-z]{3}/.test(t)) o.push(t); } return o; })() : [v];
-          for (const b of bits) if (b.length > 7 && /\s/.test(b) && STORY_I18N.translate(b) == null) miss.push(b.slice(0, 80));
+          for (const b of bits) if (b.length > 7 && /\s/.test(b) && STORY_I18N.translate(b) == null) miss.push(b);
         } else if (Array.isArray(v)) v.forEach(x => walk(x, d + 1));
         else if (typeof v === 'object') for (const k of Object.keys(v)) walk(v[k], d + 1);
       };
@@ -151,7 +152,7 @@ async function boot(browser, viewport) {
     // The owner, 16 Dec 2026: "don't worry about doing anything in French anymore, I'll get back to it at some point". English changed or
     // written since then in the tables waits here, by name, so that nothing older can lose its French unseen.
     const WAITING = ['A Hollow with a Cacophony in it. When it hears you it screams in seventy voices,', 'A slag-ghast', 'A worker killed in a thermal inversion, and made again out of the slag'];   // Phase 225: it said "sees"; Phase 228: the slag-ghast
-    crawl.miss = crawl.miss.filter((t) => !WAITING.some((w) => t.startsWith(w)));
+    crawl.miss = crawl.miss.filter((t) => !WAITING.some((w) => t.startsWith(w)) && !waits(t)).map((t) => t.slice(0, 80));
     assert.deepEqual(crawl.miss, [], 'story strings without a French entry: ' + JSON.stringify(crawl.miss.slice(0, 8)));
     pass(`data crawl: ${crawl.n} strings in the story tables all have French`);
 

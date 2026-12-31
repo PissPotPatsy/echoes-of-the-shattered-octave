@@ -794,7 +794,7 @@ const LONGNIGHT17 = (function () {
   // The owner's approved entry (Phase 220, 15): they "should never fight like it". "Not hostile. Not dangerous." (Vol I, l.506) One
   // stands too close, a hand out for its gesture, for the 0.9 s its blow took: your note slips, three of your voice as before, and
   // the verse breaks. Your health is never touched [PROPOSED]. By that night most are "silent, and moved" (Book Four, l.1190), so they
-  // have no voice. "each of them stopping when she touched him" (Book One, l.3314): a hand on the wrist, and it sits, as at a blow.
+  // have no voice. "each of them stopping when she touched him" (Book One, l.3364): a hand on the wrist, and it sits, as at a blow.
   const OWN = { lean: 'A Hollow stands too close, one hand out for something that is not there, and your note slips.', prompt: 'E: turn it aside' };   // (plain strings: no French is made for them)
   const HAND = { reach: 1.35, aim: 0.6, sat: 6, on: 1.6, sitT: 1.4, edge: 1.6, make: 1.6 };   // on: it keeps on with its gesture this long before it sits; edge: and this long at the edge of a lamp's light, which it makes up afterwards, so much faster
   // The owner, 25 Dec 2026 (17:52): "make as many as you can be doing something different such as in life". Each has a gesture by a

@@ -79,7 +79,8 @@ function ok(cond, label) { console.log((cond ? 'PASS ' : 'FAIL ') + label); if (
     ok(JSON.stringify(viaRest) === '["vane"]', 'finishing a rest delivers (doRest wrapper)');
     // the day turning over is a delivery moment (polled)
     await reset({ hob_told: true });
-    const viaDay = await ev(async () => { COURIERS.tick(); COURIERS.stamp(); G.day += 1; COURIERS.tick(); return COURIERS.deliveredLetters().map(l => l.id); });
+    // (the rest before it may bring a dream, whose card comes up late on a slow machine: under a card the day waits, and is not lost)
+    const viaDay = await ev(async () => { closeModal(); hide('#event'); COURIERS.state.minWait = 0; G.state = 'play'; COURIERS.tick(); COURIERS.stamp(); G.day += 1; G.state = 'event'; COURIERS.tick(); if (COURIERS.deliveredLetters().length) return 'under a card'; G.state = 'play'; COURIERS.tick(); return COURIERS.deliveredLetters().map(l => l.id); });
     ok(JSON.stringify(viaDay) === '["hob"]', 'the day turning over delivers');
     // one per moment; several deeds trickle
     await reset({ hob_told: true, vane_told: true, tobiah_met: true, boots_delivered: true });

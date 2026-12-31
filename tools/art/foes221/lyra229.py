@@ -243,7 +243,7 @@ sb = b.shape; Y, X = grid(sb); mid = T['middle']
 mx, my, mr = T['mark']; q = ((np.hypot(X - mx, Y - my) < mr) * 255).astype(np.uint8); clean = f32(cv2.inpaint(B.clip(0, 255).astype(np.uint8), q, 7, cv2.INPAINT_TELEA)); wire = np.where(q[..., None] > 0, np.clip((B + 4) / (clean + 4), 0, 1), 1)   # (the mark under her jaw, by itself: what it takes from the skin)
 if T.get('face'): dx, dy, p = T['face']; M = f32([[1, 0, dx * S], [0, 1, dy * S]]); k = cv2.GaussianBlur(cv2.warpAffine(f32(poly(sh, p) & a), M, sb[1::-1]), (0, 0), 1.1 * S)[..., None]; k = np.clip(k * 1.5 - 0.25, 0, 1); clean = clean * (1 - k) + cv2.warpAffine(A, M, sb[1::-1], flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) * k
 B = clean * wire
-q = poly(sb, T['head']) & (np.abs(X - mid) > 13.4) & (Y > 16) & (cv2.GaussianBlur(B @ f32([0.114, 0.587, 0.299]), (0, 0), S) > 66) & (B[..., 2] - B[..., 0] < 34); q = cv2.dilate(q.astype(np.uint8), np.ones((5, 5), np.uint8)) & b; B = np.where(q[..., None] > 0, hair(sb, T, dict(I=B)), B)   # (no ground seen through her hair)
+q = poly(sb, T['head']) & (np.abs(X - mid) > 13.4) & (Y > 16) & (cv2.GaussianBlur(B @ f32([0.114, 0.587, 0.299]), (0, 0), S) > 66) & (B[..., 2] - B[..., 0] < 34); q = cv2.dilate(q.astype(np.uint8), np.ones((5, 5), np.uint8)) & b; strands = hair(sb, T, dict(I=B)); B = np.where(q[..., None] > 0, strands, B); combed = np.where(q[..., None] > 0, strands, clean)   # (no ground seen through her hair)
 hb = poly(sb, T['head']) & b; HR = hair(sb, T, dict(I=B)); side = np.abs(X - mid) > 11.6; low = ends(sb, T, lambda u: 66 - 0.0 * u, 11); fore = hb & (1 - ((side & (Y > 50) & (low == 0)).astype(np.uint8))); loose = np.zeros(sb[:2], np.uint8)
 for p, w0 in T['strands']:   # and a few strands that have come forward over the collar
     p = f32(p); u = np.linspace(0, 1, 60)[:, None]; c3 = (1 - u) ** 2 * p[0] + 2 * u * (1 - u) * p[1] + u ** 2 * p[2]
@@ -278,7 +278,7 @@ else:   # until it is painted: the first painting's folds in the white of the se
     lum = lambda z: z @ f32([0.114, 0.587, 0.299]); wb = patch(B, T['shiftPatch']).reshape(-1, 3); wool = np.percentile(wb, 80, axis=0); tw = white(plain, bod, wool); put('torsoWr', tw * (1 - 0.4 * (np.abs(y - 57 - 0.02 * (x - t['middle']) ** 2) < 0.7))[..., None], bod); put('torsoW', np.where(skin[..., None] > 0, throat, tw) * (1 - 0.45 * (cv2.dilate(skin, np.ones((7, 7), np.uint8)) & (1 - skin)))[..., None], bod)
     own = body.copy(); own[:t['waist'] * S] = 0; sk = own | poly(sh, t['band']); sk[:t['waist'] * S] = 0; sk &= 1 - poly(sh, t['below'][0]); sk &= 1 - poly(sh, t['below'][1]); yy = np.where(y > 214, 214 - (y - 214) * 0.62, y); wy = np.interp(yy, [121, 214, 292], [24, 46, 53]) / np.interp(y, [121, 214, 292], [24, 46, 53]); clean2 = cv2.remap(skirt, f32((t['middle'] + (x - t['middle']) * wy) * S), f32(yy * S), cv2.INTER_LINEAR)   # (no mud on it: "new")
     put('skirtW', white(clean2, sk, wool) * (1 - 0.3 * bell(y - t['waist'] - 2, 1.2))[..., None], sk)
-    HB = clean; gy = 56.6 - 0.032 * (X - mid) ** 2; g = (np.abs(Y - gy) < 1.7) & (np.abs(X - mid) < 11.4) & (face_ > 0); gold = f32([64, 148, 190]) * (0.62 + 0.55 * bell(Y - gy + 0.5, 0.8) + 0.2 * bell(X - mid + 4, 3))[..., None]; HB = np.where(g[..., None], gold, HB); put('headW', HB, face_)
+    HB = combed; put('headW', HB, face_)
     faces(HB, hb, T, 'W'); cu = t['cuff']; am = {}
     for k in 'RL':
         j = t['joints'][k]; c, q = sleeve(A, arm[k], t, j); put('armU' + k + 'W', white(c, q, wool), q); c, q = strip(A, arm[k], j[1], j[2], 16, 9, 3, ARM); gy2 = grid(q.shape)[0]; sn2 = cv2.GaussianBlur(f32(c[..., 2] - c[..., 0] > 42), (0, 0), 3) > 0.5; cf = ((gy2 < 9 + cu - 3) | ((gy2 < 9 + cu + 8) & ~sn2)).astype(np.uint8) & q; cf = cv2.morphologyEx(cf, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8)); put('armF' + k + 'W', np.where(cf[..., None] > 0, white(c, cf, wool), c), q)
@@ -286,6 +286,9 @@ else:   # until it is painted: the first painting's folds in the white of the se
 
 for d, tt in (('A', t), ('B', T), ('W', SHIFT or T)):   # and every one of those faces from the side
     for name, J in SEEN[d].items(): put('hs_' + (name or 'up') + d, profile(J, tt, dict(I=SEEN[d]['']), d != 'A')[:(70 if d == 'A' else 82) * S, 10 * S:64 * S], np.ones(((70 if d == 'A' else 82) * S, 54 * S), np.uint8), rim=1)
+
+# "buckled around her neck a gorget of thin gold, not the collar, only the gorget" (l.2944): a plate a finger wide, lying where the neck meets the wool, worn, and dull but for one light on it
+if not SHIFT: gx = x - t['middle']; gy = 59.4 - 0.045 * gx ** 2; th = 3.1 - 0.012 * gx ** 2; q = (np.abs(y - gy) < th) & (np.abs(gx) < 11.6); e = (y - gy) / th; l = 0.74 + 0.3 * bell(e + 0.35, 0.4) + 0.5 * bell(gx + 4.5, 2.6) * bell(e + 0.3, 0.5) - 0.34 * (np.abs(e) > 0.72) - 0.2 * (np.abs(gx) / 11.6) ** 2 + 0.05 * np.sin(gx * 2.3 + y); put('gorget', f32([58, 122, 158]) * l[..., None], q.astype(np.uint8), rim=0.9)
 
 # ================================================================ hands she was not painted with, in her own skin and rag: closed; and with a finger or two held out
 def fist(k, fingers):
@@ -320,7 +323,7 @@ for n in order:
 sheet = np.zeros((py + row, WW, 4), np.uint8); tab = {}
 for n in order: im, X0, Y0 = PARTS[n]; h, w = im.shape[:2]; X1, Y1 = at[n]; sheet[Y1:Y1 + h, X1:X1 + w] = im; tab[n] = [X1, Y1, w, h, X0, Y0]
 # (the game keeps it in 255 colours: chosen here, so that her face, her hands and the gold at her neck have their share of them)
-px = sheet[sheet[..., 3] > 0][:, :3]; fine = np.concatenate([PARTS[n][0][PARTS[n][0][..., 3] > 0][:, :3] for n in PARTS if re.match(r'f_|head[ABW]$|hand|armF', n)]); pick = lambda q, n: q[np.linspace(0, len(q) - 1, n).astype(int)]
+px = sheet[sheet[..., 3] > 0][:, :3]; fine = np.concatenate([PARTS[n][0][PARTS[n][0][..., 3] > 0][:, :3] for n in PARTS if re.match(r'f_|head[ABW]$|hand|armF|gorget', n)]); pick = lambda q, n: q[np.linspace(0, len(q) - 1, n).astype(int)]
 cv2.setRNGSeed(229); _, _, pal = cv2.kmeans(f32(np.concatenate([pick(px, 24000), pick(fine, 24000)])), 250, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 1, cv2.KMEANS_PP_CENTERS); pal = np.round(pal).astype(np.uint8); p32 = f32(px)
 near = np.concatenate([((p32[i:i + 4096, None] - f32(pal)[None]) ** 2).sum(2).argmin(1) for i in range(0, len(p32), 4096)]); sheet[sheet[..., 3] > 0] = np.concatenate([pal[near], np.full((len(near), 1), 255, np.uint8)], 1)
 cv2.imwrite(os.path.join(C, 'lyra-parts.png'), sheet); print('pieces', len(tab), 'on', sheet.shape[1], 'x', sheet.shape[0])

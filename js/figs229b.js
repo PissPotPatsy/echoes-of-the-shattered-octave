@@ -6,7 +6,7 @@
 //  arms thrown wide. So: nothing quick but the whistle, nothing for show. If a move looks trained or sung to a hall, it is wrong.
 //
 //  Her clothes are the day's (PEOPLE229.dress): `shawl`, her mother's, until the Rite; `shift`, "white wool, new" and "sandals of pale
-//  leather" (l.2942), with the blood on it once the needle has been in (l.3152, 3816: from the Greening, or the pumps); `coat`, from the ship
+//  leather" (l.2942), with the blood on it once the needle has been in ("Blood came at once", l.3118; l.3152, 3816: from the Hold on); `coat`, from the ship
 //  on, the same shift "stiff and black down the front" under "Vane's own coat" (l.3952). One set of moves for all of them.
 //
 //  She is made of the pieces in the sprite `lyra_parts` (tools/art/foes221/lyra229.py, out of the two paintings of 30 Dec 2026): each piece is
@@ -27,17 +27,17 @@ const FIGS229B = (() => {
   const rgb = (r, g, b) => (255 << 24 | clamp(b, 0, 255) << 16 | clamp(g, 0, 255) << 8 | clamp(r, 0, 255)) >>> 0;
   // PARTS (made by tools/art/foes221/lyra229.py: where each piece lies in the sprite, its size, and its place in the painting)
   const MID = {A: 62.8, B: 65.2, W: 65.2, dressW: 62.8};   // the middle of each painted head, and of the white dress
-  const PARTS = {armFLA: [359,605,25,69,4,0], armFLB: [0,605,28,70,0,0], armFLW: [385,605,25,69,4,0], armFRA: [411,605,27,69,3,0], armFRB: [439,605,26,69,5,0], armFRW: [466,605,27,69,3,0], armULA: [299,525,23,77,2,1], armULB: [199,525,24,78,4,0], armULW: [323,525,23,77,2,1], armURA: [347,525,23,77,2,1], armURB: [224,525,24,78,4,0], armURW: [371,525,23,77,2,1], bootL: [395,525,29,77,67,262], bootR: [249,525,24,78,36,262], chalk: [486,743,3,9,0,0], crownA: [259,676,41,38,1,1], crownB: [301,676,43,38,1,1], f_downA: [451,676,28,35,50,20], f_downB: [480,676,27,35,52,19], f_downW: [0,743,27,35,52,19], f_humA: [28,743,28,35,50,20], f_humB: [57,743,27,35,52,19], f_humW: [85,743,27,35,52,19], f_painA: [113,743,28,35,50,20], f_painB: [142,743,27,35,52,19], f_painW: [170,743,27,35,52,19], f_singA: [198,743,28,35,50,20], f_singB: [227,743,27,35,52,19], f_singW: [255,743,27,35,52,19], f_whistleA: [283,743,28,35,50,20], f_whistleB: [312,743,27,35,52,19], f_whistleW: [340,743,27,35,52,19], hand0L: [400,743,13,29,5,0], hand0R: [414,743,14,29,7,0], hand1L: [429,743,12,26,10,5], hand1R: [442,743,11,24,9,5], hand2L: [454,743,15,22,5,0], hand2R: [470,743,15,22,6,0], hand3L: [368,743,15,31,5,0], hand3R: [384,743,15,31,6,0], headA: [116,676,47,65,40,0], headAr: [164,676,47,65,40,0], headB: [0,676,57,66,36,0], headBr: [454,525,57,75,36,0], headW: [58,676,57,66,36,0], hs_downA: [29,605,54,70,0,0], hs_downB: [59,349,54,82,0,0], hs_downW: [114,349,54,82,0,0], hs_humA: [84,605,54,70,0,0], hs_humB: [169,349,54,82,0,0], hs_humW: [224,349,54,82,0,0], hs_painA: [139,605,54,70,0,0], hs_painB: [279,349,54,82,0,0], hs_painW: [334,349,54,82,0,0], hs_singA: [194,605,54,70,0,0], hs_singB: [389,349,54,82,0,0], hs_singW: [444,349,54,82,0,0], hs_upA: [249,605,54,70,0,0], hs_upB: [0,442,54,82,0,0], hs_upW: [55,442,54,82,0,0], hs_whistleA: [304,605,54,70,0,0], hs_whistleB: [110,442,54,82,0,0], hs_whistleW: [165,442,54,82,0,0], sandalL: [425,525,28,77,68,262], sandalR: [274,525,24,78,36,262], shawl: [379,176,101,94,13,40], shawlS: [318,176,60,100,0,0], shawlr: [216,176,101,109,13,42], skirtA: [354,0,107,172,10,121], skirtAr: [0,176,107,172,10,121], skirtB: [0,0,117,175,7,119], skirtBr: [118,0,117,175,7,119], skirtS: [236,0,117,175,7,119], skirtW: [108,176,107,172,10,121], slate0: [345,676,52,38,0,0], slate1: [398,676,52,38,0,0], stoolL: [0,349,58,92,1,0], stoolS: [0,779,60,6,0,0], strands: [212,676,46,51,43,37], torsoA: [220,442,59,79,34,50], torsoB: [280,442,78,79,27,50], torsoBr: [359,442,78,79,27,50], torsoS: [0,525,78,79,27,50], torsoW: [79,525,59,79,34,50], torsoWr: [139,525,59,79,34,50]};
+  const PARTS = {armFLA: [359,605,25,69,4,0], armFLB: [0,605,28,70,0,0], armFLW: [385,605,25,69,4,0], armFRA: [411,605,27,69,3,0], armFRB: [439,605,26,69,5,0], armFRW: [466,605,27,69,3,0], armULA: [299,525,23,77,2,1], armULB: [199,525,24,78,4,0], armULW: [323,525,23,77,2,1], armURA: [347,525,23,77,2,1], armURB: [224,525,24,78,4,0], armURW: [371,525,23,77,2,1], bootL: [395,525,29,77,67,262], bootR: [249,525,24,78,36,262], chalk: [0,779,3,9,0,0], crownA: [259,676,41,38,1,1], crownB: [301,676,43,38,1,1], f_downA: [451,676,28,35,50,20], f_downB: [480,676,27,35,52,19], f_downW: [0,743,27,35,52,19], f_humA: [28,743,28,35,50,20], f_humB: [57,743,27,35,52,19], f_humW: [85,743,27,35,52,19], f_painA: [113,743,28,35,50,20], f_painB: [142,743,27,35,52,19], f_painW: [170,743,27,35,52,19], f_singA: [198,743,28,35,50,20], f_singB: [227,743,27,35,52,19], f_singW: [255,743,27,35,52,19], f_whistleA: [283,743,28,35,50,20], f_whistleB: [312,743,27,35,52,19], f_whistleW: [340,743,27,35,52,19], gorget: [486,743,24,11,51,52], hand0L: [400,743,13,29,5,0], hand0R: [414,743,14,29,7,0], hand1L: [429,743,12,26,10,5], hand1R: [442,743,11,24,9,5], hand2L: [454,743,15,22,5,0], hand2R: [470,743,15,22,6,0], hand3L: [368,743,15,31,5,0], hand3R: [384,743,15,31,6,0], headA: [116,676,47,65,40,0], headAr: [164,676,47,65,40,0], headB: [0,676,57,66,36,0], headBr: [454,525,57,75,36,0], headW: [58,676,57,66,36,0], hs_downA: [29,605,54,70,0,0], hs_downB: [59,349,54,82,0,0], hs_downW: [114,349,54,82,0,0], hs_humA: [84,605,54,70,0,0], hs_humB: [169,349,54,82,0,0], hs_humW: [224,349,54,82,0,0], hs_painA: [139,605,54,70,0,0], hs_painB: [279,349,54,82,0,0], hs_painW: [334,349,54,82,0,0], hs_singA: [194,605,54,70,0,0], hs_singB: [389,349,54,82,0,0], hs_singW: [444,349,54,82,0,0], hs_upA: [249,605,54,70,0,0], hs_upB: [0,442,54,82,0,0], hs_upW: [55,442,54,82,0,0], hs_whistleA: [304,605,54,70,0,0], hs_whistleB: [110,442,54,82,0,0], hs_whistleW: [165,442,54,82,0,0], sandalL: [425,525,28,77,68,262], sandalR: [274,525,24,78,36,262], shawl: [379,176,101,94,13,40], shawlS: [318,176,60,100,0,0], shawlr: [216,176,101,109,13,42], skirtA: [354,0,107,172,10,121], skirtAr: [0,176,107,172,10,121], skirtB: [0,0,117,175,7,119], skirtBr: [118,0,117,175,7,119], skirtS: [236,0,117,175,7,119], skirtW: [108,176,107,172,10,121], slate0: [345,676,52,38,0,0], slate1: [398,676,52,38,0,0], stoolL: [0,349,58,92,1,0], stoolS: [4,779,60,6,0,0], strands: [212,676,46,51,43,37], torsoA: [220,442,59,79,34,50], torsoB: [280,442,78,79,27,50], torsoBr: [359,442,78,79,27,50], torsoS: [0,525,78,79,27,50], torsoW: [79,525,59,79,34,50], torsoWr: [139,525,59,79,34,50]};
   // PARTS end
   const W0 = 100, H0 = 170, CX = 50, K = 2, HS = 148 / 160;   // she is 148 to Kaelen's 160 [PROPOSED: the book says "small"]
 
   // ---------------------------------------------------------------- the dresses: which pieces, where the middle of each painting is, and her joints
   const joints = (sx, sy, a) => ({ root: [CX, 69], neck: [CX, 24.5], shR: [CX - sx, sy], shL: [CX + sx, sy], elbowR: [CX - sx, sy + 28.5], elbowL: [CX + sx, sy + 28.5], handR: [CX - sx, sy + 57], handL: [CX + sx, sy + 57], hipR: [CX - 6.4, 75], hipL: [CX + 6.4, 75], kneeR: [CX - 6.6, 118], kneeL: [CX + 6.6, 118], ankleR: [CX - a, 161], ankleL: [CX + a, 161] });
   const WEAR = {
-    shawl: { key: 'lyraN229', J: joints(12.6, 34, 7), d: 'A', c: MID.A, boot: 'boot', bc: MID.A, pages: 17 },
-    shift: { key: 'lyraW229', J: joints(13.4, 33, 7), d: 'W', c: MID.dressW, boot: 'sandal', bc: MID.dressW, head: 'W', pages: 17 },
-    stained: { key: 'lyraS229', J: joints(13.4, 33, 7), d: 'W', c: MID.dressW, boot: 'sandal', bc: MID.dressW, stain: true, head: 'B', pages: 17 },
-    coat: { key: 'lyraC229', J: joints(17.4, 37, 7), d: 'B', c: MID.B, boot: 'boot', bc: MID.A, pages: 20 },
+    shawl: { key: 'lyraN229', J: joints(12.6, 34, 7), d: 'A', c: MID.A, boot: 'boot', bc: MID.A, pages: 13 },
+    shift: { key: 'lyraW229', J: joints(13.4, 33, 7), d: 'W', c: MID.dressW, boot: 'sandal', bc: MID.dressW, head: 'W', pages: 13 },
+    stained: { key: 'lyraS229', J: joints(13.4, 33, 7), d: 'W', c: MID.dressW, boot: 'sandal', bc: MID.dressW, stain: true, head: 'B', pages: 13 },
+    coat: { key: 'lyraC229', J: joints(17.4, 37, 7), d: 'B', c: MID.B, boot: 'boot', bc: MID.A, pages: 16 },
   };
   const FACES = ['', 'sing', 'hum', 'pain', 'down', 'whistle'];
 
@@ -61,6 +61,7 @@ const FIGS229B = (() => {
     add('nose', 'head', 'head' + h, { c: hc, d: () => 2.4, y: 9.2, side: 'hs_up' + h, box: [hc - 3.5, 25, hc + 3.5, 34], oval: 1 });
     const ch = CHEST[D], bend = coat ? lens([[28, -0.5], [42, 1.4], [64, 0]]) : lens([[28, -1.6], [43, 1.8], [54, 0.4], [64, 0]]);
     for (const [n, p, r] of coat ? [['torso', 'torsoB', 'torsoBr'], ['torsoS', 'torsoS', 'torsoBr']] : [['torso', 'torso' + D, D === 'W' ? 'torsoWr' : '']]) add(n, n, p, { d: ch, r, bend, stain: w.stain && 'top', wrap: r || p });
+    if (D === 'W' && PARTS.gorget) add('gorget', 'torso', 'gorget', { d: lens([[24, 6.8], [28, 8.4], [32, 9.6]]), rim: 1, y: 1.4, wrap: 'gorget', bend: lens([[24, -1.6], [28, 0], [32, 0.8]]) });   // (through the Rite and after it: the book does not say when it came off [PROPOSED])
     if (D === 'A') { add('shawl', 'torso', 'shawl', { d: lens([[21, 4.4], [25, 6.6], [31, 9.6], [38, 10.6], [52, 10.6]]), y: 4.2, pow: () => 3.4, ends: [15, 45, lens([[45, 7.4], [50, 6.6], [56, 5.6], [60, 5.4], [63, 6.2], [67, 7.4]])], side: 'shawlS', lip: 1, bend: lens([[21, -5.4], [24, -3], [29, 0], [60, 0]]) }); add('shawlR', 'torso', 'shawlr', { d: (y) => mix(5.4, 8.4, S1(y, 21, 34)) * (y > 48 ? lens([[48, 1], [56, 0.68], [61, 0.72], [66, 0.88], [71, 1.04], [77, 1.18]])(y) : 1), r: 'self', y: -4.2, side: 'shawlS' }); }
     // the skirt: one body when she stands; and when she sits or kneels, over the thighs and down from the knees, thinner, its bend rounded
     const hem = HEM[D], sk = (sfx, p, r) => { add('skirt' + sfx, 'skirt' + sfx, p, { top: 134, d: hem, r, stain: w.stain && 'low', wrap: r });
@@ -225,7 +226,7 @@ const FIGS229B = (() => {
         return { slate: { n: n + 1, lin: true, keys }, show: mv(8, [[0, Object.assign(wr(0.99), { chalk: 0 })], [0.16, TURN], [0.3, SH], [1, Object.assign({}, SH, { headPitch: -0.03 })]]), wipe: { n: 10, lin: true, keys: Array.from({ length: 11 }, (_, i) => [i / 10, S(WP(i / 10))]) } };
       };
       const own = place(Object.assign({}, STAND, { shut: 0 }), { y: 19, z: -21, p: 0.95, h: 0.42, sz: -14, pl: [0.7, -0.4, -0.6] }), C4 = coat ? 5 : 0, lap = place(SEAT, { y: 24, z: -31 + C4, p: 1.12 - C4 * 0.04, h: 0.5, sz: -21 + C4 * 0.6, pl: [0.8, -0.3, -0.5] }), knees = place(SIT, { y: 27, z: -9 + C4, p: 0.8, h: 0.34, sz: 3 + C4, up: 1 - C4 * 0.4, pl: [0.8, -0.2, -0.5] });
-      // down on her knees, both hands forward to somebody small (l.360, 927); holding two of them, "the quietest thing in the room" (l.1606); flat (l.4491)
+      // down on her knees, both hands forward to somebody small (l.360, 927); holding two of them, "the quietest thing in the room" (l.1608); flat (l.4491)
       const KN = legs(0.5, 1.98, 0.34, 1.9, 0.5, 0.5), KNEEL = Object.assign({ lean: 0.2, headPitch: 0.36, wpn: R(-5, 27, -17, [-0.75, -0.3, -0.58]), armL: L(6, 27, -16, [0.75, -0.3, -0.58]), R1: 0, roR: -0.8, roL: 0.8, beR: 0.3, beL: 0.3 }, KN), HUSH = Object.assign({ lean: 0.4, headPitch: 0.62, wpn: R(5, 18, -24, [-0.8, 0.2, -0.56]), armL: L(-4, 20, -18, [0.8, 0.2, -0.56]), roR: -1.2, roL: 1.2, fd: 1 }, legs(1.0, 2.5, 0.9, 2.45, 0.5, 0.5));
       const KDN = Object.assign({}, KNEEL, { lean: 0.3, headPitch: 0.3, wpn: R(-9, 16, -38), armL: L(9, 16, -38) }, legs(0.62, 1.3, 0.1, 1.0));
       // "She dropped flat into the water" (l.4491): knees, hands, and down along it
@@ -286,8 +287,16 @@ const FIGS229B = (() => {
 
   // ---------------------------------------------------------------- which of them, and in what state
   const P9 = typeof PEOPLE229 !== 'undefined' && PEOPLE229 ? PEOPLE229 : null, ME = new WeakMap(); let cur = null;
-  const bleeds = () => { try { return !!(G.flags.greening || (typeof RITE43 !== 'undefined' && RITE43 && RITE43.stage && RITE43.stage() >= 6)); } catch (e) { return false; } };
+  const bleeds = () => { try { return !!(G.flags.greening || (typeof RITE43 !== 'undefined' && RITE43 && RITE43.stage && RITE43.stage() >= 4)); } catch (e) { return false; } };
   const figureOf = (e, dress) => FIG[dress === 'shift' ? (bleeds() ? 'stained' : 'shift') : FIG[dress] ? dress : 'shawl'];
+  // a model of her is eight to ten megabytes: when she changes, and nobody here wears the old dress still, the old one is let go
+  const WORE = new WeakMap();
+  function changed(e, F) {
+    const was = WORE.get(e); if (was === F) return; WORE.set(e, F); if (!was) { for (const d in FIG) if (FIG[d] !== F) letGo(FIG[d]); return; } letGo(was);
+  }
+  function letGo(F) {
+    try { if ((G.map ? G.map.entities : []).concat(G.ents || []).some((o) => o && WORE.get(o) === F && !o.hidden)) return; if (PAINTFOLK.forget && PAINTFOLK.stats().models) PAINTFOLK.forget(F.fig.id); } catch (err) { /* she keeps it */ }
+  }
   // how far she has gone, and how fast (as js/people229.js counts it for the walk)
   function gone(e) { let s = ME.get(e); if (!s) ME.set(e, s = { x: e.x, y: e.y, T: ANIM.T, ph: 0, v: 0 }); const dt = ANIM.T - s.T; if (dt > 0 || dt < 0) { const d = hyp(e.x - s.x, e.y - s.y); if (dt > 0 && d < 1.2) { s.v += (d / dt - s.v) * Math.min(1, dt * 12); s.ph += d; } s.x = e.x; s.y = e.y; s.T = ANIM.T; } return s; }
   const LOW = /^(slate|show|wipe|hum|talk|sing|cost)$/;
@@ -300,7 +309,7 @@ const FIGS229B = (() => {
   if (P9) {
     // (an act of the hands done sat is sat: js/people229.js asks each move how low it is, and here that is as she was)
     const MV = Object.assign({}, FIG.shawl.MOVES); for (const n in MV) if (LOW.test(n)) { MV[n] = Object.assign({}, MV[n]); Object.defineProperty(MV[n], 'low', { enumerable: true, get: () => { const k = cur ? P9.kept(cur) : ''; return k === 'hush' ? 'kneel' : /^(sit|seat|kneel)$/.test(k) ? k : ''; } }); }
-    P9.figure('lyra', { MOVES: MV, of: (e, dress) => { cur = e; return figureOf(e, dress); }, state, as: { carryRun: 'carryWalk', singWalk: 'singWalk0', costWalk: 'cost' } });
+    P9.figure('lyra', { MOVES: MV, of: (e, dress) => { cur = e; const F = figureOf(e, dress); changed(e, F); return F; }, state, as: { carryRun: 'carryWalk', singWalk: 'singWalk0', costWalk: 'cost' } });
   }
   // where the moving figure is not drawn (a test's still paintings, the first moment of a page) she is in her coat all the same: its still pictures
   if (P9 && typeof animDirectionalSprite === 'function') { const _d = animDirectionalSprite; animDirectionalSprite = function (e) { const r = _d.apply(this, arguments); try { if (r && r.sprite && e && e.sprite === 'lyra' && P9.dress(e) === 'coat') for (const x of ['', '_w1', '_w2', '_a1', '_a2']) if (r.sprite === Engine.sprites['lyra' + x] && Engine.sprites['lyra_coat' + x]) return Object.assign({}, r, { sprite: Engine.sprites['lyra_coat' + x] }); } catch (err) { /* the picture as it was */ } return r; }; }

@@ -8,31 +8,31 @@
 //  shape" (Series Bible, l.156). Whom it ate nobody knows: it never says a name, nor a word of Tobin Ashgrove's. Every number here
 //  is [PROPOSED].
 //
-//    circle   "It'll circle, and it'll use voices, and it will do everything it can to make me walk further out" (Book One, l.6028).
+//    circle   "It'll circle, and it'll use voices, and it will do everything it can to make me walk further out" (Book One, l.6280).
 //             Six or seven cells off, about the place it last heard somebody, and it says nothing.
-//    call     1.2 s. Then the voice, and the voice is never where it is: "it did not need to stand in one place" (l.2213). Somebody
+//    call     1.2 s. Then the voice, and the voice is never where it is: "it did not need to stand in one place" (l.2249). Somebody
 //             speaks on one side of you, and it stands still on the other. You are told which side, and the voice comes from there.
 //    take     0.9 s, its edges reaching out, and then it goes to the voice, through you: "The edges of him were going soft ... like a
 //             charcoal drawing someone was smudging with a thumb" (l.1578). Walk to the voice, or stand, and you are in its line. Some
 //             of your voice, a little health. The answer: go across, or turn your back on the voice and meet it: a blow in the face as it
 //             comes breaks it off, while it does not know that blow too well. For a breath afterwards its back is to where it came from.
-//    listen   2 s. Lyra made a sound that "was barely a noise", and "the thing stopped talking at once and *listened*" (l.5384). Here it
+//    listen   2 s. Lyra made a sound that "was barely a noise", and "the thing stopped talking at once and *listened*" (l.5636). Here it
 //             takes more than that [PROPOSED]: a blow, a run, a Song, a stone, the lure, a companion's voice. It stops dead, its head to the sound and its back to whoever threw it well. It does not go to it (that is
 //             the Drowned Hollow's, js/drowned225.js). Of two it takes the nearer. One listening, and then it calls. Make no sound for
 //             five seconds and it can hear you breathe, and does not wait to call.
-//    learn    0.5 s, its head the other way. "It learned, and it kept what it learned forever" (l.6014): a weapon or a Song lands
+//    learn    0.5 s, its head the other way. "It learned, and it kept what it learned forever" (l.6266): a weapon or a Song lands
 //             whole once, then six parts in ten, then three, never less. (The entry said "never the same thing twice running"; the
 //             books say for good, and the books win.) From behind, while it attends to something else, a blow counts three times,
 //             as on anything that has not noticed you (js/game.js): nine feet of bronze "came out of the dark one second behind him",
 //             and it had not heard it coming (l.6098).
-//    whistle  0.8 s. The first time it hears a Song it whistles it back wrong, "a sixth instead of a fifth" (l.2127), and nothing
+//    whistle  0.8 s. The first time it hears a Song it whistles it back wrong, "a sixth instead of a fifth" (l.2163), and nothing
 //             comes of it. After that it has it exactly right (l.2229), and it is turned on you: the voice it cost you goes again,
 //             and what the Song does is undone. Break it off with a blow, or be five cells off; or sing it something new.
 //    burst    "all of that came out at once, in the space of about three seconds, in a wall of sound that knocked Tobiah Marsh off his
 //             feet" (l.6102). It throws you back a step and does no harm, and then there is nothing there at all (l.6126).
 //
-//  Left out, and why: "It won't come where people are ... It wants me alone" (l.6024). In the Trial two may stand in the pit
-//  together; it takes the nearest sound. It makes no footfall (js/steps225.js): "It was made of the air" (l.2103).
+//  Left out, and why: "It won't come where people are ... It wants me alone" (l.6276). In the Trial two may stand in the pit
+//  together; it takes the nearest sound. It makes no footfall (js/steps225.js): "It was made of the air" (l.2139).
 //  How it runs: as js/dirge225.js, with the same borrowed parts (OFFICE221.kit), signed in to js/fights225.js. What it is doing is
 //  e.m226 = { k, t, dur, ... } ('go', on its way to you, is shown as its walk), what it has in mind e.m226m, what it has
 //  learned e.m226L; none is saved. Nothing is drawn by chance but its blow. Co-op: the host decides; the act goes in the foe's five

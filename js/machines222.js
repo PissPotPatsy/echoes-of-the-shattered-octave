@@ -4,14 +4,14 @@
 //  The owner, 24 Dec 2026 (18:14): "as few enemies as possible to have the same attack patterns and moves"; 25 Dec (01:57):
 //  "approve all" (story/Game Layer/Phase 220 - The foes ... (for ruling).md, 1 and 2). Every number here is [PROPOSED].
 //
-//    Steam Golem   "haulage machines, not soldiers ... with grapples for hands and a single dim glass eye" (Book One, l.3248).
+//    Steam Golem   "haulage machines, not soldiers ... with grapples for hands and a single dim glass eye" (Book One, l.3284).
 //                  It never hurries, and it turns slowly: it can only walk and strike the way it faces. One huge sideways
 //                  swing; if it catches you, you are thrown across the room (l.3258, "threw him eight feet"). Stood close in front of, it closes
 //                  its grapples on you, lifts you, and throws you. Its weak place is the knee, "where the steam-line crosses the
 //                  joint" (l.3256): two good blows from the side or behind (no knife's, no bare fist's), or one of a glass fist from anywhere, as Kaelen's,
 //                  and it sits down in a cloud of steam and does not get up.
-//    The Aegis     "It did not swing at her. It stepped" (l.4718): it sets its weight (Phase 230: half a second, the only
-//                  warning), then one quick step, and the arm across, flat and fast. The plates of its chest lift "like the ribs of a fan" (l.4730), slowly, and then the chord:
+//    The Aegis     "It did not swing at her. It stepped" (l.4838): it sets its weight (Phase 230: half a second, the only
+//                  warning), then one quick step, and the arm across, flat and fast. The plates of its chest lift "like the ribs of a fan" (l.4850), slowly, and then the chord:
 //                  whoever can hear it, before it, is on the floor. Behind it you are not. Then it makes for the risers, not for
 //                  whoever struck it (l.4742), and whoever stands on the risers it goes for first, and does not rest between
 //                  blows. A good blow at the back of the knee (l.5572) lames it, once. Hymn 9 ends the fight (js/grove.js), and
@@ -90,7 +90,7 @@ const MACHINES222 = (() => {
   function vent(e) { try { if (!GFX.smoke) return; const sc = e.scale || 2, f = Number.isFinite(e.m222f) ? e.m222f : 0, z = floorAt(e.x, e.y) + 0.87 * sc, x = e.x - Math.sin(f) * 0.163 * sc, y = e.y + Math.cos(f) * 0.163 * sc; for (let i = 0; i < (GFX.reduceMotion ? 5 : 11); i++) { const b = i * 2.39996; FIRESMOKE.spawn(1, x, y, z, Math.cos(b) * 0.1, Math.sin(b) * 0.1, 1 + 0.08 * i, 0.7 + 0.05 * i, 0.04, 0.16, 0.6, 0, z + 1.4); } } catch (err) { warnOnce('vent', err); } }
   const wave = (e) => { try { HUNTERS13.startWave(e.x, e.y); } catch (err) { /* no wave */ } };
 
-  // "a row of louvres in the barrel of its torso lifting like the ribs of a fan" (l.4730): drawn over the view, on its chest, while
+  // "a row of louvres in the barrel of its torso lifting like the ribs of a fan" (l.4850): drawn over the view, on its chest, while
   // they lift, stand open and shut, and seen only from before it. Both pages draw their own from what it is doing.
   const CHEST = 0.735;                                             // how far up its painting the middle of the chest is
   function drawFan(ctx, e, sh) {
@@ -205,7 +205,7 @@ const MACHINES222 = (() => {
         o.hit = true; S.st.chords++; sfx('press'); try { Audio_.sfx.bell(); } catch (err) { /* silent */ } addNoise(1.5); wave(e);
         const hear = () => {
           const c = cam(), d = away(e); if (d > AE.hear || G.dead || !los(e.x, e.y, c.x, c.y)) return false;
-          if (OFFICE221.hushed(c.x, c.y)) return false;            // inside a Hushwarden's ring nobody hears anything: "Mags Tennant, who had heard none of it, walked through the middle of the chord" (l.4744)
+          if (OFFICE221.hushed(c.x, c.y)) return false;            // inside a Hushwarden's ring nobody hears anything: "Mags Tennant, who had heard none of it, walked through the middle of the chord" (l.4864)
           if (Math.abs(off(e, heading(e))) > AE.before) { S.st.past++; say(TX.past, 'good', 2400); return false; }
           fall(guestTurn()); return true;
         };
@@ -214,7 +214,7 @@ const MACHINES222 = (() => {
       if (o.t >= o.dur) act(e, 'shut', { got: o.got });
     },
     shut(e, o) { if (o.t >= o.dur) { e.m222c = AE.every; const R = risersOf(G.map); if (o.got && R && !onRisers(cam().x, cam().y) && Math.hypot(R.x - e.x, R.y - e.y) > 1.6) act(e, 'toRisers'); else rest(e, 0); } },
-    // "it did not go for Kaelen, who had struck it. It went for the risers" (l.4742)
+    // "it did not go for Kaelen, who had struck it. It went for the risers" (l.4862)
     toRisers(e, o, dt) { const R = risersOf(G.map); if (!R || o.t >= o.dur || Math.hypot(R.x - e.x, R.y - e.y) < 1.5) { rest(e, 0); return; } const a = Math.atan2(R.y - e.y, R.x - e.x); if (turn(e, a, AE.turn * 1.4, dt) < 0.8) { const s = e.def.speed * (e.m222l ? AE.lame : 1) * dt; moveWithSlide(e, Math.cos(e.m222f) * s, Math.sin(e.m222f) * s, e); } },
     buckle(e, o) { if (o.t >= o.dur) rest(e, 0.1); },
   };
@@ -305,7 +305,7 @@ const MACHINES222 = (() => {
   }
 
   // ================================================================ the red cloak (Phase 224)
-  // "It had the red cloak from the floor of the choir-room hanging over the fingers of its left hand" (Book One, l.4846): from
+  // "It had the red cloak from the floor of the choir-room hanging over the fingers of its left hand" (Book One, l.4966): from
   // when it follows you until it gives the cloak to Sable (l.5878). Not in the fight, and not while the cloak hangs on its peg.
   // Everyone who stands for it is shown by the two flags the words go by; nothing is kept on it, so nothing is saved.
   const HELD = 'aegis_cloak', PLACES = new Set(['cloister', 'deepwoods', 'p16k_kestrel_deck']), LAST = { m: null, n: -1, want: null, k: 0 };

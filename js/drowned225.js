@@ -9,7 +9,7 @@
 //    loop     until something wakes what is in it, it does its one household gesture (washing a plate, laying a table, lighting lamps:
 //             Book One l.4093, 4095, 4239; a coat over the arm: l.5034; pumping: l.1777; and the rest of them, js/figs225a.js; no two
 //             on a map the same) and says three or four words now and then
-//             (Book Three, Part Two, l.1505). It does not see you at all: "He did not look up. They never did." (Book One, l.4101)
+//             (Book Three, Part Two, l.1505). It does not see you at all: "He did not look up. They never did." (Book One, l.4221)
 //    stop     1 s. It is what is in it that hears: running within about five paces, a blow, a shot, a Song. The gesture breaks off
 //             half-way (l.4313). Make no new noise in that second, and it takes the gesture up again.
 //    scream   0.6 s, its head back, and then seventy voices: three noise, as before, once each waking, and every other one in hearing

@@ -119,7 +119,7 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       J(r); assert.ok(r.run > 0.4 && r.run < 0.75 && r.t0 < 1 && r.min >= 0.55 && r.jump < 0.35 && r.P[0] === 'strike' && r.P[1] < 0.4 && r.P[2] <= 0.9 && r.P[3] === 40 && r.P[4] && r.cd > 20 && r.said === 1, JSON.stringify(r));
     });
     await step('he does not set out where a wall, a post or water is in the road, and it costs nothing; he takes the next one he can reach', async () => {
-      const r = await Q(() => { const o = {}; const go = (fn, two) => { const e = __stage('kaelen', { at: [0, -1] }), f = __still(__foe('hound', 0, -5, { hp: 900 })); f.state = 'idle'; f.guard = true; if (two) { const g = __still(__foe('hound', 5.5, -1, { hp: 900 })); g.state = 'idle'; g.guard = true; } const undo = fn(e, f); partyAbility(); const on = __mv(e), cd = G.party.cd; __run(1.4); const res = [on, cd, 900 - f.hp, two ? 900 - __all[1].hp : 0, __said.some((t) => /there is none he can run/.test(t))]; if (undo) undo(); return res; };
+      const r = await Q(() => { const o = {}; const go = (fn, two) => { const e = __stage('kaelen', { at: [0, -1] }), f = __still(__foe('hound', 0, -5, { hp: 900 })); f.state = 'idle'; f.guard = true; if (two) { const g = __still(__foe('hound', 5.5, -1, { hp: 900 })); g.state = 'idle'; g.guard = true; } const undo = fn(e, f); partyAbility(); const on = __mv(e), cd = G.party.cd; __run(1.4); const res = [on, cd, 900 - f.hp, two ? 900 - __all[1].hp : 0, __said.some((t) => /There is none\./.test(t))]; if (undo) undo(); return res; };
         const cells = (v, wall) => () => { const m = G.map, y = Math.floor(Engine.cam.y - 3), k = []; for (let x = Math.floor(Engine.cam.x) - 7; x <= Math.floor(Engine.cam.x) + 7; x++) { const i = y * m.w + x; k.push([i, wall ? m.cells[i] : m.floorCells[i]]); if (wall) m.cells[i] = { tex: 't_wood' }; else m.floorCells[i] = v; } return () => { for (const [i, q] of k) if (wall) m.cells[i] = q; else m.floorCells[i] = q; }; };
         o.wall = go(cells(0, true)); o.water = go(cells(2)); o.post = go(() => { __post(0, -3); }); o.other = go(cells(2), true); o.free = go(() => { }); return o; });
       J(r); for (const k of ['wall', 'water', 'post']) assert.deepEqual(r[k], ['', 0, 0, 0, true], k); assert.ok(r.other[0] === 'run' && r.other[2] === 0 && r.other[3] >= 40, 'other'); assert.ok(r.free[0] === 'run' && r.free[2] >= 40, 'free');
@@ -129,7 +129,7 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       J(r); assert.deepEqual(r, [true, true, false, false, false]);
     });
     await step('something put in his road stops him short of it; it costs him five seconds and not twenty-five', async () => {
-      const r = await Q(() => { const e = __stage('kaelen', { at: [0, -1] }), f = __still(__foe('hound', 0, -6, { hp: 900 })); f.state = 'idle'; f.guard = true; partyAbility(); __run(0.1); __post(0, -4, 0.7); __run(0.6); return [900 - f.hp, +G.party.cd.toFixed(1), __mv(e), __d(e, f) > 1.5, __said.filter((t) => /stopped short/.test(t)).length]; });
+      const r = await Q(() => { const e = __stage('kaelen', { at: [0, -1] }), f = __still(__foe('hound', 0, -6, { hp: 900 })); f.state = 'idle'; f.guard = true; partyAbility(); __run(0.1); __post(0, -4, 0.7); __run(0.6); return [900 - f.hp, +G.party.cd.toFixed(1), __mv(e), __d(e, f) > 1.5, __said.filter((t) => /pulls up short/.test(t)).length]; });
       J(r); assert.ok(r[0] === 0 && r[1] < 5.1 && r[1] > 3.5 && r[2] === '' && r[3] && r[4] === 1, JSON.stringify(r));
     });
     await step('a foe that dies in the middle of his run: another by it has the blow; with none he pulls up, and it costs him little', async () => {
@@ -163,8 +163,8 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
     });
 
     // ---- Lyra
-    await step('Lyra hums as she goes, and is still when told; gives ground with her face to it, and never harms anything', async () => {
-      const r = await Q(() => { const e = __stage('lyra', { at: [0, 1.4] }); __run(0.2); const a = PP.kept(e); partyOrder('quiet'); __run(0.1); const b = PP.kept(e); partyOrder('follow'); const f = __foe('proctor', 0, 3, { hp: 900 }); f.def = Object.assign({}, f.def, { reach: 0.01, speed: 1.2 }); __until(() => __mv(e) === 'ground', 5); const y = e.y; __run(0.4); const o = [a, b, __mv(e), e.y < y, f.hp]; for (let i = 0; i < 600; i++) update(1 / 60); return o.concat(f.hp); });
+    await step('Lyra hums as she goes, once she has her voice, and is still when told; gives ground with her face to it, and never harms anything', async () => {
+      const r = await Q(() => { let e = __stage('lyra', { at: [0, 1.4] }); __run(0.2); const no = PP.kept(e); e = __stage('lyra', { at: [0, 1.4], voice: true }); __run(0.2); const a = no + PP.kept(e); partyOrder('quiet'); __run(0.1); const b = PP.kept(e); partyOrder('follow'); const f = __foe('proctor', 0, 3, { hp: 900 }); f.def = Object.assign({}, f.def, { reach: 0.01, speed: 1.2 }); __until(() => __mv(e) === 'ground', 5); const y = e.y; __run(0.4); const o = [a, b, __mv(e), e.y < y, f.hp]; for (let i = 0; i < 600; i++) update(1 / 60); return o.concat(f.hp); });
       J(r); assert.deepEqual(r, ['hum', '', 'ground', true, 900, 900]);
     });
     await step('she whistles, and then points at the one it stopped; with her voice she sings, and it costs her', async () => {
