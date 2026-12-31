@@ -31,7 +31,7 @@
 // changed the worlds they were made in: all six are made first, always in one order. Besides, one save is restored before every fight.
 'use strict';
 const fs = require('fs'), path = require('path');
-const MODE = process.argv[2] || 'run', A = { out: '/home/claude/p206/d230/before.jsonl', foes: 'all', callings: 'all', hands: 'all', seeds: '8', minutes: '18', pages: '2', batch: '1500' };
+const MODE = process.argv[2] || 'run', A = { out: '/home/claude/p206/d230/before.jsonl', foes: 'all', callings: 'all', hands: 'all', seeds: '8', minutes: '18', pages: '2', batch: '1500', gear: 'all,hand' };
 for (const kv of process.argv.slice(3)) { const i = kv.indexOf('='); if (i > 0) A[kv.slice(0, i)] = kv.slice(i + 1); }
 const CALLINGS = { blade: 'Glass-Hand', cantor: 'Cantor', corsair: 'Corsair', archivist: 'Catalogue Clerk', penitent: 'Flambeau Penitent', quarry: 'Quarry-Hand' };
 const HANDS = ['careless', 'careful', 'noparry', 'guard', 'idle'];
@@ -43,8 +43,9 @@ const FOES = [
   ['drowned', 'Drowned Hollow', 'hollow'], ['quiet', 'A Quiet', 'quiet'],
 ];
 const list = (v, all) => (v === 'all' ? all : v.split(','));
-const specs = () => { const L = []; for (let n = 1; n <= +A.seeds; n++) for (const foe of list(A.foes, FOES.map((f) => f[0]))) for (const calling of list(A.callings, Object.keys(CALLINGS))) for (const hand of list(A.hands, HANDS)) L.push({ foe, calling, hand, seed: n }); return L; };
-const keyOf = (s) => [s.foe, s.calling, s.hand, s.seed].join('|');
+// gear all: what he starts with, thrown and shot too. hand: only what he strikes with in the hand (the Clerk has nothing such, and standing still needs none)
+const specs = () => { const L = []; for (let n = 1; n <= +A.seeds; n++) for (const foe of list(A.foes, FOES.map((f) => f[0]))) for (const calling of list(A.callings, Object.keys(CALLINGS))) for (const gear of A.gear.split(',')) for (const hand of list(A.hands, HANDS)) if (gear === 'all' || (calling !== 'archivist' && hand !== 'idle')) L.push({ foe, calling, hand, seed: n, gear }); return L; };
+const keyOf = (s) => [s.foe, s.calling, s.hand, s.seed, s.gear || 'all'].join('|');
 
 // ================================================================ in the page
 // real: the fight is played at the page's own speed by the game's own loop; otherwise nothing runs but what run() steps
@@ -103,11 +104,17 @@ function install(how) {
     quiet: { settle: { go: 'out' }, lean: { go: 'out' }, swell: { go: 'out' }, pinned: { go: 'strike' }, shrunk: { go: 'strike' } },
   };
   // the act a foe is in, as one sees it: { k, act, u }
+  // left: how long until it falls, once there are tells to say so (js/tells230.js, from Phase 230); before it he goes by what he knows of the foe
+  const KIND = { light: { go: 'back', hit: 1 }, heavy: { go: 'back', hit: 1 }, grab: { go: 'back', hit: 1 }, unguarded: { go: 'back' }, shot: { go: 'side' }, song: { go: 'out' } };
   function sees(e) {
-    const o = modShow(e), t = T[e.type]; if (o && o.mv && t && t[o.mv]) return { k: o.mv, act: t[o.mv] };
-    if (e.s200 === 'wind') return { k: 'wind', act: { go: 'back', hit: STRIKE200.windOf(e) } };
+    const o = modShow(e), t = T[e.type]; let w = null; try { w = typeof TELLS230 === 'object' && TELLS230 && TELLS230.tell ? TELLS230.tell(e) : null; } catch (err) { w = null; }
+    const left = w && Number.isFinite(w.left) ? w.left : null;
+    if (o && o.mv && t && t[o.mv]) return { k: o.mv, act: t[o.mv], left };
+    if (w && KIND[w.kind]) return { k: (o && o.mv) || w.key || 'wind', act: KIND[w.kind], left };
+    if (e.s200 === 'wind') return { k: 'wind', act: { go: 'back', hit: STRIKE200.windOf(e) }, left };
     return null;
   }
+  const stands = (e) => { try { return typeof BLOW230 === 'object' && BLOW230 && BLOW230.open ? BLOW230.open(e) > 0 : false; } catch (err) { return false; } };
 
   // ---- the hands
   const wrap = (a) => normAng(a), near = (L) => { let b = null, bd = 1e9; for (const e of L) if (!e.dead && !e.hidden) { const d = Math.hypot(e.x - Engine.cam.x, e.y - Engine.cam.y); if (d < bd) { bd = d; b = e; } } return b; };
@@ -126,9 +133,9 @@ function install(how) {
     for (let i = 0; i < 8; i++) { const w = c.dir + i * Math.PI / 4, r = Math.min(1.6, room(w)), al = Math.cos(wrap(w - a)), off = Math.abs(Math.sin(wrap(w - a))); const v = r * (f.go === 'side' ? off + 0.25 * al : al) + (i === f.way ? 0.15 : 0); if (v > bs) { bs = v; best = i; } }
     f.way = best; legs(best * Math.PI / 4, f.run);
   }
-  function weapon(e, d) {   // a shot while there is one and the foe is off; close to, the best thing in the hand
+  function weapon(e, d, gear) {   // a shot while there is one and the foe is off; close to, the best thing in the hand
     const p = G.player, c = e.def.cacophony, hand = p.weapons.filter((w) => !WEAPONS[w].ranged), worth = (id) => { const w = WEAPONS[id]; return (w.dmg[0] + w.dmg[1]) / 2 / w.speed * (w.type === 'glass' && c ? 1.6 : w.type === 'iron' && c && id !== 'hands' ? 0.6 : w.type === 'bronze' && c ? 1.35 : 1) * (w.type === 'glass' && G.glassLock > 0 ? 0 : 1) * (id === 'hands' && hand.length > 1 ? 0 : 1); };
-    const blades = hand.slice().sort((a, b) => worth(b) - worth(a)), arms = blades.length && blades[0] !== 'hands', shots = p.weapons.filter((w) => WEAPONS[w].ranged && (p[WEAPONS[w].ammo] || 0) > 0 && !(WEAPONS[w].type === 'shot' && (e.def.quiet || e.def.hushkin)));
+    const blades = hand.slice().sort((a, b) => worth(b) - worth(a)), arms = blades.length && blades[0] !== 'hands', shots = gear === 'hand' ? [] : p.weapons.filter((w) => WEAPONS[w].ranged && (p[WEAPONS[w].ammo] || 0) > 0 && !(WEAPONS[w].type === 'shot' && (e.def.quiet || e.def.hushkin)));
     if (shots.length && (d > 2.2 || !arms)) return shots[0]; return blades[0] || null;
   }
   function think(f) {
@@ -137,14 +144,14 @@ function install(how) {
     const d = Math.hypot(e.x - c.x, e.y - c.y), a = Math.atan2(e.y - c.y, e.x - c.x), da = wrap(a - c.dir); c.dir = wrap(c.dir + clamp(da, -4 * DT, 4 * DT)); const on = Math.abs(wrap(a - c.dir));
     // held: struggle, as fast as an ordinary thumb goes (five a second)
     if ((typeof SEIZE205 === 'object' && SEIZE205.S.by) || (typeof PRESS219 === 'object' && PRESS219.S.by)) { if (hand !== 'careless' || true) { if (i % 12 === 0) attack('slash right'); } return; }
-    const wid = weapon(e, d); if (wid && G.attack.t <= 0 && p.weapons[p.weapon] !== wid) p.weapon = p.weapons.indexOf(wid); const w = currentWeapon(), empty = !wid;
+    const wid = weapon(e, d, f.s.gear); if (wid && G.attack.t <= 0 && p.weapons[p.weapon] !== wid) p.weapon = p.weapons.indexOf(wid); const w = currentWeapon(), empty = !wid;
     const reach = Math.max(0.6, (w.ranged ? Math.min(w.reach, 6) : w.reach) + (w.ranged ? 0 : 0.2)), aim = w.ranged ? 0.1 : 0.4, can = !empty && d <= reach && on < aim && G.attack.t <= 0 && !(w.ranged && !los(c.x, c.y, e.x, e.y));
-    const swing = () => { if (can) { attack('slash right'); f.swung = i; } }, come = (to) => { if (d > to && on < 0.8) legs(0, false); };
+    const swing = () => { if (can) { attack('slash right'); if (!w.ranged) f.swung = i; } }, come = (to) => { if (d > to && on < 0.8) legs(0, false); };
     const stand = w.ranged ? 4.5 : Math.max(0.7, reach - 0.3), hers = (e.def.reach || 1) + 0.45;
     if (hand === 'careless') { come(stand); swing(); return; }
     // ---- what he has seen, and for how long
     const see = sees(e); if (!see) f.act = null; else if (f.act !== see.k || f.actE !== e) { f.act = see.k; f.actE = e; f.act0 = i; const r = mul(f.s.seed * 7919 + i * 31 + 5), r2 = mul(f.s.seed * 104729 + i * 17 + 9), r3 = mul(f.s.seed * 1299709 + i * 13 + 3); f.react = 0.25 + 0.1 * r; f.err = 0.1 * Math.sqrt(-2 * Math.log(Math.max(1e-9, r2))) * Math.cos(2 * Math.PI * r3); }
-    const t = see ? (i - f.act0) * DT : 0, seen = see && t >= f.react, open = e.stun > 0.05 || (seen && see.act.go === 'strike');
+    const t = see ? (i - f.act0) * DT : 0, seen = see && t >= f.react, open = e.stun > 0.05 || stands(e) || (seen && see.act.go === 'strike');
     if (hand === 'guard') {
       // a blow has just gone by: that is when he strikes. Or nothing comes for a while
       if (see && see.act.go !== 'strike') f.threat = i; const gone = f.threat != null && !see && i - f.threat < 40, dull = f.threat == null || i - f.threat > 90;
@@ -154,13 +161,12 @@ function install(how) {
       guardHeld(true); come(stand); return;
     }
     // ---- careful, and careful who never parries
-    const parry = hand === 'careful' && see && see.act.hit != null && d <= hers + 0.6;
-    if (parry) {   // he stands to it, and presses for it: the middle of the window on the blow, as near as he can
-      const at = Math.max(f.react, see.act.hit - 0.14 + f.err); guardKey(t >= at && t < at + 0.5); if (t < see.act.hit + 0.1) { f.back = 0; return; }
-    } else if (keyDown) guardKey(false);
+    // he stands to a blow that can be turned, and presses for it: the middle of the window on the blow, as near as he can. Once begun he sees it through
+    if (hand === 'careful' && see && see.act.hit != null && i === f.act0 && d <= hers + 0.6 && !open) { const hit = see.left != null ? see.left : see.act.hit; f.plan = { e, at: i + Math.round(Math.max(f.react, hit - 0.14 + f.err) * 60), hit: i + Math.round(hit * 60) }; }
+    const pl = f.plan; if (pl) { if (pl.e !== e || e.dead || e.stun > 0.05 || i > pl.hit + 5) { f.plan = null; guardKey(false); } else { guardKey(i >= pl.at); f.back = 0; return; } }
     if (seen && !open) {
       const go = see.act.go; if (go === 'in') { come(0.75); if (d < 1.3) swing(); return; }
-      if (t >= (see.act.from || 0) + (see.act.from ? 0 : 0)) { if (go === 'side' || go === 'out' || d < hers + 0.5) { f.go = go; f.run = go === 'out'; step1(f); return; } if (!w.ranged) return; }
+      if (t >= (see.act.from || 0)) { if (go === 'side' || go === 'out' || d < hers + 0.5) { f.go = go; f.run = go === 'out'; step1(f); return; } if (!w.ranged) return; }
     }
     if (open) { f.back = 0; come(stand); swing(); return; }
     // strike, and step back out of its reach; then in again
@@ -173,7 +179,7 @@ function install(how) {
   // ---- a fight
   function start(s) {
     F = null; if (keyDown) guardKey(false); const foes = stage(s), g = GUARD.state;
-    F = { s, foes, i: 0, lost: 0, fell: 0, diedAt: null, hp0: G.player.hp, landed: 0, strikes0: STRIKE200.st.strikes, b0: g.blocked, p0: g.parried, hits: 0, max: (s.hand === 'idle' ? 30 : 75) * 60, e: null, way: -1, trace: s.trace ? [] : null, h0: foes.map((e) => e.hp), sum: 0 }; return F;
+    F = { s, foes, i: 0, lost: 0, fell: 0, diedAt: null, hp0: G.player.hp, landed: 0, strikes0: STRIKE200.st.strikes, b0: g.blocked, p0: g.parried, hits: 0, plan: null, max: (s.hand === 'idle' ? 30 : 75) * 60, e: null, way: -1, trace: s.trace ? [] : null, h0: foes.map((e) => e.hp), sum: 0 }; return F;
   }
   function tick() {   // one step; true when the fight is over
     const f = F, p = G.player; throwAt(f.s.seed, f.i); count = 0; if (f.trace) sites = []; if (Math.random !== dice) Math.random = dice;
@@ -190,7 +196,7 @@ function install(how) {
   }
   function result() {
     const f = F, p = G.player, g = GUARD.state, down = f.foes.every((e) => e.dead || e.hidden), strikes = STRIKE200.st.strikes - f.strikes0; if (keyDown) guardKey(false); G.keys = {}; F = null; sites = null;
-    const r = { k: [f.s.foe, f.s.calling, f.s.hand, f.s.seed].join('|'), won: down && !f.fell ? 1 : 0, left: f.fell ? 0 : +(p.hp / p.hpMax).toFixed(3), lost: +(f.lost / p.hpMax).toFixed(3), hp: +f.lost.toFixed(1), s: +(f.i / 60).toFixed(1), down: down ? 1 : 0, died: f.diedAt == null ? null : +(f.diedAt / 60).toFixed(1), landed: f.landed, missed: strikes - f.landed, hits: f.hits, blocked: g.blocked - f.b0, parried: g.parried - f.p0, foe: +(f.foes.reduce((n, e) => n + Math.max(0, e.hp), 0) / f.h0.reduce((a, b) => a + b, 0)).toFixed(2), sum: f.sum };
+    const r = { k: [f.s.foe, f.s.calling, f.s.hand, f.s.seed, f.s.gear || 'all'].join('|'), won: down && !f.fell ? 1 : 0, left: f.fell ? 0 : +(p.hp / p.hpMax).toFixed(3), lost: +(f.lost / p.hpMax).toFixed(3), hp: +f.lost.toFixed(1), s: +(f.i / 60).toFixed(1), down: down ? 1 : 0, died: f.diedAt == null ? null : +(f.diedAt / 60).toFixed(1), landed: f.landed, missed: strikes - f.landed, hits: f.hits, blocked: g.blocked - f.b0, parried: g.parried - f.p0, foe: +(f.foes.reduce((n, e) => n + Math.max(0, e.hp), 0) / f.h0.reduce((a, b) => a + b, 0)).toFixed(2), sum: f.sum };
     if (f.trace) { r.trace = f.trace; r.all = f.all; } return r;
   }
   sys.up = update;
@@ -199,7 +205,7 @@ function install(how) {
   }
   const B = window.BENCH230 = { done: null, start, tick, result, make,
     run(s) { const was = [update]; void was; start(s); while (!tick()); return result(); },
-    runFor(L, ms) { const t0 = B.wall(), out = []; for (const s of L) { try { out.push(B.run(s)); } catch (e) { F = null; out.push({ k: [s.foe, s.calling, s.hand, s.seed].join('|'), err: String(e && e.stack || e).slice(0, 400) }); } if (B.wall() - t0 > ms) break; } return out; },
+    runFor(L, ms) { const t0 = B.wall(), out = []; for (const s of L) { try { out.push(B.run(s)); } catch (e) { F = null; out.push({ k: [s.foe, s.calling, s.hand, s.seed, s.gear || 'all'].join('|'), err: String(e && e.stack || e).slice(0, 400) }); } if (B.wall() - t0 > ms) break; } return out; },
     play(s) { return new Promise((ok) => { const t0 = performance.now(); let n = 0; const _r = render; render = function () { n++; return _r.apply(this, arguments); }; start(s); B.done = (r) => { render = _r; r.wall = +((performance.now() - t0) / 1000).toFixed(1); r.frames = n; ok(r); }; }); } };
 }
 
@@ -235,11 +241,11 @@ async function run() {
   await Promise.all(Array.from({ length: Math.min(+A.pages, Math.ceil(todo.length / 10)) }, one)); await browser.close();
   console.log('played', n, 'in', ((Date.now() - t0) / 1000).toFixed(0) + ' s;', 'left', todo.length, bad ? 'FAILED ' + bad : '', errs.length ? 'warnings ' + JSON.stringify([...new Set(errs)].slice(0, 6)) : '');
 }
-const SAMPLES = () => (A.only ? A.only.split(',').map((k) => { const q = k.split('|'); return { foe: q[0], calling: q[1], hand: q[2], seed: +q[3] }; }) : [{ foe: 'legionnaire', calling: 'corsair', hand: 'careless', seed: 1 }, { foe: 'golem', calling: 'quarry', hand: 'careful', seed: 2 }, { foe: 'hound.x3', calling: 'penitent', hand: 'guard', seed: 3 }]);
+const SAMPLES = () => (A.only ? A.only.split(',').map((k) => { const q = k.split('|'); return { foe: q[0], calling: q[1], hand: q[2], seed: +q[3], gear: q[4] || 'all' }; }) : [{ foe: 'marine', calling: 'corsair', hand: 'careless', seed: 1, gear: 'hand' }, { foe: 'golem', calling: 'quarry', hand: 'careful', seed: 2, gear: 'hand' }, { foe: 'hound.x3', calling: 'penitent', hand: 'guard', seed: 3, gear: 'all' }]);
 const same = (a, b) => a.sum === b.sum && a.lost === b.lost && a.landed === b.landed && a.s === b.s && a.won === b.won;
 const short = (r) => `won ${r.won} health lost ${r.hp} landed ${r.landed} missed ${r.missed} blocked ${r.blocked} parried ${r.parried} in ${r.s} s, all steps ${r.sum.toString(16)}`;
 async function twice() {
-  const browser = await launch(), a = await boot(browser), b = await boot(browser), L = A.only ? SAMPLES() : FOES.map((f, i) => ({ foe: f[0], calling: Object.keys(CALLINGS)[i % 6], hand: HANDS[i % 4], seed: 1 + i % 8 })); let bad = 0;
+  const browser = await launch(), a = await boot(browser), b = await boot(browser), L = A.only ? SAMPLES() : FOES.map((f, i) => ({ foe: f[0], calling: Object.keys(CALLINGS)[i % 6], hand: HANDS[i % 4], seed: 1 + i % 8, gear: i % 2 && i % 6 !== 3 ? 'hand' : 'all' })); let bad = 0;
   const R = [await a.evaluate((L) => BENCH230.runFor(L, 1e9), L), await a.evaluate((L) => BENCH230.runFor(L, 1e9), L.slice().reverse()), await b.evaluate((L) => BENCH230.runFor(L, 1e9), L.slice(5).concat(L.slice(0, 5)))].map((q) => new Map(q.map((r) => [r.k, r])));
   for (const s of L) { const [x, y, z] = R.map((m) => m.get(keyOf(s))), ok = !x.err && same(x, y) && same(x, z); if (!ok) bad++; console.log((ok ? 'SAME ' : 'NOT THE SAME ') + x.k + '  ' + (x.err || short(x)) + (ok ? '' : '  / ' + (y.err || short(y)) + '  / ' + (z.err || short(z)))); }
   console.log([...new Set(a.errs.concat(b.errs))].slice(0, 6).join('\n')); await browser.close(); process.exitCode = bad ? 1 : 0;
