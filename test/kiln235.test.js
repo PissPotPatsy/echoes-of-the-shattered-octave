@@ -1,0 +1,44 @@
+// node test/kiln235.test.js        (the whole game in node, no browser: tools/dev/world230.js)
+// The second kiln floor of the Malting (js/kiln235.js, Phase 235; Book One ch. 19): the room, what is where, what the raid turns, and that nobody
+// is ever shut in it. The pictures are looked at by eye: this asks only what the game can be asked.
+'use strict';
+const path = require('path'); const { game } = require('../tools/dev/world230.js');
+let fails = 0; const check = (ok, label, got) => { console.log((ok ? 'PASS ' : 'FAIL ') + label + (ok || got === undefined ? '' : '   got ' + JSON.stringify(got))); if (!ok) fails++; };
+const w = game(path.join(__dirname, '..'), { cls: 0 }); const Q = (c) => JSON.parse(w.run('JSON.stringify((() => {' + c + '})())') || 'null');
+check(!w.errs.length, 'every script loads', w.errs);
+
+{ const r = Q(`const ids = Object.keys(G.maps), m = G.maps.p235_kiln, K = KILN235; const walk = (x, y) => !m.isBlocked(x | 0, y | 0);
+    return { last: ids.indexOf('p235_kiln') > ids.indexOf('malting'), w: m && m.w, h: m && m.h, floor: Array.from({ length: 13 }, (_, y) => Array.from({ length: 13 }, (_, x) => walk(x + 1.5, y + 4.5)).every(Boolean)).every(Boolean), door: [6.5, 7.5, 8.5].every((x) => walk(x, 3.5) && walk(x, 1.5)), name: m.name }`);
+  check(r.last && r.w === 15 && r.floor, 'thirty feet square of floor, thirteen cells by thirteen, all of it to be walked on', r); check(r.door, 'the freight doorway stands open, with the apron outside it'); }
+
+{ const r = Q(`const K = KILN235, m = G.maps.p235_kiln, B = K.BEAM, bed = K.BED, C = [(bed.x0 + bed.x1) / 2, (bed.y0 + bed.y1) / 2]; const AT = K.AT, free = (p, rad) => !m.entities.some((e) => e.solid && Math.hypot(e.x - p[0], e.y - p[1]) < (e.radius || 0) + (rad || 0.2)) && !m.isBlocked(p[0] | 0, p[1] | 0);
+    return { mid: Math.hypot(C[0] - 7.5, C[1] - 10.5), beamN: B.y1 < 3.5 && B.y0 > 10.5 && B.x === 7.5, feet: B.z / K.FOOT, inner: AT.inner[1] > 16, hatch: AT.hatch[0] > 13, ringHatch: AT.hatch[0] - AT.ring[0], bolts: AT.bolts.length, onStone: AT.bolts.every(([x, y]) => x > bed.x0 && x < bed.x1 && y > bed.y0 && y < bed.y1),
+      stand: ['bedW', 'bedE', 'bedS', 'freight', 'door', 'cartUnder', 'inner', 'archive', 'hatch', 'ring', 'behind', 'stoke', 'wall', 'laid'].filter((k) => !free(AT[k], 0.15)), rope: AT.rope.filter((p) => !free(p, 0.2)), nails: [K.nail(0), K.nail(39)], rows: K.rows().length, clear: K.rows().every((r) => { for (let x = r.x0; x <= r.x1; x += 0.25) if (!(r.gap && x > r.gap[0] && x < r.gap[1]) && !free([x, r.y], 0.02)) return false; return true; }) }`);
+  check(r.mid < 0.01, 'the stone bed stands in the middle of the tiles', r.mid); check(r.beamN && Math.abs(r.feet - 12) < 0.05, 'the hoist beam runs over it, twelve feet up, north to the freight door', r.feet);
+  check(r.inner && r.hatch && r.ringHatch > 0.5 && r.ringHatch < 1.5, 'the inner door is south; the hatch is in the east wall, with the ring just in front of it'); check(r.bolts === 8 && r.onStone, 'eight coach-bolts through the stone');
+  check(!r.stand.length && !r.rope.length, 'everybody the page puts somewhere can stand there', r); check(r.nails[0][0] < 1.1 && r.nails[1][1] > 15, 'forty nails down the west wall'); check(r.rows >= 10 && r.clear, 'and rows to sweep, with nothing in the way of them', r.rows); }
+
+{ // nobody is ever shut in: from every place in the room to the freight door, on foot, whatever is open or shut
+  const r = Q(`const K = KILN235, m = G.maps.p235_kiln, N = 4, W = m.w * N, H = m.h * N, bad = (x, y) => m.isBlocked(Math.floor(x), Math.floor(y)) || m.entities.some((e) => e.solid && Math.hypot(e.x - x, e.y - y) < (e.radius || 0) + 0.18); const seen = new Set(), q = [[7.5 * N | 0, 1.5 * N | 0]]; seen.add(q[0].join());
+    while (q.length) { const [a, b] = q.pop(); for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = [a + i, b + j]; if (seen.has(k.join()) || k[0] < 0 || k[1] < 0 || k[0] >= W || k[1] >= H || bad((k[0] + 0.5) / N, (k[1] + 0.5) / N)) continue; seen.add(k.join()); q.push(k); } }
+    const miss = Object.keys(K.AT).filter((k) => !['bed', 'onBed', 'bolts', 'rope', 'passage', 'ladder', 'cart'].includes(k) && ![[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(([i, j]) => seen.has([(K.AT[k][0] * N | 0) + i, (K.AT[k][1] * N | 0) + j].join()))); return { n: seen.size, miss, out: [6, 7, 8].map((x) => m.get(x, 0).portal && m.get(x, 0).portal.map) }`);
+  check(!r.miss.length && r.n > 1500, 'every place in the room can be walked to from the freight door', r); check(r.out.every((x) => x === 'p61_yard'), 'and the freight door always lets you out to the yard', r.out); }
+
+{ const r = Q(`loadMap('p235_kiln', { x: 7.5, y: 1.6, dir: 1.57 }); G.state = 'play'; G.flags.r235 = 0; const K = KILN235, m = G.map, U = (s) => { for (let i = 0; i < s * 30; i++) update(1 / 30); }; const o = {}; U(0.1); o.at = [G.mapId, Engine.cam.x, Engine.cam.y];
+    o.locked = !!m.get(2, 17).locked; K.open('archive', true); U(0.1); o.unlocked = !m.get(2, 17).locked; K.open('archive', false); U(0.1); o.again = !!m.get(2, 17).locked; G.flags.r235 = 2; U(0.1); o.byRaid = !m.get(2, 17).locked; G.flags.r235 = 0;
+    o.h0 = m.isBlocked(14, 10); K.open('hatch', true); U(1.5); o.h1 = m.isBlocked(14, 10); o.up = K.S.hatch; K.open('hatch', false); U(1.5); o.h2 = m.isBlocked(14, 10); K.open('inner', true); U(1.5); o.i1 = m.isBlocked(7, 17); K.open('inner', false); U(1.5); o.i2 = m.isBlocked(7, 17); return o;`);
+  check(r.at[0] === 'p235_kiln', 'you come in at the apron', r.at); check(r.locked && r.unlocked && r.again && r.byRaid, 'the archive door is locked, until the raid has begun or it is opened', r); check(r.h0 && !r.h1 && r.up === 1 && r.h2, 'the shutter goes up and comes down, and the hatch is a way through while it is up', r); check(!r.i1 && r.i2, 'the inner door opens on its passage, and shuts', r); }
+
+{ const r = Q(`const K = KILN235, U = (s) => { for (let i = 0; i < Math.round(s * 30); i++) update(1 / 30); }; const o = {}; K.reset(); K.fire(1); K.smoke(1); o.now = K.fire(); U(1); o.half = K.fire(); U(1.2); o.full = [K.fire(), K.smoke()]; K.fire(0.2, true); o.once = K.fire(); K.draught(0); U(2); o.dr = K.draught(); K.shovels(12); K.boltsOut(3); K.cart({ x: 7.5, y: 7.1, dir: 0, load: true });
+    const a = K.snap(); K.reset(); o.reset = [K.fire(), K.shovels(), K.boltsOut().filter(Boolean).length, K.cart()]; K.wake(JSON.parse(JSON.stringify(a))); o.woke = [K.fire(), K.smoke(), K.draught(), K.shovels(), K.boltsOut().filter(Boolean).length, K.cart().y]; G.state = 'panel'; K.fire(1); U(1); o.pause = K.fire(); G.state = 'play'; K.reset();
+    __seed(5); __rc = 0; K.fire(1); K.smoke(1); for (let i = 0; i < 60; i++) { KILN235.tick(1 / 30); LOAD235.tick(1 / 30); } o.dice = __rc; o.saved = Object.keys(G.flags).filter((k) => /kiln|fire|smoke/.test(k)); return o;`);
+  check(r.now === 0 && Math.abs(r.half - 0.5) < 0.05 && r.full[0] === 1 && r.full[1] === 1, 'the fire and the smoke come up over two seconds', r); check(r.once === 0.2 && r.dr === 0, 'or at once, when they are told to; and the draught drops', r);
+  check(r.reset.join() === '0,40,0,', 'a fresh floor: no fire, forty shovels, eight bolts in, the cart on the apron', r.reset); check(r.woke.join() === '0.2,1,0,12,3,7.1', 'a partner who comes late is given all of it in one word', r.woke); check(r.pause === 0.2, 'a pause stops it', r.pause); check(r.dice === 0 && !r.saved.length, 'no dice are thrown for any of it, and nothing of it is saved', r); }
+
+{ const r = Q(`const K = KILN235; loadMap('p235_kiln', { x: 7.5, y: 1.6, dir: 1.57 }); G.state = 'play'; const a = LOAD235.press(), o = { same: a === LOAD235.press(), at: a.state(), n: LOAD235.list().length }; a.set({ h: 5, along: 0.5, hold: ['tobiah'] }); for (let i = 0; i < 90; i++) update(1 / 30); o.up = a.state(); const c = { x: K.AT.cartUnder[1] }; o.half = c.x; loadMap('malting', { x: 28.2, y: 15.5, dir: 3.14 }); o.left = LOAD235.list().length; return o;`);
+  check(r.same && r.n === 1 && r.at.phase === 'bed' && r.at.z === 0.3, 'the press is on its bed, and there is one of it', r); check(Math.abs(r.up.y - r.half) < 0.06 && r.up.z > 1.1, 'five feet up and halfway along she hangs where the cart is brought', r.up); check(r.left === 0, 'and she does not follow you out of the room', r.left); }
+
+{ const r = Q(`const m = G.maps.p235_kiln, L = m.entities.filter((e) => e.label); return { n: L.length, solidNoSprite: m.entities.every((e) => e.kind === 'deco'), dash: KILN235.TEXTS.filter((t) => / - |--/.test(t)), out: L.filter((e) => e.x < 1 || e.x > 14 || e.y < 4 || e.y > 17).length };`);
+  check(r.n > 15 && !r.dash.length && !r.out, 'and what is there can be looked at', r); }
+check(!w.warns.filter((x) => /kiln235|load235|light21/.test(x)).length, 'nothing complained', w.warns.filter((x) => /kiln235|load235|light21/.test(x)));
+console.log(fails ? '\n' + fails + ' FAILED' : '\nall passed'); process.exit(fails ? 1 : 0);

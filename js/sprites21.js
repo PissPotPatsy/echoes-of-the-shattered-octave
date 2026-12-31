@@ -363,11 +363,12 @@ void main() {
   const SC_VS = `
 layout(location=0) in vec2 a_c;
 layout(location=1) in vec4 i_p; layout(location=2) in vec4 i_s; layout(location=3) in vec4 i_uv; layout(location=4) in vec4 i_k;
-uniform mat4 u_vp; uniform vec2 u_right;
+uniform mat4 u_vp; uniform vec2 u_right; uniform vec3 u_at;   // (Phase 235) u_at.z 1: each card turned to a lamp at u_at.xy
 out vec2 v_uv; out float v_a;
 void main() {
   float lat = (a_c.x - i_s.y) * i_p.w + i_s.z * i_s.x * a_c.y;
-  vec3 P = vec3(i_p.xy + u_right * lat, i_p.z + i_s.x * a_c.y);
+  vec2 r = u_right; if (u_at.z > 0.5) { vec2 d = i_p.xy - u_at.xy; float l = length(d); r = l > 0.05 ? vec2(-d.y, d.x) / l : vec2(1.0, 0.0); }
+  vec3 P = vec3(i_p.xy + r * lat, i_p.z + i_s.x * a_c.y);
   gl_Position = u_vp * vec4(P, 1.0);
   v_uv = vec2(mix(i_uv.x, i_uv.z, a_c.x), mix(i_uv.w, i_uv.y, a_c.y)); v_a = i_k.z;
 }`;
@@ -1175,6 +1176,7 @@ void main() {
       gl.useProgram(P.sc.p);
       gl.uniformMatrix4fv(P.sc.u.u_vp, false, cview.vp);
       gl.uniform2f(P.sc.u.u_right, -d[1] / L, d[0] / L);
+      gl.uniform3f(P.sc.u.u_at, cview.at ? cview.at[0] : 0, cview.at ? cview.at[1] : 0, cview.at ? 1 : 0);
       gl.uniform1i(P.sc.u.u_atlas, U_ATLAS);
       gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
       gl.bindVertexArray(B.bb.vao);
