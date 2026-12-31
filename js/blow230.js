@@ -29,7 +29,7 @@ const BLOW230 = (() => {
   let seq = 0;
   const quietly = (fn, no) => { try { return fn(); } catch (err) { try { console.warn('blow230', err); } catch (_) { /* no console */ } return no; } };
   // the fight a foe has of its own (js/fights225.js), or the older four that go by their own word
-  const fightOf = (e) => { const d = e.def || {}; if (d.own && typeof FIGHTS225 !== 'undefined') return FIGHTS225.of(e); return d.office ? OFFICE221 : d.machine ? MACHINES222 : d.church ? CHURCH223 : d.faith ? QUIET224 : null; };
+  const fightOf = (e) => { const d = (e && e.def) || {}; if (d.own && typeof FIGHTS225 !== 'undefined') return FIGHTS225.of(e); return d.office ? OFFICE221 : d.machine ? MACHINES222 : d.church ? CHURCH223 : d.faith ? QUIET224 : null; };
   function open(e, by) {
     if (!e || e.dead || e.hidden || !e.def || e.state !== 'chase') return 0;
     const f = fightOf(e), o = f && f.open ? quietly(() => f.open(e, by), 0) : weak(e); return o === true ? HALF : Number(o) || 0;
@@ -94,7 +94,7 @@ const BLOW230 = (() => {
     if (!pro(e) || !w.blunt || w.twoHanded || w.ranged || G.time < (e.m230k || 0) || Math.abs(normAng(Math.atan2(y - e.y, x - e.x) - lookOf(e))) < KNEE.side) return;
     e.m230k = G.time + KNEE.again; e.stun = Math.max(e.stun || 0, KNEE.stop); tell(by, TX.knee, 'good');
   } });
-  return { HALF, TX, open, swing, best, adds, then, piece(q) { pieces.push(q); }, hurt, mark, since, lost, foes, listen(fn) { ears.push(fn); } };
+  return { HALF, TX, open, fightOf, swing, best, adds, then, piece(q) { pieces.push(q); }, hurt, mark, since, lost, foes, listen(fn) { ears.push(fn); } };
 })();
 function hurtEnemy(e, n, how) { return BLOW230.hurt(e, n, how); }
 if (typeof window !== 'undefined') window.BLOW230 = BLOW230;

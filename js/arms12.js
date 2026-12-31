@@ -187,8 +187,9 @@ const ARMS12 = (() => {
 
   // ---- the shield bash ----------------------------------------------------------------------------------------------------
   // (Phase 230) its own health (as it is for one: js/partner19.js measures it for two) and its own size: the six keepers are made from common
-  // beasts and given both (js/roads86.js and the rest), and were staggered like the whelps they were made from
-  const bulk = (e) => ({ hp: Math.max(((e && e.def) || {}).hp || 0, Math.round(((e && e.hpMax) || 0) / ((e && e.p19s) || 1))), scale: Math.max(((e && e.def) || {}).scale || 1, (e && e._tall) || 0, (e && e.scale) || 0) });
+  // beasts and given both (js/roads86.js and the rest), and were staggered like the whelps they were made from. One with a fight of its own goes by
+  // what it was made to be: its winds are its own (js/blow230.js fightOf)
+  const bulk = (e) => (BLOW230.fightOf(e) ? { hp: e.def.hp || 0, scale: e.def.scale || 1 } : { hp: Math.max(((e && e.def) || {}).hp || 0, Math.round(((e && e.hpMax) || 0) / ((e && e.p19s) || 1))), scale: Math.max(((e && e.def) || {}).scale || 1, (e && e._tall) || 0, (e && e.scale) || 0) });
   function classify(e) {
     const d = (e && e.def) || {};
     if (d.boss || d.wildsBoss || d.coda || e.boss) return 'boss';
