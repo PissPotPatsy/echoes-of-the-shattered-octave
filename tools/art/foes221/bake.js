@@ -23,7 +23,7 @@ const LIST = {
 };
 // where each stands across its painting (a raised lamp or a hung censer puts a man off the middle of it)
 const HS = { lyra: 148 / 160, lyra_coat: 148 / 160 };   // (Phase 229: she is small)
-const CX = { lyra: 62.8 / 130, lyra_coat: 86.4 / 171, golem: 53 / 104, teller: 42 / 78, flambeau: 43 / 75, lamplighter: 43 / 75, sant: 38 / 69, nineteen: 42 / 84, slagghast: 50 / 81 };
+const CX = { lyra: 62.8 / 130, lyra_coat: 65.2 / 134, golem: 53 / 104, teller: 42 / 78, flambeau: 43 / 75, lamplighter: 43 / 75, sant: 38 / 69, nineteen: 42 / 84, slagghast: 50 / 81 };
 // (Phase 228) more of him, twice the size: the painting again for the moving figure to be cut from, and his back (slagghast-back.py)
 const MORE = { lyra: { lyra_parts: 'lyra-parts' }, slagghast: { slagghast_big: 'slagghast-big', slagghast_back: 'slagghast-back' } };
 if (process.argv[3]) for (const k in LIST) if (!process.argv[3].split(',').includes(k)) delete LIST[k];
