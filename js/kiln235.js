@@ -361,8 +361,8 @@ void main() {
   if (sx >= THICK) { h = below(vec3(p + dd * THICK, -THICK), d) * 1.5; glow = f * 0.9; } else { float dpt = sx / THICK, up = exp(-(1.0 - dpt) * 1.5); h = clay * 0.55 * (vec3(1.0, 0.43, 0.13) * f * 0.6 * up + 0.03) + heat(f * (0.42 + 0.5 * dpt * dpt)) * (0.55 + 0.85 * up) * (0.82 + 0.36 * kn(hc * 1.7 + vec2(T * 0.4, -T * 0.23))); glow = f * 0.6 * up; }
   h = l21Smoke(h, vPos); }
   // far off: what a square foot of it comes to
-  float tan1 = length(d.xy) * inv, thru = clamp(1.0 - THICK * tan1 / (2.0 * RAD), 0.0, 1.0); vec3 mean = mix(clay * 0.04 + heat(f * 0.62) * 1.0, heat(f * 0.85) * 1.2 + 0.012, thru); mean = l21Smoke(mean, vPos); float cov = 3.14159 * RAD * RAD * PER * PER; mean *= 0.55 + 0.85 * kf(p * 0.8 + vec2(T * 0.05, 0.0)) + 0.25 * kn(p * 2.3 - vec2(0.0, T * 0.3));
-  c = mix(c + vec3(1.0, 0.4, 0.12) * f * lip * 0.1, h, in1 * (1.0 - farK)); c = mix(c, mix(c, mean, min(cov * 1.7, 1.0)), farK);
+  float tan1 = length(d.xy) * inv, thru = clamp(1.0 - THICK * tan1 / (2.0 * RAD), 0.0, 1.0); vec3 mean = mix(clay * 0.04 + heat(f * 0.62) * 1.0, heat(f * 0.85) * 1.2 + 0.012, thru); mean = l21Smoke(mean, vPos); float cov = 3.14159 * RAD * RAD * PER * PER; mean *= 0.3 + 0.75 * kf(p * 0.8 + vec2(T * 0.05, 0.0)) + 0.25 * kn(p * 2.3 - vec2(0.0, T * 0.3));
+  c = mix(c + vec3(1.0, 0.4, 0.12) * f * lip * 0.1, h, in1 * (1.0 - farK)); c = mix(c, mix(c, mean, min(cov * 1.45, 1.0)), farK);
   // the warmth that stands on the tiles over a fire
   oColor = vec4(c, 1.0); oAux = vec4(5.0 / 255.0, clamp(mix(in1 * glow, cov * f * 0.35, farK), 0.0, 1.0), 0.0, 1.0);
 }`;
