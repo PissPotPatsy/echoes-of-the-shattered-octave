@@ -28,18 +28,18 @@
 
 | The brief | The source | So |
 |---|---|---|
-| A hound flinches from "a blow of bronze on anything" | The flinch is from **glass** only (B1 l.1586, 2271). Bells and chimes **call** them (B1 l.300, 410), and so does a blow on wood (V2 l.59) | Bronze hurts a hound and calls the rest. Only bare glass and glass-fire make them cringe. The game's own mace already says so (`js/data.js:166`) |
-| "In the Narrow, or by fire, it goes on pacing" | An ordinary fire does not keep them off. It draws them (B1 l.5676), and they came down the chimney of an inn (B1 l.1552) whose fire was never let go out (B3b l.1761) | A camp fire is no shelter from hounds. Only V2 l.463 has them circle one all night, and V2 is a bible |
-| Never more than two run at once: marked as invented | "two of the hounds were coming for him" (B1 l.1594), of "Five of them. Six." (B1 l.1558) | It has a line. Keep it |
-| Titans: "Nothing more" (the older brief, section 12) | SB l.348 has one in full | See section 11. Not for this phase |
+| A hound flinches from "a blow of bronze on anything" | The flinch is from **glass** only (B1 l.1598, 2307). Bells and chimes **call** them (B1 l.310, 420), and so does a blow on wood (V2 l.59) | Bronze hurts a hound and calls the rest. Only bare glass and glass-fire make them cringe. The game's own mace already says so (`js/data.js:166`) |
+| "In the Narrow, or by fire, it goes on pacing" | An ordinary fire does not keep them off. It draws them (B1 l.5946), and they came down the chimney of an inn (B1 l.1562) whose fire was never let go out (B3b l.1889) | A camp fire is no shelter from hounds. Only V2 l.463 has them circle one all night, and V2 is a bible |
+| Never more than two run at once: marked as invented | "two of the hounds were coming for him" (B1 l.1606), of "Five of them. Six." (B1 l.1568) | It has a line. Keep it |
+| Titans: "Nothing more" (the older brief, section 12) | SB l.417 has one in full | See section 11. Not for this phase |
 | Weaverling: "None" for sources | True of the books. But the game already has a rule in Kaelen's mouth, "Cut the threads, not the spider" (`js/party.js:36`), and nothing in the fight bears it out | Used in section 5 |
-| "The bible has no sheep at all" (V8 l.754) | The **book** has the wool of "every sheep in the Reach" packed into the Hedge to swallow sound (B4a l.1709, of autumn 417; B1 l.420) | The Woolwight wears that wool. It gives its wool a rule: it swallows |
+| "The bible has no sheep at all" (V8 l.754) | The **book** has raw fleece packed into the Hedge "to swallow the town's sounds" (B4a l.1651, of the summer of 417; B1 l.430) | The Woolwight wears that wool. It gives its wool a rule: it swallows |
 
 Otherwise both briefs stand. Of the brief's 89 quotes that carry a line number, 87 are right to the letter at that line; the two others are true words with the wrong number: a game line that is at `js/grove.js:365`, not `js/data.js:823`, and a sentence that is at V8 l.751, not 754.
 
 ### What is true of all of them
 
-- **The books have one beast: the hound.** In all four books there is no mite, leech, swarm, weaverling, crawler, sprite, remnant, wolf or adder; `moth` and `spider` are figures of speech (B2c l.1137; B1 l.3678). Mire-drones, fret-crawlers, briar-sprites and shadow remnants are bible only. Weaverlings, the Brood-Mother, Hush-moths, the Woolwight, the lambkin, the Old Fleece and the Bleach-hound are the game's own.
+- **The books have one beast: the hound.** In all four books there is no mite, leech, swarm, weaverling, crawler, sprite, remnant, wolf or adder; `moth` and `spider` are figures of speech (B2c l.1165; B1 l.3792). Mire-drones, fret-crawlers, briar-sprites and shadow remnants are bible only. Weaverlings, the Brood-Mother, Hush-moths, the Woolwight, the lambkin, the Old Fleece and the Bleach-hound are the game's own.
 - **One fight for all of them today** (but the horn, the Remnant and the Longest Night's two). `js/game.js:563` to 634: see or hear you, walk straight at you, stop at arm's length, hit. The draw back is 0.3 s for the Cacophony, 0.47 s for other small ones, 0.6 s for large (`js/strike200.js:88`). "X hits you for N" (`js/game.js:637`).
 - **A tap is a thrust** (`js/game.js:2103`, 2222). No beast may need a swipe, a drag or a shot to die.
 - **Every Cacophony is made to sound as if it bites or strikes, and to see you with eyes** (`js/game.js:573`: seven cells of clear sight, however quiet you are).
@@ -76,105 +76,105 @@ Struggle out (Legionnaire, Proctor); off the line, cut it, a post between (Cutte
 
 **What it is**
 - B2a l.99 "Aether-Glass is Spire-blood, and the Cacophony are torn-off pieces of Spire-song and hate it the way a dog hates a whip"
-- B1 l.1552 "the way heat comes up off a summer road: a shimmer first, a wrongness in the air" ... "Then the shimmer thickened and had a shape, and the shape was a dog. More or less. A long low hound-shape made of air that jittered like a bad reflection. It had no eyes. It had mouths instead, along the length of its back like the gill-slits of a shark, a row of small wet mouths that opened and closed. Out of every mouth came a different sound."
-- B1 l.1554 "A baby laughing. A cartwheel creaking. A church bell, bright and far off" ... "A man screaming run."
-- B1 l.1556 "And from the mouth nearest its head, a quarter-tone flat: the last sheaf's in and the barley's high."
-- V1 l.496 "Long-bodied, approximately canine, made of overlapping wrong notes that the eye keeps trying to resolve into fur."
-- SB l.156 "Static with appetite, seen at the edge of vision as a jitter in the air, like heat-haze with teeth." ... "up close you can hear screaming inside them." ... "Hounds hunt in packs and come to music."
+- B1 l.1562 "the way heat comes up off a summer road: a shimmer first, a wrongness in the air" ... "Then the shimmer thickened and had a shape, and the shape was a dog. More or less. A long low hound-shape made of air that jittered like a bad reflection. It had no eyes. It had mouths instead, along the length of its back like the gill-slits of a shark, a row of small wet mouths that opened and closed. Out of every mouth came a different sound."
+- B1 l.1564 "A baby laughing. A cartwheel creaking. A church bell, bright and far off" ... "A man screaming run."
+- B1 l.1566 "And from the mouth nearest its head, a quarter-tone flat: the last sheaf's in and the barley's high."
+- V1 l.498 "Long-bodied, approximately canine, made of overlapping wrong notes that the eye keeps trying to resolve into fur."
+- SB l.174 "Static with appetite, seen at the edge of vision as a jitter in the air, like heat-haze with teeth." ... "up close you can hear screaming inside them." ... "Hounds hunt in packs and come to music."
 
 **How big, how many**
-- B1 l.612 (its bed) "a rough oval a little longer than a big dog, where the dew had not formed."
-- B1 l.1558 "Five of them. Six."
-- B1 l.2271 "Dozens of them. More than he had ever seen at once."
+- B1 l.624 (its bed) "a rough oval a little longer than a big dog, where the dew had not formed."
+- B1 l.1568 "Five of them. Six."
+- B1 l.2307 "Dozens of them. More than he had ever seen at once."
 - V2 l.462 "Pack, 4–12."
 
 **How it comes**
-- B1 l.1542 "from several directions at once — someone began to sing The Last Sheaf back." B1 l.1544 "In Davin Hale's voice." ... "Only wrong. A half-beat behind. A quarter-tone flat."
-- B1 l.1552 "Not the door. The door was barred and felted and packed round with wool, and they didn't bother with it. They came in through the gaps — under the sill, down the chimney, through the chinks in the shutters"
-- B1 l.3496 "They came into the Hollow through the canopy."
-- B1 l.3672 "He heard them before he saw them, because that was how it always was"
-- B1 l.3676 "The jitter came out of the crown of the nearest oak and dropped onto the line."
-- B1 l.1566 (the Screaming Year) "when the first hounds came in off the harbor and took the girl in the next room"
+- B1 l.1552 "from several directions at once — someone began to sing The Last Sheaf back." B1 l.1554 "In Davin Hale's voice." ... "Only wrong. A half-beat behind. A quarter-tone flat."
+- B1 l.1562 "Not the door. The door was barred and felted and packed round with wool, and they didn't bother with it. They came in through the gaps — under the sill, down the chimney, through the chinks in the shutters"
+- B1 l.3602 "They came into the Hollow through the canopy."
+- B1 l.3786 "He heard them before he saw them, because that was how it always was"
+- B1 l.3790 "The jitter came out of the crown of the nearest oak and dropped onto the line."
+- B1 l.1576 (the Screaming Year) "when the first hounds came in off the harbor and took the girl in the next room"
 - B2a l.89 "the same year the hounds came down out of the hills."
-- B2b l.290 (LATER, of hounds in general) "in a single shriek, the way a hound comes through a wall"
+- B2b l.292 (LATER, of hounds in general) "in a single shriek, the way a hound comes through a wall"
 
 **How it moves**
-- B1 l.484 "on bad nights you could see their jitter in the air among the stumps, like heat shimmering off a summer road."
-- B1 l.1594 "two of the hounds were coming for him across the felt tables, low and fast."
-- B1 l.2173 "the jitter coming out of the tree-line and across the meadow, low and fast, a sound like rain beginning on a slate roof, and inside it, from a dozen small wet mouths, every sound they had ever eaten."
-- B1 l.2175 "the things behind her were faster than anything in the world."
-- B1 l.2271 "pacing, keeping pace." ... "And they would not close. They paced along the edge of the fields with the procession, a hundred yards off"
-- B1 l.2305 "out along the tree-line the jitter paced and paced." B1 l.2543 "Along the tree-line beyond the Hedge, the jitter paced."
-- B1 l.3678 "The jitter went down the line the way a spider goes down silk, and it did not stop at the old man. It went through him." B1 l.3686 "Then the thing went up the line after the women."
+- B1 l.494 "on bad nights you could see their jitter in the air among the stumps, like heat shimmering off a summer road."
+- B1 l.1606 "two of the hounds were coming for him across the felt tables, low and fast."
+- B1 l.2209 "the jitter coming out of the tree-line and across the meadow, low and fast, a sound like rain beginning on a slate roof, and inside it, from a dozen small wet mouths, every sound they had ever eaten."
+- B1 l.2211 "the things behind her were faster than anything in the world."
+- B1 l.2307 "pacing, keeping pace." ... "And they would not close. They paced along the edge of the fields with the procession, a hundred yards off"
+- B1 l.2341 "out along the tree-line the jitter paced and paced." B1 l.2307 "a jitter in the air along the forest's edge like heat above a summer road, pacing, keeping pace."
+- B1 l.3792 "The jitter went down the line the way a spider goes down silk, and it did not stop at the old man. It went through him." B1 l.3800 "Then the thing went up the line after the women."
 
 **What it goes for: the loudest thing there is, now**
-- B1 l.237 "Too loud brings the hounds, too still brings the Hush"
-- B1 l.300 "because hounds loved a chime."
-- B1 l.336 "every hound in the pack turned away from the lane and toward the loudest voice in the Reach."
-- B1 l.410 "By then everyone knew bells were how the hounds found you."
-- B1 l.462 "And every hound between the quarry and the Flume heard him." B1 l.464 "he had kept singing all the way across the yard so that they would follow the song and not the child."
-- B1 l.1572 "Every other hound in the room turned toward the gunshot." B1 l.1574 "And toward the laughter." B1 l.1576 "the loudest remaining sound in the Boar & Dulcimer."
-- B1 l.1596 "She was being the quietest thing in the room." B1 l.1598 "And he, Vane, was the loudest."
-- B1 l.1600 "He could have gone quiet and still, and let the two hounds cast about for the next loudest thing"
-- B1 l.1604 "Both hounds turned from the bar and came for him"
-- B1 l.2185 "The jitter behind her swerved." B1 l.2187 "like a gust of wind that has changed its mind, the whole pack of them veering away across the meadow toward the louder voice, the nearer voice"
-- B1 l.2271 "They had come to the singing the way they always came to singing."
-- B1 l.3492 "because by then the hounds had heard her." B1 l.3544 "singing so that the hounds would follow him and not the house."
-- B1 l.5676 "no fire because a fire in these woods is a lamp hung out for the Cacophony."
+- B1 l.247 "Too loud brings the hounds, too still brings the Hush"
+- B1 l.310 "because hounds loved a chime."
+- B1 l.346 "every hound in the pack turned away from the lane and toward the loudest voice in the Reach."
+- B1 l.420 "By then everyone knew bells were how the hounds found you."
+- B1 l.472 "And every hound between the quarry and the Flume heard him." B1 l.474 "he had kept singing all the way across the yard so that they would follow the song and not the child."
+- B1 l.1582 "Every other hound in the room turned toward the gunshot." B1 l.1584 "And toward the laughter." B1 l.1586 "the loudest remaining sound in the Boar & Dulcimer."
+- B1 l.1608 "She was being the quietest thing in the room." B1 l.1610 "And he, Vane, was the loudest."
+- B1 l.1612 "He could have gone quiet and still, and let the two hounds cast about for the next loudest thing"
+- B1 l.1616 "Both hounds turned from the bar and came for him"
+- B1 l.2221 "The jitter behind her swerved." B1 l.2223 "like a gust of wind that has changed its mind, the whole pack of them veering away across the meadow toward the louder voice, the nearer voice"
+- B1 l.2307 "They had come to the singing the way they always came to singing."
+- B1 l.3598 "because by then the hounds had heard her." B1 l.3658 "singing so that the hounds would follow him and not the house."
+- B1 l.5946 "no fire because a fire in these woods is a lamp hung out for the Cacophony."
 - B2a l.91 "A hound hunts sound. A quiet hunts the opposite."
-- V2 l.59 "Any impact on wood produces a bell-tone loud enough to attract Dissonance Hounds. No quiet combat in a forest." B4a l.1659 (LATER, of how it had been since 417) "any blow on wood had rung." ... "It should have brought every hound for a mile."
-- One thing besides sound: B1 l.1582 "the hound at Davin's left side turned its eyeless head toward the movement."
-- Against this, bible only: V1 l.490 "A scream attracts them. A spoken name attracts them more." The scenes have loudness, every time. The manuscript wins.
+- V2 l.59 "Any impact on wood produces a bell-tone loud enough to attract Dissonance Hounds. No quiet combat in a forest." B4a l.1603 (LATER, of how it had been since 417) "any blow on wood had rung." ... "It should have brought every hound for a mile."
+- One thing besides sound: B1 l.1594 "the hound at Davin's left side turned its eyeless head toward the movement."
+- Against this, bible only: V1 l.492 "A scream attracts them. A spoken name attracts them more." The scenes have loudness, every time. The manuscript wins.
 
 **What it does to you**
-- B1 l.1578 "They were around him now like dogs around a fallen stag" ... "But the song was changing. It was rising in pitch, and thinning, and breaking into grains" ... "The edges of him were going soft. Grainy. Like a charcoal drawing someone was smudging with a thumb. Vane could see the hearth through his shoulder."
-- B1 l.1606 "The first one reached his boots. He felt it the way you feel the moment before you fall asleep: a lurch, a loosening, the sound of his own laughter going grainy in his ears."
-- B1 l.2191 "the song was going grainy, and he was going grainy with it, his edges softening and blurring like a drawing someone is rubbing out with a thumb"
-- B1 l.2195 "the song — still going, in his voice, a quarter-tone flat — moving away across the grass toward the trees."
-- B1 l.3680 "The man's shape went soft at the edges, and then grainy" ... "pitched up and thinned into static in the space of a breath and a half." B1 l.3684 "Just the hands, gripping the knot, for perhaps a second, before they came off and fell."
-- What is left: B1 l.336 "They found his boots in the morning. Only the boots." B1 l.1614 "Davin Hale's boots stood on the flags by the hearth, side by side, still laced. Nothing else." B1 l.3692 "a pair of boots and a knitted cap and nothing else" ... "though there had been no blood"
-- V1 l.496 "They do not bite. They harmonize with you, matching your Signature and then dragging it sharp until your body can't hold it. Death by hound looks like a seizure and sounds like a violin being tuned by someone furious." V2 l.462 "They do not bite; they harmonize with you and drag your Signature sharp until your body can't hold it."
+- B1 l.1588 "They were around him now like dogs around a fallen stag" ... "But the song was changing. It was rising in pitch, and thinning, and breaking into grains" ... "The edges of him were going soft. Grainy. Like a charcoal drawing someone was smudging with a thumb. Vane could see the hearth through his shoulder."
+- B1 l.1618 "The first one reached his boots. He felt it the way you feel the moment before you fall asleep: a lurch, a loosening, the sound of his own laughter going grainy in his ears."
+- B1 l.2227 "the song was going grainy, and he was going grainy with it, his edges softening and blurring, and still he sang."
+- B1 l.2231 "the song — still going, in his voice, a quarter-tone flat — moving away across the grass toward the trees."
+- B1 l.3794 (rewritten 30 Dec 2026: he holds his breath, and it takes his heart) "It took that. The front of his jacket jumped twice, out of time, and went in. His face lasted a little longer than the rest of him, holding its breath." B1 l.3798 "Just the hands, gripping the knot, for perhaps a second, before they came off and fell."
+- What is left: B1 l.346 "They found his boots in the morning. Only the boots." B1 l.1650 "Davin Hale's boots stood on the flags by the hearth, side by side, still laced. Nothing else." B1 l.3806 "a pair of boots and a knitted cap and nothing else" ... "though there had been no blood"
+- V1 l.498 "They do not bite. They harmonize with you, matching your Signature and then dragging it sharp until your body can't hold it. Death by hound looks like a seizure and sounds like a violin being tuned by someone furious." V2 l.462 "They do not bite; they harmonize with you and drag your Signature sharp until your body can't hold it."
 - V2 l.463 "they circle a campfire and hum the party's own pitches back at them, slightly wrong, all night, and do not attack."
 
 **What stops it**
-- B1 l.484 "The hounds did not touch him. Everyone knew that." ... "But they would not go near the hut. The Grafters said it was the glass."
-- B1 l.1562 "The Cacophony did not like glass. Nobody knew why."
-- B1 l.1586 "Every hound in the tavern flinched. Every one of them — it was like watching a pack of real dogs cringe from a raised whip — flattened itself and shrank from that clean terrible ringing, and the mouths along their backs clamped shut all together."
-- B1 l.2271 "whenever one drifted nearer, a Flambeau on that side raised his stave, and the white-gold fire in its cage flared, and the jitter flinched back into the trees."
-- Glass-fire again: B2c l.1581 (of Oakhaven) "It had held back hounds." B2c l.2433 (LATER) "Hounds would not cross it." B2c l.2437 (remembered, the Screaming Year) "the beasts went round the procession in a wide circle whining like dogs in a storm." B2c l.2869 (LATER) "hounds would not cross glass-fire"
-- A shut town: B4a l.1859 (LATER) "Hounds, the first fortnight, before we got the river gate shut."
-- SB l.156 "All of them avoid Aether-Glass; the glassed can walk where others cannot."
+- B1 l.494 "The hounds did not touch him. Everyone knew that." ... "But they would not go near the hut. The Grafters said it was the glass."
+- B1 l.1572 "The Cacophony did not like glass. Nobody knew why."
+- B1 l.1598 "Every hound in the tavern flinched. Every one of them — it was like watching a pack of real dogs cringe from a raised whip — flattened itself and shrank from that clean terrible ringing, and the mouths along their backs clamped shut all together."
+- B1 l.2307 "whenever one drifted nearer, a Flambeau on that side raised his stave, and the white-gold fire in its cage flared, and the jitter flinched back into the trees."
+- Glass-fire again: B2c l.1599 (of Oakhaven) "It had held back hounds." B2c l.2481 (LATER) "Hounds would not cross it." B2c l.2485 (remembered, the Screaming Year) "the beasts went round the procession in a wide circle whining like dogs in a storm." B2c l.2983 (LATER) "hounds would not cross glass-fire"
+- A shut town: B4a l.1779 (LATER) "Hounds, the first fortnight, before we got the river gate shut."
+- SB l.174 "All of them avoid Aether-Glass; the glassed can walk where others cannot."
 
 **How it is beaten, and how it ends**
-- B1 l.1570 "The glass shot took the nearest hound through its shimmering flank, and the hound came apart like a dropped tray of glasses played backward, a spray of bright falling notes and a shriek that was a dozen stolen voices shrieking at once. The mouths along its back went on singing for a moment after the rest of it was gone."
-- B1 l.1590 "His glass fist went into the nearest hound's flank and through it, and where it went through, the hound's jittering substance fell apart into a spray of dying sound — a laugh, a creak, a scrap of hymn — and the glass arm drank it."
-- B1 l.1592 "Another hound came apart in a shower of glass-bright notes."
-- B1 l.1606 "Then a pale blue fist came down through the middle of it, and it burst into bright falling noise, and the second one broke and fled up the chimney, singing The Last Sheaf in Davin Hale's voice all the way up and out"
-- B1 l.3688 "when the jitter came over the rail he took it out of the air with his glass fist and it burst into a spray of bright falling notes and a laugh"
-- B1 l.6102 "in a spray of bright falling notes."
-- B2b l.671 (LATER) "Hounds went into the glass like a burn going into a hand: a shock, and then heat, and the tideline climbing a little toward his collarbone in a creep of frost."
-- SB l.87 "Aether-Glass shot costs a sovereign a pellet and breaks the Cacophony" ... "every loud thing draws more; singing above the Narrow is a weapon that reinforces the enemy; a hound has to be hit with something that rings."
+- B1 l.1580 "The glass shot took the nearest hound through its shimmering flank, and the hound came apart like a dropped tray of glasses played backward, a spray of bright falling notes and a shriek that was a dozen stolen voices shrieking at once. The mouths along its back went on singing for a moment after the rest of it was gone."
+- B1 l.1602 "His glass fist went into the nearest hound's flank and through it, and where it went through, the hound's jittering substance fell apart into a spray of dying sound — a laugh, a creak, a scrap of hymn — and the glass arm drank it."
+- B1 l.1604 "Another hound came apart in a shower of glass-bright notes."
+- B1 l.1618 "Then a pale blue fist came down through the middle of it, and it burst into bright falling noise, and the second one broke and fled up the chimney, singing The Last Sheaf in Davin Hale's voice all the way up and out"
+- B1 l.3802 "when the jitter came over the rail he took it out of the air with his glass fist and it burst into a spray of bright falling notes and a laugh"
+- B1 l.6392 "in a spray of bright falling notes."
+- B2b l.681 (LATER) "Hounds went into the glass as a shock, and then heat, and the tideline climbing a little toward his collarbone in a creep of frost."
+- SB l.89 "Aether-Glass shot costs a sovereign a pellet and breaks the Cacophony" ... "every loud thing draws more; singing above the Narrow is a weapon that reinforces the enemy; a hound has to be hit with something that rings."
 - V2 l.463 "a sustained perfect fifth against the pack leader collapses the whole pack." Bible only; no book has it. In the game already.
-- V2 l.458 "They cannot be killed, only resolved". The book bursts them. The book wins.
+- V2 l.458 now has both, as the book does: "Glass shot breaks them. A Cantor or a tuned bell can also resolve them". "Breaking is loud and draws more; resolving is quiet and costs the singer."
 
 **Where it has been**
-- B1 l.612 "Inside it the grass was dry, and flattened, and when he dropped a pebble into the middle of it, the pebble struck the earth and made no sound at all."
-- B1 l.616 "dead oval patches where no bird would land and no sound would carry for a day" B1 l.1885 "The hound's bed was five paces from his door."
-- B1 l.1614 "a patch of hearthstone where the ash had gone dead and flat, and would not, Vane knew from long experience, make a sound when you stepped on it for a day or two."
+- B1 l.624 "Inside it the grass was dry, and flattened, and when he dropped a pebble into the middle of it, the pebble struck the earth and made no sound at all."
+- B1 l.628 "dead oval patches where no bird would land and no sound would carry for a day" B1 l.1921 "The hound's bed was five paces from his door."
+- B1 l.1650 "a patch of hearthstone where the ash had gone dead and flat, and would not, Vane knew from long experience, make a sound when you stepped on it for a day or two."
 
-Only for the record: B2c l.727 (LATER) "Like hounds that have got a scent."; B3b l.1761 (LATER) "Not when the hounds came up the Ladder."
+Only for the record: B2c l.749 (LATER) "Like hounds that have got a scent."; B3b l.1889 (LATER) "Not when the hounds came up the Ladder."
 
 ### 1.2 What the game does, and where it breaks the book
 
 | Today | Where | Against |
 |---|---|---|
-| Stands in front of you and hits, 3 to 7, by touch; "Cacophony Hound hits you for 5." | `js/game.js:605` to 637 | It does not bite and does not stop at you: B1 l.3678; V1 l.496 |
+| Stands in front of you and hits, 3 to 7, by touch; "Cacophony Hound hits you for 5." | `js/game.js:605` to 637 | It does not bite and does not stop at you: B1 l.3792; V1 l.498 |
 | You can "slip" its blow, or it "skids off your armour" | `js/game.js:628` | It goes through a man; there is nothing to skid |
-| Sees you at seven cells however quiet you are | `js/game.js:573` | No eyes; it goes by sound. Quiet hides you: B1 l.1596, 1600 |
-| Once after you, it is after you, whoever is louder. A stone turns it only before it has noticed you | `js/game.js:387`, 594 | It turns, in mid-run, to the loudest: B1 l.1572, 2187 |
-| Dog's pads are heard | `js/steps225.js:105` | "a sound like rain beginning on a slate roof": B1 l.2173 |
-| Is frightened by the fire flask | `js/kit12.js:166` | Only glass-fire: B1 l.2271, 5676. (It may burn; it should not flee) |
-| A bed is "Bones, and a torn cloth." | `js/game.js:1554` | Dry flattened grass, nothing else. They leave boots, and no blood: B1 l.612, 336, 3692 |
+| Sees you at seven cells however quiet you are | `js/game.js:573` | No eyes; it goes by sound. Quiet hides you: B1 l.1608, 1612 |
+| Once after you, it is after you, whoever is louder. A stone turns it only before it has noticed you | `js/game.js:387`, 594 | It turns, in mid-run, to the loudest: B1 l.1582, 2223 |
+| Dog's pads are heard | `js/steps225.js:105` | "a sound like rain beginning on a slate roof": B1 l.2209 |
+| Is frightened by the fire flask | `js/kit12.js:166` | Only glass-fire: B1 l.2307, 5946. (It may burn; it should not flee) |
+| A bed is "Bones, and a torn cloth." | `js/game.js:1554` | Dry flattened grass, nothing else. They leave boots, and no blood: B1 l.624, 346, 3806 |
 | Sable: "Do not speak your own name near it." | `js/upgrades.js:950` | V1's rule, not the book's. Loud is what brings them |
 | "Hound-Hide Boots" | `js/gear201.js:285` | It is made of air and has no hide. Small. Leave it, or rename the boots [PROPOSED] |
 
@@ -186,15 +186,15 @@ Only for the record: B2c l.727 (LATER) "Like hounds that have got a scent."; B3b
 
 | Act | Tell | What it does | Your answer | From |
 |---|---|---|---|---|
-| **Paces** | The patter of rain; one stolen sound in it | Five to seven cells off, level with you, side-on, for two seconds. **While you are in the Narrow it never runs.** After eight seconds of that it loses interest | Walk on, quietly | B1 l.2271, 1600; the numbers [PROPOSED] |
-| **Goes to the loudest** | The head comes round | Of everything that sounds now: you, a partner, a companion singing, a shot, a rung bell, a struck oak, a bottle, a stone. The loudest; between equals, the nearest. It may change once in mid-run | Let something else be louder | B1 l.1572, 1598, 2187 |
-| **The run** | 0.9 s: it goes flat to the ground, the eyes burn up white, the light runs together in its chest, and all its voices stop but one, which climbs | Low, straight, 5 cells a second, through where the sound is and three cells past. Its line is fixed as it leaves the ground | **Face it and let it come onto your weapon.** Or be off the line | B1 l.1594, 3688; the numbers [PROPOSED] |
-| **Met** | none | A swing that is out when it reaches you, or **a guard held up toward it (no timing)**. Glass: it bursts. Bronze: three times the blow. Iron: twice, and it is turned aside (iron "only annoys" it, but it has run onto the point). Bare hands: turned aside, no harm to it. You take nothing | | B1 l.1604, 1606; SB l.87; the multiples [PROPOSED] |
-| **Goes through you** | none | 3 to 7 as now. Your edges go to grain for a second. **And you are dragged one step sharp** | | B1 l.1606, 1578; V1 l.496 |
-| **Sharp** | Your own footsteps and voice sound higher; a thin line frays round the health bar, one notch to a step | Each step adds 2 to the next one's harm. Three at most. Every six seconds without a hound in you, one step comes back | **Murmur (N): your own note, low. All of it comes back at once.** It costs nothing and does not wake a hound (`js/data.js:208`) | V1 l.496; the steps and the murmur [PROPOSED] |
+| **Paces** | The patter of rain; one stolen sound in it | Five to seven cells off, level with you, side-on, for two seconds. **While you are in the Narrow it never runs.** After eight seconds of that it loses interest | Walk on, quietly | B1 l.2307, 1612; the numbers [PROPOSED] |
+| **Goes to the loudest** | The head comes round | Of everything that sounds now: you, a partner, a companion singing, a shot, a rung bell, a struck oak, a bottle, a stone. The loudest; between equals, the nearest. It may change once in mid-run | Let something else be louder | B1 l.1582, 1610, 2223 |
+| **The run** | 0.9 s: it goes flat to the ground, the eyes burn up white, the light runs together in its chest, and all its voices stop but one, which climbs | Low, straight, 5 cells a second, through where the sound is and three cells past. Its line is fixed as it leaves the ground | **Face it and let it come onto your weapon.** Or be off the line | B1 l.1606, 3802; the numbers [PROPOSED] |
+| **Met** | none | A swing that is out when it reaches you, or **a guard held up toward it (no timing)**. Glass: it bursts. Bronze: three times the blow. Iron: twice, and it is turned aside (iron "only annoys" it, but it has run onto the point). Bare hands: turned aside, no harm to it. You take nothing | | B1 l.1616, 1618; SB l.89; the multiples [PROPOSED] |
+| **Goes through you** | none | 3 to 7 as now. Your edges go to grain for a second. **And you are dragged one step sharp** | | B1 l.1618, 1588; V1 l.498 |
+| **Sharp** | Your own footsteps and voice sound higher; a thin line frays round the health bar, one notch to a step | Each step adds 2 to the next one's harm. Three at most. Every six seconds without a hound in you, one step comes back | **Murmur (N): your own note, low. All of it comes back at once.** It costs nothing and does not wake a hound (`js/data.js:208`) | V1 l.498; the steps and the murmur [PROPOSED] |
 | **Comes round** | It is thin as heat, and slow | 1.5 s to gather itself, its back to you | Turn round and strike, plainly | [PROPOSED] |
-| **Cringes** | Every voice in it shuts off | From the glass arm bared, a lump of glass-fire, a Flambeau's stave: it flattens, 1.5 s, and nobody runs | Glass. **Not a bell** | B1 l.1586, 2271; the time [PROPOSED] |
-| **Bursts** | none | Bright falling notes; a laugh, a creak, a scrap of hymn. **The eyes and the open jaw hang in the air half a second longer, still singing.** Dead ground, as now | | B1 l.1570, 1590; the eyes and jaw stand for the book's mouths, since the wolf stays [PROPOSED] |
+| **Cringes** | Every voice in it shuts off | From the glass arm bared, a lump of glass-fire, a Flambeau's stave: it flattens, 1.5 s, and nobody runs | Glass. **Not a bell** | B1 l.1598, 2307; the time [PROPOSED] |
+| **Bursts** | none | Bright falling notes; a laugh, a creak, a scrap of hymn. **The eyes and the open jaw hang in the air half a second longer, still singing.** Dead ground, as now | | B1 l.1580, 1602; the eyes and jaw stand for the book's mouths, since the wolf stays [PROPOSED] |
 
 **A careful player without quick hands** has three ways, none of them timed: stay in the Narrow and it never runs; ring a tree or throw a bottle, let the pack go to it, and strike each from behind while it is busy with that (three times the blow, as the game gives on a foe that has not noticed you: extending that to a hound drawn elsewhere is [PROPOSED]); or stand with a wall at the back, guard up, turning to whichever has gone flat, and let them break on it.
 
@@ -203,12 +203,12 @@ Only for the record: B2c l.727 (LATER) "Like hounds that have got a scent."; B3b
 | | |
 |---|---|
 | **One** | Paces, runs, comes round. It gives you all the time there is. Killed, that is the end |
-| **A pack** | A ring of jitter, level with you. **Two run at most; the rest pace** (B1 l.1594, 1558). The second runs as the first comes round, so the ring is never still. They go one after the other to whatever is loudest, so a pack can be drawn off whole: "the whole pack of them" (B1 l.2187) |
+| **A pack** | A ring of jitter, level with you. **Two run at most; the rest pace** (B1 l.1606, 1568). The second runs as the first comes round, so the ring is never still. They go one after the other to whatever is loudest, so a pack can be drawn off whole: "the whole pack of them" (B1 l.2223) |
 | **The leader** (the game's: a larger one) | Chooses who runs. Down, or stopped with the fifth, the pack breaks for 7 s, as now |
-| **A shot** | Kills one, and every other turns to you at once (B1 l.1572) |
-| **The last** | Does not fight. It breaks and runs, singing whatever you sang last, a quarter-tone flat (B1 l.1606). It is worth nothing to chase [PROPOSED] |
+| **A shot** | Kills one, and every other turns to you at once (B1 l.1582) |
+| **The last** | Does not fight. It breaks and runs, singing whatever you sang last, a quarter-tone flat (B1 l.1618). It is worth nothing to chase [PROPOSED] |
 
-**Dying to one.** The death card today: "has you. The last thing you hear is your own voice, coming from somewhere else, saying your name." (`js/game.js:1684`). It is good and may stay. If one line is added, the book's: *They found your boots in the morning. Only the boots.* [PROPOSED; B1 l.336]
+**Dying to one.** The death card today: "has you. The last thing you hear is your own voice, coming from somewhere else, saying your name." (`js/game.js:1684`). It is good and may stay. If one line is added, the book's: *They found your boots in the morning. Only the boots.* [PROPOSED; B1 l.346]
 
 ### 1.4 What is seen and heard
 
@@ -252,13 +252,13 @@ Only for the record: B2c l.727 (LATER) "Like hounds that have got a scent."; B3b
 
 ### 2.2 The Hiss, and the Hollow Dog (keepers, `js/roads86.js`; one each, back in a week)
 
-**Sources.** None for either. The Hollow Dog stands on the hound's bed (B1 l.612, 616). **Today:** the hound, larger. "a hiss like a kettle left on: the pack's mother, the size of a pony. You heard her before you saw her." (`js/roads86.js:36`); "It does not bark. It has never needed to." (`js/roads86.js:38`). Nothing in either fight bears its words out.
+**Sources.** None for either. The Hollow Dog stands on the hound's bed (B1 l.624, 628). **Today:** the hound, larger. "a hiss like a kettle left on: the pack's mother, the size of a pony. You heard her before you saw her." (`js/roads86.js:36`); "It does not bark. It has never needed to." (`js/roads86.js:38`). Nothing in either fight bears its words out.
 
 | Act | Tell | What it does | Your answer | From |
 |---|---|---|---|---|
 | **The Hiss** calls | The hiss climbs, 1.5 s; rain jumps off her back | While she hisses the patter cannot be heard, and three of hers run at a time, not two. She does not run | **Break the hiss:** a fifth sung across it, glass bared, or two blows on her collar | V2 l.463; the rest [PROPOSED] |
 | Alone | The hound's | The hound's run at half its speed and twice its weight | A hound's | [PROPOSED] |
-| **The Hollow Dog** lies up | none at all | Goes from bed to bed of dead ground, and comes up out of the one you are standing on | **Listen for your own feet.** When they stop arriving, step off that grass. It comes up into nothing and lies open 2 s | B1 l.612, 616; the act [PROPOSED] |
+| **The Hollow Dog** lies up | none at all | Goes from bed to bed of dead ground, and comes up out of the one you are standing on | **Listen for your own feet.** When they stop arriving, step off that grass. It comes up into nothing and lies open 2 s | B1 l.624, 628; the act [PROPOSED] |
 
 - With the sound off, the dead ground must be seen: dry flat grass, with no wet and no mist on it. Caption: *[You cannot hear your own feet]*.
 - The Hiss's own caption: *[A kettle, hissing. Nothing else can be heard]*.
@@ -269,7 +269,7 @@ Only for the record: B2c l.727 (LATER) "Like hounds that have got a scent."; B3b
 
 ### 3.1 Sources
 
-- SB l.156 "Swarms of mites and leeches strip a room of sound." That is all.
+- SB l.174 "Swarms of mites and leeches strip a room of sound." That is all.
 - V2 l.465 (shriek-motes, its nearest kin) "Fist-sized knots of static that cluster on anything emitting a steady tone. Individually harmless. In the hundreds they strip a bell, a tuning rod, or a Cantor's throat."
 - V2 l.466 "silence. Stop making noise and they disperse within minutes." ... "they cluster on a sleeping child's humming."
 - No book has one.
@@ -284,7 +284,7 @@ It flies at you and hits, 1 to 3 by touch, like a hound. **It strips nothing:** 
 |---|---|---|---|---|
 | **Feeds** | A cloud hanging where something ought to be sounding, and is not: a lamp with no whistle | On the steadiest sound within eight cells: a hush-lamp, a pump, a planted whistle, a hum, your Murmur | Go round it | V2 l.465 |
 | Comes for you | It draws in to a dark knot (the painting has it), 0.8 s | Only if yours is the steadiest: you murmur, sing, play, or run for more than two seconds | Stop, and it goes back | V2 l.465, 466; the numbers [PROPOSED] |
-| **Settles** | It is about your head and shoulders | **It strips you:** your steps, your blade and your Songs go dull, 2 of your voice a second, 1 of health every two seconds | | SB l.156; V2 l.465 "a Cantor's throat"; the numbers [PROPOSED] |
+| **Settles** | It is about your head and shoulders | **It strips you:** your steps, your blade and your Songs go dull, 2 of your voice a second, 1 of health every two seconds | | SB l.174; V2 l.465 "a Cantor's throat"; the numbers [PROPOSED] |
 | **Swept** | A hole opens in it | A slash or a chop takes a third, whatever the weapon and whoever it is on; a thrust, a fist or a bolt a sixth (it says so once). Glass shot bursts it whole. Fire and the fifth, as now | **Sweep across it.** Three will do it. Six taps will do it too | the slash is already the wide blow (`js/upgrades.js:448`); the rest [PROPOSED] |
 | Goes out | none | What is left drops in a ring of dust, **and the room's sounds come back one at a time** | | V2 l.466 |
 
@@ -304,7 +304,7 @@ It flies at you and hits, 1 to 3 by touch, like a hound. **It strips nothing:** 
 
 ### 4.1 Sources
 
-- None in any book or numbered bible. V8 l.748 calls them related to quiets that are "drawn to light". The nearest things: SB l.158 "a quiet goes to the light."; B2c l.1137 (LATER, a likeness only) "following it up the house like moths."
+- None in any book or numbered bible. V8 l.748 calls them related to quiets that are "drawn to light". The nearest things: SB l.176 "a quiet goes to the light."; B2c l.1165 (LATER, a likeness only) "following it up the house like moths."
 - They are the Hush's, not the Cacophony's: glass and the fifth do nothing. V8 l.736 "The fire does not seem to reach it."
 
 ### 4.2 Today, and where it breaks the game's own words
@@ -339,7 +339,7 @@ Nothing is heard: they are silent (`js/voices.js:198`), so the caption tells the
 
 ### 5.1 Sources
 
-None for either. V2 l.556 and SB l.288 are the Phantom Weaver, and nothing is said of any young. B1 l.3678 is a hound on a rope, "the way a spider goes down silk". So they stand on the game's own words:
+None for either. V2 l.556 and SB l.351 are the Phantom Weaver, and nothing is said of any young. B1 l.3792 is a hound on a rope, "the way a spider goes down silk". So they stand on the game's own words:
 
 - `js/data.js:824` "A spider of static and lilac thread with a cluster of little mouths. Its threads stick, and slow you."
 - `js/party.js:36` (Kaelen) "Static on legs. Cut the threads, not the spider." `js/party.js:52` (Lyra) "They're wearing voices. Little ones. Don't listen too closely." `js/upgrades.js:945` (Sable) "They are carrying stolen syllables in the silk."
@@ -386,7 +386,7 @@ Her painting is a sac: rows of small mouths and faces, throat to foot. So the fi
 
 ### 6.1 Sources
 
-- V2 l.473 "Reach wetlands. Low, wallowing, bovine-sized. Emit a continuous 60 Hz drone that induces nausea and despair in a 200m radius. Not aggressive. Not avoidable. Villages downwind of a drone herd have the highest suicide rate in the province and nobody connected the two until Measure 414."
+- V2 l.473 "Reach wetlands. Low, wallowing, bovine-sized. Emit a continuous 60 Hz drone that induces nausea and despair in a 200m radius. Not aggressive. Not avoidable. Villages downwind of a drone herd have the highest suicide rate in the province and nobody connected the two until 414."
 - No book has one.
 
 ### 6.2 Today, and where it breaks
@@ -421,7 +421,7 @@ Her painting is a sac: rows of small mouths and faces, throat to foot. So the fi
 
 No quick hands are needed: the harm is weight, not blows. The shiver must be seen (a double edge on the column; with Reduce motion, a ring of dust at its foot). Caption: *[The iron is ringing: ahead, and to the right]*.
 
-**The Sunk Bell** (`js/roads86.js:39`): plain. A drone over the water; its roll is a wave; off the water it can do nothing. Only one bell in the Reach escaped the Synod (Rulings of 29 Dec 2026, 4) and B1 l.410 has every other gone: this is a drone whose *note* is the bell's, and its words must go on saying so.
+**The Sunk Bell** (`js/roads86.js:39`): plain. A drone over the water; its roll is a wave; off the water it can do nothing. Only one bell in the Reach escaped the Synod (Rulings of 29 Dec 2026, 4) and B1 l.420 has every other gone: this is a drone whose *note* is the bell's, and its words must go on saying so.
 
 ---
 
@@ -473,7 +473,7 @@ It learns nothing and does the same again: it is an animal (V2 l.469). It *canno
 
 ### 8.1 Sources
 
-- V2 l.55 "Mutated spore-fauna. Strip leather and boots in under a minute." Nothing else, and no book. (B4a l.1709 is the Hedge's own briar.)
+- V2 l.55 "Mutated spore-fauna. Strip leather and boots in under a minute." Nothing else, and no book. (B4a l.1651 is the Hedge's own briar.)
 
 ### 8.2 Today, and where it breaks
 
@@ -511,7 +511,7 @@ It runs up and hits, 1 to 2, bleeds you 4 s and tires you. **It strips nothing,*
 ### 9.1 Sources
 
 - No book has any of them: V8 l.751. "a night hunter dressed as sheep" and the bull's skull are the owner's own.
-- What they are made of **is** the book's. B1 l.420 "They had packed wool into it by the cartload" ... "until it was less a hedge than a wall of wadding." ... "Every small sound Oakhaven made" ... "went into the Hedge and did not come out the other side." B4a l.1709 (of autumn 417) "with fleece packed into the gaps between the roots, raw wool from every sheep in the Reach, to swallow the town's sounds."
+- What they are made of **is** the book's. B1 l.430 "They had packed wool into it by the cartload" ... "until it was less a hedge than a wall of wadding." ... "Every small sound Oakhaven made" ... "went into the Hedge and did not come out the other side." B4a l.1651 (planted "in the summer of 417") "with raw fleece packed into the gaps between the roots to swallow the town's sounds" ... "the Consortium's wool coming up by the cartload".
 - V8 l.751 "It has been pulling Hedge-wool out from under the Hedge's roots and wearing it."
 - **So: its wool swallows.** A blow into it goes in and is not heard, and does nothing.
 
@@ -526,7 +526,7 @@ It runs up and hits, 1 to 2, bleeds you 4 s and tires you. **It strips nothing,*
 | Act | Tell | What it does | Your answer | From |
 |---|---|---|---|---|
 | Stands as a heap | One bleat, from where it is not | In the dark, still | **Go to a light** | `js/hanger22.js:75`, as now |
-| The wool | Your blow makes no sound | In the dark a blow goes into the fleece: a third counts | | the Hedge's wool, B1 l.420; the third [PROPOSED] |
+| The wool | Your blow makes no sound | In the dark a blow goes into the fleece: a third counts | | the Hedge's wool, B1 l.430; the third [PROPOSED] |
 | **The neck** | The wool parts, 1.2 s, and the skull is seen in it | Comes out two and a half cells, straight: 7 to 15 | In the dark: off its line | `js/hanger22.js:172`; the reach [PROPOSED] |
 | **Into the light** | If you stand inside a light's edge | Only the neck can come in. In the light it is blind, feels about, and lies along the ground 2.5 s | **Strike the neck. It counts whole and half again** | [PROPOSED]; the light as now |
 | Comes apart | none | "wool, and wool, and Hedge-thorn, and nothing in the middle" | | `js/hanger22.js:79` |
@@ -560,11 +560,11 @@ Plain, on purpose: "It bleats, very small, and bites." (`js/hanger22.js:173`) It
 
 ### 10.1 Sources
 
-- B1 l.5524 "It was a listening horn. A sounding-cone with a proctor's ear at the small end of it, the same kit the Office used to walk a street in a dead town and find the one house with somebody breathing in it. In clear air at a thousand yards, a man on that horn could hear a cough on a deck."
-- B1 l.5550 "It found them the way you find a hive: by listening until the sound got louder."
-- B1 l.5596 "the horn going over the side"
-- B3b l.1537 (LATER; the same kit, and its manner may be used) "Left. Right. Left. Sweeping the mist the way a lighthouse sweeps the sea, but backward. Not throwing light out. Drawing sound in."
-- V6 l.349 "a man with his ear at the narrow end and his eyes shut"
+- B1 l.5776 "It was a listening horn. A sounding-cone with a proctor's ear at the small end of it, the same kit the Office used to walk a street in a dead town and find the one house with somebody breathing in it. In clear air at a thousand yards, a man on that horn could hear a cough on a deck."
+- B1 l.5802 "It found them the way you find a hive: by listening until the sound got louder."
+- B1 l.5852 "the horn going over the side"
+- B3b l.1673 (LATER; the same kit, and its manner may be used) "left, and right, and left, sweeping the mist as a lighthouse sweeps the sea, but backward, to draw something in."
+- V6 l.370 "a man with his ear at the narrow end and his eyes shut"
 
 ### 10.2 Today, and where it breaks
 
@@ -574,8 +574,8 @@ It cannot be hidden from and does not turn: every five seconds, if it has you, i
 
 | Act | Tell | What it does | Your answer | From |
 |---|---|---|---|---|
-| **Sweeps** | Ticks round: left, right, left, 4 s a side | Hears only down its mouth, a wedge out to twelve cells, and well | **Cross behind it** | B3b l.1537 |
-| Has you | It stops on you. The needle climbs, 3 s | At the top it calls every grey coat, as now | Be still, or out of the wedge, before the top | B1 l.5550; [PROPOSED] |
+| **Sweeps** | Ticks round: left, right, left, 4 s a side | Hears only down its mouth, a wedge out to twelve cells, and well | **Cross behind it** | B3b l.1673 |
+| Has you | It stops on you. The needle climbs, 3 s | At the top it calls every grey coat, as now | Be still, or out of the wedge, before the top | B1 l.5802; [PROPOSED] |
 | **Deafened** | The needle goes round past the stop | Fifteen seconds deaf, from a great noise within two cells of its mouth: a shot, a Song, a bottle, a ringing blow | **Shout down its throat.** | [PROPOSED] |
 | Goes over | none | "with a sound like a dropped trumpet" | | `js/coda.js:135` |
 
@@ -590,7 +590,7 @@ It cannot be hidden from and does not turn: every five seconds, if it has you, i
 
 **The Shadow Remnant** (`p96c_remnant`, `js/cliffs96.js:242`; eight, the Chalk Cliffs). V2 l.93 "Shadow remnants crawl up them nightly. The Vigil rings a bell at dusk and the bell is the only thing that works." V2 l.112 "Up the chalk cliffs at dusk." The books: nothing. He accepted it as built (V8 l.2350). **No fight, no health, no new act.** Only its picture: it lies *on the rock*, is drawn along it one edge at a time, and at each stroke lets go like a cloth dropped. Captions: *[The dusk bell. Four of twelve]*. Reduce motion: it moves only between strokes.
 
-**Titans: none in the game, and none to be built now.** SB l.156 "Titans are what the Synod makes when it forces a Cacophony into a living body." SB l.348 has the only one, "The Discordant Behemoth": "He is four meters of grey flesh around a skull that never stops ringing, and he holds small things with trembling care." ... "He wants a quiet meadow." He is a man, Maddock Fenn, and one of the Chord to come; no book has reached him. He is not a foe to be put on a road.
+**Titans: none in the game, and none to be built now.** SB l.174 "Titans are what the Synod makes when it forces a Cacophony into a living body." SB l.417 has the only one, "The Discordant Behemoth": "He is four meters of grey flesh around a skull that never stops ringing, and he holds small things with trembling care." ... "He wants a quiet meadow." He is a man, Maddock Fenn, and one of the Chord to come; no book has reached him. He is not a foe to be put on a road.
 
 **In V2 and not in the game,** for whoever builds those places: beat-wolves (V2 l.471), silica adders (l.475), throat-wraiths (l.482), the tailings-crawl (l.503), feedback angels (l.519), the Terrasque (l.552). The Null-Amalgam is in the game (Redoubt Zero) and is survived, not fought.
 
@@ -627,7 +627,7 @@ It cannot be hidden from and does not turn: every five seconds, if it has you, i
 
 **Tests that hold them today:** `hunters13`, `r3narrow28`, `parish`, `flume16`, `hanger22`, `heights92`, `cliffs96`, `longnight17`, `roads86`, `dryflume85`, `antler85`, `grove85`, `r5grove31`, `sprites21`, and the 78 that name `hound`.
 
-**Lore that must not slip in:** the thirty-one dead of Oakhaven's first fortnight (B4a l.1859), the silent winter wood (B4a l.1659), and the hounds on the Ladder (B3b l.1761) are all LATER.
+**Lore that must not slip in:** the thirty-one dead of Oakhaven's first fortnight (B4a l.1779), the silent winter wood (B4a l.1603), and the hounds on the Ladder (B3b l.1889) are all LATER.
 
 ---
 

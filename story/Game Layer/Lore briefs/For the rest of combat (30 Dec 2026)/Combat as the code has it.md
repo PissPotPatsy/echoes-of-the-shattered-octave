@@ -310,7 +310,7 @@ What hounds have besides: the scent trail (`js/hunters13.js:249`), packs with a 
 
 **C7. Songs in a fight.** By the books no Song harms.
 - *Built already:* the Dirge is answered by any Song (`js/dirge225.js:125-131`); the Wearer learns them and turns them on you (`js/wearer226.js:189`, `:232`); Root frees a Drowned Hollow (`js/drowned225.js:313`); the fifth stops the Cacophony (`js/game.js:853-859`) and routs a pack; the Unended Office waits for Lyra; the rings and bells that forbid Songs (`js/office221.js:290`, `js/quiet224.js:412`).
-- *Against the books:* shatter, sear and stun_core harm, up to about 40 a head all round (`js/upgrades.js:133-139`); Read the Name **kills outright** at four cells (`js/game.js:861-867`; the lore brief: "a second and a half" of stopping, B1 l.4407).
+- *Against the books:* shatter, sear and stun_core harm, up to about 40 a head all round (`js/upgrades.js:133-139`); Read the Name **kills outright** at four cells (`js/game.js:861-867`; the lore brief: "a second and a half" of stopping, B1 l.4527).
 - The partner can sing only three (`js/partner19.js:537`).
 - Players may have composed harming Songs in their saves: a change of rule is a change to something he made.
 
