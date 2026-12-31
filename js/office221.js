@@ -196,7 +196,7 @@ const OFFICE221 = (() => {
   }
   // to the host, whoever's turn it is (inside the partner's, js/partner19.js sends msg() to the guest: those wait for tick)
   const later = [];
-  const say2 = (t, k) => { try { if (guestTurn()) later.push([t, k]); else msg(t, k || '', 2600); } catch (e) { /* no HUD */ } };
+  const say2 = (t, k, ms) => { try { if (guestTurn()) later.push([t, k, ms]); else msg(t, k || '', ms || 2600); } catch (e) { /* no HUD */ } };
   const both = (t, k) => { say2(t, k); tellG(t, k); };
   function marine(e, dt, dist, see) {
     if (!e._o221in) { e._o221in = true; if (dist > 1.6) return act(e, 'drop'); }
