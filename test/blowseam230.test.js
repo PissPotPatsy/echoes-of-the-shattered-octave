@@ -31,6 +31,11 @@ step('and nobody finds out that a blow has landed by comparing health around one
   assert.deepEqual(bad, []);
 });
 
+step('no script is loaded twice, and the seam stands before whoever signs in to it', () => {
+  const L = [...read('index.html').matchAll(/<script src="([^"?]+)/g)].map((m) => m[1]); assert.deepEqual(L.filter((s, i) => L.indexOf(s) !== i), []); const at = (s) => L.indexOf('js/' + s + '.js');
+  assert.ok(at('game') < at('blow230') && ['partner19', 'gear87', 'gear114d', 'gear201', 'dirge225', 'press219'].every((s) => at('blow230') < at(s)) && at('strike200') < at('paid230') && at('paid230') < at('mast123') && at('mast123') === L.length - 1);
+});
+
 const seam = () => { const c = vm.createContext({ console, Math: Object.assign(Object.create(Math), { random() { throw new Error('the seam threw a dice'); } }) }); c.window = c; vm.runInContext(read('js/blow230.js'), c); return c; };
 step('it takes the health, writes the blow down with what was before it, tells who listens, and kills nobody', () => {
   const c = seam(), told = []; c.BLOW230.listen((b) => told.push(b.n)); c.BLOW230.listen(() => { throw new Error('a bad listener'); }); c.console = { warn() {} };
