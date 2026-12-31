@@ -66,7 +66,7 @@ const ROPE45 = (function () {
     next();
   }
 
-  // ================================================================ the words (Book One ch. 12, ll. 3697–3931)
+  // ================================================================ the words (Book One ch. 12, ll. 3752–3928)
   const TX = {
     // 1 the line
     lineTitle: S('The line'),
@@ -108,7 +108,7 @@ const ROPE45 = (function () {
     canopy: S('From the new green of the oaks to starboard, a woman\'s voice, singing something sweet and patient about lambs and dusk; then a man\'s cracked tenor going up and up for a high note and missing it; then, very clearly, a child laughing.'),
     vaneUp: S('"Up," Vane says. "Mags — up, get them—"'),
     jitterTitle: S('At fifteen'),
-    jitter: S('The jitter comes out of the crown of the nearest oak and drops onto the line. There are four on the rope: a young man near the top, then two women, then an old man at the bottom with his boots hooked in a knot. It goes down the line the way a spider goes down silk, and it does not stop at the old man. It goes through him. He has seen it coming, and has done what he was taught: he has shut his mouth and is holding his breath, his cheeks round with it, like a boy\'s under water. But he can do nothing about his heart. It takes that. The front of his jacket jumps twice, out of time, and goes in. His face lasts a little longer than the rest of him, holding its breath.<br><br>His hands stay on the rope. Just the hands, gripping the knot, for perhaps a second, before they come off and fall.<br><br>Then the thing comes up the line after the women.'),
+    jitter: S('The jitter comes out of the crown of the nearest oak and drops onto the line. There are four on the rope: a young man near the top, then two women, then an old man at the bottom with his boots hooked in a knot. It goes down the line the way a spider goes down silk, and it does not stop at the old man. It goes through him. He has seen it coming, and has done what he was taught: he has shut his mouth and is holding his breath, his cheeks round with it, like a boy\'s under water. But he is past seventy, and he is forty feet up a rope, and he can do nothing about his heart. It takes that. The front of his jacket jumps twice, out of time, and goes in. His face lasts a little longer than the rest of him, holding its breath.<br><br>His hands stay on the rope. Just the hands, gripping the knot, for perhaps a second, before they come off and fall.<br><br>Then the thing comes up the line after the women.'),
     jitterDeck: S('It comes up the rope toward the rail and the drum, toward you.'),
     jitterFoot: S('From the mud you see the hands come off the knot. They fall at your feet.'),
     jitterGo: S('...'),
@@ -254,7 +254,7 @@ const ROPE45 = (function () {
   }
   // a load is done: the next count, said from the wheel
   function loaded() {
-    const f = F(), i = f.r45_load | 0; if (i >= COUNTS.length) return;
+    const f = F(), i = f.r45_load | 0; if (i >= COUNTS.length) { eighteen(); return; }   // (a save from before Phase 229, when there were six loads: it stood at five for ever)
     f.r45_load = i + 1; f.r45_count = COUNTS[i];
     if (f.r45_way !== 'foot') { if (SAYS[i]) say(TX[SAYS[i]], '', 3600); }
     else if (SAYS[i] && SAYS[i] !== 'captain') { say(fmt(TX.countAbove, TX[SAYS[i]]), 'voice', 3600); seq(VO[SAYS[i]]); }

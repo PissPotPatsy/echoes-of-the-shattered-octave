@@ -177,6 +177,7 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
     check(r.bar && r.above && r.look, 'she is behind the bar, the quietest thing in the room; his fist comes down; he looks at the arm');
     // left in the middle of it: she is not left hidden
     check(await ev(() => { T.fresh({ lyra_met: true, kaelen_met: true }); G.day = BOAR48.DAY; G.tod = 20.01 / 24; T.go('tavern', 8.5, 9.4); T.step(1); BOAR48.way('door'); T.shut(); T.step(20); T.go('oakhaven'); T.step(2); T.go('tavern', 8.5, 9.4); T.step(2); const L = G.map.entities.filter((e) => e && !e.hidden && PEOPLE229.is(e) === 'lyra'); return L.length === 1; }), 'go out and come in again in the middle of the count: there is one of her');
+    check(await ev(() => { const sn = snapshotGame(); restoreGame(sn); G.state = 'play'; T.step(2); return G.map.entities.filter((e) => e && !e.hidden && PEOPLE229.is(e) === 'lyra').length === 1 && G.map.entities.filter((e) => e && e._s229 === 'lyra').length === 1; }), 'and a save loaded in the middle of the count: one of her still');
 
     // ---- the meadow, the Hollow, the warrant, the stone, the herald, the choir and the ring
     r = await ev(() => {
@@ -198,11 +199,11 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
       G.flags.h66 = 8; HERALD66.stageMap(G.map); T.step(2); const a = ly(), b = ka(); out.hand = T.a(a).keep === 'hand' && T.a(b).keep === 'hand' && a.y < b.y && Math.hypot(a.x - b.x, a.y - b.y) < 0.5 && T.a(a).face === 0 && T.a(b).face === 0 && !G.map.isBlocked(a.x | 0, a.y | 0);
       G.flags.h66 = 10; HERALD66.finish(); T.fresh({ part3: true, part4: true, escaped: true, lyra_voice: true, coda_go: true, coda_fight: true, tombs_rung: true }); T.go('mausoleum', 19.5, 11); T.shut(); T.step(1);
       const c = G.map.entities.find((e) => e && e.id === 'lyra_dw' && !e.hidden); G.flags.coda_fight = true; SCENES229.tick(0.05); out.office = !!c && T.a(c).keep === 'sing'; G.flags.coda_broke = 1; SCENES229.tick(0.05); SCENES229.tick(0.05); out.broke = !!c && T.a(c).mv === 'cost';
-      T.fresh({ part3: true, part4: true, escaped: true, lyra_voice: true, ring_set: true, ring_go: true, coda_go: true, ring_fight: true, ring_t: 40 }); T.go('deepwoods', RING.cx, RING.cy); G.flags.ring_fight = true; G.flags.ring_t = 40; const q = G.map.entities.find((e) => e && e.ringLyra); q.hidden = false; SCENES229.tick(0.3); out.ring = T.a(q).keep === 'sing'; G.flags.ring_t = 35; SCENES229.tick(0.3); SCENES229.tick(0.05); out.opened = T.a(q).mv === 'cost'; G.flags.ring_fight = false; G.flags.coda_done = true; SCENES229.tick(0.3); out.moss = T.a(q).keep === 'kneel';
+      T.fresh({ part3: true, part4: true, escaped: true, lyra_voice: true, ring_set: true, ring_go: true, coda_go: true, ring_fight: true, ring_t: 40 }); T.go('deepwoods', RING.cx, RING.cy); G.flags.ring_fight = true; G.flags.ring_t = 40; const q = G.map.entities.find((e) => e && e.ringLyra); q.hidden = false; SCENES229.tick(0.3); out.ring = T.a(q).keep === 'sing'; G.flags.ring_t = 35; SCENES229.tick(0.3); SCENES229.tick(0.05); out.opened = T.a(q).mv === 'cost'; G.flags.ring_fight = false; G.flags.coda_done = true; SCENES229.tick(0.3); out.moss = T.a(q).keep === 'sit';
       return out;
     });
     check(r.point && r.hand, 'the herald: she points back at the ship; by the bow she is at his left, hand in the glass one, looking east');
-    check(r.office && r.broke, 'the choir: she sings the office; it reaches her, and she breaks off'); check(r.ring && r.opened && r.moss, 'the ring: she sings, her throat opens, and after it her legs stop');
+    check(r.office && r.broke, 'the choir: she sings the office; it reaches her, and she breaks off'); check(r.ring && r.opened && r.moss, 'the ring: she sings, her throat opens, and after it she sits down');
 
     // ---- it lets go, it writes nothing that a save would keep, and the guest is told
     r = await ev(() => {

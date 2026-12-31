@@ -1,7 +1,7 @@
-// test/figs229a.test.js — Phase 229: Kaelen as he is seen (js/figs229a.js), and Lyra in the painting she has had until the new one is in.
+// test/figs229a.test.js — Phase 229: Kaelen as he is seen (js/figs229a.js).
 //   PREVIEW_URL=http://127.0.0.1:3971 PLAYWRIGHT_MODULE=/opt/npm-tools/node_modules/playwright node test/figs229a.test.js [part of a name]
 // Holds:
-//   1. every move of the brief has a picture, from every side, and in the sleeve; Lyra has those that her painting allows;
+//   1. every move of the brief has a picture, from every side, and in the sleeve; Lyra has hers (js/figs229b.js);
 //   2. the glass hand is at his chest as he stands and walks, and does not swing; the right hand does (Book One, l.620);
 //   3. each blow lands where MARKS says: the fist is at its furthest; and the three blows are three (l.1602, 1618);
 //   4. the glass is all in one piece in every move, and nothing hangs loose in the air; no hand of his is left on his coat;
@@ -67,7 +67,7 @@ const KAELEN = 'stand walk run through above back knee drink strike between look
       for (let i = 1; i < 5; i++) { assert(r.L[i] > r.L[i - 1], 'brighter ' + r.L); assert(r.E2[i] > r.E2[i - 1], 'more of it alight ' + r.E2); } assert.strictEqual(r.E2[0], 0); assert(r.gr[1] > r.gr[0] && r.gr[2] > r.gr[1] && r.gr[2] > 1.1, 'green ' + r.gr); assert.strictEqual(r.other, 0); assert.strictEqual(r.felt, 0); assert.strictEqual(r.sf, false);
     });
     await step('from behind he has a back, and the same picture is the same twice', async () => {
-      const r = await Q(() => { const s = P('stand', 0, 4), back = skin(s, (x, y) => Math.abs(x) < 11 && y > 60 && y < 158), a = P('through', 6, 1), d = a.data.slice(); MOVES203.engine.clearF(F.bare.fig); const b = P('through', 6, 1); let n = a.w === b.w && a.h === b.h ? 0 : 1; if (!n) for (let i = 0; i < d.length; i++) if (d[i] !== b.data[i]) n++; const l = MOVES221.getFrame(FIGS229B ? 'lyraN229' : 'lyraA229', 'stand', 0, 4, true); return { back, n, ly: skin(l, (x, y) => Math.abs(x) < 10 && y > 80 && y < 125) }; });
+      const r = await Q(() => { const s = P('stand', 0, 4), back = skin(s, (x, y) => Math.abs(x) < 11 && y > 60 && y < 158), a = P('through', 6, 1), d = a.data.slice(); MOVES203.engine.clearF(F.bare.fig); const b = P('through', 6, 1); let n = a.w === b.w && a.h === b.h ? 0 : 1; if (!n) for (let i = 0; i < d.length; i++) if (d[i] !== b.data[i]) n++; const l = MOVES221.getFrame('lyraN229', 'stand', 0, 4, true); return { back, n, ly: skin(l, (x, y) => Math.abs(x) < 10 && y > 80 && y < 125) }; });
       assert(r.back < 8, 'skin on his back ' + r.back); assert.strictEqual(r.n, 0); assert(r.ly < 40, 'hands on her back ' + r.ly);
     });
     assert.deepStrictEqual(errors, [], 'errors on the page');

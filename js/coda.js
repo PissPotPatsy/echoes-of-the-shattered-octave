@@ -304,14 +304,16 @@ const RING_TX = {
   alone: 'And she sang the coda alone.',
   // the close, and the blow that was stopped (MS 6348-6382). Without the Aegis nobody stops it, and only the first two are said
   room: 'There are two lines to the close. The upper one goes up, and waits, and the lower comes in beneath it and takes the weight. Lyra sang the upper one. Where the other should have come in she stopped, and left it room, to the beat, and went on.',
-  third: 'At the third entry it came in. It came a fifth below, warm and hoarse, a little late, as he always was, and it came over the lamps to do it, and it was standing in front of her.',
+  third: 'It was a mouth, and it went toward a voice; but there was one thing it went to harder, and that was the place where its own voice ought to have been and was not. At the third entry it came in. It came a fifth below, warm and hoarse, a little late, as he always was, and it came over the lamps to do it, and it was standing in front of her.',
   nowKael: '<i>Now</i>, she thought. <i>Kael.</i>',
   nothingCame: 'Nothing came.',
   held: 'She could see him. She could see him through its shoulder. He had gone round by the trees while it sang, and he had got six yards into his run, and nine feet of bronze had stepped out from between the willows and stood in his way. It had its hand shut on the glass arm above the elbow. There were two people singing in that clearing, and there was a man running at one of them with his fist up, and it had been told what to do about that a long time ago.',
   pulled: 'Kaelen pulled, once, and his ribs folded him over it. He did not shout. If he shouted the thing would go. He looked at her across the wet moss, and she saw that he had no more idea what to do than she had.',
   cheek: 'It put up its hand then. It had the place where a hand would be, and it laid that along her cheek, as he used to when she was small and hot, and the side of her face went away.',
-  two: 'The bronze head had come round. The lilac light went to the thing in front of her, and it went to her, and back. There were two of her again. One of them was perfect. The other sounded like a gate.',
+  hers: 'She sang the next word. Half of it came out of her mouth, and the other half came out of its.<br><br>So that was how it was done. It did not even hurt. She went on with what was left to go on with, and the noise that made was horrible, and the thing heard that it was horrible, and helped. It left the lower line and came up on to hers. It sang it for her, over the top of her, in her own whole voice, as she would have sung it two summers ago in the churchyard with the sun on the stones, and it was so beautiful that her eyes stung.',
+  two: 'The bronze head had come round. The lilac light went to the thing in front of her, and it went to her, and back. There were two of her again. One of them was perfect. The other sounded like a gate. And only one of them had ever stood in a doorway in front of him with her arms out.',
   lastLine: 'She had no breath to whistle with. She sang the last line in what voice she had, and at the end of it, where the other should come in, she left the room, and looked at him.',
+  shut: 'It had its hand shut on the glass arm above the elbow.',   // (said in the clearing, before the hand opens: MS 6362)
   opened: 'The great hand opened.',
   // the burst (MS 6386-6416)
   apart: 'It came apart four feet in front of her.',
@@ -431,7 +433,7 @@ function ringTick(dt) {
     }
   } else {
     const w0 = f.ring_w; f.ring_w -= dt;
-    if (f.aegis_follow) for (const [at, k] of [[RING.held, 'nothingCame'], [RING.opens, 'opened']]) if (w0 > at && f.ring_w <= at) ringSay(RING_TX[k]);
+    if (f.aegis_follow) for (const [at, k] of [[RING.held, 'nowKael'], [RING.held - 0.6, 'nothingCame'], [(RING.held + RING.opens) / 2, 'shut'], [RING.opens, 'opened']]) if (w0 > at && f.ring_w <= at) ringSay(RING_TX[k]);
     if (f.ring_w <= 0) { const e = ringWearer(); if (e) { f.ring_struck = 'kaelen'; killEnemy(e, true); } }
   }
   // the Wearer circles in from the dark, never where the people are
@@ -454,10 +456,10 @@ function ringKill(e) {
   const f = G.flags;
   f.ring_fight = false; f.coda_done = true; f.wearer_dead = true; f.wearer_coda_dead = true; f.coda_fight = false; f.ring_struck = 'kaelen'; questXp(150);
   const T = RING_TX, br = '<br><br>';
-  showEvent(T.burstTitle, [T.room, T.third].concat(f.aegis_follow ? [T.nowKael, T.nothingCame + ' ' + T.held, T.pulled, T.cheek, T.two, T.lastLine, T.opened] : [], [T.apart, f.aegis_follow ? T.struck : T.struckAlone, T.burst, T.ate, ringVoices().join('<br>'), T.under, T.underneath, T.still, T.stood, T.lastWord, T.larkLast, T.nothing]).join(br), [
+  showEvent(T.burstTitle, [T.room, T.third].concat(f.aegis_follow ? [T.nowKael, T.nothingCame + ' ' + T.held, T.pulled, T.cheek, T.hers, T.two, T.lastLine, T.opened] : [], [T.apart, f.aegis_follow ? T.struck : T.struckAlone, T.burst, T.ate, ringVoices().join('<br>'), T.under, T.underneath, T.still, T.stood, T.lastWord, T.larkLast, T.nothing]).join(br), [
     { t: T.afterGo, f: () => ringAfter() },
   ]);
-  journal('main', 'Coda: in the clearing by the Mausoleum of Chords, inside the ring of lamps, Lyra sang her father\'s office at full voice past the last lamp, eight bars in harmony with the thing that ate him, and the coda alone, ' + (f.aegis_follow ? 'and the Aegis stopped Kaelen in his run, because it heard two singers, and had to choose, and let him go, and he struck it inside the lamps, and the Aegis a second behind him' : 'and Kaelen struck it inside the lamps') + ', and the Wearer burst. Everything it ever ate came out at once, ending with Tobin, getting louder.' + (f.tank_patched ? '' : ' The Kestrel still needs her lift-tank patched.'));
+  journal('main', 'Coda: in the clearing by the Mausoleum of Chords, inside the ring of lamps, Lyra sang her father\'s office at full voice past the last lamp, eight bars in harmony with the thing that ate him, and the coda alone, ' + (f.aegis_follow ? 'and the Aegis stopped Kaelen in his run, and looked from one of them to the other, and let him go, and he struck it inside the lamps, and the Aegis a second behind him' : 'and Kaelen struck it inside the lamps') + ', and the Wearer burst. Everything it ever ate came out at once, ending with Tobin, getting louder.' + (f.tank_patched ? '' : ' The Kestrel still needs her lift-tank patched.'));
   ringSync();
   codaCheckHerald();
 }
@@ -490,7 +492,7 @@ function codaAnswer(lyra) {
 function codaEndingLines() {
   const f = G.flags, L = [];
   if (!f.part4) return L;
-  if (f.coda_done) L.push(f.ring_struck ? 'In the clearing by the Mausoleum of Chords, inside a ring of hush-lamps, Lyra walked out past the last lamp and sang her father\'s funeral office at full voice, badly, in a voice like a torn sheet, eight bars in harmony with the thing that ate him, and the coda alone. ' + (f.aegis_follow ? 'Kaelen came out of the dark behind it at a dead run, and the Aegis stopped him, because there were two singers there, and it had to choose; and it opened its hand. Kaelen came out of the dark behind it with his arm blazing, and the Aegis one second behind him, and it burst.' : 'Kaelen came out of the dark behind it at a dead run with his arm blazing, and it burst.') + ' Everything it ever ate came out at once, ending with Tobin Ashgrove getting louder as they took him, so the house would be further away.' : 'In the choir of the Mausoleum of Chords Lyra sang the two-voice coda alone, and the Wearer burst.');
+  if (f.coda_done) L.push(f.ring_struck ? 'In the clearing by the Mausoleum of Chords, inside a ring of hush-lamps, Lyra walked out past the last lamp and sang her father\'s funeral office at full voice, badly, in a voice like a torn sheet, eight bars in harmony with the thing that ate him, and the coda alone. ' + (f.aegis_follow ? 'Kaelen came out of the dark behind it at a dead run, and the Aegis stopped him, and looked from one of them to the other, and opened its hand. Kaelen came out of the dark behind it with his arm blazing, and the Aegis one second behind him, and it burst.' : 'Kaelen came out of the dark behind it at a dead run with his arm blazing, and it burst.') + ' Everything it ever ate came out at once, ending with Tobin Ashgrove getting louder as they took him, so the house would be further away.' : 'In the choir of the Mausoleum of Chords Lyra sang the two-voice coda alone, and the Wearer burst.');
   if (f.requiem_done) L.push('Afterwards, in the choir of the Mausoleum of Chords, Lyra sang the two-voice coda against the Unended Office, and eleven hundred years of funeral offices came out of it at once, sung properly, and the House is only a building now.');
   if (f.kaelen_told_now) L.push('At the fire Kaelen told Lyra everything, out loud. Her voice came back at the worst possible moment, and the first thing she did with it was tell him she would have forgiven him on Rootday, and cannot now.');
   if (f.bottles_kept) L.push('Twelve seized vox-bottles ride in the Kestrel\'s hold beside the four hundred and thirty-two: black-market last words the Office took off a smuggler for the Hall of Carriage. Twelve more people in a hold, who have to go somewhere.');

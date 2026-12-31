@@ -173,17 +173,12 @@ const WAITING = {
   'js/rope45.js': [
     "The Drift-Kestrel comes down to a hundred feet and holds there",
     "You go up the knots between two loads of children, a hundred feet with the green",
-    "over the rail and down into the mud",
     "she is forty feet lower than she was ten minutes ago, and the iron-oaks on the common are not forty feet lower than",
-    "Vane at the wheel, holding her there, counting them",
-    "From up at the rail, Vane, counting them onto the deck:",
-    "He has seen it coming, and he does what he was taught: he shuts his mouth and holds his breath, his cheeks round with it, like a boy's under water.",
     "She stops, each time, to hear if it is answered.",
     "Twenty-two people on the deck.",
     "and twenty-two people go into the green with you",
     "the Kestrel sheds the better part of eight hundred pounds and",
     "Twenty-two aboard, nine of them children",
-    "Esau Lidgett, the old man on the rope",
   ],
   'js/rumours.js': [
     "The ones either side stopped to listen, they say, as if someone had said something rude.",
@@ -203,6 +198,34 @@ const WAITING = {
   'js/whitemile97.js': [
     "in four ranks of ten, coming down the white street as a procession comes, step and step and step.",
     "It stands up over the peaks cracked down one side, and the crack is black.",
+  ],
+  'after the lore review (30 Dec 2026)': [
+    "that was the place where its own voice ought to have been and was not. At the third entry",
+    "So that was how it was done. It did not even hurt.",
+    "in a doorway in front of him with her arms out.",
+    "It had its hand shut on the glass arm above the elbow.",
+    "and looked from one of them to the other, and let him go, and he struck",
+    "and looked from one of them to the other, and opened its hand",
+    "under two feet of water, with a broom worn down to the binding",
+    "Kaelen looks for a way to it. There is none.",
+    "Kaelen pulls up short.",
+    "I CAN'T HUM. I CAN WHISTLE. I CAN'T DO ANYTHING ABOUT THE HOUNDS.",
+    "Lyra goes back to the fire, and sits down with her slate in her lap.",
+    "I'll take first watch. Sleep.",
+    "She stands over it a moment with her head down.",
+    "Lyra taught me the Root note, on a stile. I was eleven, and hopeless at it.",
+    "She writes NOT YET, and under it, REST, AND ASK ME AGAIN.",
+    "with her slate in her lap, listening to the trees.",
+    "She nods, and wipes the slate.",
+    "Sleep. I will sit up.",
+    "She taught me the Root note, on a stile. I was eleven",
+    "It hears you. It goes on saying the words.",
+    "I've got old Tam's grandson on the day shift",
+    "Tobiah with his shoulder under a shift-man with a crushed foot",
+    "It has not seen you. It walks round the kegs.",
+    "the Tanner twins died",
+    "But he is past seventy, and he is forty feet up a rope",
+    "with his back against the deckhouse, and his legs stretched out in front of him",
   ],
   'the story scenes (Phase 229 D)': [
     "There are twenty-two of them on deck and nowhe",
@@ -252,7 +275,7 @@ const WAITING = {
   ],
 };
 const ALL = Object.values(WAITING).flat();
-const WHOLE = new Set(["At fifteen", "Nan Ambry", "Eli Purley. Sam Purley.", "Joan Loveday. Esau Lidgett. Harrow, at the gate.", "The sixth milestone.", "The seventh milestone.", "The eighth milestone.", "\"Lyra-lark.\"", "Lyra-lark.", "\"Lyra-lark. Is that you?\"", "Through the grey thorn, a man's voice: \"Lyra-lark.\"", "The harbourmaster", "A fire of water-reed", "The Valley of Velocity is not wide.", "Esau Lidgett, the old man on the rope", "Leave him to it."]);
+const WHOLE = new Set(["At fifteen", "Nan Ambry", "Eli Purley. Sam Purley.", "Joan Loveday. Esau Lidgett. Harrow, at the gate.", "The sixth milestone.", "The seventh milestone.", "The eighth milestone.", "\"Lyra-lark.\"", "Lyra-lark.", "\"Lyra-lark. Is that you?\"", "Through the grey thorn, a man's voice: \"Lyra-lark.\"", "The harbourmaster", "A fire of water-reed", "The Valley of Velocity is not wide.", "Leave him to it."]);
 const plain = (t) => String(t).replace(/\s+/g, ' ').trim();
 const waits = (t) => ALL.some((w) => (w.length < 40 && WHOLE.has(w) ? plain(t) === w : plain(t).includes(w)));
 module.exports = { WAITING, waits };

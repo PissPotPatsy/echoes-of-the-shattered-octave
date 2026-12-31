@@ -6,7 +6,7 @@
 //  arms thrown wide. So: nothing quick but the whistle, nothing for show. If a move looks trained or sung to a hall, it is wrong.
 //
 //  Her clothes are the day's (PEOPLE229.dress): `shawl`, her mother's, until the Rite; `shift`, "white wool, new" and "sandals of pale
-//  leather" (l.2942), with the blood on it once the needle has been in (l.3152, 3816: from the Greening, or the pumps); `coat`, from the ship
+//  leather" (l.2942), with the blood on it once the needle has been in ("Blood came at once", l.3118; l.3152, 3816: from the Hold on); `coat`, from the ship
 //  on, the same shift "stiff and black down the front" under "Vane's own coat" (l.3952). One set of moves for all of them.
 //
 //  She is made of the pieces in the sprite `lyra_parts` (tools/art/foes221/lyra229.py, out of the two paintings of 30 Dec 2026): each piece is
@@ -286,8 +286,16 @@ const FIGS229B = (() => {
 
   // ---------------------------------------------------------------- which of them, and in what state
   const P9 = typeof PEOPLE229 !== 'undefined' && PEOPLE229 ? PEOPLE229 : null, ME = new WeakMap(); let cur = null;
-  const bleeds = () => { try { return !!(G.flags.greening || (typeof RITE43 !== 'undefined' && RITE43 && RITE43.stage && RITE43.stage() >= 6)); } catch (e) { return false; } };
+  const bleeds = () => { try { return !!(G.flags.greening || (typeof RITE43 !== 'undefined' && RITE43 && RITE43.stage && RITE43.stage() >= 4)); } catch (e) { return false; } };
   const figureOf = (e, dress) => FIG[dress === 'shift' ? (bleeds() ? 'stained' : 'shift') : FIG[dress] ? dress : 'shawl'];
+  // a model of her is ten megabytes: when she changes, and nobody here wears the old dress still, the old one is let go
+  const WORE = new WeakMap();
+  function changed(e, F) {
+    const was = WORE.get(e); if (was === F) return; WORE.set(e, F); if (!was) { for (const d in FIG) if (FIG[d] !== F) letGo(FIG[d]); return; } letGo(was);
+  }
+  function letGo(F) {
+    try { if ((G.map ? G.map.entities : []).concat(G.ents || []).some((o) => o && WORE.get(o) === F && !o.hidden)) return; if (PAINTFOLK.forget && PAINTFOLK.stats().models) PAINTFOLK.forget(F.fig.id); } catch (err) { /* she keeps it */ }
+  }
   // how far she has gone, and how fast (as js/people229.js counts it for the walk)
   function gone(e) { let s = ME.get(e); if (!s) ME.set(e, s = { x: e.x, y: e.y, T: ANIM.T, ph: 0, v: 0 }); const dt = ANIM.T - s.T; if (dt > 0 || dt < 0) { const d = hyp(e.x - s.x, e.y - s.y); if (dt > 0 && d < 1.2) { s.v += (d / dt - s.v) * Math.min(1, dt * 12); s.ph += d; } s.x = e.x; s.y = e.y; s.T = ANIM.T; } return s; }
   const LOW = /^(slate|show|wipe|hum|talk|sing|cost)$/;
@@ -300,7 +308,7 @@ const FIGS229B = (() => {
   if (P9) {
     // (an act of the hands done sat is sat: js/people229.js asks each move how low it is, and here that is as she was)
     const MV = Object.assign({}, FIG.shawl.MOVES); for (const n in MV) if (LOW.test(n)) { MV[n] = Object.assign({}, MV[n]); Object.defineProperty(MV[n], 'low', { enumerable: true, get: () => { const k = cur ? P9.kept(cur) : ''; return k === 'hush' ? 'kneel' : /^(sit|seat|kneel)$/.test(k) ? k : ''; } }); }
-    P9.figure('lyra', { MOVES: MV, of: (e, dress) => { cur = e; return figureOf(e, dress); }, state, as: { carryRun: 'carryWalk', singWalk: 'singWalk0', costWalk: 'cost' } });
+    P9.figure('lyra', { MOVES: MV, of: (e, dress) => { cur = e; const F = figureOf(e, dress); changed(e, F); return F; }, state, as: { carryRun: 'carryWalk', singWalk: 'singWalk0', costWalk: 'cost' } });
   }
   // where the moving figure is not drawn (a test's still paintings, the first moment of a page) she is in her coat all the same: its still pictures
   if (P9 && typeof animDirectionalSprite === 'function') { const _d = animDirectionalSprite; animDirectionalSprite = function (e) { const r = _d.apply(this, arguments); try { if (r && r.sprite && e && e.sprite === 'lyra' && P9.dress(e) === 'coat') for (const x of ['', '_w1', '_w2', '_a1', '_a2']) if (r.sprite === Engine.sprites['lyra' + x] && Engine.sprites['lyra_coat' + x]) return Object.assign({}, r, { sprite: Engine.sprites['lyra_coat' + x] }); } catch (err) { /* the picture as it was */ } return r; }; }

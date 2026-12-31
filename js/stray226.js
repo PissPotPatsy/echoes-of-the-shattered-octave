@@ -50,7 +50,7 @@ const STRAY226 = (() => {
     room: { ahead: [-0.65, 0.65], left: [0.35, 1.5], r: [0.78, 1.05], first: 0.6, mark: 0.9, ring: 0.36 }, wheel: 1.3, kegs: 1.45, near: 0.75,   // how close to it, on its left, you are let be; how wide it wheels round you; how long it takes to go about; how near powder it will not turn
   };
   const TX = {
-    come: 'It is coming to you, with the shaft level before it. It will not go round you. There is room at its left shoulder.', ear: 'It is going to where it heard you.', round: 'It does not see you. It goes round the kegs by its posts.', down: 'The shaft takes you in the chest and puts you back.', about: 'The halberd goes down on its right shoulder and out behind it. It is going to turn about.', under: 'The halberd comes round from behind it and into you.',
+    come: 'It is coming to you, with the shaft level before it. It will not go round you. There is room at its left shoulder.', ear: 'It is going to where it heard you.', round: 'It has not seen you. It walks round the kegs.', down: 'The shaft takes you in the chest and puts you back.', about: 'The halberd goes down on its right shoulder and out behind it. It is going to turn about.', under: 'The halberd comes round from behind it and into you.',
     room: 'It makes room for you on its left, and says nothing about it.', kegs: 'It looks past you at the kegs, and stops where it is.', mark: 'It is too near the kegs to turn. It marks time.', broke: 'It stops with one foot in the air, as if it had thought of something.',
   };
   const LISTS = ['stand', 'beat', 'about', 'mark', 'break', 'gap', 'wrong', 'relieved', 'again'];   // (again: the second turn, begun with the halberd down already)

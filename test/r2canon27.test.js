@@ -2,7 +2,7 @@
 // Release road R2, the canon sweep. One check per fix, against Book One and the Series Bible:
 //   the Boar keeps its own rules; the dying names are invented; the Cloister's tapes are canon's; the lore books;
 //   Tobin's lyre by the stile and his seven reed-pipes; the lease is Aldric's; Ignatius gives once and the sexton keeps
-//   the stock; the Mausoleum is the Veil's House; the Wendle twins; the Hall of Carriage at the Organum; Lyra whistles
+//   the stock; the Mausoleum is the Veil's House; the Tanner twins of the bore-head (l. 524), who are not the culvert's boys; the Hall of Carriage at the Organum; Lyra whistles
 //   before her voice returns; the smaller fixes; the near-collisions; the Cloister letter; Flume-reeds.
 'use strict';
 const fs = require('fs');
@@ -59,7 +59,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     check(!/Cantors? of Memory/.test(js) && /House of the Silent Veil/.test(js), 'nothing calls it a tomb of the Cantors of Memory; it is the House of the Silent Veil');
     // the owner, 10 Nov: name Pennick where the book names him, and the holed tank is number three (Book One ch. 8, 12, 21, 24)
     check(!/\bnumber[- ]two\b(?! lift-tank\. Sound)|\btank two\b|engineer\\?'s (bench|slate|pride|opinion)|the engineer aboard/i.test(js), 'no module calls the holed tank number two, or Pennick only "the engineer" (his bench, his slate, the crew card)');
-    check(!/Pellam Dree|Wenna Marl|Annet Sorrel|Orrin Haft|Joss Wendle|Tanner twins/.test(js), 'near-collisions renamed: Tobit Dree, Bethan Marl, Aveline Sorrel, Barnaby Haft, Ned Wendle, the Wendle twins');
+    check(!/Pellam Dree|Wenna Marl|Annet Sorrel|Orrin Haft|Joss Wendle|(?:Joss|Wyn|Ned) Tanner|Wendle twins/.test(js) && /Tanner twins/.test(js), 'near-collisions renamed: Tobit Dree, Bethan Marl, Aveline Sorrel, Barnaby Haft, Ned Wendle; the twins who died at the bore-head are the Tanner twins, as the book has them');
 
     // ---- the lore books
     const books = await page.evaluate(() => ({ oct: LORE_BOOKS.find((b) => b.id === 'bk_octave').body, rhyme: LORE_BOOKS.find((b) => b.id === 'bk_narrow').body }));

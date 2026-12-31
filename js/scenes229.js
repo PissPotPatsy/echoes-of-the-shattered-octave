@@ -66,7 +66,7 @@ const SCENES229 = (() => {
       if (G.mapId === 'mausoleum') return choir(e);
       if (e.ringLyra) return ring();
       const on = seat(e, 'p_crate', 'sit'); if (talking(e)) return Object.assign(on, voice() ? { k: 'talk' } : { k: 'writes' }, voice() ? null : WRITES);
-      return Object.assign(on, { k: 'sits', round: 16, loop: [[5, 'slate', 4], [9.2, 'wipe', 1.4]] });
+      return Object.assign(on, voice() ? { k: 'sits' } : { k: 'sits', round: 16, loop: [[5, 'slate', 4], [9.2, 'wipe', 1.4]] });   // (with her voice back she only sits)
     },
     // "sitting against a tree with his coat off and his shirt open, doing something to his own chest with a piece of string"
     // (l.5974), and "He stopped when he saw her" (l.5978): he measures only while nobody is by. On the last morning he does not hide it
@@ -252,10 +252,10 @@ const SCENES229 = (() => {
     const n = num(f.coda_broke); return n > 0 && singing.broke !== n ? (singing.broke = n, { k: 'broke' + n, once: [[0, 'cost', 2]], keep: 'sing' }) : singing('office' + n, n ? { once: [[0, 'cost', 2]] } : null);
   }
   // ---- the ring of lamps (Day 17, night): "stood in the moss between two silver willows with her hands at her sides" (l.6292). At "her throat opened
-  // something it should not have opened" (l.6308) the hand goes up. After: "her legs stopped and she went down on them in the wet moss" (l.6422)
+  // something it should not have opened" (l.6308) the hand goes up. After: "She sat down." (l.6420): "her legs stopped and she went down on them in the wet moss" (l.6422)
   function ring() {
     const f = F();
-    if (f.coda_done) return { k: 'moss', keep: 'kneel', once: [[0, 'drop', 0.8]] };
+    if (f.coda_done) return { k: 'moss', keep: 'sit', once: [[0, 'drop', 0.8]] };
     if (!f.ring_fight) return { k: 'waits' };
     if (f.ring_sung) return { k: 'close', keep: 'sing' };
     const t = num(f.ring_t); return t < 36.2 && t > 34 ? { k: 'opened', keep: 'sing', once: [[0, 'cost', 1.8]] } : { k: 'office', keep: 'sing' };
@@ -283,6 +283,7 @@ const SCENES229 = (() => {
     if (!on || stand) return;
     if (s === 3 && S.R.step >= 4) return;                 // a save taken late in it: she is there already
     if (own._s229there) return;
+    for (const q of G.map.entities.filter((e) => e && e._s229 === 'lyra')) drop(q);   // (a load runs this twice: one of her, not two)
     stand = { kind: 'deco', sprite: 'lyra', x: S.AT.lyra[0], y: S.AT.lyra[1], scale: own.scale || 0.96, solid: false, radius: 0.2, facing: -HALF, transient: true, _decor: true, nopick: true, _s229: 'lyra' };
     G.map.entities.push(stand); own.hidden = true;
   }
@@ -362,7 +363,7 @@ const SCENES229 = (() => {
   function tick(dt) {
     if (!P() || !hasG()) return; if (guest()) { mirror(); return; }
     try { boar(dt); } catch (e) { warnOnce('boar', e); }
-    for (const e of people()) { if (e.hidden) continue; const s = st(e); s.mem.dt = dt; try { const w = ruleOf(e)(e, s.mem); if (w) apply(e, s, w, dt); else release(e, s); } catch (err) { warnOnce('rule ' + (e.id || KEYS.find((k) => e[k]) || ''), err); } }
+    for (const e of people()) { if (e.hidden) { const h = ST.get(e); if (h && h.under) under(e, h, null); continue; } const s = st(e); s.mem.dt = dt; try { const w = ruleOf(e)(e, s.mem); if (w) apply(e, s, w, dt); else release(e, s); } catch (err) { warnOnce('rule ' + (e.id || KEYS.find((k) => e[k]) || ''), err); } }
   }
   // it goes by the game's clock; while a card or a talk is open, by the picture's (js/people229.js does the same)
   function wire() {
@@ -384,8 +385,8 @@ const SCENES229 = (() => {
   const WEARS = ['', 'sleeve', 'bare', 'shawl', 'shift', 'coat'];
   function told() {
     if (!P() || !hasG()) return undefined; const p = P(), out = [];
-    for (const e of list) { if (e.hidden || out.length >= 24) continue; const s = ST.get(e); if (!s || s.k == null) continue; const n = p.now(e); out.push(p.is(e) === 'kaelen' ? 1 : 0, Math.round(e.x * 20), Math.round(e.y * 20), Math.max(0, KEEPS.indexOf(s.keep)), n ? Math.max(0, ACTS.indexOf(n.mv)) : 0, Math.max(0, WEARS.indexOf(p.dress(e))), s.face == null ? (Number.isFinite(e.facing) ? Math.round(e.facing * 40) : 999) : Math.round(s.face * 40), n && n.u != null ? Math.round((n.u > 0 && n.t > 0 ? n.t / n.u : 1) * 10) : 0); }
-    return out.length ? out : undefined;
+    for (const e of list) { if (e.hidden || out.length >= 24) continue; const s = ST.get(e); if (!s || s.k == null) continue; const n = p.now(e); out.push(p.is(e) === 'kaelen' ? 1 : 0, Math.round(e.x * 20), Math.round(e.y * 20), Math.max(0, KEEPS.indexOf(s.keep)), n ? Math.max(0, ACTS.indexOf(n.mv)) : 0, Math.max(0, WEARS.indexOf(p.dress(e))), s.face == null ? (Number.isFinite(e.facing) ? Math.round(e.facing * 40) : 999) : Math.round(s.face * 40), n ? Math.round(n.dur * 10) : 0); }
+    return out.length ? out : 0;   // (0, and not nothing at all: js/sync19.js would leave the key out, and the guest go on with the last he heard)
   }
   const hear = (v) => { far = Array.isArray(v) && v.length <= 32 && v.length % 8 === 0 && v.every(Number.isFinite) ? v : null; };
   const mirrored = new Set();
