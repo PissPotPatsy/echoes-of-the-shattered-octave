@@ -71,7 +71,7 @@ const GREEN44 = (function () {
     next();
   }
 
-  // ================================================================ the words (Book One ch. 11, ll. 3347–3578)
+  // ================================================================ the words (Book One ch. 11, ll. 3405–3692)
   const TX = {
     // 0 the quarry
     quarryTitle: S('A bowl of green'),

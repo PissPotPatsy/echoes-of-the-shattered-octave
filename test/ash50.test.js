@@ -105,7 +105,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       out.root = /still holding/.test(ev.b) && /Somebody has to hold it/.test(ev.b) && /Thirteen hundred/.test(ev.b) && /That's why I said it/.test(ev.b);
       return out;
     });
-    check(r.stage && r.cast && r.transient, 'twenty-one aboard: the hospital, Hetty and the children, Nell and Pim, Lyra at the stern; all staged, nothing saved');
+    check(r.stage && r.cast && r.transient, 'twenty-two aboard: the hospital, Hetty and the children, Nell and Pim, Lyra at the stern; all staged, nothing saved');
     check(r.noCup && r.water && r.once && r.tonic && r.hum && r.lissa && r.bettany, 'the field hospital: water from the cask, a tonic, or the tending note, once each; Lissa has not spoken');
     check(r.hetty && r.hettyAgain, 'Hetty counts the nine children aloud, and then again from one');
     check(r.lyra1 && r.slate && r.nothingHelps, 'Lyra at the stern; the second time, the slate: YOU SAID DO IT, and nothing you say helps');
@@ -128,7 +128,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     await page.evaluate(() => { const c = window.__drops.c.find((x) => /Hum the tending/.test(x.t)); c.f(); }); await tick();
     r = await page.evaluate(() => {
       const out = {}, ev = T.last();
-      out.hum = window.__holds.some((h) => h.curve[1][1] === 174) && /very nearly one note/.test(ev.b) && /over the side together into the dark/.test(ev.b) && /Vane says the words/.test(ev.b);
+      out.hum = window.__holds.some((h) => h.curve[1][1] === 174) && /very nearly one note/.test(ev.b) && /over the side together into the dark/.test(ev.b) && /"Twenty-one," says Vane, to nobody/.test(ev.b);
       out.ledger = G.ledger.filter((l) => l.name === 'Hob Wendle').length === 1 && G.journal.some((j) => /Hob Wendle rooted into the Kestrel's deck/.test(j.text));
       T.pick(/check the seams/);
       out.seams = ASH50.stage() === 3 && G.map.entities.filter((e) => e.use === 'p50_seam').length === 5 && !T.ent('hob');
@@ -201,7 +201,8 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     const tsv = src('tools/i18n/p50-ash.tsv').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'));
     const pairs = new Map(tsv.map((x) => [x[0], x[1]]));
     const texts = await page.evaluate(() => ASH50.TEXTS);
-    const noFr = texts.filter((t) => !pairs.get(t));
+    const WAITING = ['There are twenty-two of them on deck and nowhe', 'Vane comes down the ladder with a bottle and s', 'At the fourth hour, Pennick starts screaming.<', 'Lyra is already on her knees beside him with R', 'They cut him out of the deck with a chisel and', 'The Reach goes by underneath, eight hundred fe', 'So you tell him, and Kaelen tells him the rest', 'By the light of the lantern, Kaelen writes on '];   // the book's words changed on 30 Dec 2026 (Phase 229); no French for now (the owner, 16 Dec 2026)
+    const noFr = texts.filter((t) => (!pairs.get(t)) && !WAITING.some((w) => t.startsWith(w)));
     check(!noFr.length && tsv.every((x) => x.length === 2), 'every new string has a French pair (' + noFr.length + ' missing' + (noFr.length ? ': ' + noFr[0].slice(0, 60) : '') + ')');
 
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));

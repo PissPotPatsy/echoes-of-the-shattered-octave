@@ -2,15 +2,15 @@
 //  figs229a — Phase 229: Kaelen Vance, moving, as a sheet for js/moves221.js; and Lyra in her old painting, through the same door
 //  (js/people229.js). Painting pixels: x right, y down.
 //
-//  "He did not fight like a soldier. He fought like a man breaking up a wall." (Book One, l.1590.) An engineer of thirty-four with a
+//  "He did not fight like a soldier. He fought like a man breaking up a wall." (Book One, l.1602.) An engineer of thirty-four with a
 //  left arm of glass, which he carries: "The glass hand he kept against his chest. It was no good for fine work anymore. It could still
-//  hold, and it could still hit" (l.608). So he walks with that hand at his breastbone and the right arm alone swinging.
+//  hold, and it could still hit" (l.620). So he walks with that hand at his breastbone and the right arm alone swinging.
 //
 //  The painting is the game's own (js/assets.js, `kaelen`), mended in code (paint, below): a patch of the glass's colour on his brow; the
-//  glass paler, "Glass the color of a winter sky, pale and blue and clear, with the shadows of his own bones visible inside it" (l.482),
-//  "the two bones of the forearm and the little bones of the hand strung like beads" (l.1129); and "at the shoulder it did not stop cleanly.
-//  It gave way in a ragged frost-line, where clear glass clouded to a milky sheen and the sheen faded into skin" (l.592). A second copy has
-//  the felt sleeve laced over it (l.646), for the town. Every pose and timing is [PROPOSED]; what is from the book has its line beside it.
+//  glass paler, "Glass the color of a winter sky, pale and blue and clear, with the shadows of his own bones visible inside it" (l.492),
+//  "the two bones of the forearm and the little bones of the hand strung like beads" (l.1139); and "at the shoulder it did not stop cleanly.
+//  It gave way in a ragged frost-line, where clear glass clouded to a milky sheen and the sheen faded into skin" (l.604). A second copy has
+//  the felt sleeve laced over it (l.658), for the town. Every pose and timing is [PROPOSED]; what is from the book has its line beside it.
 // ============================================================
 'use strict';
 
@@ -148,13 +148,13 @@ const FIGS229A = (() => {
     const DOWN = F.D0, R = (a, e, b) => { const h = F.hang('R', a, e, b == null ? 0.14 : b); return { wpn: HOLD(h.to, DOWN, 0, h.pole) }; }, L = (a, e, b) => { const h = F.hang('L', a, e, b == null ? 0.12 : b); return { armL: LEFT(h.to, h.pole) }; };
     // a hand put somewhere: x to his left, y before him, z from the ground as he stands
     const RT = (x, y, z, pole) => ({ wpn: HOLD([x, y, z], DOWN, 0, N3(pole || [-0.6, -0.5, -0.6])) }), LT = (x, y, z, pole) => ({ armL: LEFT([x, y, z], pole || [0.7, -0.45, -0.55]) }), legs = (aL, kL, aR, kR, fL, fR) => ({ legL: { a: aL, k: kL, f: fL || 0 }, legR: { a: aR, k: kR, f: fR || 0 } });
-    // the glass hand against his chest (l.608): the forearm across him and a little up, the palm to his breastbone, the elbow in
+    // the glass hand against his chest (l.620): the forearm across him and a little up, the palm to his breastbone, the elbow in
     const CARRY = Object.assign(LT(3.5, 14, shZ - 14, [0.8, -0.1, -0.6]), { carry: 1, hx: -0.86, hy: -0.12, hz: 0.5 });
     const loop = (n, period, f, x) => { const keys = []; for (let i = 0; i <= n; i++) keys.push([i / n, S(f(i / n, sin(i / n * PI2), cos(i / n * PI2)))]); return Object.assign({ n, loop: true, lin: true, period, keys }, x || {}); };
     const gait = (n, period, f, x) => { const keys = []; for (let i = 0; i <= n; i++) { const u = i / n; keys.push([u, Object.assign({ base: 'walk', bph: u, quiet: 1 }, f(u, sin(u * PI2)))]); } return Object.assign({ n, loop: true, lin: true, period, keys }, x || {}); };
     const pose = F.pose, STAND = Object.assign({ lean: 0.045, headPitch: 0.1, sway: -1.2 }, legs(0.1, 0.14, -0.03, 0.03)), REST = Object.assign({}, STAND, CARRY, R(0.04, 0.22)), FIST = { fist: 1, hx: 0, hy: 0, hz: 0 };
     // ---- his three blows. No guard, no feint, nothing drawn back further than a man draws a mallet; his other arm does nothing useful. "His face was
-    // perfectly blank. He looked like a man chopping wood" (l.1590)
+    // perfectly blank." (l.1602)
     const W1 = Object.assign({}, FIST, LT(20, -3, shZ - 36, [0.25, -1, 0.15]), R(0.35, 0.5), { twC: -0.55, twP: -0.15, lean: 0.06, headPitch: 0.12, headYaw: 0.35 }, legs(0.05, 0.2, 0.18, 0.25));
     const IN1 = Object.assign({}, FIST, LT(-1, 88, shZ - 26, [0.7, -0.4, -0.5]), R(-0.4, 0.5, 0.25), { twC: 0.75, twP: 0.25, lean: 0.34, fwd: 9, headPitch: 0.06, headYaw: -0.4 }, legs(0.72, 0.62, -0.5, 0.12, 0, -0.25));
     const W2 = Object.assign({}, FIST, LT(19, -4, shZ + 42, [0.8, -0.6, 0.2]), R(0.3, 0.6, 0.3), { twC: -0.35, lean: -0.1, headPitch: 0.05, headYaw: 0.15 }, legs(0.12, 0.15, -0.22, 0.12));
@@ -162,50 +162,52 @@ const FIGS229A = (() => {
     const IN2 = Object.assign({}, FIST, LT(-3, 78, shZ - 52, [0.8, -0.3, 0.1]), R(-0.5, 0.4, 0.3), { twC: 0.4, lean: 0.62, fwd: 8, headPitch: 0.1 }, legs(0.62, 0.8, -0.4, 0.25, 0, -0.2));
     const W3 = Object.assign({}, FIST, LT(-24, 20, shZ - 8, [0.5, 0.5, -0.6]), R(0.1, 0.4, 0.25), { twC: 0.75, twP: 0.2, lean: 0.12, headPitch: 0.1, headYaw: -0.35 }, legs(0.2, 0.25, -0.15, 0.2));
     const IN3 = Object.assign({}, FIST, LT(40, 47, shZ - 16, [0.5, -0.6, -0.6]), R(0.35, 0.6, 0.35), { twC: -0.45, twP: -0.1, lean: 0.16, fwd: 5, headPitch: 0.1, headYaw: 0.1 }, legs(0.4, 0.4, -0.3, 0.12)), OUT3 = Object.assign({}, IN3, LT(56, 4, shZ - 22, [0.1, -0.9, -0.4]), { twC: -0.8, lean: 0.1 });
-    // "Kaelen went under it and hit the thing in the knee-joint with his glass fist." (l.3254)
+    // "Kaelen went under it and hit the thing in the knee-joint with his glass fist." (l.3290)
     const UNDER = Object.assign({}, FIST, LT(30, 6, shZ - 40, [0.6, -0.7, 0]), RT(-24, 30, shZ - 48), { twC: -0.5, lean: 0.75, fwd: 4, headPitch: -0.35 }, legs(1.15, 1.75, 0.35, 1.35, 0, 0.1)), KNEE = Object.assign({}, UNDER, LT(-6, 96, shZ - 48, [0.8, -0.2, 0.1]), { twC: 0.6, lean: 0.85, fwd: 8 });
-    // the hand laid flat, "the way you lay a hand on a struck bell to stop it ringing" (l.1855), and the arm pulls (l.3264)
+    // the hand laid flat, "the way you lay a hand on a struck bell to stop it ringing" (l.1891), and the arm pulls (l.3304)
     const FLAT = Object.assign({}, LT(4, 66, shZ - 6, [0.8, -0.3, -0.5]), R(0.05, 0.3), { hx: -0.1, hy: 0.15, hz: 1, twC: 0.35, lean: 0.12, fwd: 4, headPitch: 0.24, headYaw: -0.1 }, legs(0.4, 0.35, -0.3, 0.1, 0, -0.1)), DRAWN = Object.assign({}, FLAT, { lean: 0.2, fwd: 2, headPitch: 0.5, twC: 0.2 }, LT(4, 58, shZ - 11, [0.8, -0.3, -0.5]));
-    // "at a dead run with his left arm bare and blazing and his ribs grinding and he hit it with everything he had left" (l.6098)
+    // "at a dead run with his left arm bare and blazing and his ribs grinding and he hit it with everything he had left" (l.6388)
     const HIT = Object.assign({}, FIST, LT(-3, 106, shZ - 22, [0.7, -0.3, -0.5]), R(-0.7, 0.7, 0.25), { twC: 0.95, twP: 0.35, lean: 0.52, fwd: 14, headPitch: -0.12, headYaw: -0.35 }, legs(0.95, 0.75, -0.75, 0.25, 0, -0.4)), COCK = Object.assign({}, FIST, LT(24, -8, shZ - 26, [0.25, -1, 0.3]), R(0.7, 0.9), { twC: -0.8, twP: -0.2, lean: 0.36, fwd: 6, headPitch: -0.16, headYaw: 0.4 }, legs(-0.4, 0.5, 0.8, 0.7));
-    // folded over the ribs that went (l.4331): the glass hand let hang, the right hand hard to his side
+    // folded over the ribs that went (l.4451): the glass hand let hang, the right hand hard to his side
     const RIBS = Object.assign({}, L(0.35, 0.2, 0.15), RT(6, 20, shZ - 38, [-0.8, 0.2, -0.5]), { gx: 0.9, gy: -0.3, gz: -0.1, lean: 0.55, sway: 2.5, headPitch: 0.5, twC: 0.15, fist: 0 }, legs(0.35, 0.55, -0.05, 0.4));
-    // "his right hand over the seam at his shoulder, as though he could hold it shut" (l.5212)
+    // "his right hand over the seam at his shoulder, as though he could hold it shut" (l.5332)
     const SEAM = Object.assign({}, CARRY, LT(4, 14, shZ - 24, [0.8, 0, -0.6]), RT(9, 18, shZ - 5, [-0.5, 0.5, -0.7]), { gx: 0.75, gy: -0.45, gz: 0.5, lean: 0.22, sway: 1.6, headPitch: 0.42, headYaw: -0.12, twC: 0.1 }, legs(0.12, 0.26, -0.04, 0.14));
-    // "his left arm hanging bare at his side, blazing and ringing ... looking down at the arm as though it belonged to someone else" (l.1618)
+    // "his left arm hanging bare at his side, blazing and ringing ... looking down at the arm as though it belonged to someone else" (l.1654)
     const HUNG = Object.assign({}, L(0.06, 0.08, 0.2), R(0.02, 0.2), { lean: 0.05, sway: 1, headPitch: 0.42, headYaw: -0.5, twC: -0.06 }, legs(0.02, 0.05, 0.08, 0.12)), AWAY = Object.assign({}, HUNG, { headPitch: 0.16, headYaw: 0.42, sway: -0.5 });
-    // before her: "the way he stood between the Cantor and the rest of the world without seeming to know he was doing it" (l.1649)
+    // before her: "the way he stood between the Cantor and the rest of the world without seeming to know he was doing it" (l.1685)
     const ACROSS = Object.assign({}, FIST, LT(4, 27, shZ - 14, [0.9, 0, -0.4]), RT(-34, -14, shZ - 34, [-0.4, -0.8, -0.3]), { lean: 0.1, twC: 0.3, headPitch: 0.08, headYaw: -0.1, sway: 2 }, legs(0.36, 0.32, -0.32, 0.12));
     // ---- low: sat with his back to something, "his glass arm across his knees" (js/data.js, kaelen_dw); "sitting against a tree with his coat off and his shirt open,
-    // doing something to his own chest with a piece of string" (l.5704)
+    // doing something to his own chest with a piece of string" (l.5974)
     const SAT = Object.assign({}, LT(-6, 45, 78, [0.9, 0.1, -0.3]), RT(-17, 40, 82, [-0.8, -0.2, -0.4]), { hx: -0.8, hy: 0.3, hz: -0.5, lean: -0.1, headPitch: 0.3, headYaw: 0.12, sink: 4, coatF: -0.12, coatB: -0.1 }, { legL: { a: 2.36, k: 2.36, f: 0, b: 0.16 }, legR: { a: 2.12, k: 1.72, f: 0, b: 0.14 } });
     const DOWNTO = Object.assign({}, CARRY, R(-0.5, 0.2, 0.3), { lean: 0.5, headPitch: 0.2, fwd: -8 }, legs(1.05, 1.7, 0.9, 1.6));
-    // on his knees: "He knelt on the boards" (l.3064); one knee: "He went down on one knee in the water with a dead arm" (l.4347)
-    // "Kaelen knelt down and put his hand into the mat of roots" (l.3934): sat back on his heels, bent over, the right hand on the ground and the glass one held to him
+    // on his knees: "He knelt on the boards" (l.3094); one knee: "He went down on one knee in the water with a dead arm" (l.4467)
+    // "Kaelen knelt down and put his hand into the mat of roots" (l.4052): sat back on his heels, bent over, the right hand on the ground and the glass one held to him
     const KNEELS = Object.assign({}, CARRY, RT(-11, 52, 57, [-0.8, -0.4, 0.2]), { lean: 0.98, headPitch: 0.02, headYaw: 0.1, twC: -0.12, gx: 0.1, gy: 0.75, gz: -0.6, coatF: 0.06, coatB: 0.1 }, legs(1.02, 2.5, 0.9, 2.38, 0.9, 0.9)), ONE = legs(1.42, 1.5, -0.04, 1.5, 0, 0.9);
     const TURF = (x, y, z, o) => Object.assign({}, KNEELS, RT(x, y, z, [-0.8, -0.4, 0.2]), { bit: 2, twC: -0.2 }, o || {});
     const BAR = Object.assign({}, LT(37, 56, shZ - 48, [0.5, -0.5, 0.6]), RT(17, 18, shZ - 14, [-0.4, 0.4, -0.8]), { hx: 0.25, hy: 0.6, hz: -0.76, twC: 0.12, lean: 0.36, sway: 3, headPitch: 0.42, headYaw: -0.3, coatF: 0.1, coatB: 0.05 }, ONE);
     const FALL = Object.assign({}, LT(14, 30, 52, [0.7, -0.2, 0.6]), RT(-22, 34, 58), { lean: 1.05, headPitch: 0.4, sway: 6, sink: 8, coatF: 0.1, coatB: 0.12, twC: 0.3 }, legs(0.55, 1.95, 0.2, 1.75, 0.9, 0.9)), OVER = Object.assign({}, FALL, LT(6, 34, 36, [0.7, 0, 0.6]), RT(-18, 40, 34), { lean: 1.5, sway: 12, sink: 32, headPitch: 0.55, headYaw: 0.3 });
     const WRITE = (x, z, y) => Object.assign({}, REST, CARRY, RT(-20 + x, 31 + (y || 0), shZ + 26 + z, [-0.9, -0.2, -0.4]), { bit: 1, fistR: 1, headPitch: -0.26, headYaw: 0.1, lean: 0.03, twC: -0.2 }, legs(0.12, 0.08, -0.1, 0.05));
-    // ---- what the scenes ask for by name (js/scenes229.js). On a stool: "The man sat." (l.1404): his forearms along his thighs, the glass one too
+    // ---- what the scenes ask for by name (js/scenes229.js). On a stool: "The man sat." (l.1414): his forearms along his thighs, the glass one too
     const SEAT = Object.assign({}, LT(13, 35, 89, [0.8, -0.5, 0]), RT(-12, 34, 89, [-0.8, -0.5, 0]), { hx: -0.25, hy: 0.95, hz: -0.15, gx: 0.25, gy: 0.95, gz: -0.15, lean: 0.24, headPitch: 0.04, coatF: 0.03, coatB: 0.04 }, { legL: { a: 1.5, k: 1.5, f: 0, b: 0.13 }, legR: { a: 1.46, k: 1.4, f: 0, b: 0.13 } });
-    // "she got up on the mounting-block by the gatepost with Kaelen holding her by the belt so she could be seen" (l.3538): his right fist up at the small of her back, and his weight against hers
+    // "she got up on the mounting-block by the gatepost with Kaelen holding her by the belt so she could be seen" (l.3652): his right fist up at the small of her back, and his weight against hers
     const BELT = Object.assign({}, L(0.08, 0.12, 0.2), RT(-5, 47, shZ - 2, [-0.8, -0.3, -0.5]), { fistR: 1, lean: -0.1, fwd: -3, headPitch: -0.2, headYaw: 0.06, twC: -0.28, sway: -1 }, { legL: { a: 0.3, k: 0.22, f: 0, b: 0.16 }, legR: { a: -0.26, k: 0.1, f: 0, b: 0.16 } });
     // at the corner of the well-house, "not moving, his right hand flat on the stone" (js/church55.js, its own words)
     const WALL = Object.assign({}, CARRY, RT(-49, 10, shZ - 43, [-0.3, -0.9, -0.2]), { gx: -0.12, gy: 0.72, gz: 0.68, lean: 0.07, sway: -4, headPitch: 0.3, headYaw: 0.08, twC: 0.04 }, legs(0.12, 0.16, -0.05, 0.03));
-    // "The glass man tore the felt sleeve off his left arm with his teeth." (l.1584): the head down to the lacing, and the arm wrenched out of it
+    // "The glass man tore the felt sleeve off his left arm with his teeth." (l.1596): the head down to the lacing, and the arm wrenched out of it
     const BITE = Object.assign({}, FIST, LT(9, 25, shZ - 23, [0.9, 0.2, 0.1]), R(0.1, 0.5), { lean: 0.16, headPitch: 0.42, headYaw: -0.95, twC: 0.42, sway: 1 }, legs(0.16, 0.3, -0.12, 0.2)), RIP = Object.assign({}, FIST, LT(39, 26, shZ - 45, [0.5, -0.8, 0]), R(-0.35, 0.4, 0.3), { lean: 0.1, headPitch: -0.02, headYaw: 0.12, twC: -0.35, sway: -2 }, legs(0.24, 0.2, -0.24, 0.1));
-    // "she put her hand in his — the glass one, the left, the cold one with the ringing in it ... and stood beside him looking east" (l.6320)
+    // "she put her hand in his — the glass one, the left, the cold one with the ringing in it ... and stood beside him looking east" (l.6612)
     const HAND = Object.assign({}, L(0.05, 0.06, 0.24), R(0.03, 0.18), { lean: 0.02, headPitch: 0.02, sway: 0.5 }, legs(0.05, 0.05, -0.02, 0.03));
+    // "Kaelen's good hand went up to the side of his own head, and stopped." (Book One, l.3884: his father's hair blown up, and the leaves beneath it)
+    const TEMPLE = Object.assign({}, CARRY, RT(-15, 7, shZ + 19, [-0.9, 0.1, -0.5]), { gx: 0.75, gy: 0.05, gz: 0.65, lean: 0.12, headPitch: 0.34, headYaw: -0.06, sway: 0.4 }, legs(0.12, 0.14, -0.05, 0.05));
     const ONEKNEE = Object.assign({}, L(0.25, 0.3, 0.2), RT(-20, 30, 74), { lean: 0.3, headPitch: 0.5, coatF: 0.1, coatB: 0.05 }, ONE);
     return {
       // he does not stand like a soldier: the weight on one leg, the shoulders a little down, the bright hand held to him
       stand: loop(6, 4.2, (u, a) => Object.assign({}, REST, R(0.04 + 0.02 * a, 0.22), { lean: 0.045 + 0.01 * a, headYaw: 0.06 * a })),
-      // "at an engineer's pace, looking at the things an engineer would look at" (l.1717): that arm does not swing, and the other does
+      // "at an engineer's pace, looking at the things an engineer would look at" (l.1753): that arm does not swing, and the other does
       walk: gait(8, 1.15, (u, a) => Object.assign({}, CARRY, R(-0.04 + 0.3 * a, 0.26 + 0.16 * Math.max(0, a), 0.15), { headPitch: 0.12, headYaw: 0.05 * sin(u * PI2 + 1), lean: 0.07 })),
-      // from the casing on "something went in his ribs" (l.3260), and stays: the left step a little short, and he holds himself over it
+      // from the casing on "something went in his ribs" (l.3296), and stays: the left step a little short, and he holds himself over it
       walkRibs: gait(8, 1.1, (u, a) => Object.assign({}, CARRY, R(-0.02 + 0.2 * a, 0.3, 0.12), { headPitch: 0.15, lean: 0.1, short: 0.75, sway: 1.4 + 0.8 * a, headYaw: 0.04 * a })),
-      // and badly hurt: "his right hand over the seam at his shoulder" (l.5212)
+      // and badly hurt: "his right hand over the seam at his shoulder" (l.5332)
       walkSeam: gait(8, 0.95, (u, a) => Object.assign({}, SEAM, { base: 'walk', lean: 0.24, headPitch: 0.4, sway: 1.6 + 1.6 * a, short: 0.55, twC: 0 }, { legL: undefined, legR: undefined })),
       run: gait(8, 1.75, (u, a) => Object.assign({}, FIST, LT(23, 4 - 9 * a, shZ - 36 + 3 * a, [0.25, -1, 0.2]), R(0.02 + 0.62 * a, 0.85 + 0.15 * a, 0.12), { lean: 0.34, headPitch: -0.12, twC: -0.35 + 0.12 * a, headYaw: 0.25, dash: 1, sink: -3.5 * Math.abs(cos(u * PI2)) })),
       talk: loop(8, 2.6, (u, a, b) => Object.assign({}, REST, RT(-14 - 2 * a, 22 + 3 * b, shZ - 26 + 4 * a, [-0.8, -0.4, -0.5]), { headPitch: 0.06 + 0.05 * b, headYaw: 0.08 * a, twC: 0.05 * a })),
@@ -218,22 +220,23 @@ const FIGS229A = (() => {
       between: pose(8, [[0, S(REST)], [0.45, O(ACROSS, { sway: 0 }, legs(0.1, 0.5, 0.1, 0.12))], [1, S(ACROSS)]]),
       look: pose(16, [[0, O(REST, L(0.3, 0.6))], [0.16, O(HUNG, { headPitch: 0.2, headYaw: -0.1 })], [0.3, S(HUNG)], [0.68, O(HUNG, { headPitch: 0.46, sway: 1.4 })], [0.84, S(AWAY)], [1, S(REST)]]),
       hurt: pose(9, [[0, O(REST, { lean: -0.05, twC: -0.15, headPitch: -0.05 })], [0.3, S(RIBS)], [0.62, O(RIBS, { lean: 0.48 })], [1, O(SEAM, { lean: 0.14 })]]),
-      // "under his breath, the way he always did when something hurt and he thought no one was listening, he hummed" (l.1247)
+      // "under his breath, the way he always did when something hurt and he thought no one was listening, he hummed" (l.1257)
       hum: loop(8, 3.2, (u, a) => Object.assign({}, SEAM, { lean: 0.22 + 0.025 * a, headPitch: 0.42 + 0.04 * a, sway: 1.6 + 0.4 * a })),
       sit: loop(6, 5, (u, a) => Object.assign({}, SAT, { lean: -0.1 + 0.012 * a, headPitch: 0.3 + 0.03 * a, headYaw: 0.12 + 0.05 * a }), { low: 'sit' }), sitDown: pose(8, [[0, S(REST)], [0.45, S(DOWNTO)], [1, S(SAT)]], { secs: 0.9 }),
-      // the collar pulled open, the thumbnail at the mark, the string held up with its knots and looked at (l.5704, 5706, 6172)
+      // the collar pulled open, the thumbnail at the mark, the string held up with its knots and looked at (l.5974, 5976, 6462)
       string: pose(20, [[0, S(SAT)], [0.14, O(SAT, RT(9, 13, 116, [-0.7, 0.3, -0.6]), { headPitch: 0.62, headYaw: -0.25 })], [0.36, O(SAT, RT(10, 13, 113, [-0.7, 0.3, -0.6]), { headPitch: 0.66, headYaw: -0.25, string: 1, fistR: 1 })], [0.52, O(SAT, RT(-8, 32, 126, [-0.8, -0.2, -0.5]), { headPitch: 0.08, headYaw: 0.05, string: 1, fistR: 1 })], [0.78, O(SAT, RT(-8, 33, 127, [-0.8, -0.2, -0.5]), { headPitch: 0.12, headYaw: 0.05, string: 1, fistR: 1 })], [0.9, O(SAT, { headPitch: 0.42, headYaw: 0.2 })], [1, S(SAT)]], { low: 'sit' }),
       kneel: loop(4, 5, (u, a) => Object.assign({}, KNEELS, { lean: 0.98 + 0.008 * a, headPitch: 0.02 + 0.03 * a }), { low: 'kneel' }), kneelDown: pose(7, [[0, S(REST)], [0.5, O(DOWNTO, { fwd: 0, lean: 0.24 })], [1, S(KNEELS)]], { secs: 0.7 }),
-      // "a nub of charcoal ... on the underside of the deck-beam" (l.4042): letters, small, the head back
+      // "a nub of charcoal ... on the underside of the deck-beam" (l.4162): letters, small, the head back
       write: loop(12, 2.2, (u, a) => Object.assign({}, WRITE(-3 + 9 * u - (u > 0.92 ? 9 * (u - 0.92) / 0.08 : 0), 1.6 * sin(u * PI2 * 4), u > 0.92 ? -2 : 0))),
-      // "He knelt and packed turf over two of its vents with his right hand and listened until the breathing slowed." (l.608)
+      // "He knelt and packed turf over two of its vents with his right hand and listened until the breathing slowed." (l.620)
       turf: pose(22, [[0, S(KNEELS)], [0.1, S(TURF(-22, 46, 72))], [0.2, S(TURF(-10, 52, 62))], [0.28, O(TURF(-10, 52, 69), { bit: 0 })], [0.35, O(TURF(-6, 52, 59), { bit: 0 })], [0.42, O(TURF(-14, 52, 69), { bit: 0 })], [0.5, O(TURF(-14, 52, 59), { bit: 0 })], [0.62, O(TURF(-11, 52, 58), { bit: 0, headYaw: 0.8, headPitch: -0.15 })], [0.88, O(TURF(-11, 52, 58), { bit: 0, headYaw: 0.85, headPitch: -0.1, lean: 1 })], [1, S(KNEELS)]], { low: 'kneel' }),
       seat: loop(6, 5.2, (u, a) => Object.assign({}, SEAT, { lean: 0.24 + 0.012 * a, headYaw: 0.04 * a }), { low: 'seat' }), seatDown: pose(6, [[0, S(REST)], [0.5, O(REST, { lean: 0.4, fwd: -6 }, legs(0.95, 1.2, 0.85, 1.05))], [1, S(SEAT)]], { secs: 0.6 }),
       belt: loop(8, 1.9, (u, a) => Object.assign({}, BELT, { lean: -0.1 - 0.025 * a, sway: -1 + 0.7 * a })),
+      temple: pose(9, [[0, S(REST)], [0.55, O(TEMPLE, RT(-19, 14, shZ + 8, [-0.9, 0, -0.5]))], [0.8, S(TEMPLE)], [1, S(TEMPLE)]]),
       wall: { n: 1, keys: [[0, S(WALL)], [1, S(WALL)]] },
       tear: pose(14, [[0, O(REST, FIST)], [0.24, S(BITE)], [0.46, O(BITE, { lean: 0.2, headPitch: 0.46 })], [0.6, S(RIP)], [0.8, S(RIP)], [1, O(HUNG, FIST, { headYaw: -0.1, headPitch: 0.12 })]]),
       hand: loop(6, 4.6, (u, a) => Object.assign({}, HAND, { fist: 1, lean: 0.02 + 0.006 * a }), { low: 'hand' }), handDown: pose(8, [[0, S(REST)], [0.55, S(HAND)], [0.8, S(HAND)], [0.86, O(HAND, { fist: 1 })], [1, O(HAND, { fist: 1 })]], { secs: 1.2 }),
-      // "his left arm locked rigid from fingertip to collarbone like a bar of iron and would not answer him at all" (l.4345)
+      // "his left arm locked rigid from fingertip to collarbone like a bar of iron and would not answer him at all" (l.4465)
       lock: pose(24, [[0, O(REST, L(0.5, 0.5))], [0.07, O(BAR, { lean: 0.1 }, legs(0.3, 0.3, -0.2, 0.2))], [0.2, S(BAR)], [0.32, O(BAR, { lean: 0.42, sway: 4.5 })], [0.45, O(BAR, { lean: 0.33, sway: 2 })], [0.58, O(BAR, { lean: 0.42, sway: 4 })], [0.74, O(BAR, { headPitch: 0.5 })], [0.88, O(ONEKNEE, L(0.4, 0.5))], [1, S(REST)]]),
       down: pose(14, [[0, O(REST, { lean: -0.04, headPitch: 0 })], [0.3, S(ONEKNEE)], [0.45, O(ONEKNEE, { lean: 0.42, headPitch: 0.6 })], [0.75, S(FALL)], [1, S(OVER)]], { low: 'kneel' }),
       idle: { n: 1, keys: [[0, S(REST)], [1, S(REST)]] },
@@ -265,9 +268,9 @@ const FIGS229A = (() => {
 
   // ================================================================ Lyra, in the painting she has had, until the new one is in (js/figs229b.js)
   // Her hands are painted over her body, so her arms cannot be cut from it and she never moves them: a painting for each thing that her
-  // hands do. `lyra` has them clasped (standing, walking: "her hands in its folds", l.2315); `lyra_a1` has one on her breast and her mouth
-  // open (the humming, the singing, the breath, l.3950); `lyra_a2`, both arms wide, is the doorway and nothing else: "with her back to the
-  // thing that wanted her and her arms out wide across the frame" (l.5432).
+  // hands do. `lyra` has them clasped (standing, walking: "her hands in its folds", l.2351); `lyra_a1` has one on her breast and her mouth
+  // open (the humming, the singing, the breath, l.4068); `lyra_a2`, both arms wide, is the doorway and nothing else: "with her back to the
+  // thing that wanted her and her arms out wide across the frame" (l.5684).
   // her back: her hair, and the cloth from beside her hands carried across where they were
   function herBack(m, cx) {
     const { W, W0, H, K, data, al, owner, parts } = m, R = parts.find((P) => /^over-page/.test(P.name)).off, fold = (v, n) => { const t = ((v % (2 * n)) + 2 * n) % (2 * n); return t < n ? t : 2 * n - t; };
@@ -290,18 +293,18 @@ const FIGS229A = (() => {
   const sway = (F, n, period, f) => { const keys = []; for (let i = 0; i <= n; i++) keys.push([i / n, F.S(f(sin(i / n * PI2), i / n))]); return { n, loop: true, lin: true, period, keys }; }, STAND = { legL: { a: 0.06, k: 0.06, f: 0 }, legR: { a: -0.04, k: 0.04, f: 0 } };
   const own = lyra('lyraA229', 'lyra', 53, 160, 25, { moves: (F) => ({
     stand: sway(F, 6, 4.6, (a) => Object.assign({ lean: 0.03 + 0.006 * a, headPitch: 0.08, headYaw: 0.05 * a, sway: 0.5 * a }, STAND)),
-    // "She walked at exactly the pace she had been walking before. She did not hurry and she did not slow"; "her eyes on the path" (l.448)
+    // "She walked at exactly the pace she had been walking before. She did not hurry and she did not slow"; "her eyes on the path" (l.458)
     walk: (() => { const keys = []; for (let i = 0; i <= 8; i++) keys.push([i / 8, { base: 'walk', bph: i / 8, quiet: 1, headPitch: 0.2, lean: 0.045 }]); return { n: 8, loop: true, lin: true, period: 1.02, keys }; })(),
     ground: F.pose(6, [[0, F.S(STAND)], [0.5, F.S({ lean: -0.14, fwd: -4, headPitch: 0.1, legL: { a: 0.3, k: 0.12, f: 0 }, legR: { a: -0.25, k: 0.25, f: 0 } })], [1, F.S({ lean: -0.08, headPitch: 0.06, legL: { a: 0.1, k: 0.08, f: 0 }, legR: { a: -0.1, k: 0.1, f: 0 } })]]),
     hurt: F.pose(6, [[0, F.S(STAND)], [0.35, F.S({ lean: 0.3, headPitch: 0.5, sway: -3, legL: { a: 0.3, k: 0.55, f: 0 }, legR: { a: 0, k: 0.4, f: 0 } })], [1, F.S(Object.assign({ lean: 0.06, headPitch: 0.15 }, STAND))]]),
-    // "came over the rail like a dropped coat" (l.3702); "Her knees went" (l.4734)
+    // "came over the rail like a dropped coat" (l.3816); "Her knees went" (l.4854)
     down: F.pose(9, [[0, F.S(STAND)], [0.35, F.S({ lean: 0.24, headPitch: 0.6, sink: 26, legL: { a: 0.4, k: 0.8, f: 0 }, legR: { a: 0.2, k: 0.8, f: 0 } })], [0.7, F.S({ lean: 0.5, headPitch: 0.7, sway: -4, sink: 52, legL: { a: 0.4, k: 0.9, f: 0 }, legR: { a: 0.2, k: 0.9, f: 0 } })], [1, F.S({ lean: 0.72, headPitch: 0.75, sway: -7, sink: 60, legL: { a: 0.4, k: 0.9, f: 0 }, legR: { a: 0.2, k: 0.9, f: 0 } })]]),
     kneel: F.pose(6, [[0, F.S(STAND)], [1, F.S({ lean: 0.12, headPitch: 0.3, sink: 42, legL: { a: 0.35, k: 0.8, f: 0 }, legR: { a: 0.2, k: 0.8, f: 0 } })]]),
   }) });
   for (const k of ['down', 'kneel']) own.MOVES[k].low = 'kneel'; own.MOVES.kneelDown = own.MOVES.kneel;
   const breast = lyra('lyraB229', 'lyra_a1', 51, 159, 25, { moves: (F) => ({
     hum: sway(F, 8, 3.6, (a) => Object.assign({ lean: 0.05 + 0.012 * a, headPitch: 0.24, sway: 0.7 * a }, STAND)),
-    // "She lifted her chin" (l.6080); "her whole body went into it" (l.3950)
+    // "She lifted her chin" (l.6332); "her whole body went into it" (l.4068)
     sing: sway(F, 10, 4, (a) => Object.assign({ lean: -0.03 + 0.03 * a, headPitch: -0.14 - 0.05 * a, sway: 0.9 * a }, STAND)),
     cost: F.pose(10, [[0, F.S(Object.assign({ lean: -0.03, headPitch: -0.14 }, STAND))], [0.4, F.S({ lean: 0.26, headPitch: 0.42, legL: { a: 0.2, k: 0.3, f: 0 }, legR: { a: 0, k: 0.22, f: 0 } })], [0.7, F.S({ lean: 0.22, headPitch: 0.3, legL: { a: 0.2, k: 0.26, f: 0 }, legR: { a: 0, k: 0.2, f: 0 } })], [1, F.S(Object.assign({ lean: -0.03, headPitch: -0.14 }, STAND))]]),
     breathe: F.pose(10, [[0, F.S(STAND)], [0.35, F.S({ lean: 0.34, fwd: 4, headPitch: 0.36, legL: { a: 0.24, k: 0.2, f: 0 }, legR: { a: -0.12, k: 0.08, f: 0 } })], [0.8, F.S({ lean: 0.36, fwd: 4, headPitch: 0.4, legL: { a: 0.24, k: 0.2, f: 0 }, legR: { a: -0.12, k: 0.08, f: 0 } })], [1, F.S(STAND)]]),
