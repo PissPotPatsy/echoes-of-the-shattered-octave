@@ -54,7 +54,7 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
 
     // ---- the names: whatever is asked for is a move of the list, or written down as wanted
     const names = await ev(() => ({ acts: SCENES229.ACTS, keeps: SCENES229.KEEPS }));
-    const LIST = 'stand walk run through above back knee drink strike between look hurt hum sit string kneel write turf lock down sing cost whistle point breathe ground slate show wipe drop door hush'.split(' '), WANT = 'seat stool belt heart wall wrist hand tear work mouth carry'.split(' ');
+    const LIST = 'stand walk run through above back knee drink strike between look hurt hum sit string kneel write turf lock down sing cost whistle point breathe ground slate show wipe drop door hush'.split(' '), WANT = 'seat stool belt heart wall wrist hand tear work mouth carry temple needle'.split(' ');
     const S = src('js/scenes229.js'), asked = new Set([...S.matchAll(/(?:keep: |\[0\.2, )(?:there \? |has\(e, '\w+'\) \? )?'([a-z]+)'/gi)].map((m) => m[1]).concat([...S.matchAll(/\[[\d.]+, '([a-z]+)'/gi)].map((m) => m[1])));
     check([...asked].every((m) => LIST.includes(m) || WANT.includes(m)), 'every move asked for is in the list, or written down as wanted (' + [...asked].join(' ') + ')');
     check([...asked].every((m) => names.acts.includes(m) || names.keeps.includes(m)), 'and the guest can be told of every one');
@@ -134,24 +134,30 @@ let fails = 0, n = 0; const check = (c, l) => { n++; if (c) console.log('PASS ' 
       // the rope
       T.fresh({ rite_started: true, greening: true, g44: 5, r45: 4, r45_way: 'deck', r45_kaelen: true, r45_count: 21 }); T.go(ROPE45.DECK, ROPE45.AT.you[0], ROPE45.AT.you[1]); T.step(1);
       const l3 = T.find('_r45', 'lyra'); const m0 = T.a(l3).mv; T.step(40); out.coat = m0 === 'down' && T.a(l3).keep === 'sit' && !T.a(l3).mv && PEOPLE229.dress(l3) === 'shift';
-      G.flags.r45 = 3; T.go(ROPE45.DECK, ROPE45.AT.you[0], ROPE45.AT.you[1]); T.step(1); const k3 = T.find('_r45', 'kaelen'); out.air = !!k3 && T.a(k3).mv === 'strike'; return out;
+      G.flags.r45 = 3; T.go(ROPE45.DECK, ROPE45.AT.you[0], ROPE45.AT.you[1]); T.step(1); const k3 = T.find('_r45', 'kaelen'); out.air = !!k3 && T.a(k3).mv === 'strike';
+      G.flags.r45 = 5; ROPE45.R.ct = -1; ROPE45.R.ci = 6; T.step(2); const six = T.a(k3).k; ROPE45.R.ci = 8; T.step(18); const nw = PEOPLE229.now(k3); out.eight = six === 'rail' && T.a(k3).k === 'eight' && !!nw && nw.mv === 'temple'; ROPE45.R.ci = 0; return out;
     });
     check(r.stern && r.slate && r.wipe, 'the night deck: sat at the stern to the dark; the slate, written and turned round to him; wiped'); check(r.hob, 'the fourth hour: both on their knees by Hob Wendle');
     check(r.rail, 'at first light she stands at the rail, and he beside her'); check(r.beam && r.crate, 'the hold: he sits against the crate; at night he writes on the beam');
     check(r.coat && r.air, 'the rope: she comes over the rail like a dropped coat, and is sat on the boards; he takes the jitter out of the air');
+
+    check(r.eight, 'at eight, with his father looking up, his good hand goes up to the side of his own head, and stays there');
 
     // ---- the Rite, and the sixty seconds
     r = await ev(() => {
       const out = {}; T.fresh({ lyra_met: true, kaelen_met: true, coil_done: true, rite_ready: true, church_come: true, gate_open: true }); RITE43.begin(); T.shut(); T.step(2);
       const ly = () => T.find('_r43', 'lyra'), ka = () => T.find('_r43', 'kaelen'); out.road = PEOPLE229.dress(ly()) === 'shift' && !T.a(ly()).keep;
       const rv = G.maps.rootvault, cs = rv.casingRoom, room = () => { T.go('rootvault', cs.cx + 0.5, cs.cy + 1.9, -Math.PI / 2); T.shut(); };
-      G.flags.r43 = 3; const boots = BOOTS125.enter; BOOTS125.enter = () => false; room(); T.step(1); out.needle = T.a(ly()).keep === 'seat' && T.a(ka()).keep === 'kneel' && PEOPLE229.dress(ka()) === 'sleeve';
-      G.flags.r43 = 6; RITE43.R.count = 60; RITE43.R.lastSaid = 99; room(); const V = RITE43.V, seen = []; let blocked = 0;
-      for (let i = 0; i < 600 && G.flags.r43 === 6; i++) { const was = G.flags.r43_taken | 0; T.step(1); if (G.map.isBlocked(ly().x | 0, ly().y | 0)) blocked++; const now = G.flags.r43_taken | 0; if (now > was) { const m = T.find('_r43', 'pump' + (7 + now)); seen.push([+Math.hypot(ly().x - m.x, ly().y - m.y).toFixed(2), T.a(ly()).keep]); } }
-      out.seen = JSON.stringify(seen); out.pumps = seen.length === 4 && seen.every((s) => s[0] < 0.75 && s[1] === 'wrist') && !blocked; out.bare = PEOPLE229.dress(ka()) === 'bare'; BOOTS125.enter = boots; return out;
+      G.flags.r43 = 3; const boots = BOOTS125.enter; BOOTS125.enter = () => false; room(); T.step(1); out.needle = T.a(ly()).keep === 'seat' && T.a(ka()).keep === 'needle' && PEOPLE229.dress(ka()) === 'sleeve';
+      G.flags.r43 = 6; RITE43.R.count = 60; RITE43.R.lastSaid = 99; room(); const V = RITE43.V, seen = []; let blocked = 0, fifth = null, rang = 0, arm = 0;
+      for (let i = 0; i < 1100 && G.flags.r43 === 6; i++) { const was = G.flags.r43_taken | 0; T.step(1); if (G.map.isBlocked(ly().x | 0, ly().y | 0)) blocked++; const now = G.flags.r43_taken | 0; if (RITE43.R.count < 26 && !fifth) { const m = T.find('_r43', 'pump7'); fifth = [+Math.hypot(ly().x - m.x, ly().y - m.y).toFixed(2), T.a(ly()).keep]; } if (RITE43.R.count < 20 && !rang) rang = Math.hypot(ka().x - V.cage[0] + 0.75, ka().y - V.cage[1] + 0.1) + 0.01; if (RITE43.R.count < 10 && !arm && T.a(ka()).keep === 'belt') arm = +Math.hypot(ka().x - ly().x, ka().y - ly().y).toFixed(2); if (now > was) { const m = T.find('_r43', 'pump' + (7 + now)); seen.push([+Math.hypot(ly().x - m.x, ly().y - m.y).toFixed(2), T.a(ly()).keep]); } }
+      out.seen = JSON.stringify(seen); out.pumps = seen.length === 4 && seen.every((s) => s[0] < 0.75 && s[1] === 'wrist') && !blocked; out.bare = PEOPLE229.dress(ka()) === 'bare';
+      const p7 = T.find('_r43', 'pump7'); out.fifth = !!fifth && fifth[1] === 'wrist' && fifth[0] < 0.75 && !!rang && rang < 0.3 && !!arm && arm < 1.2; out.fd = JSON.stringify([fifth, rang, arm]); BOOTS125.enter = boots; return out;
     });
     check(r.road && r.needle, 'the road: in white wool; the needle: she on the stool, he on his knees before her, his sleeve laced');
     check(r.pumps && r.bare, 'the sixty seconds: she is at each of the four with his wrist in her hand as he is taken, and never in a wall (' + r.seen + ')');
+
+    check(r.fifth, 'the fifth is the man with the wedding ring: she has him by the wrist as the cage goes up without him; Kaelen rings for the next, and then has her by the arm (' + r.fd + ')');
 
     // ---- the Boar
     r = await ev(() => {

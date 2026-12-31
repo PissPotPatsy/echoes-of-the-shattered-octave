@@ -2,11 +2,11 @@
 //   PREVIEW_URL=http://127.0.0.1:3971 PLAYWRIGHT_MODULE=/opt/npm-tools/node_modules/playwright node test/figs229a.test.js [part of a name]
 // Holds:
 //   1. every move of the brief has a picture, from every side, and in the sleeve; Lyra has those that her painting allows;
-//   2. the glass hand is at his chest as he stands and walks, and does not swing; the right hand does (Book One, l.608);
-//   3. each blow lands where MARKS says: the fist is at its furthest; and the three blows are three (l.1590, 1606);
+//   2. the glass hand is at his chest as he stands and walks, and does not swing; the right hand does (Book One, l.620);
+//   3. each blow lands where MARKS says: the fist is at its furthest; and the three blows are three (l.1602, 1618);
 //   4. the glass is all in one piece in every move, and nothing hangs loose in the air; no hand of his is left on his coat;
 //   5. sat and knelt he is lower, and is on the ground; down he is lowest;
-//   6. the arm: brighter with `lit`, green with her breath (l.1143), dark under the felt; nothing else of him changes;
+//   6. the arm: brighter with `lit`, green with her breath (l.1153), dark under the felt; nothing else of him changes;
 //   7. from behind he has a back: no face, no hands, no shirt;
 //   8. the same picture twice is the same.
 'use strict';

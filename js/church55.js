@@ -1,5 +1,5 @@
 // ============================================================
-//  church55 — The Church comes up the road, played (Book One ch. 7, ll. 2259–2373; ROADMAP R9 item 13).
+//  church55 — The Church comes up the road, played (Book One ch. 7, ll. 2295–2409; ROADMAP R9 item 13).
 //
 //  js/days35.js brings the Church up the Greenroot road at sunrise on Dawnday (game day 5, 06:00) with a message. If you
 //  are in Oakhaven at that hour, you are there for it instead:

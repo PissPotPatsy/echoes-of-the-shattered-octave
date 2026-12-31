@@ -448,7 +448,7 @@ function verbatim(t, lines) {
       out.toBurst = T.until(() => T.last() && /It came apart four feet in front of her\./.test(T.last().b), 4000, 0.05);
       BOOTS125.input('song', false);
       const b = T.last(); out.struck = f.ring_struck === 'kaelen' && f.coda_done === true;
-      out.burst = ['Davin Hale, singing the fourth line of the harvest home.', 'Old Tam, going up for the high note he never once reached.', 'Ada Pellow, saying', 'A boy whistling a falling fifth with too much air in it.', 'Lyra\'s own voice, whole and warm and twenty-nine years old', 'And under all of it, rising up through it as the rest came apart, her father.'].every((s) => b.b.replace(/<\/?i>/g, '').includes(s));
+      out.burst = ['Davin Hale, singing the fourth line of the harvest home.', 'Old Tam, going up for the high note he never once reached.', 'Ada Pellow, saying', 'A boy whistling a falling fifth with too much air in it.', 'Lyra\'s own voice, whole and warm and thirty-three years old', 'And under all of it, rising up through it as the rest came apart, her father.'].every((s) => b.b.replace(/<\/?i>/g, '').includes(s));
       out.notTraveller = !/Two years of Kaelen|Your own voice/.test(b.b);
       out.naming = window.__msgs.filter((t) => /^(<i>)?Tobin Ashgrove\.(<\/i>)?$/.test(t)).length === 4 && T.heard(/Twenty feet\. Fifteen\./) && T.heard(/Ten feet\./);
       out.twoVoice = T.heard(/I know it's a two-voice part," said Lyra Ashgrove\./) && T.heard(/And she sang the coda alone\./);
