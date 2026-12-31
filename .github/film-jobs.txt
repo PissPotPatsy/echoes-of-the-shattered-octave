@@ -1,0 +1,1 @@
+ls tools/dev/_job > "$OUT/l.txt"; node tools/dev/figsheet.js lyra "$OUT/lyra.png" all 0,1,2,4
