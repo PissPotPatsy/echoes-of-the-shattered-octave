@@ -94,7 +94,7 @@ const BOOTS125 = (function () {
   C('n_sheis', '"She is," said Ignatius Crane, pleased, and blessed her with two fingers, and went back up the ladder.', [3140], ['ignatius.rite.sheis']);
   C('n_fast', 'He did it fast, because slow would look wrong.', [3116]);
   C('n_moved', 'Kaelen did not move.', [3126]);
-  // ---- the Hold, part one (MS 3144-3166) and part two (3208-3240)
+  // ---- the Hold, part one (MS 3144-3166) and part two (3238-3270)
   C('h_sing', 'And Lyra Ashgrove, sitting on a stool on a platform four hundred feet under Oakhaven in a white shift with blood on the collar, began to sing.', [3152]);
   C('h_span', '"Head at one span! One span and holding!"', [3146], ['tobiah.rite.span']);
   C('h_onenote', '"One note," he said. "One law. One hand."', [3148], ['ignatius.open.onenote']);
@@ -195,7 +195,7 @@ const BOOTS125 = (function () {
   // ---------------------------------------------------------------- the heroes: their looks [PROPOSED where the book is silent]
   // skin: each hero's portrait tone (img/p_kaelen.jpg and the rest, sampled and lifted to the hands' light)
   const HEROES = {
-    kaelen: { name: 'Kaelen Vance', glass: true, skin: [176, 147, 123], sleeve: { material: 'felt', col: [96, 84, 70], cuff: [66, 56, 46] } },   // the felt sleeve (MS 3096, 646)
+    kaelen: { name: 'Kaelen Vance', glass: true, skin: [176, 147, 123], sleeve: { material: 'felt', col: [96, 84, 70], cuff: [66, 56, 46] } },   // the felt sleeve (MS 3126, 658)
     lyra: { name: 'Lyra Ashgrove', glass: false, skin: [197, 148, 106], sleeve: { material: 'linen', col: [226, 220, 204], cuff: [196, 188, 170] } },   // the white wool shift (3088, 3122)
     vane: { name: 'Captain Vane', glass: false, skin: [172, 133, 99], sleeve: { material: 'leather', col: [72, 56, 44], cuff: [48, 36, 28] } },   // his coat (1361, 1538)
     sable: { name: 'Sable', glass: false, skin: [188, 164, 146], sleeve: { material: 'linen', col: [64, 62, 66], cuff: [44, 42, 46] } },
@@ -259,14 +259,14 @@ const BOOTS125 = (function () {
   // ---- 1 · the needle: Kaelen
   DEF.needle = {
     hero: 'kaelen', she: false, map: 'rootvault',
-    // (Phase 134) on his knees at her stool (MS l. 3044): the eye three tenths of the way in from where the figure of him
+    // (Phase 134) on his knees at her stool (MS l. 3074): the eye three tenths of the way in from where the figure of him
     // stands, close enough that her throat is within reach of his hands [PROPOSED], and looking at her throat, not at the
     // floor (pitch -9) [PROPOSED]. The eye's height is not lowered: her face then sits where the hands can reach
     place() { const v = V(), k = 0.3, x = v.kaelenStool[0] + (v.stool[0] - v.kaelenStool[0]) * k, y = v.kaelenStool[1] + (v.stool[1] - v.kaelenStool[1]) * k; return { x, y, dir: Math.atan2(v.stool[1] - y, v.stool[0] - x), pitch: -9 }; },
     hide: () => [ent43('kaelen')],
     card: 'n_kneel', go: TX.kneel,
     beats: [
-      // (Phase 134) he "picked up the needle" kneeling (MS l. 3044) and kneels "with the needle in his fingers" (l. 3046):
+      // (Phase 134) he "picked up the needle" kneeling (MS l. 3074) and kneels "with the needle in his fingers" (l. 3076):
       // it is in his right hand from the first beat
       { k: 'turn', cap: ['n_turn'], dur: 5, prop: 'needle' },
       { k: 'closer', cap: ['n_closer'], dur: 4, prop: 'needle' },
@@ -615,16 +615,16 @@ const BOOTS125 = (function () {
   try { if (typeof GEARLOOK21 === 'object' && GEARLOOK21.setLookHook) GEARLOOK21.setLookHook((own) => lookFor(own)); } catch (e) { warnOnce('look hook', e); }
   const propNow = () => { if (!S.at || !handsOn() || S.bi < 0) return null; const b = defBeats()[S.bi]; if (S.at === 'names' && atLedger()) return 'ledger'; return (b && b.prop) || null; };
   // (4 Dec) Kaelen at the needle: the needle held in a pinch of his right hand (finger and thumb together), and his glass
-  // hand at her throat, "thumb along the line of the muscle" (MS 3076), until it catches "a pinch of skin ... with the
-  // glass thumb" (MS 3086). Only with hands that can pinch (pixel or sculpted). Which hand holds the needle (ruled 4 Dec):
+  // hand at her throat, "thumb along the line of the muscle" (MS 3106), until it catches "a pinch of skin ... with the
+  // glass thumb" (MS 3116). Only with hands that can pinch (pixel or sculpted). Which hand holds the needle (ruled 4 Dec):
   // the book has the glass hand pinch, so the needle is in the right.
   const NEEDLE_R = [182, 66], NEEDLE_L = [148, 70], NEEDLE_FLAT = [137, 62];   // (the flat hand's palm on the side of her neck)   // view pixels; y up from the view's foot
   // (the sculpted hands draw only in the 3D view: with them on in the classic view and the pixel hands off, nothing could
   // draw a pinch, and the ordinary hands stay)
   const pinchHands = () => { try { return (typeof PIXELHANDS110 === 'object' && !!PIXELHANDS110.pinchHand && PIXELHANDS110.on()) || (typeof SCULPTED112 === 'object' && !!SCULPTED112 && SCULPTED112.on() && typeof R3D === 'object' && !!R3D.active && R3D.active()); } catch (e) { return false; } };
-  // (Phase 134) and before it, at the "glass" beat, the glass hand "flat against the side of her neck" (MS l. 3076)
+  // (Phase 134) and before it, at the "glass" beat, the glass hand "flat against the side of her neck" (MS l. 3106)
   const flatBeat = () => S.at === 'needle' && S.beat === 'glass';
-  // (Phase 134) Kaelen kneels through the needle (MS l. 3044, "knelt down on the boards in front of her stool")
+  // (Phase 134) Kaelen kneels through the needle (MS l. 3074, "knelt down on the boards in front of her stool")
   const kneeling = () => S.at === 'needle' && S.bi >= 0;
   const atNeedle = () => S.at === 'needle' && propNow() === 'needle' && pinchHands();
   // the glass hand: ready at her throat, the thumb held off the finger, until the pinch is taken (the player holds Use);
@@ -632,7 +632,7 @@ const BOOTS125 = (function () {
   const glassPinch = () => S.beat === 'needle' || (S.beat === 'pinch' && (S.input.use || S.held > 0));
   const lowered = () => !!S.at && handsOn() && !!S.def && (S.def.pose === 'stool' || S.def.pose === 'none' || S.def.pose === 'lid' || (S.def.pose === 'rail' && S.weapon !== 'axe') || atNeedle());
   // the two fists, through the climbing hands of js/fp-hands.js (pixel or sculpted), set on the stool's edges or the rail
-  // his hands shake, and nothing steadies them (MS 3046): one view pixel, hashed; the needle and the hands that hold it alike
+  // his hands shake, and nothing steadies them (MS 3076): one view pixel, hashed; the needle and the hands that hold it alike
   function shake() {
     if (S.at !== 'needle') return [0, 0];
     const n = Math.floor(S.t * 9 + S.bi * 31); return [Math.round(hash(n) * 2 - 1), Math.round(hash(n + 977) * 2 - 1)];
@@ -674,7 +674,7 @@ const BOOTS125 = (function () {
     const pose = S.def.pose === 'rail' && S.weapon === 'axe' ? null : S.def.pose;
     if (pose !== 'stool' && pose !== 'rail' && pose !== 'lid') return;
     const VH = typeof VIEW_H === 'number' ? VIEW_H : 150, y = pose === 'rail' ? VH - 44 : VH - 34;
-    // (26 Nov) the lid: "She put her good hand flat on the lid" (MS 4518): one open hand laid flat, its palm at (x, y)
+    // (26 Nov) the lid: "She put her good hand flat on the lid" (MS 4638): one open hand laid flat, its palm at (x, y)
     const rest = pose === 'lid', at = rest ? [[1, 172, VH - 15]] : [[0, 96, y], [1, 194, y]];
     let drew = false;
     for (const [i, x, yy] of at) {
@@ -702,18 +702,18 @@ const BOOTS125 = (function () {
       const ex = NEEDLE_R[0], ey = VH - NEEDLE_R[1], tx = NEEDLE_L[0] + 6, ty = VH - NEEDLE_L[1] - 1;
       for (let i = 0; i < 34; i++) { const a = i / 33, x = ex + (tx - ex) * a, y = ey + (ty - ey) * a - Math.sin(a * Math.PI) * 5; px(ctx, i % 6 === 0 ? '#eef3f6' : '#b8c2c8', x, y, i > 29 ? 1 : 2, 1); }
       for (let i = 0; i < 22; i++) { const x = ex + 2 + i * 1.3, y = ey + 1 + i * 0.6 + i * i * 0.035 + (hash(i * 7) - 0.5); px(ctx, i % 3 ? '#b8743c' : '#d9925a', x, y, 1, 1); }
-    } else if (which === 'needle') {   // the long silver needle curved like a new moon, and the copper wire after it (MS 3040)
+    } else if (which === 'needle') {   // the long silver needle curved like a new moon, and the copper wire after it (MS 3070)
       for (let i = 0; i < 26; i++) { const a = i / 25, x = 176 + a * 34, y = VH - 58 - Math.sin(a * Math.PI) * 9; px(ctx, i % 5 === 0 ? '#e8eef2' : '#b8c2c8', x, y, 2, 1); }
       for (let i = 0; i < 30; i++) { const x = 210 + i * 1.6, y = VH - 58 + i * 0.9 + (hash(i * 7) - 0.5); px(ctx, i % 3 ? '#b8743c' : '#d9925a', x, y, 1, 1); }
-    } else if (which === 'key') {   // the tuning key (MS 3092)
+    } else if (which === 'key') {   // the tuning key (MS 3122)
       px(ctx, '#6a5230', 182, VH - 62, 16, 4); px(ctx, '#c9a050', 196, VH - 63, 3, 6); px(ctx, '#e0be70', 197, VH - 62, 1, 2); px(ctx, '#3a2a18', 182, VH - 58, 16, 1);
-    } else if (which === 'spanner') {   // a spanner, its jaw on a bolt (MS 3184)
+    } else if (which === 'spanner') {   // a spanner, its jaw on a bolt (MS 3214)
       px(ctx, '#5c6066', 196, VH - 70, 5, 26); px(ctx, '#8a9098', 197, VH - 70, 2, 26);
       px(ctx, '#5c6066', 191, VH - 78, 15, 8); px(ctx, '#1e1c1a', 196, VH - 76, 5, 4); px(ctx, '#a0a6ae', 192, VH - 78, 13, 1);
     } else if (which === 'coil') {   // the reverse-phase coil: brass, glass and hair-fine wire
       px(ctx, '#7a5a28', 186, VH - 70, 22, 14); for (let i = 0; i < 7; i++) px(ctx, i % 2 ? '#c89a4a' : '#e2b866', 187 + i * 3, VH - 70, 2, 14);
       px(ctx, '#7fe0c8', 194, VH - 74, 6, 4); px(ctx, '#d0fff0', 196, VH - 73, 2, 1);
-    } else if (which === 'ledger') {   // the Bound Ledger, open, at writing-desk height: seen only by looking down (MS 4554)
+    } else if (which === 'ledger') {   // the Bound Ledger, open, at writing-desk height: seen only by looking down (MS 4674)
       const x0 = 104, y0 = VH - 64;
       px(ctx, '#2a1e16', x0 - 3, y0 - 3, 118, 50); px(ctx, '#d8ccb0', x0, y0, 54, 44); px(ctx, '#e2d8be', x0 + 58, y0, 54, 44); px(ctx, '#4a3424', x0 + 54, y0 - 2, 4, 48);
       for (let r = 0; r < 9; r++) for (let side = 0; side < 2; side++) { const w = 30 + Math.floor(hash(r * 13 + side * 101) * 18); px(ctx, '#5a4a3a', x0 + 5 + side * 58, y0 + 5 + r * 4.4, w, 1); }
@@ -739,7 +739,7 @@ const BOOTS125 = (function () {
   // "No." in the moss (ring_sat_no, ring_sat_kind). A finished coda reads the book's way; an unfinished one starts again.
   function migrateCoda(f) {
     const reset_ = (keep) => { try { if (typeof ringReset === 'function') ringReset(keep); } catch (e) { warnOnce('ring reset', e); } };
-    if (f.coda_by_you && f.coda_done) {   // the book's order (MS 5930-5970): Kaelen told her, and her voice came back
+    if (f.coda_by_you && f.coda_done) {   // the book's order (MS 6178-6222): Kaelen told her, and her voice came back
       delete f.coda_by_you;
       if (!f.lyra_voice) f.lyra_voice = true;
       if (!f.kaelen_dw_done) f.kaelen_dw_done = true;

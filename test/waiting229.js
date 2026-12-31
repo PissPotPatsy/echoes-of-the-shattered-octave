@@ -32,6 +32,7 @@ const WAITING = {
     "because she had been ten years at sea and knew exactly",
     "\"They were given out a month before the first drill, off the census, street by street.",
     "Daughter of Lamorna and Tam Sowerby",
+    "She is in the stack behind you. This consignment. The eleventh.",
   ],
   'js/canopy146.js': [
     "something is speaking, low and thin and wavering.",

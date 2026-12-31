@@ -70,7 +70,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       G.tod = 19.05 / 24; T.step(1);
       out.nell = MEADOW49.stage() === 1 && /He said he heard you/.test(T.last().b) && T.last().c.length === 2;
       T.pick(/Run for the culvert/); const ev = T.last();
-      out.cross = MEADOW49.stage() === 2 && /grate is pushed aside/.test(ev.b) && /I'd stopped/.test(ev.b) && /Let me sing to your hands/.test(ev.b);
+      out.cross = MEADOW49.stage() === 2 && /rusted bars are bent aside/.test(ev.b) && /I'd stopped/.test(ev.b) && /Let me sing to your hands/.test(ev.b);
       T.pick(/Crawl through/);
       out.meadow = G.mapId === 'p49_meadow' && MEADOW49.stage() === 3 && /wrong side of the Hedge/.test(T.last().b) && ['lyra', 'pim', 'wearer'].every((k) => !!T.ent(k));
       const back = G.map.get(0, 11); out.shut = back.locked === 'p49_back' && !G.flags.p49_back;

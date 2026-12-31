@@ -57,7 +57,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       out.base = keep && G.maps.p59_hall.baseCount === G.maps.p59_hall.entities.length;
       return out;
     });
-    check(r.door && r.hall, 'a door in the Reading Room\'s east wall into the reed-hall (high dark beams, a fire of wind-reed)');
+    check(r.door && r.hall, 'a door in the Reading Room\'s east wall into the reed-hall (high dark beams, a fire of water-reed)');
     check(r.toOrch && r.back && r.base, 'on through the reed-hall to the orchard and back; both maps are part of the base build');
 
     // ---- the reed-hall

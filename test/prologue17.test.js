@@ -226,7 +226,7 @@ const HELPERS = () => {
       T.walk(d.x + 0.8, d.y + 1.0, 10); T.step(10);
       return { dorran: PROLOGUE17.fint('dorran'), ev: T.ev(), guard, at: [d.x, d.y] };
     });
-    ok(walk.dorran === 4 && walk.ev && walk.ev.title === 'The Grove' && /As if there were no other\./.test(walk.ev.text) && /Stones you set on the stone/.test(walk.ev.text), 'at the top of the river street the prologue ends: "The Grove. As if there were no other." (' + walk.guard + ' frames)');
+    ok(walk.dorran === 4 && walk.ev && walk.ev.title === 'The Grove' && /since Ashfall, and the name has stuck\./.test(walk.ev.text) && /Stones you set on the stone/.test(walk.ev.text), 'at the top of the river street the prologue ends: "the name has stuck." (' + walk.guard + ' frames)');
     const wait = await E(() => {
       // Dorran waits for you if you hang back (a separate check on a reset of his walk)
       const d = G.ents.find((e) => e.id === 'p17p_dorran'); const x0 = d.x, y0 = d.y;
