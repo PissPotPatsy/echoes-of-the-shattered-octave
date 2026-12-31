@@ -402,6 +402,7 @@ const MOVES203 = (() => {
       try {
         const F = figOf(e);
         if (F && onF(F) && e.kind === 'enemy') {
+          if (e.ring && Number.isFinite(face0)) e.facing = face0;   // (Phase 229) the Wearer at the ring looks at her whichever way it drifts (js/coda.js says where)
           // a foe shoved back by a blow keeps its face to the blow: the game turns a sprite to the way it moves, so every
           // knock-back showed its back for a moment, and a stagger showed it the whole time (the game does not turn a stunned foe)
           if (Number.isFinite(face0) && ax != null && (e.state === 'chase' || e.stun > 0)) {

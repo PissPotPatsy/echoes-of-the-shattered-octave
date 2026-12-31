@@ -104,7 +104,7 @@ const SCENES229 = (() => {
         if (h) return { k: 'hound', face: toward(e, h.x, h.y), once: [[0, 'between']] };
       }
       // "with Kaelen holding her by the belt so she could be seen" (l.3652): turned to her
-      if (s === 5) { const l = find('_g44', 'lyra'); return l ? { k: 'belt', face: toward(e, l.x, l.y), keep: 'belt' } : null; }
+      if (s === 5) { const l = find('_g44', 'lyra'); if (!l) return null; const d = dist(e.x, e.y, l.x, l.y) || 1, near = d > 0.46 ? [l.x + (e.x - l.x) / d * 0.45, l.y + (e.y - l.y) / d * 0.45] : null; return { k: 'belt', at: near, face: toward(near ? { x: near[0], y: near[1] } : e, l.x, l.y), keep: 'belt' }; }   // (close enough that his hand is on her belt)
       return null;
     },
 
@@ -268,7 +268,7 @@ const SCENES229 = (() => {
   const TAKES = [50, 44, 38, 32];
   function pumps(e, S, s) {
     if (s !== 6) return { k: 'after' };
-    const t = num(S.R.count), n = t <= 24 ? -1 : TAKES.concat(24).findIndex((q) => t > q - (q === 24 ? 0 : 1.6)); if (n < 0) return { k: 'done', to: [S.V.kaelenDrum[0] + 0.42, S.V.kaelenDrum[1] - 0.36], v: 1.5 };
+    const t = num(S.R.count), n = t <= 24 ? -1 : TAKES.concat(24).findIndex((q) => t > q - (q === 24 ? 0 : 1.6)); if (n < 0) return { k: 'done', to: [S.V.kaelenDrum[0] + 0.32, S.V.kaelenDrum[1] - 0.27], v: 1.5 };
     const m = find('_r43', 'pump' + (n === 4 ? 7 : 8 + n)); if (!m || (t > 57)) return { k: 'up' };
     const side = m.x < S.V.cx ? 0.55 : -0.55, to = [m.x + side, m.y + 0.05];
     return { k: 'man' + n, to, v: 1.7, face: dist(e.x, e.y, to[0], to[1]) < 0.2 ? toward(e, m.x, m.y) : null, keep: 'wrist' };

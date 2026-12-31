@@ -44,7 +44,7 @@ const PAIR229 = (() => {
     whistle: [0.8, 1.1], sing: [2.6, 1.4], breathe: 1.6, close: 1.15, waits: 1.4, drop: 0.9, behind: 1.9, dropAgain: 10,
     down: 0.9, gone: 1.5,
     RING: { comes: 1.2, from: 7.5, arrives: 0.4, stop: 0.8, side: [0.45, 0.95], yard: 0.95,
-      first: 3.7, short: 2.7, hand: [0.62, 0.22], out: 0.6, pulls: 0.45, cheek: 0.6, turns: 0.35, behind: 1, far: 1.35 },   // stopped by the Aegis: he starts sooner; how short of it he is held; where it stands, off his left arm; how long it is in coming; when he pulls; when the thing's hand comes up; how long it looks from one to the other; how far behind him its blow falls
+      first: 3.7, short: 2.7, hand: [0.44, 0.16], out: 0.6, pulls: 0.45, cheek: 0.6, turns: 0.35, behind: 1, far: 1.35 },   // stopped by the Aegis: he starts sooner; how short of it he is held; where it stands, off his left arm; how long it is in coming; when he pulls; when the thing's hand comes up; how long it looks from one to the other; how far behind him its blow falls
   };
   const TX = {
     noWay: 'Kaelen looks for a way to it, and there is none he can run.',
@@ -278,7 +278,7 @@ const PAIR229 = (() => {
     const N = B.RING, { e, a, hold: H, at, from } = R1, cl = (v) => clampN(v, 0, 1); R1.thing = [thing.x, thing.y];
     if (w > RING.opens) {   // his run, and the hand on his arm
       const u = cl((R1.w - w) / Math.max(0.01, R1.w - RING.held)); e.x = R1.x + (H[0] - R1.x) * u; e.y = R1.y + (H[1] - R1.y) * u; e.facing = Math.atan2(thing.y - e.y, thing.x - e.x);
-      const q = cl((RING.held + N.out - w) / N.out); if (q < 1) step(a, from[0], from[1], at[0], at[1], q); else { a.x = at[0]; a.y = at[1]; show(a, 'arm', 0.3); } a.facing = Math.atan2(H[1] - a.y, H[0] - a.x);
+      const q = cl((RING.held + N.out - w) / N.out); if (q < 1) step(a, from[0], from[1], at[0], at[1], q); else { a.x = at[0]; a.y = at[1]; show(a, 'arm', 0.375); } a.facing = Math.atan2(H[1] - a.y, H[0] - a.x);
       if (u >= 1 && !R1.stood) { R1.stood = true; stop(e); act(e, 'strike', { dur: 12, hold: true }); }   // (his fist drawn back, as it was when he was taken by the arm)
       if (w <= RING.held - N.pulls && !R1.pulled) { R1.pulled = true; stop(e); act(e, 'hurt', { dur: 2.6, hold: true }); }   // (slow: he stays folded, the arm out in its hand)
       if (w <= RING.held - N.cheek) thing._p19wind = true;                      // (its arms come up, and close on the air before her mouth: js/figs222.js `wind`)
@@ -294,7 +294,7 @@ const PAIR229 = (() => {
   function after(w) {
     const N = B.RING, a = R1.a, T = R1.thing, b = Math.atan2(T[1] - RING.by, T[0] - RING.bx) - N.side[1] * R1.k, x = T[0] + Math.cos(b) * N.far, y = T[1] + Math.sin(b) * N.far, at = R1.at;
     const u = clampN((RING.opens - N.turns - w) / (RING.opens - N.turns + N.behind - 0.4), 0, 1), s = (0.4 - N.behind - w) / 0.55;
-    if (u <= 0) { show(a, 'arm', 0.3 * clampN(1 - (RING.opens - w) / 0.12, 0, 1)); if (w < RING.opens - 0.12) show(a, 'stepIn', 0); } else if (u < 1) step(a, at[0], at[1], x, y, u); else { a.x = x; a.y = y; show(a, s < 0.35 ? 'stepIn' : s < 1 ? 'arm' : 'settle', s < 0.35 ? clampN(s / 0.35, 0, 1) : s < 1 ? clampN((s - 0.35) / 0.65, 0, 1) : clampN((s - 1) / 0.8, 0, 1)); }
+    if (u <= 0) { show(a, 'arm', 0.375 * clampN(1 - (RING.opens - w) / 0.12, 0, 1)); if (w < RING.opens - 0.12) show(a, 'stepIn', 0); } else if (u < 1) step(a, at[0], at[1], x, y, u); else { a.x = x; a.y = y; show(a, s < 0.35 ? 'stepIn' : s < 1 ? 'arm' : 'settle', s < 0.35 ? clampN(s / 0.35, 0, 1) : s < 1 ? clampN((s - 0.35) / 0.65, 0, 1) : clampN((s - 1) / 0.8, 0, 1)); }
     if (u > 0) a.facing = Math.atan2(T[1] - a.y, T[0] - a.x);
   }
   // behind the card the rules stand still, and it finishes its blow
