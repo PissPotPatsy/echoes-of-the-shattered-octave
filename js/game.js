@@ -321,7 +321,7 @@ function updateNarrow(dt, moving, running) {
   const an = armorNoise();
   let floor = moving ? (running ? 4.2 + an * 1.3 : 2.4 + an) : 1.0;
   // (Phase 230) Heavy Footfalls; Hedge-Step, but never so little that the Hush leans in; Keeper of the Narrow (js/paid230.js)
-  if (moving && running && PAID230.trait(p, 'heavy_foot')) floor += PAID230.B.LOUD;
+  if (moving && running && typeof PAID230 !== 'undefined' && PAID230.trait(p, 'heavy_foot')) floor += PAID230.B.LOUD;
   if (moving && p.advantages && p.advantages.hedgestep) floor = Math.max(Math.min(floor, 1.6), floor * 0.75);
   const keeper = !!(p.perks && p.perks.silentstep); if (!moving && keeper) floor = 2;
   if (G.murmurT > 0) { floor = Math.max(floor, 2.6); G.murmurT -= dt; }
@@ -1985,7 +1985,7 @@ function renderLedger() {
 function renderSongs() {
   const p = G.player;
   openModal(`<h2>Song-book</h2><button class="dfbtn small close" id="x">Close</button><p class="muted">Voice ${Math.round(p.voice)} / ${p.voiceMax}. Every song is sound, and sound is the predator's sense. Cast with F1–F${p.songs.length}.</p>
-  <table>${p.songs.map((s, i) => `<tr><td class="n">F${i + 1}</td><td><b style="color:var(--gold)">${SONGS[s].name}</b> <span class="muted">${SONGS[s].hz ? SONGS[s].hz + ' Hz' : 'under the breath'}</span><br><span class="muted">${SONGS[s].desc}</span></td><td class="n">${PAID230.songCost(SONGS[s])} voice<br>${'♪'.repeat(Math.ceil(SONGS[s].noise))}<br><button class="dfbtn small" data-s="${s}">Sing</button></td></tr>`).join('')}</table>`, 'songs');
+  <table>${p.songs.map((s, i) => `<tr><td class="n">F${i + 1}</td><td><b style="color:var(--gold)">${SONGS[s].name}</b> <span class="muted">${SONGS[s].hz ? SONGS[s].hz + ' Hz' : 'under the breath'}</span><br><span class="muted">${SONGS[s].desc}</span></td><td class="n">${typeof PAID230 !== 'undefined' ? PAID230.songCost(SONGS[s]) : SONGS[s].cost} voice<br>${'♪'.repeat(Math.ceil(SONGS[s].noise))}<br><button class="dfbtn small" data-s="${s}">Sing</button></td></tr>`).join('')}</table>`, 'songs');
   $('#x').onclick = () => { closeModal(); G.state = 'play'; };
   document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { closeModal(); G.state = 'play'; castSong(b.dataset.s); });
 }
