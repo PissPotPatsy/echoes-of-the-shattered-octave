@@ -7,6 +7,7 @@
 //   table   (no browser) read before=FILE [after=FILE] and write the tables into md=FILE, under the line MARK. What stands above
 //           the line is kept. sum=FILE also writes the cells of `before` as JSON; before= and after= take that file too
 // keys:
+//   set=EXPR  something evaluated in the page before the first fight: a number of the game tried another way (RULES88.B.BLOCK = 2)
 //   out=/home/claude/p206/d230/before.jsonl   foes=hound,golem (or all, or a list)   callings=blade,cantor (ids, js/data.js)
 //   hands=careless,careful,noparry,guard,idle   seeds=8   minutes=18   pages=2   batch=1500 (ms of work a call)
 //
@@ -17,6 +18,7 @@
 //   careful   the same, but stands to a blow that can be turned, and presses the guard for it, about a tenth of a second out either way
 //   guard     walks up with the guard button held, and lets go of it only to strike, when a blow has just gone by
 //   idle      stands still and does nothing
+//   held      (only when asked for) stands still with the guard button held, turning to face the foe
 // Everything goes in as a player's own input: keys, the look (4 radians a second at most), attack(), the guard key. All of them shoot
 // what they have as the foe comes on, take the better weapon in the hand up close, and struggle when held. NOBODY SINGS (Phase 234).
 // What a hand sees of a foe is what is drawn of it (show(e), the drawn-back arm), never its counters.
@@ -71,13 +73,17 @@ function install(how) {
     sd = 777; Math.random = dice; GFX.illustratedScreens = false; G.dead = false; CREATE.name = 'Wren Ashby'; CREATE.cls = CLASS_IDS.indexOf(id); CREATE.face = 1; CREATE.bio = BIOGRAPHY.map(() => 0);
     const at = Object.assign({}, CLASSES[CREATE.cls].attrs); for (const q of BIOGRAPHY) for (const k in q.a[0].mod) at[k] += q.a[0].mod[k];   // (what the last page of the creation does: the first answer to every question)
     CREATE.attrs = at; startGame(); document.querySelector('#btn-intro-skip').onclick({ stopPropagation() {} }); if (G.state !== 'play') throw new Error('no game began for ' + id);
-    const W = WORLD[id] = { player: JSON.stringify(Object.assign({}, G.player, { cls: 0 })), cls: G.player.cls, flags: JSON.stringify(G.flags), save: JSON.stringify(snapshotGame()) }; return W;
+    const W = WORLD[id] = { player: JSON.stringify(Object.assign({}, G.player, { cls: 0 })), cls: G.player.cls, flags: JSON.stringify(G.flags), save: '' }; { const d = snapshotGame(); for (const k in d.maps) if (k !== d.mapId) delete d.maps[k]; W.save = JSON.stringify(d); } return W;
   }
   const AT = { x: 15.5, y: 28.5 };
   function stage(s) {
     for (const id of CLASS_IDS) make(id);                          // all six, always in the same order, before the first fight
     const W = make(s.calling); timers.clear(); throwAt(s.seed, -1); Math.random = dice;
-    G.dead = false; G.state = 'play'; restoreGame(JSON.parse(W.save));
+    G.dead = false; G.state = 'play';
+    // the save is put back whole, but for the other maps: building all of them again is nine tenths of a fight's cost, and no fight goes there
+    // (`twice` plays its third time over with every map built: the same fights)
+    const maps = G.maps, _b = buildAllMaps, d = JSON.parse(W.save); if (!window.__whole) { buildAllMaps = () => maps; }
+    try { restoreGame(d); } finally { buildAllMaps = _b; }
     G.player = Object.assign(JSON.parse(W.player), { cls: W.cls }); G.flags = JSON.parse(W.flags); G.dead = false; G.state = 'play';
     const m = G.maps.clearing; m.entities.length = 0; m.baseCount = 0; m.triggers = []; m.danger = 0; loadMap('clearing', { x: AT.x, y: AT.y, dir: 0 }); m.entities.length = 0;
     G.state = 'play'; G.fadeT = 0; G.keys = {}; G.vel.x = G.vel.y = 0; G.turnV = 0; G.noise = 2; G.tod = 0.45; G.day = 1; G.openPanel = null; for (const k of ['glassLock', 'webT', 'mutedT', 'rootWard', 'murmurT', 'whistleT', 'stillT', 'hurtT', 'boreHold', 'escapeTimer', 'songFx', 'lawGrace', 'bobPhase']) G[k] = 0; G.time = 1000; G.lastStep = 0; if (G.touch) { G.touch.fx = G.touch.fy = 0; }
@@ -148,6 +154,7 @@ function install(how) {
     const reach = Math.max(0.6, (w.ranged ? Math.min(w.reach, 6) : w.reach) + (w.ranged ? 0 : 0.2)), aim = w.ranged ? 0.1 : 0.4, can = !empty && d <= reach && on < aim && G.attack.t <= 0 && !(w.ranged && !los(c.x, c.y, e.x, e.y));
     const swing = () => { if (can) { attack('slash right'); if (!w.ranged) f.swung = i; } }, come = (to) => { if (d > to && on < 0.8) legs(0, false); };
     const stand = w.ranged ? 4.5 : Math.max(0.7, reach - 0.3), hers = (e.def.reach || 1) + 0.45;
+    if (hand === 'held') { guardHeld(true); return; }
     if (hand === 'careless') { come(stand); swing(); return; }
     // ---- what he has seen, and for how long
     const see = sees(e); if (!see) f.act = null; else if (f.act !== see.k || f.actE !== e) { f.act = see.k; f.actE = e; f.act0 = i; const r = mul(f.s.seed * 7919 + i * 31 + 5), r2 = mul(f.s.seed * 104729 + i * 17 + 9), r3 = mul(f.s.seed * 1299709 + i * 13 + 3); f.react = 0.25 + 0.1 * r; f.err = 0.1 * Math.sqrt(-2 * Math.log(Math.max(1e-9, r2))) * Math.cos(2 * Math.PI * r3); }
@@ -179,7 +186,7 @@ function install(how) {
   // ---- a fight
   function start(s) {
     F = null; if (keyDown) guardKey(false); const foes = stage(s), g = GUARD.state;
-    F = { s, foes, i: 0, lost: 0, fell: 0, diedAt: null, hp0: G.player.hp, landed: 0, strikes0: STRIKE200.st.strikes, b0: g.blocked, p0: g.parried, hits: 0, plan: null, max: (s.hand === 'idle' ? 30 : 75) * 60, e: null, way: -1, trace: s.trace ? [] : null, h0: foes.map((e) => e.hp), sum: 0 }; return F;
+    F = { s, foes, i: 0, lost: 0, fell: 0, diedAt: null, hp0: G.player.hp, landed: 0, strikes0: STRIKE200.st.strikes, b0: g.blocked, p0: g.parried, hits: 0, plan: null, max: (s.hand === 'idle' || s.hand === 'held' ? 30 : 75) * 60, e: null, way: -1, trace: s.trace ? [] : null, h0: foes.map((e) => e.hp), sum: 0 }; return F;
   }
   function tick() {   // one step; true when the fight is over
     const f = F, p = G.player; throwAt(f.s.seed, f.i); count = 0; if (f.trace) sites = []; if (Math.random !== dice) Math.random = dice;
@@ -228,7 +235,7 @@ async function boot(browser, real) {
   if (!real) await page.route(/\.(mp3|ogg|wav|m4a)(\?|$)/, (r) => r.abort());
   await page.goto((process.env.PREVIEW_URL || 'http://127.0.0.1:3984') + '/index.html?nosw=1');
   await page.waitForFunction(() => typeof Engine !== 'undefined' && Engine.sprites.proctor && G.state === 'title' && !document.querySelector('#loading')?.classList.contains('on'), null, { timeout: 180000 });
-  await page.evaluate(install, real ? 'real' : 'page'); await page.evaluate(() => { BENCH230.wall = window.__wall; }); return page;
+  await page.evaluate(install, real ? 'real' : 'page'); await page.evaluate(() => { BENCH230.wall = window.__wall; }); if (A.set) console.log('set', A.set, JSON.stringify(await page.evaluate((x) => (0, eval)(x), A.set))); return page;
 }
 const launch = () => require(process.env.PLAYWRIGHT_MODULE || '/opt/npm-tools/node_modules/playwright').chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const lines = (f) => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean);
@@ -245,7 +252,7 @@ const SAMPLES = () => (A.only ? A.only.split(',').map((k) => { const q = k.split
 const same = (a, b) => a.sum === b.sum && a.lost === b.lost && a.landed === b.landed && a.s === b.s && a.won === b.won;
 const short = (r) => `won ${r.won} health lost ${r.hp} landed ${r.landed} missed ${r.missed} blocked ${r.blocked} parried ${r.parried} in ${r.s} s, all steps ${r.sum.toString(16)}`;
 async function twice() {
-  const browser = await launch(), a = await boot(browser), b = await boot(browser), L = A.only ? SAMPLES() : FOES.map((f, i) => ({ foe: f[0], calling: Object.keys(CALLINGS)[i % 6], hand: HANDS[i % 4], seed: 1 + i % 8, gear: i % 2 && i % 6 !== 3 ? 'hand' : 'all' })); let bad = 0;
+  const browser = await launch(), a = await boot(browser), b = await boot(browser); await b.evaluate(() => { window.__whole = true; }); const L = A.only ? SAMPLES() : FOES.map((f, i) => ({ foe: f[0], calling: Object.keys(CALLINGS)[i % 6], hand: HANDS[i % 4], seed: 1 + i % 8, gear: i % 2 && i % 6 !== 3 ? 'hand' : 'all' })); let bad = 0;
   const R = [await a.evaluate((L) => BENCH230.runFor(L, 1e9), L), await a.evaluate((L) => BENCH230.runFor(L, 1e9), L.slice().reverse()), await b.evaluate((L) => BENCH230.runFor(L, 1e9), L.slice(5).concat(L.slice(0, 5)))].map((q) => new Map(q.map((r) => [r.k, r])));
   for (const s of L) { const [x, y, z] = R.map((m) => m.get(keyOf(s))), ok = !x.err && same(x, y) && same(x, z); if (!ok) bad++; console.log((ok ? 'SAME ' : 'NOT THE SAME ') + x.k + '  ' + (x.err || short(x)) + (ok ? '' : '  / ' + (y.err || short(y)) + '  / ' + (z.err || short(z)))); }
   console.log([...new Set(a.errs.concat(b.errs))].slice(0, 6).join('\n')); await browser.close(); process.exitCode = bad ? 1 : 0;
