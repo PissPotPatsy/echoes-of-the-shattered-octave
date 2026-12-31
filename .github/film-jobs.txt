@@ -1,0 +1,2 @@
+DRAWS=30 node tools/dev/_job/shots229d.js "$OUT"
+node tools/dev/figsheet.js lyraS229 "$OUT/sheet.png" stand:0,singWalk0:3,cost:4,hum:0 0,1,2,4; node test/figs229b.test.js
