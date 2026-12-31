@@ -392,6 +392,8 @@ const FIGS235 = (() => {
     newFrame(); stats.asked++; const same = WARD.MOVES[m].same; if (same && same[i] != null) i = same[i]; const S = near ? wholes : halves, k = m + i + '|' + o + look, hit = S.get(k); if (hit) { S.delete(k); S.set(k, hit); return hit; }
     if (stats.made < MOST || force) { const s0 = performance.now(), d0 = E.budget(), s = E.getFrame(WARD.fig, m, i, o, force); if (s) { const out = dressed(s, look, !near); S.set(k, out); stats.made++; stats.most = Math.max(stats.most, stats.made); if (E.budget() < d0) stats.painted++; stats.ms += performance.now() - s0; if (S.size > (near ? WHOLES : HALVES)) { const [q, v] = S.entries().next().value; S.delete(q); drop(v); } return out; } }
     stats.stood++; const n = WARD.MOVES[m].n; for (const Q of near ? [wholes, halves] : [halves, wholes]) for (let d = 0; d <= n >> 1; d++) for (const j of [i - d, i + d]) for (const l of [look, 0, 1, 2]) { const v = Q.get(m + (j + n) % n + '|' + o + l); if (v) return v; }
+    if (!force) for (const turn of [1, -1, 2, -2, 3, -3, 4]) for (const Q of [halves, wholes]) for (const l of [look, 0, 1, 2]) { const v = Q.get(m + i + '|' + ((o + turn) & 7) + l); if (v) return v; }   // (for a moment, turned a little the wrong way, and not a ninth picture)
+    if (!force) for (const Q of [halves, wholes]) for (const [q, v] of Q) if (q.startsWith(m)) return v;
     return null;
   }
   // before they come in there is time: their pictures are made one a frame, whenever the frame has made nothing else
