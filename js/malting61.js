@@ -15,14 +15,18 @@
 //            me a pressing?"; Pressing Room I and Ansel Hay, eight seconds of 741 (canon). You end in the press room with
 //            her, where the core of Bettis Renn is on the west shelves (the Bettis scene is js/grove.js's, as before);
 //        (b) round to the kiln end with Vane: in by the freight door, into the press room, which is still guarded;
-//        (c) stay under the shelter and work the queue [PROPOSED as play]: tell people what is in the first room, and
-//            each one you tell walks off into the orchard (one old man will not). Tell one where the clerk can hear, or
-//            empty four places, and the clerk counts the benches and walks quickly to the front door: the bell rings
-//            early, the hall is awake and the reserve is out when you go in.
+//        (c) stay under the shelter, with the queue: tell people what is in the first room. (Phase 235) They hear you, and
+//            they stay. The book has it so (Book One ch. 19): "They had put their heads up to look at the chimney", and
+//            sat down again; Vane shouted; "Softly, sir"; one woman in the apron of the dye-works ran; forty-seven sat.
 //      In every case Sable is in the clerks' hall, so unless the clerk noticed, the hall's proctors are looking at her and
 //      not at you (canon: "every person in that building who is not physically holding a subject will come and look").
-//    * When the press is out and the bell has rung, the queue has scattered. Sable has a line for what you did to it.
-//  Nothing fails. Flags: p61 (1 front, 2 kiln, 3 queue), p61_seen, p61_told (bits), p61_noticed, p61_after.
+//    * Forty-nine on the benches, two rows, sat (js/yard235.js draws them, and plays what they do on the day). Ansel Hay is
+//      called in; forty-eight; one runs; forty-seven. They are there still when you come back.
+//  Until Phase 235 each one you told walked off into the orchard, four empty places rang the bell, and the bell scattered the
+//  rest. A save where some have walked away keeps them away (p61_told), and one where the press was already taken keeps the
+//  empty shelter, and Sable's line for it.
+//  Nothing fails. Flags: p61 (1 front, 2 kiln, 3 queue), p61_seen, p61_told (bits, old saves only), p61_noticed (the same),
+//  p61_after; y235 (1 the queue sits, 2 Vane has shouted, 3 she has run), y235_a and y235_b (whom you have told, bits).
 // ============================================================
 'use strict';
 
@@ -53,11 +57,11 @@ const MALTING61 = (function () {
   const guest = () => { try { return typeof SYNC19 !== 'undefined' && !!SYNC19.isGuest(); } catch (e) { return false; } };
 
   const YARD = 'p61_yard', W = 30, H = 18;
-  const WG_DOOR = [32, 5], MALT_WEST = [0, 11], MALT_FREIGHT = [29, 15];
+  const WG_DOOR = [32, 5], MALT_WEST = [0, 11], MALT_FREIGHT = [29, 15], ARCHIVE_STEPS = [13, 21];
   // Phase 82b: the way back to the Court is on the yard's south side (the Court's door is on its north side, so the yard
   // lies north of it); you come in at the south gate facing north, the orchard on your left and the Malting on your right
   const YARD_GATE = [11, 17], YARD_IN = { x: 11.5, y: 16.4, dir: -Math.PI / 2 };
-  const NOTICE = 4, NOTICE_DELAY = 8, HEAR = 3.0;
+  const NOTICE = 4, NOTICE_DELAY = 8, HEAR = 3.0, ROWS = [8.1, 10.8], X0 = 23.8, PITCH = 0.5;   // the two benches, along the shelter's two sides, shoulder to shoulder
 
   const TX = {
     yardName: S('The Malting: the queue-yard'),
@@ -65,6 +69,8 @@ const MALTING61 = (function () {
     toFront: S('The Malting\'s front door: RELIEF STATION NINETEEN'),
     toFreight: S('The freight door at the kiln end'),
     toYard: S('Out to the queue-yard'),
+    toKiln: S('The kiln floor'),
+    toKilnUp: S('Up the archive steps, to the kiln floor'),
     goOn: S('Go on.'),
     // the yard
     board: S('A painted board'),
@@ -116,7 +122,6 @@ const MALTING61 = (function () {
     leave: S('Leave them their place.'),
     // the clerk notices
     noticed: S('The clerk walking the line stops at an empty bench. He counts, and counts again, and then he walks, quickly, not running, up the yard to the front door. Inside the Malting the shift-bell begins to ring, and does not stop.'),
-    heard: S('The clerk walking the line has stopped. He heard that. He looks at you for one second, pleasantly, and then he walks, quickly, up the yard to the front door. Inside the Malting the shift-bell begins to ring.'),
     // after
     afterNone: S('The shelter is empty. The bell scattered the queue, and the benches stand in their rows, clean. Sable does not look at the board on her way past it.'),
     afterSome: S('The shelter is empty. Sable stops by the benches for as long as it takes to count them.<br><br>"I wrote that a clerk should walk the line every twenty minutes, telling them what would be asked," she says. "It never once occurred to me that somebody might walk it telling them the truth."'),
@@ -137,26 +142,58 @@ const MALTING61 = (function () {
     ticketGreet: S('"Coats and bundles, please, and you\'ll have a ticket. You\'ll get it all back after." He tears a ticket off the book. It has a number on it.'),
     ticketBark: S('The man at the trestle: "Coats and bundles. Thank you. Thank you."'),
     extraName: S('A person of the Reach'),
-    extraGreets: [S('They look at you, and then at the door at the head of the queue, and say nothing.'), S('"Four days," she says. "We walked four days." She says it as though somebody ought to write it down.'), S('He has green dried to the knee and a child\'s shoe tied to his bundle by its lace. He does not say whose.'), S('"Transit after, the board says. To where, do you know? Nobody knows where."')],
-    extraWarned: [S('They gather their bundle and go into the orchard, and do not look back at the board.'), S('She goes. She takes the tin cup off its chain on the way and nobody stops her.'), S('He goes, with the shoe.'), S('"Nowhere, then," he says, and goes.')],
+    heardSoft: S('The clerk walking the line has stopped beside the bench. "It\'s quite all right," he says, pleasantly, to all of them. "There\'s food after." Nobody had asked him. He goes on.'),
   };
 
   // the queue: people of the Reach, some of them Oakhaven's (js/life60-oakhaven.js) four days out of the Greening
   const Q = [
-    { key: 'ansel', name: S('Ansel Hay'), sprite: 'p60_man_a', greet: S('"Ansel Hay. I did the sluices, on the Flume." He says it the way you would practise it. "Name, age, trade. That\'s all they ask, the man said. Is it long, do you know? Only they said there\'s food after."'), warned: S('He looks at you for a long moment. "Food after," he says. "They said there was food after." Then he picks up his bundle and goes into the orchard, not quickly, the way a man goes who has nowhere to go to.'), barks: [S('Ansel Hay, to himself: "Ansel Hay. Thirty-two. The sluices."')] },
-    { key: 'dyer', name: S('The dyer\'s wife, from Oakhaven'), sprite: 'p60_wom_c', greet: S('The grey apron of a dye-works, and her hands still madder-red to the wrist. "The vats went under with the rest. Four days on the road. They say there\'s transit after."'), warned: S('"I knew," she says. "I think I knew on the road." She takes the apron off and folds it on the bench, and goes.') },
-    { key: 'hay', name: S('The hay-carter, from Oakhaven'), sprite: 'p60_man_b', greet: S('A carter\'s smock, green to the knee. "Last of the hay went green on the cart. The horse with it." He looks at the board. "Transit, it says."'), warned: S('He gets up without a word and goes, and does not look back at the board.') },
-    { key: 'carter', name: S('A carter from the Flume road'), sprite: 'townsman', greet: S('A carter\'s smock. "Wend\'s Ford, they stopped us. Soldiers, then clerks. The clerks were kinder."'), warned: S('"The clerks were kinder," he says again, and it sounds different this time. He goes.') },
-    { key: 'washer', name: S('The washerwoman, from Oakhaven'), sprite: 'townswoman', greet: S('"Clean benches. I\'ll say that for them. Clean benches and a cup on a chain."'), warned: S('"Out," she says, very quietly, the way she used to say it to the stains. "Out." And she goes.') },
-    { key: 'vettle', name: S('Vettle\'s wife, from Oakhaven'), sprite: 'p60_wom_b', greet: S('"Vettle went back for the wick-stock. I said leave it. He went back." She holds her bundle in both arms. "They\'ll have lists here. They\'ll know where people are."'), warned: S('She stands up with the bundle still in both arms. "Then he\'s better off where he is," she says, and goes.') },
-    { key: 'row', name: S('A goodwife of Cooper\'s Row'), sprite: 'townswoman', greet: S('"I swept the step the morning it came. Swept it, and then the step went green under the broom."'), warned: S('She looks at the door at the head of the queue for a long moment. Then she gets up and goes, and the bench is clean behind her.') },
-    { key: 'cooper', name: S('The cooper\'s journeyman, from Oakhaven'), sprite: 'p60_man_c', greet: S('"Barrels float. Did you know? Half the Row went down the Flume on barrels."'), warned: S('"Something that holds," he says. "Right." He goes.') },
-    { key: 'old', name: S('An old man, from Oakhaven'), sprite: 'p60_man_a', scale: 0.95, stays: true, greet: S('"Sit, if you\'re sitting. The bench is clean, at least. I\'ve sat on worse benches for longer."'), warned: S('"I know," he says. "I\'ve known since the gate. I\'m old, and my feet are done. Tell the young ones." He does not move.') },
-    { key: 'mother', name: S('A young mother, from Oakhaven'), sprite: 'p60_wom_c', greet: S('"Shh. Shh. She settled on the road. She hasn\'t made a sound in four days." She rocks the bundle anyway.'), warned: S('She is up before you finish, the bundle held tight, and into the orchard: not running, because running is noticed.') },
-    { key: 'orchard', name: S('An orchard man, from Oakhaven'), sprite: 'p60_man_a', greet: S('"Every tree on the north side went over in one night. You could hear them go. Like doors."'), warned: S('He nods once, as if you had told him the price of something, and goes.') },
-    { key: 'fuller', name: S('A fuller, from Oakhaven'), sprite: 'p60_man_c', greet: S('"Food, shelter, transit. Registration required. You go in, and you come out smaller."'), warned: S('He goes. On the bench he leaves a folded square of good thick cloth, as though somebody might need it.') },
+    { key: 'ansel', name: S('Ansel Hay'), sprite: 'p60_man_a', greet: S('"Ansel Hay. I did the sluices, on the Flume." He says it the way you would practise it. "Name, age, trade. That\'s all they ask, the man said. Is it long, do you know? Only they said there\'s food after."'), told: S('"Food after," he says. He thinks about it, politely, for some time. "Only they said there was food after."'), barks: [S('Ansel Hay, to himself: "Ansel Hay. Thirty-two. The sluices."')] },
+    { key: 'dyer', name: S('The dyer\'s wife, from Oakhaven'), sprite: 'p60_wom_c', greet: S('The grey apron of a dye-works, and her hands still madder-red to the wrist. "The vats went under with the rest. Four days on the road. They say there\'s transit after."'), told: S('"I knew," she says. "I think I knew on the road." She looks at the orchard wall, and along the bench at the others, and folds her hands in the grey apron.') },
+    { key: 'hay', name: S('The hay-carter, from Oakhaven'), sprite: 'p60_man_b', greet: S('A carter\'s smock, green to the knee. "Last of the hay went green on the cart. The horse with it." He looks at the board. "Transit, it says."'), told: S('He looks at the green on his boots. "That\'s as may be," he says. "It\'s a roof."') },
+    { key: 'carter', name: S('A carter from the Flume road'), sprite: 'townsman', greet: S('A carter\'s smock. "Wend\'s Ford, they stopped us. Soldiers, then clerks. The clerks were kinder."'), told: S('"The clerks were kinder," he says, as though that settled it.') },
+    { key: 'washer', name: S('The washerwoman, from Oakhaven'), sprite: 'townswoman', greet: S('"Clean benches. I\'ll say that for them. Clean benches and a cup on a chain."'), told: S('"Not so loud, love," she says. She is looking at the clerk.') },
+    { key: 'vettle', name: S('Vettle\'s wife, from Oakhaven'), sprite: 'p60_wom_b', greet: S('"Vettle went back for the wick-stock. I said leave it. He went back." She holds her bundle in both arms. "They\'ll have lists here. They\'ll know where people are."'), told: S('"But they\'ll have the lists," she says. "If they have the lists they\'ll know where he is."') },
+    { key: 'row', name: S('A goodwife of Cooper\'s Row'), sprite: 'townswoman', greet: S('"I swept the step the morning it came. Swept it, and then the step went green under the broom."'), told: S('She looks at the door at the head of the queue for a long moment. "We\'d lose our place," she says.') },
+    { key: 'cooper', name: S('The cooper\'s journeyman, from Oakhaven'), sprite: 'p60_man_c', greet: S('"Barrels float. Did you know? Half the Row went down the Flume on barrels."'), told: S('"You don\'t get off a barrel," he says, "because somebody on the bank says it leaks."') },
+    { key: 'old', name: S('An old man, from Oakhaven'), sprite: 'p60_man_a', scale: 0.95, stays: true, greet: S('"Sit, if you\'re sitting. The bench is clean, at least. I\'ve sat on worse benches for longer."'), told: S('"I know," he says. "I\'ve known since the gate. I\'m old, and my feet are done. Tell the young ones." He does not move.') },
+    { key: 'mother', name: S('A young mother, from Oakhaven'), sprite: 'p60_wom_c', greet: S('"Shh. Shh. She settled on the road. She hasn\'t made a sound in four days." She rocks the bundle anyway.'), told: S('"Shh," she says. It is not the child she is saying it to.') },
+    { key: 'orchard', name: S('An orchard man, from Oakhaven'), sprite: 'p60_man_a', greet: S('"Every tree on the north side went over in one night. You could hear them go. Like doors."'), told: S('He nods once, as if you had told him the price of something, and does not get up.') },
+    { key: 'fuller', name: S('A fuller, from Oakhaven'), sprite: 'p60_man_c', greet: S('"Food, shelter, transit. Registration required. You go in, and you come out smaller."'), told: S('"You go in, and you come out smaller," he says again. "I\'d worked that out. Where else is there?"') },
   ];
-  const EXTRA_SPRITES = ['p60_wom_a', 'townswoman', 'p60_man_b', 'p60_man_a', 'townswoman', 'p60_wom_b', 'p60_man_c', 'townsman'];   // he / she as their lines say
+// the rest of the benches, all [PROPOSED]: what each says, and what each says when he or she has been told. g: whose line it is
+  const LINES = [
+    { g: 'w', greet: S('"Four days," she says. "We walked four days." She says it as though somebody ought to write it down.'), told: S('"Four days," she says again. She is not going to have walked them for nothing.') },
+    { g: 'm', greet: S('He has green dried to the knee and a child\'s shoe tied to his bundle by its lace. He does not say whose.'), told: S('He puts his hand over the shoe while you are talking, and leaves it there.') },
+    { g: 'm', greet: S('"Transit after, the board says. To where, do you know? Nobody knows where."'), told: S('"Well," he says, "it\'s written up. They\'d not write it up."') },
+    { g: 'w', greet: S('She looks at you, and then at the door at the head of the queue, and says nothing.'), told: S('She lifts one hand off her bundle, palm flat, a hand\'s width, and keeps it there until you have stopped.') },
+    { g: 'm', greet: S('"I\'m after her," he says, "and she\'s after him." He has been saying it since the gate.'), told: S('"I\'m after her," he says. "You\'d best ask her."') },
+    { g: 'w', greet: S('"They took down our coats very careful," she says. "Every one with its number."'), told: S('"But they\'ve got my coat," she says.') },
+    { g: 'm', greet: S('"I had the water-cart. I\'ve told them that. They\'ll want somebody for the water, wherever it is."'), told: S('"No," he says, quite kindly. "They took my trade down. You don\'t take a man\'s trade down if you\'re not going to use him."') },
+    { g: 'w', greet: S('"Is it your first time?" she says. "It\'s mine."'), told: S('"I expect it\'s different for everybody," she says.') },
+    { g: 'm', greet: S('He is asleep, sitting up, with both hands on his bundle.'), told: S('He opens his eyes and looks at you until you have finished, and shuts them.') },
+    { g: 'w', greet: S('"My sister\'s girl went in before noon," she says. "Bright as a pin. She waved." She looks at the door. "They let them out the other side."'), told: S('"She waved," she says.') },
+    { g: 'm', greet: S('"It\'s a good shelter," he says, looking up at the canvas. "Whoever built this had thought about it."'), told: S('He goes on looking at the canvas. "Somebody\'d have said," he says.') },
+    { g: 'w', greet: S('"I don\'t like to ask," she says, "only do they do the old ones first?"'), told: S('"Oh," she says. And then, after a while, "It\'d be quick, though?"') },
+    { g: 'm', greet: S('"Name, age, trade," he says under his breath. "Name, age, trade." He has them ready.'), told: S('"Don\'t," he says. "I\'ll lose my place in it."') },
+    { g: 'w', greet: S('"The bench is dry," she says, and moves along to make room for you.'), told: S('She moves back along the bench to where she was.') },
+    { g: 'm', greet: S('"There was a hill of us at Wend\'s Ford," he says. "They picked us out. Your lot, they said, over there, in the dry."'), told: S('"We were picked," he says.') },
+    { g: 'w', greet: S('She has a loaf-tin on her knees with nothing in it. "For after," she says.'), told: S('She looks into the tin. She turns it round and sets it straight on her knees.') },
+    { g: 'c', greet: S('"We\'re not to talk," the child says, with one hand up, flat, the way it has been shown.'), told: S('"We\'re not to talk," says the child.') },
+  ];
+  // two rows of twenty-five, the head of the queue first: who sits where, by whose line (its place in LINES), m or w, and the cloth
+  const MEN = ['p60_man_a', 'p60_man_b', 'townsman', 'p60_man_c'], WOMEN = ['p60_wom_a', 'townswoman', 'p60_wom_b', 'p60_wom_c'];
+  const REST = [0, 3, 1, 2, 16, 5, 4, 7, 6, 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 3, 2, 16, 5, 8, 7, 4, 9, 6, 13, 10, 11, 12, 15, 14, 16, 3, 1];
+  // after Vane has shouted: anybody on the benches may say any of these (by where he or she sits)
+  const AFTER = [
+    { g: 'w', t: S('"Is he with you?" she says, very low. She means Vane. "Only he\'ll have them on us."') },
+    { g: 'm', t: S('"They have them every quarter," he says. "The young man said so."') },
+    { g: 'w', t: S('"We\'ve moved up," she says. "It goes quicker now."') },
+    { g: 'm', t: S('"You\'ll want to keep your voice down, sir," he says, kindly. "There\'s people waiting."') },
+    { g: 'w', t: S('"She\'ll have lost her place," she says, "that one that ran. And she was nearly at the front."') },
+    { g: 'm', t: S('He has his hand up, palm flat. He keeps it there, patiently, until you have stopped looking at him.') },
+    { g: 'c', t: S('The child looks at you over the top of somebody\'s hands.') },
+  ];
+  const AFTER_OLD = S('"He meant it kindly, your friend," says the old man, in the Narrow. "They\'re loud, where he comes from. You sit down, now, if you\'re stopping."');
 
   // ================================================================ art
   function paint() {
@@ -182,11 +219,8 @@ const MALTING61 = (function () {
     o = o || {};
     m.deco(sprite, x, y, Object.assign({ radius: o.radius == null ? 0.25 : o.radius, scale: o.scale || 1, label, use: 'p61_look', p61Look: lookText }, o));
   }
-  function seats() {   // two rows facing the front door, an aisle between
-    const out = [];
-    for (let i = 0; i < 11; i++) { out.push([23.3 - i, 8.25]); out.push([23.3 - i, 10.65]); }
-    return out;
-  }
+  // the places on the two benches, the head of the queue first in each row: one on the north bench, one on the south, and so on down
+  function seats() { const out = []; for (let k = 0; k < 25; k++) { out.push([X0 - k * PITCH, ROWS[0]]); out.push([X0 - k * PITCH, ROWS[1]]); } return out; }
   function buildYard() {
     const m = new GameMap(YARD, TX.yardName, W, H, { outdoor: true, floor: 't_cobble', floorTextures: ['t_cobble', 't_grass'], fogDist: 15, fogColor: [128, 128, 122], ambient: 0.2, music: 'wild', spawn: Object.assign({}, YARD_IN) });
     m.border('t_hedge');
@@ -212,69 +246,98 @@ const MALTING61 = (function () {
   }
   // the two doors of the existing maps that now open on the yard
   function syncDoors(maps) {
-    const wg = maps.whispergrove, mt = maps.malting;
+    const wg = maps.whispergrove, mt = maps.malting, yd = maps[YARD], K = kilnRoom(maps);
+    if (yd && K) { const c = yd.get(27, 14); if (c && c.door) c.portal = Object.assign({ map: K.id }, K.apron); }
     if (wg) { const c = wg.get(WG_DOOR[0], WG_DOOR[1]); if (c && c.door && c.portal && c.portal.map === 'malting') c.portal = { map: YARD, x: YARD_IN.x, y: YARD_IN.y, dir: YARD_IN.dir }; }
     if (mt) {
       const c = mt.get(MALT_WEST[0], MALT_WEST[1]); if (c && c.door && c.portal && c.portal.map === 'whispergrove') { c.portal = { map: YARD, x: 26.3, y: 9.5, dir: PI }; c.label = TX.toYard; }
       const fc = mt.get(MALT_FREIGHT[0], MALT_FREIGHT[1]); if (!fc || !fc.door) mt.set(MALT_FREIGHT[0], MALT_FREIGHT[1], DOOR({ portal: { map: YARD, x: 26.3, y: 14.5, dir: PI }, label: TX.toYard }));
+      // (Phase 235) between the yard and the press room there is the kiln floor; and the archive under it has its own steps up
+      if (K) {
+        const d = mt.get(MALT_FREIGHT[0], MALT_FREIGHT[1]); if (d && d.door) { d.portal = Object.assign({ map: K.id }, K.inner); d.label = TX.toKiln; }
+        const a = mt.get(ARCHIVE_STEPS[0], ARCHIVE_STEPS[1]); if (!a || !a.door) mt.set(ARCHIVE_STEPS[0], ARCHIVE_STEPS[1], DOOR({ portal: Object.assign({ map: K.id }, K.archive), label: TX.toKilnUp }));
+      }
     }
+  }
+  // the kiln floor (js/kiln235.js), if it is there: its name, and where one comes in from the yard, the press room and the archive
+  function kilnRoom(maps) {
+    try { const K = typeof KILN235 === 'object' && KILN235, id = K && K.MAP; if (!id || !maps[id]) return null; const I = K.IN || {}; return { id, apron: I.apron || { x: 7.5, y: 1.6, dir: PI / 2 }, inner: I.inner || { x: 7.5, y: 16.4, dir: -PI / 2 }, archive: I.archive || { x: 2.5, y: 16.4, dir: -PI / 2 } }; } catch (e) { warnOnce('kiln', e); return null; }
   }
   function buildMaps(maps) {
     if (!maps[YARD]) maps[YARD] = buildYard();
     syncDoors(maps);
   }
 
-  // ================================================================ the queue (people walk off through js/life60.js)
+  // ================================================================ the queue
   const told = () => Number(F().p61_told) | 0;
-  const isTold = (i) => !!(told() & (1 << i));
+  const isTold = (i) => !!(told() & (1 << i));   // (a save from before Phase 235) told then, and gone since
   const toldCount = () => { let n = 0; for (let i = 0; i < 20; i++) if (isTold(i) && !(Q[i] && Q[i].stays)) n++; return n; };
-  const queueGone = () => !!F().press_taken;
+  // whom you have told since: they stay. Two numbers of thirty bits
+  const heardMe = (i) => !!((Number(F()[i < 30 ? 'y235_a' : 'y235_b']) | 0) & (1 << (i % 30)));
+  const raid = () => { try { return typeof RAID235 === 'object' && RAID235.stage ? Number(RAID235.stage()) | 0 : 0; } catch (e) { return 0; } };
+  const told235 = () => Number(F().y235) | 0;
+  // the bell scattered the queue in the games played before Phase 235, and it stays scattered there
+  const queueGone = () => !!F().press_taken && told235() < 1 && !((Number(F().r235) | 0) > 0);
+  // everybody on the benches: [{ i, key, name, sprite, scale, g, greet, told, slot }], in the order of the bits
+  const FOLK = (() => {
+    const out = Q.map((q) => Object.assign({ g: /wom|woman/.test(q.sprite) ? 'w' : 'm' }, q)); let m = 0, w = 0;
+    REST.forEach((n, i) => { const L = LINES[n]; out.push({ key: 'x' + i, name: TX.extraName, g: L.g, sprite: L.g === 'm' ? MEN[m++ % 4] : WOMEN[w++ % 4], scale: L.g === 'c' ? 0.62 : 0.94 + 0.02 * (i % 5), greet: L.greet, told: L.told }); });
+    // Ansel Hay is at the head of the north bench, and the old man at the end of the near one, by the door
+    const order = [0, 8].concat(out.map((_, i) => i).filter((i) => i !== 0 && i !== 8)); order.forEach((i, slot) => { out[i].i = i; out[i].slot = slot; });
+    return out;
+  })();
+  // gone from the bench: walked away in an older save; Ansel Hay, called in when the raid begins (or as you watched); and the one who runs
+  function away(i) { if (FOLK[i].stays) return false; if (i < 20 && isTold(i)) return true; if (i === 0) return !!F().p61_ansel || raid() >= 1 || told235() >= 2; return FOLK[i].key === 'dyer' && told235() >= 3; }
+  const count = () => FOLK.reduce((n, p) => n + (away(p.i) ? 0 : 1), 0);
+  // where each sits now: the others move up to fill a gap
+  function seatNow(i) { const s = FOLK[i].slot, row = s & 1; let k = s >> 1; for (const p of FOLK) if (p.slot < s && (p.slot & 1) === row && away(p.i)) k--; return [X0 - k * PITCH, ROWS[row]]; }
+  const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'], TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty'];
+  const word = (n) => (n < 20 ? WORDS[Math.max(0, n)] : TENS[Math.min(5, n / 10 | 0)] + (n % 10 ? '-' + WORDS[n % 10] : ''));
   function roster() {
-    const R = [], st = seats(), all = Q.concat(EXTRA_SPRITES.map((sp, i) => ({ key: 'x' + i, name: TX.extraName, sprite: sp, greet: TX.extraGreets[i % 4], warned: TX.extraWarned[i % 4] })));
-    all.forEach((q, i) => {
-      if (i >= st.length) return;
-      const [x, y] = st[i], faceIn = y < 9.4 ? 0.35 : -0.35;   // face up the queue toward the door, a little in toward the aisle
+    const R = [], st = seats();
+    FOLK.forEach((q, i) => {
+      const [x, y] = st[q.slot], face = y < 9.4 ? PI / 2 - 0.45 : -PI / 2 + 0.45;   // across the aisle at each other, a little toward the door
       R.push({
-        key: 'q_' + q.key, name: q.name, sprite: q.sprite, scale: q.scale || 1, home: [x, y], exit: [YARD_IN.x, YARD_IN.y],
-        day: [{ from: 0, to: 24, job: 'sit', at: [x, y], face: faceIn }], greet: q.greet, barks: q.barks || [],
-        away: q.stays ? null : () => isTold(i),
+        key: 'q_' + q.key, name: q.name, sprite: q.sprite, scale: q.scale || 1, home: [x, y],
+        get exit() { return i === 0 && !isTold(0) ? [26.3, 9.5] : i === 1 && !isTold(1) ? [1.6, 7.6] : [YARD_IN.x, YARD_IN.y]; },   // in at the front door; over the orchard; or, in an older save, out at the gate
+        day: [{ from: 0, to: 24, job: 'sit', at: [x, y], face }], greet: q.greet, barks: q.barks || [],
+        away: () => away(i),
         quest: () => questFor(i, q),
       });
     });
     R.push({ key: 'q_clerk', name: TX.clerkName, sprite: 'p61_clerk', home: [12.6, 9.45], exit: [26.3, 9.5],
       day: [{ from: 0, to: 24, job: 'carry', at: [12.6, 9.45], to2: [25.6, 9.45] }], greet: TX.clerkGreet, barks: TX.clerkBarks,
       quest: () => reliefQuest(TX.clerkGreet),
-      away: () => !!F().p61_noticed || Number(F().p127_relief) === 1 });
+      away: () => !!F().p61_noticed || Number(F().p127_relief) === 1 || raid() >= 10 || told235() >= 2 });
     R.push({ key: 'q_bettis', name: TX.bettisName, sprite: 'hollow', home: [21.4, 13.9], exit: [26.3, 14.5],
       day: [{ from: 0, to: 24, job: 'carry', at: [21.4, 13.9], to2: [25.4, 15.6] }], greet: TX.bettisYard, barks: [],
       away: () => bettisIn() });
-    R.push({ key: 'q_ticket', name: TX.ticketName, sprite: 'p61_clerk', home: [25.6, 12.1], day: [{ from: 0, to: 24, job: 'sell', at: [25.6, 12.1], face: -PI / 2 }], greet: TX.ticketGreet, barks: [TX.ticketBark] });
+    R.push({ key: 'q_ticket', name: TX.ticketName, sprite: 'p61_clerk', home: [25.6, 12.1], day: [{ from: 0, to: 24, job: 'sell', at: [25.6, 12.1], face: -PI / 2 }], greet: TX.ticketGreet, get barks() { return told235() >= 1 && raid() >= 3 ? [] : [TX.ticketBark]; } });   // (he has nothing to call when the smoke is up)
     return R;
   }
   // Phase 141: the Penitent's relief on the line (the design's second landings)
   function reliefQuest(talk) { try { return typeof CALLINGS127B === 'object' ? CALLINGS127B.reliefQuest(talk) : null; } catch (e) { warnOnce('relief127b', e); return null; } }
   function questFor(i, q) {
-    if (isTold(i) || queueGone()) return null;
-    return { text: q.greet, choices: [
-      { t: TX.tell, f: () => { tellOne(i); return q.warned; } },
-      { t: TX.leave, f: () => null },
-    ] };
+    if (queueGone()) return null;
+    const leave = { t: TX.leave, f: () => null };
+    if (told235() >= 2) { if (q.key === 'old') return { text: AFTER_OLD, choices: [leave] }; const L = AFTER.filter((a) => a.g === q.g); return { text: L[(i * 7) % L.length].t, choices: [leave] }; }
+    if (heardMe(i)) return { text: q.told, choices: [leave] };
+    return { text: q.greet, choices: [{ t: TX.tell, f: () => { tellOne(i); return q.told; } }, leave] };
   }
   function tellOne(i) {
-    const f = F(); f.p61_told = told() | (1 << i);
+    const f = F(), k = i < 30 ? 'y235_a' : 'y235_b'; f[k] = (Number(f[k]) | 0) | (1 << (i % 30));
     if (!f.p61) f.p61 = 3;
-    if (Q[i] && Q[i].stays) return;
-    // within earshot of the clerk walking the line?
+    // within earshot of the clerk walking the line? He is not troubled by it: nobody has got up
     try {
       const c = G.ents.find((e) => e && e._life === 'q_clerk' && !e.hidden), me = Engine.cam;
-      if (c && !f.p61_noticed && Math.hypot(c.x - me.x, c.y - me.y) < HEAR) { pendingHeard = true; }
+      if (c && Math.hypot(c.x - me.x, c.y - me.y) < HEAR) pendingHeard = true;
     } catch (e) { warnOnce('hear', e); }
   }
   let pendingHeard = false, emptyT = 0;
-  function notice(heard) {
+  function notice() {   // (only in a save where four had already gone when it was made)
     const f = F(); if (f.p61_noticed || f.press_taken) return;
     f.p61_noticed = 1; f.malting_alarm = true;
-    say(heard ? TX.heard : TX.noticed, 'bad', 8000);
+    say(TX.noticed, 'bad', 8000);
     try { journal('main', TX.jNoticed); } catch (e) { /* none */ }
     try { Audio_.sfx.bellDie && Audio_.sfx.bellDie(); } catch (e) { /* silent */ }
   }
@@ -283,8 +346,8 @@ const MALTING61 = (function () {
     const f = F(), relief = Number(f.p127_relief);
     if (f.p61_noticed || f.press_taken) return;
     if (relief === 1 || relief === 3) { pendingHeard = false; return; }   // while he is out, nothing is noticed
-    if (pendingHeard) { pendingHeard = false; notice(true); return; }
-    if (toldCount() >= NOTICE) { emptyT += Math.min(0.1, Math.max(0, Number(dt) || 0.033)); if (emptyT >= NOTICE_DELAY) notice(false); } else emptyT = 0;
+    if (pendingHeard) { pendingHeard = false; say(TX.heardSoft, 'voice', 8000); }
+    if (toldCount() >= NOTICE) { emptyT += Math.min(0.1, Math.max(0, Number(dt) || 0.033)); if (emptyT >= NOTICE_DELAY) notice(); } else emptyT = 0;
   }
 
   // ================================================================ the Malting, as Sable leaves it
@@ -334,8 +397,8 @@ const MALTING61 = (function () {
   // ================================================================ the scenes
   function enterYard() {
     const f = F();
-    if (f.press_taken) {
-      if (!f.p61_after && f.p61_seen) {
+    if (f.press_taken) {   // (Phase 235) they sit there still, and there is nothing to say about it; an older save has its empty shelter
+      if (!f.p61_after && f.p61_seen && queueGone()) {
         f.p61_after = 1;
         const body = f.p61_noticed ? TX.afterNoticed : toldCount() > 0 ? TX.afterSome : TX.afterNone;
         if (toldCount() > 0) try { journal('main', TX.jAfter); } catch (e) { /* none */ }
@@ -360,7 +423,7 @@ const MALTING61 = (function () {
       { t: TX.notYet, f: null },
     ]);
   }
-  const anselGone = () => isTold(0);
+  const anselGone = () => isTold(0);   // (an older save, where you had sent him away)
   function front() {
     F().p61 = 1;
     showEvent(TX.hallTitle, TX.hall, [{ t: TX.goOn, f: () => showEvent(TX.deskTitle, TX.desk, [{ t: TX.withThem, f: () => pressing() }]) }]);
@@ -377,7 +440,7 @@ const MALTING61 = (function () {
   function kiln() {
     F().p61 = 2;
     try { journal('main', TX.jKiln); } catch (e) { /* none */ }
-    showEvent(TX.kilnTitle, TX.kiln, [{ t: TX.goIn, f: () => { try { loadMap('malting', { x: 28.2, y: 15.5, dir: PI }); G.state = 'play'; } catch (e) { warnOnce('kiln', e); } } }]);
+    showEvent(TX.kilnTitle, TX.kiln, [{ t: TX.goIn, f: () => { try { const K = kilnRoom(G.maps); if (K) loadMap(K.id, Object.assign({}, K.apron)); else loadMap('malting', { x: 28.2, y: 15.5, dir: PI }); G.state = 'play'; } catch (e) { warnOnce('kiln', e); } } }]);
   }
   function queueHalf() {
     F().p61 = 3;
@@ -394,6 +457,7 @@ const MALTING61 = (function () {
   let lastMap = null;
   function onLoad() {
     if (!hasG()) return;
+    if (!guest() && !F().press_taken && !F().y235 && F().part3 && G.mapId === YARD) F().y235 = 1;   // from here on the queue sits, whatever bell rings
     try { if (G.maps) syncDoors(G.maps); } catch (e) { warnOnce('doors', e); }
     // the clerk's colours are made only where a clerk walks: a new sprite part-way through a session would move the
     // others in the texture atlas and change every other map's pixels
@@ -420,6 +484,6 @@ const MALTING61 = (function () {
   }
   try { wire(); } catch (e) { console.warn('malting61 failed to wire', e); }
 
-  return { TX, TEXTS, Q, YARD, YARD_GATE, YARD_IN, bettisIn, bringBettis, seats, roster, buildYard, syncDoors, syncMalting, enterYard, planCard, front, kiln, queueHalf, tellOne, notice, toldCount, NOTICE };
+  return { LINES, REST, AFTER, FOLK, away, count, word, seatNow, heardMe, queueGone, kilnRoom, TX, TEXTS, Q, YARD, YARD_GATE, YARD_IN, bettisIn, bringBettis, seats, roster, buildYard, syncDoors, syncMalting, enterYard, planCard, front, kiln, queueHalf, tellOne, notice, toldCount, NOTICE };
 })();
 if (typeof window !== 'undefined') window.MALTING61 = MALTING61;

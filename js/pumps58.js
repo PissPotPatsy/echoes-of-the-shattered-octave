@@ -3,13 +3,12 @@
 //
 //  At the Rite (js/rite43.js) eight men are left hooked to the pumps: Edders, Ruhl, Caine, Ott, Sennet, Vey, Marrow,
 //  Hale B. On the Kestrel's beam (js/ash50.js) Kaelen cuts "8 men at the pumps — no names. FIND THEM."
-//    * THE CLUE IS THE VILLAIN'S. In the Malting's archive, the Tuning Room under the clerks' hall, the first time you come
-//      down the steps the Arbiter speaks: through your own arm if you are glassed, through Kaelen's otherwise. "The eight
-//      men at the pumps. Whisper-Grove stock, consigned to Oakhaven in the ninth month of 417, which means they will be in
-//      the carriage file in the box behind your left shoulder, third shelf, grey spine. I told you. I keep a list too."
+//    * THE CLUE IS THE VILLAIN'S. In the Malting's archive, the Tuning Room, the Arbiter speaks out of Kaelen's arm. (Phase 235)
+//      That is played now, in the room, by js/yard235.js, as the book has it (ch. 19); its last words are these: "the eight men
+//      at the pumps ... third shelf, grey spine. I told you. I keep a list too." Until then this file told it on a card.
 //    * THE GREY SPINE. A box on the third shelf. The carriage file, the manifest, and eight names. Tear the page out. Every
-//      one goes into your ledger; [PROPOSED] a man you named at the pumps has a pencil tick beside him. Kaelen thinks for a
-//      long time afterward about how easy it was.
+//      one goes into your ledger; [PROPOSED] a man you named at the pumps has a pencil tick beside him. If you do not, Kaelen
+//      does ("tore that page out and put it inside his shirt", ch. 19): taken(), called at the end of the scene.
 //  The box is transient. Flags: p58 (1 the voice heard, 2 the page torn out).
 // ============================================================
 'use strict';
@@ -23,18 +22,12 @@ const PUMPS58 = (function () {
   const warnOnce = (k, e) => { if (!warned[k]) { warned[k] = true; console.warn('pumps58: ' + k + ' failed', e); } };
   const guest = () => { try { return typeof SYNC19 !== 'undefined' && !!SYNC19.isGuest(); } catch (e) { return false; } };
 
-  const MAP = 'malting', ROOM_Y = 15.6, BOX = { x: 18.45, y: 18.25 };
+  const MAP = 'malting', BOX = { x: 18.45, y: 18.25 };
   const NAMES = ['Edders', 'Ruhl', 'Caine', 'Ott', 'Sennet', 'Vey', 'Marrow', 'Hale B.'];
   const stage = () => (hasG() ? Number(F().p58) | 0 : 0);
 
   const TX = {
     leave: S('Leave it.'),
-    voiceTitle: S('The Tuning Room'),
-    // Phase 126: the Arbiter does not speak in the traveller's arm. The party line is for "two pieces cut from the same Spire"
-    // (Series Bible l. 160), and the traveller's glass is raw seam glass (Phase 125). [PROPOSED]
-    voiceGlass: S('Halfway down the archive steps your arm goes cold to the shoulder, and goes on ringing to itself. It is not your glass anything is speaking through. Ahead of you Kaelen has stopped with his glass hand flat on the wall, and gone grey. When it is over he tells you what it said, word for word, in a voice that is not quite his.'),
-    voiceKaelen: S('Halfway down the archive steps Kaelen stops with his glass hand flat on the wall, and goes grey, and you understand that something is speaking to him through it. When it is over he tells you what it said, word for word, in a voice that is not quite his.'),
-    voice: S('"And the eight men at the pumps. Whisper-Grove stock, consigned to Oakhaven in the ninth month of 417, which means they will be in the carriage file in the box behind your left shoulder, third shelf, grey spine." A pause. "I told you. I keep a list too."<br><br>The glass goes quiet.'),
     box: S('A grey-spined box, third shelf'),
     boxLook: S('Carriage files, 417. A grey spine, on the third shelf, where he said.'),
     pageTitle: S('The carriage file'),
@@ -42,7 +35,9 @@ const PUMPS58 = (function () {
     ticks: S('Beside {0} there is a pencil tick, small and new, in no hand you know: the ones whose names were said aloud at the pumps.'),
     tear: S('Tear the page out'),
     torn: S('You tear the page out and put it inside your shirt. It was very easy. Kaelen, when he sees it, says nothing for a long time, and then: "I wrote them down. That is all it took. Somebody told me where, and I did what I was told."'),
+    his: S('Kaelen turns and pulls the grey-spined box off the third shelf and tears it open, and finds the carriage file, and the manifest, and eight names, and he tears that page out and puts it inside his shirt with the other four, and goes up the steps into the noise.'),
     jVoice: S('In the Malting\'s archive the Arbiter told us where to find the eight men at the pumps: third shelf, grey spine. "I keep a list too."'),
+    jHis: S('The eight men at the pumps: Edders, Ruhl, Caine, Ott, Sennet, Vey, Marrow, Hale B. (no relation). Kaelen tore the page out of the Office\'s carriage file. He has not said how easy it was. They are in my ledger now.'),
     jPage: S('The eight men at the pumps: Edders, Ruhl, Caine, Ott, Sennet, Vey, Marrow, Hale B. (no relation). I tore the page out of the Office\'s carriage file. They are in my ledger now.'),
     ledgerWhere: S('the pumps, at the Rite'),
   };
@@ -67,11 +62,17 @@ const PUMPS58 = (function () {
     if (stage() >= 2) { if (have) m.entities.splice(m.entities.indexOf(have), 1); return; }
     if (!have) m.entities.push({ kind: 'deco', sprite: 'p58_box', x: BOX.x, y: BOX.y, scale: 0.9, radius: 0.15, solid: false, use: 'p58_box', label: TX.box, transient: true, _decor: true, _p58: 'box' });
   }
+  // the Arbiter has said where they are (js/yard235.js, the last of what he says in the archive)
   function voice() {
-    const f = F(); if (stage() !== 0) return;
-    f.p58 = 1;
+    if (stage() !== 0) return; F().p58 = 1;
     try { journal('main', TX.jVoice); } catch (e) { /* none */ }
-    showEvent(TX.voiceTitle, (G.player.glassed ? TX.voiceGlass : TX.voiceKaelen) + '<br><br>' + TX.voice, [{ t: TX.leave, f: null }]);
+  }
+  const enter = () => { for (const n of NAMES) if (!(G.ledger || []).some((r) => r && r.name === n)) G.ledger.push({ name: n, where: TX.ledgerWhere, day: G.day }); };
+  // Kaelen has torn it out himself
+  function taken() {
+    if (!hasG() || stage() >= 2) return false; F().p58 = 2; enter();
+    try { journal('main', TX.jHis); questXp(25); } catch (e) { /* none */ }
+    stageBox(G.map); return true;
   }
   function page() {
     const f = F(); if (stage() >= 2) return;
@@ -79,19 +80,14 @@ const PUMPS58 = (function () {
     const body = TX.page + (said.length ? '<br><br>' + TX.ticks.replace('{0}', said.join(', ')) : '');
     showEvent(TX.pageTitle, body, [{ t: TX.tear, f: () => {
       f.p58 = 2;
-      for (const n of NAMES) if (!(G.ledger || []).some((r) => r && r.name === n)) G.ledger.push({ name: n, where: TX.ledgerWhere, day: G.day });
+      enter();
       try { journal('main', TX.jPage); questXp(25); } catch (e) { /* none */ }
       stageBox(G.map);
       showEvent(TX.pageTitle, TX.torn, [{ t: TX.leave, f: null }]);
     } }, { t: TX.leave, f: null }]);
   }
-  function tick() {
-    if (!hasG() || G.state !== 'play' || guest() || G.mapId !== MAP || stage() !== 0) return;
-    try { if (typeof Engine !== 'undefined' && Engine.cam && Engine.cam.y > ROOM_Y && Engine.cam.x > 10 && Engine.cam.x < 20) voice(); /* the Tuning Room, not the press room beside it */ } catch (e) { warnOnce('tick', e); }
-  }
   function wire() {
     paint();
-    if (typeof updateNarrow === 'function') { const _un = updateNarrow; updateNarrow = function () { const r = _un.apply(this, arguments); tick(); return r; }; }
     if (typeof useDeco === 'function') { const _ud = useDeco; useDeco = function (e) { try { if (e && e._p58 === 'box') { if (stage() >= 1) page(); else showEvent(TX.box, TX.boxLook, [{ t: TX.leave, f: null }]); return undefined; } } catch (err) { warnOnce('use', err); } return _ud.apply(this, arguments); }; }
     for (const fn of ['loadMap', 'restoreGame']) {
       if (typeof window[fn] !== 'function') continue;
@@ -101,6 +97,6 @@ const PUMPS58 = (function () {
   }
   try { wire(); } catch (e) { console.warn('pumps58 failed to wire', e); }
 
-  return { TX, TEXTS, NAMES, BOX, stage, voice, page, stageBox };
+  return { TX, TEXTS, NAMES, BOX, stage, voice, page, taken, stageBox };
 })();
 if (typeof window !== 'undefined') window.PUMPS58 = PUMPS58;
