@@ -99,7 +99,6 @@ const PARTNER19 = (function () {
     REVIVE_DRAIN: 1.0,        // revive progress lost per second away from them
     REVIVE_HP: 0.35,          // fraction of health a lifted traveller gets back
     WAKE_HP: 0.5,             // a partner carried to the lamp wakes with this fraction
-    BLOCK_T: 0.6, BLOCK_K: 0.5,   // the partner's block: seconds raised, damage taken off
     LEVEL_CAP: 30,            // [PROPOSED] the highest level a card may carry (Book One reaches the low teens)
     SIGN_MAX: 5,              // a birth sign's attribute bonus (calendar11 SIGN_BONUS)
     CARD_MAX: 8192, MSG_MAX: 2048, WB_MAX: 16384,      // bytes
@@ -205,7 +204,7 @@ const PARTNER19 = (function () {
   const S = {
     active: false, paused: false, pp: null, look: null, token: '', rng: null,
     map: null, x: 0, y: 0, dir: 0, feet: 0, prox: null, vx: 0, vy: 0, held: { f: 0, s: 0, run: false },
-    atkT: 0, songT: 0, blockT: 0, act: 0, actT: 0, actDur: 0, hurtT: 0, stride: 0, spd: 0,
+    atkT: 0, songT: 0, blockT: 0, guard: false, guardOn: false, guardLeft: 0, guardBroke: 0, guardSince: 99, guardEv: null, act: 0, actT: 0, actDur: 0, hurtT: 0, stride: 0, spd: 0,
     down: false, downT: 0, revive: 0,
     hostDown: false, hostDownT: 0, hostSrc: '', hostRevive: 0,
     lootTurn: 'host', earned: null, feed: [], bucket: B.BURST, lastIn: 0,
@@ -278,7 +277,7 @@ const PARTNER19 = (function () {
     const seed = opts && isNum(opts.seed) ? (opts.seed >>> 0) : hashStr(ch.token);
     S.rng = mulberry(seed || 1);
     S.active = true; S.paused = false; S.down = false; S.hostDown = false; S.revive = 0; S.hostRevive = 0;
-    S.held = { f: 0, s: 0, run: false }; S.vx = S.vy = 0; S.atkT = S.songT = S.blockT = S.actT = S.hurtT = 0; S.act = 0;
+    S.held = { f: 0, s: 0, run: false }; S.vx = S.vy = 0; S.atkT = S.songT = S.blockT = S.actT = S.hurtT = 0; S.act = 0; S.guard = S.guardOn = false; S.guardLeft = S.guardBroke = 0; S.guardSince = 99; S.guardEv = null;
     S.lootTurn = 'host'; S.earned = { xp: 0, kills: 0, gold: 0, items: {}, spent: { pellets: 0, bolts: 0 } };
     S.feed.length = 0; S.bucket = B.BURST; S.lastIn = 0; S.storyOpen = false;
     S.prox = { kind: 'p19partner', x: 0, y: 0, feet: 0 };
@@ -420,7 +419,7 @@ const PARTNER19 = (function () {
   // ================================================================ DOWNED AND REVIVE
   function partnerHurt(dmg, src) {
     const p = S.pp; if (!p || S.down) return;
-    let d = dmg; if (S.blockT > 0) d = Math.max(1, Math.round(d * (1 - B.BLOCK_K)));
+    const d = GUARD230.partnerBlow(S, dmg); if (!(d > 0)) return;   // (Phase 230) the partner's guard, by the host's own rule: parried, blocked or beaten down
     p.hp -= d; S.hurtT = 0.3; S.stats.partnerHits++;
     feed(fmt(TX.gHit, src, d), 'bad');
     if (p.hp <= 0) partnerDown(src);
@@ -607,8 +606,11 @@ const PARTNER19 = (function () {
       }
       case 'look': if (!isNum(cmd.dir)) return refuse('range'); if (!S.down) S.dir = normAng(cmd.dir); return { ok: true };
       case 'turn': if (!isNum(cmd.d) || Math.abs(cmd.d) > Math.PI) return refuse('range'); if (!S.down) S.dir = normAng(S.dir + cmd.d); return { ok: true };
-      case 'attack': { if (cmd.label != null && !own(POSE, cmd.label)) return refuse('range'); return partnerAttack(cmd.label || 'slash right'); }
-      case 'block': if (S.down) return refuse('down'); S.blockT = B.BLOCK_T; setAct(9, B.BLOCK_T); return { ok: true };
+      case 'attack': { if (cmd.label != null && !own(POSE, cmd.label)) return refuse('range'); if (GUARD230.broken('guest') || (S.guard && S.guardOn)) return refuse('guard'); const r = partnerAttack(cmd.label || 'slash right'); if (r && r.ok) { S.guard = false; S.blockT = 0; } return r; }
+      case 'block':                                       // (Phase 230) on: true held, false let go, neither a tap; quiet: up again, which is no parry
+        if (cmd.on != null && typeof cmd.on !== 'boolean') return refuse('range');
+        if (S.down) return refuse('down');
+        return GUARD230.partnerPress(S, cmd.on, cmd.quiet === true) ? { ok: true } : refuse('winded');
       case 'song': if (typeof cmd.id !== 'string') return refuse('range'); return partnerSong(cmd.id);
       case 'weapon': { const i = cmd.i; if (!Number.isInteger(i) || i < 0 || i >= S.pp.weapons.length) return refuse('range'); S.pp.weapon = i; lookFor(); return { ok: true }; }
       case 'use': case 'revive': return { ok: true };   // lifting someone is standing beside them; nothing else is the guest's to use
@@ -622,13 +624,17 @@ const PARTNER19 = (function () {
     if (S.map !== G.mapId) placeBehindHost();   // "come with me": the partner is always on the host's map
     for (const k of ['atkT', 'songT', 'blockT', 'actT', 'hurtT']) if (S[k] > 0) S[k] = Math.max(0, S[k] - dt);
     if (S.actT <= 0) S.act = 0;
+    GUARD230.partnerTick(S, dt);
     const p = S.pp; p.voice = Math.min(p.voiceMax, p.voice + dt * 0.08);
     let spd = 0;
     const ext = S.ext && (performance.now() - S.ext.at) < B.POSE_HOLD_MS;
-    if (ext) spd = S.down ? 0 : S.ext.spd;            // SYNC moves the partner (setPose): its gait comes with the pose
+    if (ext) {                                        // SYNC moves the partner (setPose): its gait comes with the pose
+      spd = S.down ? 0 : S.ext.spd;
+      if (!S.down && !S.guard && spd < 0.2) p.fat = Math.min(p.fatMax, p.fat + dt * 2);   // (Phase 230) standing, its breath comes back, as yours does: it never did here, and a guard now needs it
+    }
     else if (!S.down) {
-      const h = S.held, run = h.run && p.fat > 0;
-      const sp = (2.6 + p.attrs.Speed / 60) * (run ? 1.7 : 1);
+      const h = S.held, run = h.run && p.fat > 0 && !S.guard;
+      const sp = (2.6 + p.attrs.Speed / 60) * (run ? 1.7 : 1) * GUARD230.pace('guest');
       let f = h.f, s = h.s, mag = Math.hypot(f, s); if (mag > 1) { f /= mag; s /= mag; mag = 1; }
       const cs = Math.cos(S.dir), sn = Math.sin(S.dir);
       const wx = (cs * f - sn * s) * sp, wy = (sn * f + cs * s) * sp, bl = 1 - Math.exp(-(mag > 0.05 ? 15 : 22) * dt);
@@ -640,7 +646,7 @@ const PARTNER19 = (function () {
         S.x = S.prox.x; S.y = S.prox.y; S.feet = groundAt(S.x, S.y); syncProx();
         spd = Math.hypot(S.x - x0, S.y - y0) / Math.max(dt, 1e-4);
       }
-      if (run && mag > 0.05) p.fat = Math.max(0, p.fat - dt * 3); else p.fat = Math.min(p.fatMax, p.fat + dt * 2);
+      if (run && mag > 0.05) p.fat = Math.max(0, p.fat - dt * 3); else if (!S.guard) p.fat = Math.min(p.fatMax, p.fat + dt * 2);
     }
     S.spd = spd; S.stride += spd * dt;
     tickDowns(dt);
@@ -1375,6 +1381,7 @@ const PARTNER19 = (function () {
     const p = S.pp;
     return { name: p.name, cls: p.cls.id, face: p.face, map: S.map, x: +S.x.toFixed(3), y: +S.y.toFixed(3), dir: +S.dir.toFixed(3), hp: Math.max(0, Math.ceil(p.hp)), hpMax: p.hpMax,
       voice: Math.floor(p.voice), voiceMax: p.voiceMax, lvl: p.level, xp: p.xp, down: S.down, downLeft: S.down ? Math.max(0, +S.downT.toFixed(1)) : 0, revive: +(S.revive / B.REVIVE_TIME).toFixed(2),
+      fat: Math.floor(p.fat), fatMax: p.fatMax, guard: S.guardEv || undefined,   // (Phase 230) what a guard needs, and what came of it: [count, 1 parried 2 blocked 3 beaten down, x, y]
       act: S.act, weapon: p.weapons[p.weapon], loot: S.lootTurn, xpEarned: S.earned.xp, paused: S.paused };
   }
   function hostState() {
