@@ -1,8 +1,8 @@
 // PREVIEW_URL=http://127.0.0.1:4074 PLAYWRIGHT_MODULE=/opt/node-tools/node_modules/playwright node test/rope45.test.js
 // Grab the Line, played (Book One ch. 12; ROADMAP R9 item 2): the line over the North Gate; up to the drum or down at the
 // foot of it with the Governor; hauling on the beat while Vane counts them onto the deck (4, 8, 11, "I can count", 13, 15);
-// eighteen: the canopy's voices, the jitter through the old man (his hands stay on the knot), over the rail (you, or
-// Kaelen); twenty-one; Lyra up with the last four before the last (Lissa and Tobiah among them, so ch. 13 holds); the last
+// fifteen: the canopy's voices, the jitter through the old man (his hands stay on the knot), over the rail (you, or
+// Kaelen); eighteen; Lyra up with the last four before the last (Lissa and Tobiah among them, so ch. 13 holds); the last
 // load with Aldric at the bottom; the count one to ten; the Echo if you hold the drum at ten; the cut; the rope that
 // hangs; the end card; the deck's ladder shut during the scene; a save mid-haul; voices; French; no page errors.
 'use strict';
@@ -100,27 +100,27 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     check(drum.slip && drum.good && drum.four, 'haul on the beat: on it the line comes up a knot, off it the load swings; three hauls to a load and Vane counts "Four."');
     check(drum.order.every((i, k, a) => i >= 0 && (k === 0 || i > a[k - 1])) && drum.crowd, 'Vane counts them onto the deck as the book has it: four, eight, eleven, "Captain—" "I can count.", thirteen, fifteen; the deck fills, the children in the middle');
 
-    // ---- 3 · eighteen: the jitter; Kaelen takes it (you were too slow)
+    // ---- 3 · fifteen: the jitter; Kaelen takes it (you were too slow)
     const ei = await page.evaluate(() => {
       const out = {}, f = G.flags;
-      const c = T.last(); out.card = /At eighteen/.test(c.t) && /goes through him/.test(c.b) && /His hands stay on the rope/.test(c.b);
+      const c = T.last(); out.card = /At fifteen/.test(c.t) && /goes through him/.test(c.b) && /nothing about his heart/.test(c.b) && /His hands stay on the rope/.test(c.b);
       out.canopy = T.heard(/lambs and dusk/) && G.ledger.some((r) => /old man on the rope/.test(r.name));
       T.first(); out.jitter = !!T.ent('jitter') && ROPE45.stage() === 3;
       T.at(16 + 21, 14 + 5); T.step(90, 0.1); out.dbg = { st: ROPE45.stage(), j: f.r45_jitter, jt: ROPE45.R.jitterT, ev: (T.last() || {}).t, map: G.mapId, hp: G.player.hp, state: G.state };
       const k = T.last(); out.kaelen = f.r45_jitter === 'kaelen' && /Kaelen Vance comes over the port rail/.test(k.b) && /Get them up!/.test(k.b);
-      T.first(); out.three = /Twenty-one\./.test(T.last().b) && /Look at the trees/.test(T.last().b);
+      T.first(); out.three = f.r45_count === 18 && /Eighteen\./.test(T.last().b) && /Look at the trees/.test(T.last().b);
       T.first(); const l = T.last(); out.lyra = /The last four before the last/.test(l.t) && /Lissa Merrow roped under the arms/.test(l.b) && /Tobiah Marsh with his charts/.test(l.b) && /They're coming/.test(l.b) && !!T.ent('lyra');
-      T.first(); const ll = T.last(); out.last = /dye-works apron/.test(ll.b) && /two carters/.test(ll.b) && /Governor's chain/.test(ll.b) && /Take her up/.test(ll.b) && /The rope snags/.test(ll.b) && !/bandaged stumps|charts stuffed/.test(ll.b);
-      out.vo = ['kaelen.rope.getthemup', 'engineer.rope.down', 'kaelen.rope.iknow', 'vane.rope.takeup'].every((id) => window.__vo.includes(id));
+      T.first(); const ll = T.last(); out.last = /dye-works apron/.test(ll.b) && /two carters/.test(ll.b) && /Tansy/.test(ll.b) && f.r45_count === 22 && /Governor's chain/.test(ll.b) && /Take her up/.test(ll.b) && /The rope snags/.test(ll.b) && !/bandaged stumps|charts stuffed/.test(ll.b);
+      out.vo = ['kaelen.rope.getthemup', 'kaelen.rope.iknow', 'vane.rope.takeup'].every((id) => window.__vo.includes(id));
       return out;
     });
     if (process.env.DEBUG) console.log('ei', JSON.stringify(ei));
-    check(ei.card && ei.canopy && ei.jitter, 'eighteen: the canopy\'s voices; the jitter goes through the old man at the bottom and his hands stay on the knot (into the ledger); it comes up for the rail');
-    check(ei.kaelen && ei.three, 'too slow and Kaelen comes over the port rail and takes it out of the air (canon): "Get them up!" Three up; twenty-one; "Look at the trees, Captain"');
+    check(ei.card && ei.canopy && ei.jitter, 'at fifteen: the canopy\'s voices; the jitter goes through the old man at the bottom and his hands stay on the knot (into the ledger); it comes up for the rail');
+    check(ei.kaelen && ei.three, 'too slow and Kaelen comes over the port rail and takes it out of the air (canon): "Get them up!" Three up; eighteen; "Look at the trees, Captain"');
     check(ei.lyra && ei.last && ei.vo, 'Lyra comes up with the last four before the last (Lissa and Tobiah with her, so ch. 13 holds) and cannot make a sound; the last load is the dye-works woman, two carters, a screaming woman and the Governor; "Take her up."; the rope snags');
 
     // ---- 5 · the count (Phase 125b, taught: played in Vane's boots, js/boots125.js; holding the drum at ten and its Echo
-    // are gone, because nothing lets the line stay (MS 3772-3774); a cut that does not come by ten is the grey slip, back to nine)
+    // are gone, because nothing lets the line stay (MS 3890-3892); a cut that does not come by ten is the grey slip, back to nine)
     const count = await page.evaluate(async () => {
       const out = {}, f = G.flags;
       window.__msgs.length = 0; T.first(); out.stage = ROPE45.stage() === 5 && BOOTS125.active() === 'rope'; T.first();
@@ -158,9 +158,9 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       T.reset(); f = G.flags; ROPE45.begin(); T.pick(/Stay at the foot/);
       out.staged = G.mapId === 'oakhaven' && !!T.ent('aldric') && !!T.ent('queue0') && T.heard(/Put them on the knots/);
       useDeco(T.ent('queue0')); useDeco(T.ent('queue1')); useDeco(T.ent('queue2'));
-      out.four = f.r45_count === 4 && T.heard(/From up at the rail, Vane, counting them onto the deck: "Four\."/);
+      out.four = f.r45_count === 4 && T.heard(/From the rail, Vane, counting them onto the deck: "Four\."/);
       let n = 0; while (ROPE45.stage() === 1 && n < 900) { T.step(1, 0.1); n++; }
-      const c = T.last(); out.eighteen = /At eighteen/.test(c.t) && /They fall at your feet/.test(c.b) && /white-hot wick/.test(c.b);
+      const c = T.last(); out.eighteen = /At fifteen/.test(c.t) && /They fall at your feet/.test(c.b) && /white-hot wick/.test(c.b);
       T.first(); const l = T.last();
       out.up = G.mapId === ROPE45.DECK && /puts your hands on the knot under hers/.test(l.b) && !/Up with her/.test(l.b) && !window.__vo.includes('aldric.rope.you');
       T.first(); T.first(); T.first();   // (Phase 125b, taught) the count in Vane's boots: the axe at five, the cut at ten
@@ -180,7 +180,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
       return out;
     });
     if (process.env.DEBUG) console.log('foot', JSON.stringify(foot));
-    check(foot.staged && foot.four && foot.eighteen, 'stay at the foot of the line: put them on the knots with Aldric; the count from up at the rail; at eighteen the old man\'s hands fall at your feet, and Kaelen\'s light on the rail');
+    check(foot.staged && foot.four && foot.eighteen, 'stay at the foot of the line: put them on the knots with Aldric; the count from the rail; at fifteen the old man\'s hands fall at your feet, and Kaelen\'s light on the rail');
     check(foot.up && foot.noEcho && foot.end, 'Aldric puts your hands on the knot under Lyra\'s, wordless; the count in Vane\'s boots; the end card says you loaded with him');
     check(foot.saved && foot.you, 'a save at the drum keeps you aboard, staged once; hold the jitter at the rail yourself and Kaelen still takes it out of the air, as the book has it');
 

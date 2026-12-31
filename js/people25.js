@@ -95,32 +95,7 @@
     },
   });
 
-  // ---------------------------------------------------------------- Lyra
-  // The companion: red hair in a braid, a green shawl over a brown dress, the hands clasped at the
-  // waist. Attack (she has the frames): the hands raised (a1) and thrown forward (a2).
-  SP.lyra = humanoid({
-    W: 100, axT: 48, knee: 112, hip: 96,
-    patches: { cloth: [20, 110, 12, 24], shawl: [10, 46, 8, 14], hair: [15, 8, 6, 12], sleeve: [8, 60, 8, 14] },
-    sil: [[[18, 0], [36, 0], [44, 30], [50, 60], [48, 100], [52, 150], [4, 150], [6, 100], [4, 60], [10, 30]]],
-    lift: [{ poly: [[[22, 46], [34, 46], [34, 60], [22, 60]]], pt: 'shawl', tol: 70 }],
-    body: { mask: [[[0, 30], [53, 30], [53, 150], [0, 150]]], depth: (y, al) => (y < 80 ? al * 0.66 : al * 0.62), fwd: y => (y > 120 ? 1 : 0) },
-    head: { mask: [[[10, 0], [44, 0], [44, 30], [10, 30]]], depth: (y, al) => al * 1.0, fwd: y => (y < 10 ? -2 : 0) },
-    cuts: {
-      hands: [[[[22, 46], [34, 46], [34, 60], [22, 60]]], [28, 48]],
-      bootR: [[[[12, 150], [27, 150], [27, 160], [12, 160]]], [19, 151]],
-      bootL: [[[[27, 150], [42, 150], [42, 160], [27, 160]]], [34, 151]],
-    },
-    legs(x) { stride(x, x.S.cut.bootR, x.S.cut.bootL, -7, 7, 151, 5); },
-    back(B, S) {
-      paintOut(B, [[[14, 2], [40, 2], [40, 30], [14, 30]]], S.pt.hair, { grain: 0.3, smooth: 40 });
-      paintOut(B, [[[18, 32], [36, 32], [36, 80], [18, 80]]], S.pt.shawl, { grain: 0.4, smooth: 60 });
-    },
-    dress(x) {
-      const { C, S, th, axT } = x;
-      const at = !x.atk ? { f: 8, l: 0, y: x.row(46) } : x.atk === 1 ? { f: 6, l: 0, y: x.row(34) } : { f: 20, l: 0, y: x.row(50) };
-      drawCut(C, S.cut.hands, th, axT, at.f, at.l, at.y, 0, { dz: x.front + 2, mirror: x.back, shade: x.back ? 0.85 : 1, id: 30 });
-    },
-  });
+  // (Phase 229: Lyra had a rig here, cut from the painting she was given at first. Hers is js/figs229b.js now)
 
   // ---------------------------------------------------------------- townsman
   // A working man of Oakhaven: a cap, a pale shirt with the sleeves rolled, a leather apron, boots.

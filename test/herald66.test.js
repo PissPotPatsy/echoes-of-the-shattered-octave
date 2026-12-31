@@ -156,7 +156,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       T.at(HERALD66.CRATES[0] + 0.5, HERALD66.CRATES[1] + 0.8); T.step(2, 0.05);
       out.vane = T.heard(/with his hand flat on the third one/) && f.h66_vane === true;
       window.__ev.length = 0; useDeco(T.ent('beam')); c = T.last();
-      out.list = !!c && /Not yet/.test(c.t) && /read his own list on the beam/.test(c.b) && /<i>Tamsin Reed<\/i>/.test(c.b) && /Tam — \(no surname\. ASK\.\)/.test(c.b) && /<i>Halder Wick<\/i>/.test(c.b) && /Coralie/.test(c.b) && /Somebody has to hold it/.test(c.b) && /<i>Not yet\.<\/i>/.test(c.b);
+      out.list = !!c && /Not yet/.test(c.t) && /read his own list on the beam/.test(c.b) && /<i>Tamsin Reed<\/i>/.test(c.b) && /Tam — \(no surname\. ASK\.\)/.test(c.b) && /<i>Halder Wick<\/i>/.test(c.b) && /<i>Joan Loveday\. Esau Lidgett\. Harrow, at the gate\.<\/i><br><i>Halder Wick/.test(c.b) && /Coralie/.test(c.b) && /Somebody has to hold it/.test(c.b) && /<i>Not yet\.<\/i>/.test(c.b);
       T.first();
       out.ended = G.state === 'ending' && HERALD66.stage() === 10 && !T.npc('kaelen_dw').hidden && !T.npc('vane_dw').hidden && !T.ent('kaelen') && !T.ent('vane');
       const txt = document.querySelector('#ending-text').textContent;

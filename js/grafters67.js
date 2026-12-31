@@ -1,5 +1,5 @@
 // ============================================================
-//  grafters67 — The Grafters' Rootday round (ROADMAP R9 #22; Story Brainstorm #22; Book One ch. 3, "Burl", ll. 939–1081).
+//  grafters67 — The Grafters' Rootday round (ROADMAP R9 #22; Story Brainstorm #22; Book One ch. 3, "Burl", ll. 949–1091).
 //
 //  js/hollow30.js already brings the white wagon into the Hollow on Rootday morning (game day 1, 08:00–14:00): the felted
 //  horses, the brazier in its cage, three masked Grafters and a Legionnaire. This module plays the round the book walks
@@ -57,7 +57,7 @@ const GRAFT67 = (function () {
     const v = CARD_VO && CARD_VO.find(([t]) => String(body).startsWith(t)); if (v) seq(v[1]);
   };
 
-  // ================================================================ the words (Book One ch. 3, ll. 939–1081)
+  // ================================================================ the words (Book One ch. 3, ll. 949–1091)
   const TX = {
     goOn: S('Go on.'),
     // 1 the wagon
@@ -78,7 +78,7 @@ const GRAFT67 = (function () {
     hobFoot: S('Hold the foot still for the saw'),
     hobWatch: S('Watch'),
     hobAway: S('Look away'),
-    // Phase 126 (js/callings126.js): a Cantor who still has a voice, at Hob's step [PROPOSED; MS 364, 977, 1039]
+    // Phase 126 (js/callings126.js): a Cantor who still has a voice, at Hob's step [PROPOSED; MS 374, 987, 1049]
     hobDidHum: S('You take his big hands in yours and hum the Root note into them, low, in the Narrow: the note for wounds that need closing. Lyra, at his other ear, breathes it with you without a sound. He holds on. Afterward you have less voice than you came with. Every mending borrows.'),
     hob2: S('Lyra holds his head against her shoulder while they do it. The hush-saw is a fine-toothed thing with a felted grip and a blade so thin it flexes, and it goes through the wooden toes with a sound like someone whispering <i>shh</i> into a pillow. The sap-iron comes after, from the brazier, and that is the only true sound of the morning: a small sharp hiss, and the smell, green and scorched. Hob\'s whole body goes rigid against her, his mouth wide open, perfectly silent, his fingers digging into her back.<br><br>She cannot hum to him. She has nothing to hum with. She presses her lips to his hair and breathes the Root note, soundless, only air in the shape of the note, and she does not know whether he can feel it.'),
     hobDidHand: S('You hold his hand. He grips it hard enough that you will find the marks tonight.'),

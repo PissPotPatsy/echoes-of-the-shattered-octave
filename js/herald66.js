@@ -72,7 +72,7 @@ const HERALD66 = (function () {
   };
   const P = (...parts) => parts.filter(Boolean).join('<br><br>');
 
-  // ================================================================ the words (Book One ch. 24, ll. 6159–6371)
+  // ================================================================ the words (Book One ch. 24, ll. 6449–6668)
   const TX = {
     // 0 the column
     kaelenKeel: S('He is sitting on the keel-block in the grey light with the string and the knots.'),
@@ -98,8 +98,8 @@ const HERALD66 = (function () {
     // 1 the writ
     writTitle: S('The writ'),
     w1: S('He was about twenty-five, and he had walked nine miles through the Spectral Woods at night alone to do this, which told you something about the Arbiterium\'s training or about what they had on him.'),
-    w1ring: S('He stood in the middle of the clearing in a white herald\'s tabard with the scales on the breast, holding a staff with a white rag knotted to it, with a nine-foot Office automaton eleven feet away and a skyship crew around him in a loose and extremely unfriendly ring, and he read from a sheet with a black ribbon and the ink hardly dry, in a clear carrying voice, and his hands shook the entire time and he did not let it get into his reading, and Kaelen found that he respected him enormously. The words had come down the chime to the Malting in the night, he said, and he had been told where to walk before anybody at the Malting knew there was a ship there.'),
-    w1ringNo: S('He stood in the middle of the clearing in a white herald\'s tabard with the scales on the breast, holding a staff with a white rag knotted to it, with a skyship crew around him in a loose and extremely unfriendly ring, and he read from a sheet with a black ribbon and the ink hardly dry, in a clear carrying voice, and his hands shook the entire time and he did not let it get into his reading, and Kaelen found that he respected him enormously. The words had come down the chime to the Malting in the night, he said, and he had been told where to walk before anybody at the Malting knew there was a ship there.'),
+    w1ring: S('He stood in the middle of the clearing in a white herald\'s tabard with the scales on the breast, holding a staff with a white rag knotted to it, with a nine-foot Office automaton eleven feet away and a skyship crew around him in a loose and extremely unfriendly ring, and he read from a sheet with a black ribbon and the ink hardly dry, in a clear carrying voice, and his hands shook the entire time and he did not let it get into his reading, and Kaelen found that he respected him enormously. The words had come down the chime to the Malting in the night, he said, and he had been told where to walk before anybody at the Malting knew there was a ship there.<br><br>Kaelen\'s hand went to the seam at his shoulder.'),
+    w1ringNo: S('He stood in the middle of the clearing in a white herald\'s tabard with the scales on the breast, holding a staff with a white rag knotted to it, with a skyship crew around him in a loose and extremely unfriendly ring, and he read from a sheet with a black ribbon and the ink hardly dry, in a clear carrying voice, and his hands shook the entire time and he did not let it get into his reading, and Kaelen found that he respected him enormously. The words had come down the chime to the Malting in the night, he said, and he had been told where to walk before anybody at the Malting knew there was a ship there.<br><br>Kaelen\'s hand went to the seam at his shoulder.'),
     writ1: S('<i>"By the Arbiterium of the Iron Synod, under the hand of the Supreme Arbiter, at the Organum, the seventeenth day of Leaffall, 419.</i>'),
     writ2: S('<i>"Be it known: the persons styled Kaelen Vance, late Chief Resonant Engineer, badge four-oh-eight-A; Lyra Ashgrove, Cantor, of Oakhaven; the carrier styled Vane, of registry OK-114; and the scribe styled Sable, formerly of the Office of the Catalogue — are declared Dissonant. Their goods are forfeit. Their testimony is void in any court of the Synod. The Church of the Pure Note has entered a claim upon the Cantor, which claim the Arbiterium has stayed, for now."</i>'),
     hetty: S('Hetty Bram said something short under her breath. The herald did not look up.'),
@@ -125,7 +125,7 @@ const HERALD66 = (function () {
     t1b: S('"No, it\'s wonderful. It\'s the best one yet."'),
     t1voice: S('Her voice was still a ruin; it made everything she said sound as though it had been dragged over gravel, which suited her this morning.'),
     t1slate: S('She had no voice for it; she wrote it on her slate, fast, and held it up to him, and the chalk squealed, which suited her this morning.'),
-    t1c: S('"Nineteen days ago you were going to go down a shaft on your own and break a bore with your hands. Then you were going to sign a paper so the Hollow wouldn\'t burn. Now you\'re going to walk into the Organum and lie down on a table for the man who used you, and every single time, Kaelen, every single time, the plan is <i>only Kaelen goes into the dark</i>."'),
+    t1c: S('"Sixteen days ago you were going to go down a shaft on your own and break a bore with your hands. Then you were going to sign a paper so the Hollow wouldn\'t burn. Now you\'re going to walk into the Organum and lie down on a table for the man who used you, and every single time, Kaelen, every single time, the plan is <i>only Kaelen goes into the dark</i>."'),
     t1d: S('"It\'s twenty-one people off this ship and out of a war."<br><br>"It\'s four hundred and thirty-two people into a furnace!" She pointed back through the trees. "<i>Proper disposition.</i> You heard it. Say what it means."<br><br>He said it, because she was right and because she had earned it. "It means they go back into Legionnaires."'),
     annet: S('"And Annet Sowerby is in the third crate," said Lyra.'),
     chTake: S('"Take it, Kaelen."'),
@@ -141,8 +141,8 @@ const HERALD66 = (function () {
     echoBack: S('You are back under the trees, twenty yards from the clearing, and nobody has answered the herald yet.'),
     // 4 the others
     othersTitle: S('A bad trade'),
-    o1: S('The others came up, because of course they did.<br><br>"I\'d like to put one thing in," said Vane. He had his hands in his pockets. "I\'ve been thinking about it since the herald started, which is longer than I usually think about anything. Nine days, he said. That\'s a column on the Tramway with a Justiciar at the head of it, and they\'ll be at this clearing on Driftday, and the Kestrel can\'t fly on three tanks."<br><br>"I know."<br><br>"Which means the choice isn\'t <i>Kaelen goes in or nobody goes in</i>. It\'s <i>Kaelen goes in and buys us nine days we\'d have had anyway</i>, because that writ already told us where they are and how fast." He shrugged. "It\'s a bad trade, that\'s all I\'m saying. I\'ve made a career of bad trades and that one\'s bad."'),
-    o2: S('"He also told us something else," said Sable.<br><br>She had the Ledger open and she was looking at it the way she looked at a page that had something wrong with the ruling.<br><br>"Think about the terms. Amnesty for the Cantor, transit for twenty-one farmers, registration waived — the Registrar-General would never waive registration; it is the only thing he has — and the cores returned, which the Catalogue would demand anyway. All of that is small." She looked up. "And the thing he is buying with it is one man with a Dawning-glass arm who can hear the Choristers."<br><br>"Sable—"<br><br>"He does not want you punished, Engineer. He wants you <i>at the Organum</i>." Her voice did not rise. "He has eight Anchors to ask a question of, and a Planetary Engine thirty years in the building, and exactly two people alive who have heard a god answer. He is one of them. He is a hundred and forty years old and eighty percent glass and he will not last another twenty years, and he has just offered you a cure, a desk, and an education.<br><br>"That is not a sentence. That is a <i>succession</i>."'),
+    o1: S('The others came up, because of course they did.<br><br>"I\'d like to put one thing in," said Vane. He had his hands in his pockets. "I\'ve been thinking about it since the herald started, which is longer than I usually think about anything. Nine days, he said. That\'s a column on the Tramway with a Justiciar at the head of it, and they\'ll be at this clearing by Hearthday week, and the Kestrel can\'t fly on three tanks."<br><br>"I know."<br><br>"Which means the choice isn\'t <i>Kaelen goes in or nobody goes in</i>. It\'s <i>Kaelen goes in and buys us nine days we\'d have had anyway</i>, because that writ already told us where they are and how fast." He shrugged. "It\'s a bad trade, that\'s all I\'m saying. I\'ve made a career of bad trades and that one\'s bad."'),
+    o2: S('"He also told us something else," said Sable.<br><br>She had the Ledger open and she was looking at it the way she looked at a page that had something wrong with the ruling.<br><br>"Think about the terms. Amnesty for the Cantor, transit for twenty-one farmers, registration waived — the Registrar-General would never waive registration; it is the only thing he has — and the cores returned, which the Catalogue would demand anyway. All of that is small." She looked up. "And the thing he is buying with it is one man with a Dawning-glass arm who can hear the Choristers."<br><br>"Sable—"<br><br>"He does not want you punished, Engineer. He wants you <i>at the Organum</i>." Her voice did not rise. "He has eight Anchors to ask a question of, and a Planetary Engine thirty years in the building, and exactly two people alive who have heard a god answer. He is one of them. He is a hundred and forty years old and laced through with glass and he will not last another twenty years, and he has just offered you a cure, a desk, and an education.<br><br>"That is not a sentence. That is a <i>succession</i>."'),
     o3: S('The wood was very quiet.'),
     o4: S('"He told me the Cantor was the most important person alive," said Kaelen slowly.<br><br>"Then he will come for her next," said Sable, "and he will be polite about that too."'),
     // 5 the answer
@@ -159,7 +159,7 @@ const HERALD66 = (function () {
     bowHint: S('Afterward Kaelen goes round to the bow of the Kestrel, and Lyra goes after him.'),
     bowTitle: S('By the bow'),
     bowFar: S('From the fire you can see the two of them by the bow, and the rest of you can hear perfectly well.'),
-    b1: S('"You didn\'t ask me," said Kaelen afterward, by the bow.<br><br>"No."<br><br>"Lyra—"<br><br>"I\'m not doing this because I\'ve forgiven you," said Lyra Ashgrove. "I want to be extremely clear, because I know exactly what you\'ll make of it if I leave a gap. I have not forgiven you. I\'m not sure I\'m going to. Last night I killed the last place my father\'s voice existed, and the day before that a thing in a fog told me what you did, kindly, and let me sit down, and both of those are in me now and they are not coming out."<br><br>She turned round and faced him.'),
+    b1: S('"You didn\'t ask me," said Kaelen afterward, by the bow.<br><br>"No."<br><br>"Lyra—"<br><br>"I\'m not doing this because I\'ve forgiven you," said Lyra Ashgrove. "I want to be extremely clear, because I know exactly what you\'ll make of it if I leave a gap. I have not forgiven you. I\'m not sure I\'m going to. Last night I killed the last place my father\'s voice existed, and yesterday morning a thing in a fog told me what you did, kindly, and let me sit down, and both of those are in me now and they are not coming out."<br><br>She turned round and faced him.'),
     b2: S('"But I have watched you try to pay for seven years," she said, "and the arithmetic is wrong, and I\'m the only person here who can say so, because everybody else on this ship wants something from you. You can\'t pay. There isn\'t enough of you. Eleven thousand and forty people and a sky — there is no amount of Kaelen Vance that buys that back, and you have been trying to settle it one limb at a time since the year it happened, and the Supreme Arbiter has just offered you the biggest instalment yet and you lit up like a lamp."<br><br>He did not deny it. He had felt it light.'),
     b3: S('"So: no," she said. "You don\'t get to pay. You get to <i>help</i>. You get to get up tomorrow and do the next useful thing and then the one after that, for as long as it takes, with people who know exactly what you are, which is the worst sentence I can think of and the only one that\'s any use to anybody." Her mouth twisted. "That\'s not mercy. Don\'t write it down as mercy."<br><br>"What should I write it down as?"<br><br>"Work," said Lyra.<br><br>And she put her hand in his — the glass one, the left, the cold one with the ringing in it, because the right one was easy and she had never once in her life taken the easy one — and stood beside him looking east, and did not say anything else.'),
     bowGo: S('Leave them the bow'),
@@ -186,26 +186,29 @@ const HERALD66 = (function () {
     endEcho: S('Under the trees you told him to take it, once, and were shown the thread where he did. Then you were back under the trees.'),
     endBeside: S('When Lyra walked out to answer the herald, you stood a yard behind her shoulder and said nothing.'),
   };
-  // Kaelen's list on the beam (l. 6347), one name to a line; Halder Wick is not on it if he is alive
+  // Kaelen's list on the beam (l. 6640), one name to a line; Halder Wick is not on it if he is alive
   const NAMES = [
     S('Tamsin Reed'), S('Aldric Vance'), S('Davin Hale'), S('Tam — (no surname. ASK.)'), S('Orla Hale'), S('Hob Wendle'), S('Ada Pellow'),
-    S('8 men at the pumps — Edders. Ruhl. Caine. Ott. Sennet. Vey. Marrow. Hale, B. (no relation)'), S('Nan Ambry'), S('Eli Purley. Sam Purley.'), S('Joan Loveday. Esau Lidgett. Harrow, at the gate.'), S('Halder Wick'), S('Coralie — (no surname. There is no one to ask.)'),
+    S('8 men at the pumps — Edders. Ruhl. Caine. Ott. Sennet. Vey. Marrow. Hale, B. (no relation)'),
+    S('Nan Ambry'), S('Eli Purley. Sam Purley.'), S('Joan Loveday. Esau Lidgett. Harrow, at the gate.'), S('Halder Wick'), S('Coralie — (no surname. There is no one to ask.)'),
   ];
   const HALDER = NAMES[11];
 
   // ================================================================ the voices (voices/script.json, source herald66.js)
+  // (Left out until they are recorded again: the book's words changed on 30 Dec 2026. lyra.h66.nineteen, now "Sixteen days ago"; vane.h66.ninedays, "by
+  // Hearthday week"; sable.h66.cure, "laced through with glass"; lyra.h66.lastnight, "yesterday morning")
   const VO = {
     sableHatch: ['sable.h66.engineer', 'sable.h66.parley', 'sable.h66.parley2'],
     w1: ['herald.h66.writ1', 'herald.h66.writ2', 'herald.h66.writ2b'],
     w2: ['herald.h66.writ3', 'herald.h66.writ4'],
     w3: ['herald.h66.writ5', 'herald.h66.writ6', 'herald.h66.writ7', 'sable.h66.waived', 'herald.h66.writ8', 'vane.h66.thereitis'],
-    t1: ['kaelen.h66.taking', 'lyra.h66.ofcourse', 'kaelen.h66.listen', 'lyra.h66.wonderful', 'lyra.h66.nineteen', 'lyra.h66.nineteen2', 'kaelen.h66.war', 'lyra.h66.furnace', 'kaelen.h66.legion', 'lyra.h66.annet'],
+    t1: ['kaelen.h66.taking', 'lyra.h66.ofcourse', 'kaelen.h66.listen', 'lyra.h66.wonderful', 'lyra.h66.nineteen2', 'kaelen.h66.war', 'lyra.h66.furnace', 'kaelen.h66.legion', 'lyra.h66.annet'],
     annet: ['lyra.h66.annet'],
     echo: ['weaver.h66.thread', 'weaver.h66.unhappen'],
-    o1: ['vane.h66.putin', 'vane.h66.ninedays', 'kaelen.h66.iknow', 'vane.h66.trade'],
-    o2: ['sable.h66.else', 'sable.h66.terms', 'sable.h66.terms2', 'sable.h66.buying', 'kaelen.h66.sable', 'sable.h66.punished', 'sable.h66.anchors', 'sable.h66.cure', 'sable.h66.succession', 'kaelen.h66.cantor', 'sable.h66.polite'],
+    o1: ['vane.h66.putin', 'kaelen.h66.iknow', 'vane.h66.trade'],
+    o2: ['sable.h66.else', 'sable.h66.terms', 'sable.h66.terms2', 'sable.h66.buying', 'kaelen.h66.sable', 'sable.h66.punished', 'sable.h66.anchors', 'sable.h66.succession', 'kaelen.h66.cantor', 'sable.h66.polite'],
     a2: ['lyra.h66.write', 'lyra.h66.declines', 'lyra.h66.goods', 'lyra.h66.consignment', 'lyra.h66.grace', 'herald.h66.why', 'lyra.h66.question'],
-    bow: ['kaelen.h66.didnt', 'lyra.h66.no', 'kaelen.h66.lyra', 'lyra.h66.forgiven', 'lyra.h66.lastnight', 'lyra.h66.pay', 'lyra.h66.pay2', 'lyra.h66.pay3', 'lyra.h66.help', 'lyra.h66.help2', 'kaelen.h66.writeas', 'lyra.h66.work'],
+    bow: ['kaelen.h66.didnt', 'lyra.h66.no', 'kaelen.h66.lyra', 'lyra.h66.forgiven', 'lyra.h66.pay', 'lyra.h66.pay2', 'lyra.h66.pay3', 'lyra.h66.help', 'lyra.h66.help2', 'kaelen.h66.writeas', 'lyra.h66.work'],
     n1: ['engineer.h66.tank', 'vane.h66.sayit', 'engineer.h66.port', 'vane.h66.right'],
   };
 
