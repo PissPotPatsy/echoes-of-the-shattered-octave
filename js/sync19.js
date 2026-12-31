@@ -838,7 +838,7 @@ const SYNC19 = (function () {
     try {
       pl.name = cleanName(cd.name);
       const cls = CLASSES.find((k) => k.id === cd.cls); if (cls) pl.cls = cls;
-      if ([1, 2, 3, 4, 5, 6].includes(cd.face)) pl.face = cd.face;
+      if ([1, 2, 3, 4, 5, 6, 7].includes(cd.face)) pl.face = cd.face;
       const ws = Array.isArray(cd.weapons) ? cd.weapons.filter((w) => typeof w === 'string' && own(WEAPONS, w)).slice(0, 9) : [];
       if (ws.length) { pl.weapons = ws; pl.weapon = clampN(cd.weapon | 0, 0, ws.length - 1); }
       if (cd.attrs && typeof cd.attrs === 'object') for (const k of ATTRS) if (isNum(cd.attrs[k])) pl.attrs[k] = clampN(cd.attrs[k], 0, 100);

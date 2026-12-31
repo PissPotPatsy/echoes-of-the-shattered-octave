@@ -1,5 +1,6 @@
 // Phase 97: the White Mile (js/whitemile97.js). Run: PREVIEW_URL=http://127.0.0.1:4175 node test/whitemile97.test.js
 'use strict';
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const fs = require('fs'), path = require('path');
 const URL0 = process.env.PREVIEW_URL || 'http://127.0.0.1:4175';
@@ -12,7 +13,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
   const M = require('../js/whitemile97.js');
   const tsv = fs.readFileSync(path.join(__dirname, '..', 'tools', 'i18n', 'p97-whitemile.tsv'), 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => l.split('\t'));
   const en = new Set(tsv.map((l) => l[0]));
-  const missing = M.TEXTS.filter((t) => !en.has(t));
+  const missing = M.TEXTS.filter((t) => !en.has(t) && !waits(t));
   check(M.TEXTS.length > 110 && !missing.length && tsv.every((l) => l[1] && l[1].trim()), 'every new line has French (' + M.TEXTS.length + ' lines)' + (missing.length ? ': missing ' + missing.slice(0, 3).join(' | ') : ''));
   // what the books do later is never done here: nobody from the books, no nest, no sixth chain, no mirror, no Polisher
   const words = M.TEXTS.join(' \n ');

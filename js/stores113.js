@@ -359,7 +359,7 @@ const STORES113 = (function () {
     e.x = x; e.y = y; e.scale = sc; e.yOff = m.groundAt(x, y) - (z - sc / 2); e.hidden = !seen;
   }
   // ---- the far lights, from the stretch between Five and Six. The book has it seen from exactly there ("Far off along
-  // the wall, at the foot of Tower Nine, he could see a knot of lanterns", Book Three Part One, 859 to 913); the game's
+  // the wall, at the foot of Tower Nine, there was a knot of lanterns", Book Three Part One, 865); the game's
   // wall is drawn short and curved, so from that stretch Tower Nine's buttress is hidden. Far sights on this wall are
   // therefore placed by eye: at the true compass bearing of the buttress's end, turned outward (toward the Rift) by the
   // least angle that clears the wall and the towers, far off inside the fog, just above the parapet line (the highest

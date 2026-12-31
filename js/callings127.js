@@ -6,12 +6,12 @@
 //  same act on the use key. Everything here is [PROPOSED] unless a line says it is the book's.
 //
 //  CATALOGUE CLERK (archivist)
-//    Sees: "the serial stamped in the bronze beside it in the Office's blocky numerals" (MS 4828) beside every Legionnaire's
+//    Sees: "the serial stamped in the bronze beside it in the Office's blocky numerals" (MS 4948) beside every Legionnaire's
 //      grille, legible within three paces; the first name lit above a bell once the name is in your book; a proctor's plate
 //      blank, struck through, because proctors surrender "the name and the family" (MS 4411).
 //    Does: "Copy it off the bronze": the name into the ledger without breaking the bell. The bell hears you do it, and the
 //      Factor reads it back at her morning walk (js/audit54.js BITS.stamp). Never at a proctor, a boss (the Aegis's serial
-//      is Sable's, MS 4828), a staged figure, Tamsin Reed (js/tamsin52.js keeps her card), a bell that is hunting you, or in
+//      is Sable's, MS 4948), a staged figure, Tamsin Reed (js/tamsin52.js keeps her card), a bell that is hunting you, or in
 //      a boot.
 //    The serial is a pure function of the name, WG-30,000 to WG-38,999: under every canon entry (39,802 and up), so no bell
 //      wears a book person's number.
@@ -155,7 +155,7 @@ const CALLINGS127 = (function () {
       try { if (typeof CALLINGS127B === 'object' && CALLINGS127B.clerkMarks) CALLINGS127B.clerkMarks(add); } catch (e) { /* the marks stand */ }
     },
     draw: {
-      // the bronze plate beside the grille (MS 4828); within three paces the serial can be read
+      // the bronze plate beside the grille (MS 4948); within three paces the serial can be read
       stamp(g, t, fade, rec) {
         const s = t.s, w = s.x1 - s.x0, h = s.y1 - s.y0, x = Math.round((s.x0 + s.x1) / 2 + w * 0.14), y = Math.round(s.y0 + h * 0.24), a = fade * 0.95;
         g.px(x - 1, y - 1, 7, 5, RIM, a); g.px(x, y, 5, 3, BRONZE, a); g.px(x, y, 5, 1, '#d8b070', a);

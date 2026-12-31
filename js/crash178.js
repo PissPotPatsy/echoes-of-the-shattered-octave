@@ -6,10 +6,10 @@
 //    The game (js/maps.js, buildDeepWoods, "the crash"): the Drift-Kestrel lies "on her side in the willows" at (23.6, 44.8) in the
 //    Deep Woods, with the camp fire, the lift-tank holed, and the deck-plank with two scorched footprints. That is where she
 //    stopped. This module does not move her.
-//    Book Four, Part One (l. 1240-1244, 1262): the House is "a long low building of grey stone ... on a rise above a frozen pool",
-//    and "The Kestrel had come down through it in Harvestmonth, holed, when they ran from the Office cutter with Jory Quill's
-//    footprints on the foredeck"; "the beams that had come down when the Kestrel came through the roof lay across the desks on the
-//    south side". The scriptorium "was on the first floor, at the east end".
+//    Book Four, Part One (l. 1272-1290): the House is "a long low building of grey stone ... on a rise above a frozen pool",
+//    and "The Kestrel had come down through the roof in Leaffall, holed, when they ran from the Office cutter with Jory Quill's
+//    footprints on the foredeck, and the beams had been rotten for years before that" (Leaffall by the Reach's months is the game's
+//    Harvestmonth); the beams lie across the desks on the south side. The scriptorium "was on the first floor, at the east end".
 //  BUILT [PROPOSED unless quoted above]. The one line is the room's own crash axis (js/rooms178.js, CRASH: in at the north-east of
 //    the roof, out toward the south side) turned about its entry point until it points from the House's east end to the Kestrel's
 //    resting place, and extended:

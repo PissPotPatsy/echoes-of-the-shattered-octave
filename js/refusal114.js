@@ -8,19 +8,19 @@
 //  CANON (Book Three, Part One, ch. 3): "Toward the sixth hour, the grey of the sky over the Rift began, very faintly,
 //  to lighten." (1115) Battery Six, "a round room of obsidian at the top of Tower Six, open to the east under its lead
 //  hood", a crew of twelve, all of them talking (1119). The talk turns to a chant, the days of the week, over and over
-//  (1125); the bellows groan; the cylinder hums, "every note at once" (1129); "Fire." (1139). "It was not a bang. It
-//  was a roar." (1143) "It was a door held shut for one more day." (1149) Far below, something "turned over, the way a
-//  sleeper turns over when a door bangs in the house. Turned. And settled." (1153) "Thirty seconds. A minute." (1163)
+//  (1125); the bellows groan; the cylinder hums, "every note at once" (1129); "Fire." (1139). "It was a
+//  roar." (1137) "It was a door held shut for one more day." (1149) Far below, something "turned over, as a
+//  sleeper turns over when a door bangs in the house, and settled" (1147) "Thirty seconds. A minute." (1163)
 //  "The silence after was enormous, and full of talk ... onions probably." (1167 to 1171) Every dawn for six years
 //  (Part Three, 1063). The sleeper is never shown and never named (the owner's ruling of 23 Nov: the wall feels it turn
 //  over at the dawn Refusal).
-//  NEVER IN HARVESTMONTH: "on the first dawn when Dawning glass stood on the wall above it, it had turned over and
-//  reached. Forty-seven people had gone into the quiet" (Part One, 1856). That dawn is the book's, in Ashfall. So a
+//  NEVER IN HARVESTMONTH: "on the first dawn after Dawning glass had stood at the lip, it had reached.
+//  Forty-seven people had gone into the quiet" (Part One, 1834). That dawn is the book's, in Ashfall. So a
 //  glassed traveller is never on the wall at the Refusal. Nobody at the Watch knows why yet, so the rule here is the
 //  same for everyone [PROPOSED]: from half past the fifth hour until the Refusal is done, the wall is the crews'. A
 //  trooper walks you down off the wall-walk, out of the sally-way, off the stage and the Edge; the stairs are shut.
 //  You hear it and feel it from the streets of the Watch or from the Talking Halls. A glassed traveller feels the arm
-//  lean east, "the way a compass needle swings toward iron" (1117), and go slack at the roar (1149); nothing reaches.
+//  lean east, "as a compass needle swings toward iron" (1111), and go slack at the roar (1149); nothing reaches.
 //  A bunk in the Halls lets you sleep until it [PROPOSED]: the watchers by the bunks talk to the sleepers (Phase 100).
 //
 //  Switch (Options, "The dawn Refusal", on): off is the game exactly as before. Flags (small ints, read safely):
@@ -50,10 +50,10 @@ const REFUSAL114 = (function () {
     roarHalls: S('It is not a bang. The whole hall shakes. Dust comes down out of the vault, every lamp-flame lies down flat, and the Halls go on saying the days of the week into it.'),
     roarTown: S('It is not a bang. It is a roar: every sound in the world at once, poured out of forty brass mouths over the edge of the world and over your head. You cannot hear yourself say the days of the week. You say them anyway.'),
     roarShort: S('The Refusal. Forty batteries, every sound in the world at once, out over the edge of the world.'),
-    turn: S('Under your boots, under the Watch, very far down, something turns over, the way a sleeper turns over when a door bangs in the house. And settles. Nobody near you says anything about it.'),
+    turn: S('Under your boots, under the Watch, very far down, something turns over, as a sleeper turns over when a door bangs in the house, and settles. Nobody near you says anything about it.'),
     turnShort: S('Somewhere far down, something turns over in its sleep. And settles.'),
     // the glass
-    glassLean: S('Your arm leans east, very gently, the way a compass needle swings toward iron.'),
+    glassLean: S('Your arm leans east, very gently, as a compass needle swings toward iron.'),
     glassSlack: S('At the roar the pull goes out of your arm all at once, like a line cut.'),
     // after
     after: S('Then it stops, and the silence after is enormous, and full of talk. "And that\'s the Refusal done, and that\'s another one, and what\'s for breakfast?" "Onions, probably." The talk comes back up off four miles of obsidian like steam off a horse.'),

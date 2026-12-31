@@ -7,8 +7,8 @@
 //   - the rod first: "made to break a person quietly" (Book One ch. 15 l.104); he "went for his belt" (l.112);
 //   - then the press: "eight seconds of contact between him and being nobody" (l.128); "his hand-fork pressed to the back
 //     of the boy's neck, under the skull" (Book Three, Part Two l.1343);
-//   - "with his rod up and his fork low, the way they were trained" (l.1317);
-//   - against a glass arm, the arm is locked first and then "at the back of Kaelen's neck" (l.1617 to 1621);
+//   - "with his rod up and his fork low, as they were trained" (l.1313);
+//   - against a glass arm, the arm is locked first and then "over the back of Kaelen's neck" (l.1755);
 //   - the eight seconds: at first surprise, the second and third "a kind of straining", at four, five, six the person
 //     "began to look relieved", "at seven he stopped looking like anybody" (Book One ch. 18 l.148 to 150);
 //   - what interrupts one: a blow from anyone (the marble finial as he bent over Kaelen, B1/15:132 to 136; Nineteen's

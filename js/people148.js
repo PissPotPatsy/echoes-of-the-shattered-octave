@@ -7,10 +7,10 @@
 //  the measure found empty, one dresser to a place, each from its book lines. Part one: Null-Watch's Wall and its Halls.
 //
 //  CANON (Book Three, Part One, ch. 2, 770 to 781): "And everywhere, on every wall-walk and tower and stair, there were
-//  people, and every one of them was talking." "Voices. Hundreds of them. Not shouting. Talking, steadily, in ordinary
+//  people, and every one of them was talking." "Voices. There were hundreds of them, talking, steadily, in ordinary
 //  conversational tones, all at once, all along the wall." "Men and women in grey, in pairs, on the walls, in long coats
-//  with lead plates sewn into them that made them walk like people wading. Every one of them talking to the one beside
-//  them, on and on, about nothing, about onions and cable-eyes and the days of the week." "It went on day and night, in
+//  with lead plates sewn into them that made them walk like people wading ... and every one of them was talking to the one beside
+//  them, on and on, about nothing. It never stopped." "It went on day and night, in
 //  every corridor, on every stair, in the barracks while men slept. Paired watchers sat by the bunks and talked to the
 //  sleepers." "And nobody, anywhere, was silent." The four overheard lines and "Now, the thing with gravy" are the book's
 //  own (771 to 779, 819). A rota-number is stitched on the breast instead of a name (785). Vol II has the garrison at
@@ -287,7 +287,7 @@ const PEOPLE148 = (function () {
   }
   // the Umbral folk (Phase 149): black hooded coats and shawls, pale faces kept down, as js/heights92.js draws them; some
   // with the black cloth wound over the face to the eyes (Book Two: "until only your eyes showed"); a father with a child
-  // on his chest (Book Two: "every father with a child on his chest"); children; the chain-crews' harness and notched
+  // on his chest; children; the chain-crews' harness and notched
   // link (Vol II; Phase 94); the hammocks slung under the walkways (Book Two: "rolled in black blankets in rows like bats")
   let paintedSol = false;
   function paintSol() {
@@ -679,8 +679,8 @@ const PEOPLE148 = (function () {
   // CANON (Book Two, Part Two, ch. 9 and 10): the lower half of the city "In the city's own shadow"; "People slept in
   // hammocks slung under the walkways ... Whole families of them, rolled in black blankets in rows like bats, swinging
   // gently over the drop, because the hanging houses were full" (923); "Every few walkways there was a hush-lamp on a
-  // hook" (925); "Every shutter on every hanging house was open a crack" (745); "every face in every cracked shutter, every
-  // father with a child on his chest" (2217); "The Tiers slept in the morning; they lived at night" (2911); "The Tiers did
+  // hook" (925); "Every shutter on every hanging house was open a crack" (745); "every face in every cracked shutter"
+  // (2265); "The Tiers slept in the morning; they lived at night" (2911); "The Tiers did
   // not speak at night" (925); "we speak in the Narrow here" (Phase 92, the harbourmaster). The Bleach, the keeper's
   // square and the hounds' ground are left as they are: nobody lives where the white or the hounds are.
   function dressTiers(m) {

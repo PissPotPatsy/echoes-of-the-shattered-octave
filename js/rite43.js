@@ -15,11 +15,11 @@
 //    4  THE HOLD (Phase 125b: Lyra's boots, then Kaelen's at the eight bolts, then Lyra's again for the lock and the
 //       falling fifth). "Head at one span!" She sings 174; he goes to the drum: forty seconds promised, fifty-one taken,
 //       and nobody stopped him. The coil, the lock, "LYRA! SING IT DOWN!" The Factor's lenses no longer watch a plate:
-//       in the book her eye changes nothing there (MS 3186). Without js/boots125.js both are cards, the book's text.
+//       in the book her eye changes nothing there (MS 3216). Without js/boots125.js both are cards, the book's text.
 //    5  THE GOLEMS. "The Consortium kept four at the casing, and the Factor turned them all at once." Two come; two are
-//       stopped by "Enough." Kaelen knees one and drinks the other, and the tideline is four fingers after.
+//       stopped by "Enough." Kaelen knees one and drinks the other, and the tideline is three and a half fingers after.
 //    6  THE TUBE AND THE PUMPS. The three-note purge alarm; Aldric's sixty seconds, "Forty-one. Forty." Twelve men on
-//       the pumps, the cage holds eight, four go up with Tobiah and the sisters, eight are left. Your sixty seconds are
+//       the pumps, the cage holds eight, four go up with Tobiah, the sisters and Abel Garrity, eight are left. Your sixty seconds are
 //       spent on names: a hand on a Hollow's wrist stops him for the length of a breath, and in that breath he says who
 //       he was. Then forty thousand gallons, and the Root drinks, and screams, and cracks, and grows: the Greening.
 //  Missing any of it changes lines, never fails a quest, and never changes what happens in the book. Flags: r43 (stage),
@@ -79,7 +79,7 @@ const RITE43 = (function () {
   const TX = {
     // the door, and the point of no return
     doorTitle: S('The column at the Cantor\'s door'),
-    door: S('The choir comes down Cooper\'s Row first, holding the Note, and the Flambeaux with their staves of glass-fire, and the Inquisitor with the censer; behind them the Governor in his chain and the Factor in her green lenses. Two sisters in grey bring Lyra out in a white wool shift with the seams turned, a gorget of thin gold at her throat, her hair combed, and two bell-helmed Legionnaires fall in at her shoulders.<br><br>This is the Rite. Oakhaven will not be the same after today: the heists close, and when the Greening comes, the town goes with it.'),
+    door: S('Half the choir comes down Cooper\'s Row first, holding the Note, and the Flambeaux with their staves of glass-fire, and the Inquisitor with the censer; behind them the Governor in his chain and the Factor in her green lenses. Two sisters in grey bring Lyra out in a white wool shift with the seams turned, a gorget of thin gold at her throat, her hair combed, and two bell-helmed Legionnaires fall in at her shoulders.<br><br>This is the Rite. Oakhaven will not be the same after today: the heists close, and when the Greening comes, the town goes with it.'),
     doorLeft: S('Still open:'),
     doorGo: S('Walk with them.'),
     doorWait: S('Not yet.'),
@@ -129,7 +129,7 @@ const RITE43 = (function () {
     cage: S('The cage drops four hundred feet, and the world changes twice on the way: cut stone, then clay, grey and sweating, then the chamber.<br><br>A room made out of a root. It curves up and over you like the inside of a bell, grey-brown and ridged, and every ridge has veins in it, green-gold, glowing, thick as an arm at the bottom and fine as thread at the top, and the veins pulse. The bore is a machine the size of a barn with its head buried in the wall of the Root to the collar, and it is turning, and where it goes in, the Root bleeds. The glass runs in channels cut in the platform floor to the pumps, where a dozen men in grey smocks work the handles in pairs, up and down. You do not look at a pump.'),
     cageGo: S('Step out.'),
     pumpsTitle: S('The pumps'),
-    pumps: S('Lyra crosses four yards of platform and puts her hand on a pump-man\'s wrist: an old man with a wedding ring and a scar through his eyebrow, whose lips are moving. She hums a thread of the Root note, breathed rather than sung. His lips stop. For about the length of a breath, he is <i>there</i>.<br><br>"Daughter," say the sisters. "Daughter, the instrument."<br><br>From the rail, the Factor: "Interesting. Did you see that, Inquisitor?"<br><br>"I saw a Cantor be gracious to a tool," says Ignatius Crane. "An error, but a small one. Bring her to the casing."'),
+    pumps: S('Lyra crosses four yards of platform and puts her hand on a pump-man\'s wrist: a man with a wedding ring and a scar through his eyebrow, whose lips are moving. She hums a thread of the Root note, breathed rather than sung. His lips stop. For about the length of a breath, he is <i>there</i>.<br><br>"Daughter," say the sisters. "Daughter, the instrument."<br><br>From the rail, the Factor: "Interesting. Did you see that, Inquisitor?"<br><br>"I saw a Cantor be gracious to a tool," says Ignatius Crane. "An error, but a small one. Bring her to the casing."'),
     pumpsGo: S('Follow them to the casing.'),
     lullabyTitle: S('The casing platform'),
     lullaby: S('A stool, ten feet from the bore\'s collar, where the chain-drums come down and the noise is so great that men shout into each other\'s ears. Under the grinding there is something else. Five notes. Down, and down, and up, and a little down again, and back to the beginning. A tending note held long, and let fall, and gathered. It is a lullaby, and every twelfth or thirteenth time round one of the five notes comes late, or flat, or not at all, and the phrase stumbles, and pauses, and starts again from the beginning, patiently.<br><br>From the catwalk, Ignatius Crane: "Holy daughter. You are the hand that steadies the patient. You hold the Light still, that it may be relieved of its excess. Blessed is the single note. Blessed is the throat that holds it. Blessed is the hand that keeps the throat."<br><br>The case is opened on the platform: the brass collar, and the four tuning pegs, and the ivory spool of copper wire, and the long silver needle curved like a new moon.<br><br>"Engineer," says Ignatius Crane. Kaelen kneels. His hands are shaking.'),
@@ -140,7 +140,7 @@ const RITE43 = (function () {
     echoGo: S('Again'),
     needleGo: S('"Head at one span!"'),
     holdTitle: S('The Hold'),
-    hold: S('The Hold began at noon.'),   // (MS 3114) the Hold itself is played in its heroes' boots (js/boots125.js)
+    hold: S('The Hold began at noon.'),   // (MS 3144) the Hold itself is played in its heroes' boots (js/boots125.js)
     pitchCall: S('Tobiah, from the rail: "Pitch, one-seventy-four. Holding."'),
     pitchCall2: S('Tobiah: "One-seventy-four. It\'s matching her, sir. It\'s — it\'s coming up to meet her."'),
     boltsWon: S('Eight bolts. He promised himself forty seconds and took fifty-one, and nobody stopped him.'),
@@ -149,14 +149,14 @@ const RITE43 = (function () {
     lockGo: S('Sing it down with her.'),
     fifthTitle: S('Sing it down'),
     fifthHint: S('The falling fifth: 174, and down a whole fifth to 116, slow as a leaf coming off a branch, and up, and down again.'),
-    // the falling fifth as the book has it (MS 3232, 3234, 3240): one text, whoever sings it
+    // the falling fifth as the book has it (MS 3268, 3270, 3276): one text, whoever sings it
     fifth: S('She let it fall.<br><br>He heard the moment the note bent: the Root note sliding down a whole fifth, slow as a leaf coming off a branch, in a torn hoarse voice with blood on the collar of her shift — and then climbing, and falling again, the small patient village trick out of the margin of a dead man\'s notebook. <i>Down. Go back where you came from.</i><br><br>And then, very slowly, like a man who has stood up too fast and sits down again, it let go of the question.'),
     golemsTitle: S('The Golems'),
     golems: S('"The Consortium kept four at the casing, and the Factor turned them all at once." Haulage machines, brass and boiler-iron, twice a man\'s height, grapples for hands and a single dim glass eye. Vosk, through a speaking-trumpet, quite calmly: "Engineer Vance, step away from the drum."<br><br>Two come across the platform. Two stand at the rail, waiting to be told.'),
     golemsGo: S('Keep one off her stool.'),
     jGolems: S('The lock has thrown and the crown of teeth is snapped. The Factor has turned the Golems. Two are coming; two stand at the rail. Kaelen is at the drum and Lyra is on the stool with the wire in her throat.'),
     enoughTitle: S('"Enough."'),
-    enough: S('Kaelen hits the first one in the knee-joint with his glass fist, where the steam-line crosses the joint, and it sits down in a screaming cloud of white vapour. The second throws him eight feet into the platform rail, and something in his side goes, and the platform is on fire in two places, and he gets his glass hand flat on its boiler and <i>drinks</i> it: the hammer of the piston, the shriek of the valve, the ring of brass under strain, all of it into the arm, and the men on the rails put their hands over their ears. Something in his shoulder goes cold.<br><br>The third and the fourth stop where they stand.<br><br>"<i>Enough</i>," says the Factor. "Engineer, I would very much like to know what you thought you were—"<br><br>And the purge alarm goes. Three notes. It is tested on the first Rootday of every month, and it has never once been run in earnest.'),
+    enough: S('Kaelen hits the first one in the knee-joint with his glass fist, where the steam-line crosses the joint, and it sits down in a screaming cloud of white vapour. The second throws him eight feet into the platform rail, and something goes in his ribs, and he gets up anyway. It has finished with him. It is swinging its one dim eye along the platform for whatever else is out of place, and the next thing along is the stool. He knows what it will cost. He puts his hand flat on the boiler and <i>drinks</i> it: the hammer of the piston, the shriek of the valve, the ring of brass under strain, all of it into the arm, and the men on the rails put their hands over their ears. Something in his shoulder goes cold, and the cold runs down into his chest. He does not look to see how far.<br><br>The third and the fourth stop where they stand.<br><br>"<i>Enough</i>," says the Factor. "Engineer, I would very much like to know what you thought you were—"<br><br>And the purge alarm goes. Three notes. It is tested on the first Rootday of every month, and it has never once been run in earnest.'),
     enoughYou: S('You kept the second one off the stool for the seconds it took, and that is what a stranger could do.'),
     enoughGo: S('The speaking-tube.'),
     tubeTitle: S('The speaking-tube'),
@@ -168,11 +168,9 @@ const RITE43 = (function () {
     aldric41: S('Aldric, from the tube: "Forty-one. Forty."'),
     aldric30: S('Aldric: "Thirty."'),
     aldric20: S('Aldric: "Twenty. Get to the cage, boy."'),
-    aldric10: S('Aldric: "Ten."'),
-    aldric5: S('Aldric: "Five. Four."'),
-    aldric2: S('Aldric: "Two. One."'),
-    lyraTakes: S('Lyra takes a man off the handles by the wrist, and he stops the way a cart stops when you unhook the horse, and the sisters walk him to the cage.'),
-    cageUp: S('The cage goes up: four of them, with Tobiah, a shift-man with a crushed foot, and the sisters. The bell rings for the next, and the next does not come, because the winch-house has already been cleared.'),
+    aldric11: S('At eleven the tube stops counting. Somebody up there is arguing with his father again, and his father is letting them.'),
+    lyraTakes: S('Lyra takes a man off the handles by the wrist, and he stops the way a cart stops when you unhook the horse, and she walks him over the deck to the cage.'),
+    cageUp: S('Lyra pulls the gate across, and the cage goes up: four of them, with the two sisters, and Tobiah, and Abel Garrity without his foot. "You\'re on the next one," she tells the man with the wedding ring. Kaelen rings for the next, and the next does not come, because the winch-house has already been cleared.'),
     craneDown: S('Crane comes down the ladder three rungs at a time with his red robes burning at the hem, shouting for the Rite, for the case, for the collar, for the daughter. The Factor takes his arm.'),
     unhookStart: S('You take his wrist off the handle. He stops. Hold on.'),
     unhookLost: S('You let go of his wrist, and the handle takes it back.'),
@@ -206,8 +204,8 @@ const RITE43 = (function () {
     lookSisterVaultText: S('"Daughter. Daughter, the instrument."'),
     lookPump: S('A man at the pumps'),
     lookPumpHooked: S('Grey smock, both hands on the handle, up and down. You do not look at a pump.'),
-    lookPumpRing: S('An old man at the pumps'),
-    lookPumpRingText: S('White hair, a wedding ring, a scar through his eyebrow. His lips are moving.'),
+    lookPumpRing: S('The man with the wedding ring'),
+    lookPumpRingText: S('A wedding ring, a scar through his eyebrow. His lips are moving.'),
     lookStool: S('The stool'),
     lookDrum: S('The drum on the collar walk'),
     lookDrumText: S('A chain-drum, and beside it the plate over the phase port: eight bolts, brass and glass and hair-fine wire behind them.'),
@@ -244,9 +242,8 @@ const RITE43 = (function () {
     pour: ['kaelen.rite.up'],
     pitchCall: ['tobiah.rite.call1'], pitchCall2: ['tobiah.rite.call2'],
     aldric41: ['aldric_tube.rite.c41'], aldric30: ['aldric_tube.rite.c30'], aldric20: ['aldric_tube.rite.c20'],
-    aldric10: ['aldric_tube.rite.c10'], aldric5: ['aldric_tube.rite.c5'], aldric2: ['aldric_tube.rite.c2'],
   };
-  const MSGS = ['pitchCall', 'pitchCall2', 'aldric41', 'aldric30', 'aldric20', 'aldric10', 'aldric5', 'aldric2'];
+  const MSGS = ['pitchCall', 'pitchCall2', 'aldric41', 'aldric30', 'aldric20'];
   MSG_VO = new Map(MSGS.map((k) => [TX[k], VO[k]]));
   CARD_VO = Object.keys(VO).filter((k) => !MSGS.includes(k)).map((k) => [TX[k], VO[k]]);
   const fmt = (t, ...a) => String(t).replace(/\{(\d+)\}/g, (m, i) => a[+i] != null ? a[+i] : m);
@@ -398,9 +395,9 @@ const RITE43 = (function () {
     // the map's own Hollow at the pumps stands aside for the twelve
     for (const e of m.entities) if (e && e.kind === 'npc' && e.id === 'hollow' && !e._r43 && m.casingRoom && e.x > m.casingRoom.x && e.x < m.casingRoom.x + m.casingRoom.w && e.y > m.casingRoom.y && e.y < m.casingRoom.y + m.casingRoom.h) e.hidden = true;
     fig('stool', 'chair', V.stool, { scale: 0.6, radius: 0.2, label: TX.lookStool, look: TX.lookLyraStoolText });
-    // (Phase 134, 4 Dec) on the stool, not beside it (MS l. 3000, 3086), from the descent through the Hold (stages 2-5):
+    // (Phase 134, 4 Dec) on the stool, not beside it (MS l. 3030, 3116), from the descent through the Hold (stages 2-5):
     // her seated picture (js/seated134.js), at the stool's place. From the count on (6, 7) she is up and taking the
-    // pumped off the handles by the wrist (MS l. 3314), and stands as before
+    // pumped off the handles by the wrist (MS l. 3364), and stands as before
     const seat = s <= 5 && typeof SEATED134 === 'object' && SEATED134 ? SEATED134.sprite() : 'lyra', sat = seat === (typeof SEATED134 === 'object' && SEATED134 ? SEATED134.NAME : '');
     const lp = sat ? [V.stool[0], V.stool[1]] : [V.stool[0], V.stool[1] + 0.35];
     const ly = fig('lyra', seat, lp, { facing: Math.PI, label: s >= 4 ? TX.lookLyraWire : TX.lookLyraStool, look: s >= 4 ? TX.lookLyraWireText : TX.lookLyraStoolText });
@@ -487,7 +484,7 @@ const RITE43 = (function () {
     try { Audio_.sfx.fifth(); } catch (e) { /* silent */ }
     card(TX.fifthTitle, TX.fifth, [{ t: TX.golemsTitle, f: () => afterFifth() }]);
   }
-  const FIFTH = [[0, 174], [1.4, 174], [2.6, 116], [4.0, 116], [5.0, 174], [6.0, 174], [7.2, 116], [9, 116]];   // 174, down a fifth, up, down (MS 3234)
+  const FIFTH = [[0, 174], [1.4, 174], [2.6, 116], [4.0, 116], [5.0, 174], [6.0, 174], [7.2, 116], [9, 116]];   // 174, down a fifth, up, down (MS 3270)
   function afterFifth() {
     const f = F(); f.r43_fifth = 1;
     if (stage() < 5) seatCoil();
@@ -510,9 +507,9 @@ const RITE43 = (function () {
     loud();
     const f = F(); R.count -= dt; const t = R.count;
     const sayAt = (at, text) => { if (R.lastSaid > at && t <= at) { R.lastSaid = at; voice(text, 4500); } };
-    sayAt(57, TX.aldric41); sayAt(30, TX.aldric30); sayAt(20, TX.aldric20); sayAt(10, TX.aldric10); sayAt(5, TX.aldric5); sayAt(2, TX.aldric2);
+    sayAt(57, TX.aldric41); sayAt(30, TX.aldric30); sayAt(20, TX.aldric20); sayAt(11, TX.aldric11);
     if (R.lastCrane == null && t <= 52) { R.lastCrane = 1; say(TX.craneDown, '', 6000); drop(G.map, (e) => e._r43 === 'crane'); }
-    // Lyra takes four by the wrist; the sisters walk them to the cage; the cage goes up once
+    // Lyra takes four by the wrist; she walks them to the cage; the cage goes up once
     const takeAt = [50, 44, 38, 32];
     while ((f.r43_taken | 0) < 4 && t <= takeAt[f.r43_taken | 0]) { const e = keyed(G.map, 'pump' + (8 + (f.r43_taken | 0))); if (e) e.hidden = true; f.r43_taken = (f.r43_taken | 0) + 1; say(TX.lyraTakes, '', 5000); }
     if (!f.r43_cage && t <= 27) { f.r43_cage = true; say(TX.cageUp, 'warn', 7000); const c = keyed(G.map, 'cage'); if (c) c.look = TX.lookCageGone; const tb = keyed(G.map, 'tobiah'); if (tb) tb.hidden = true; for (const k of ['sis0', 'sis1']) { const e = keyed(G.map, k); if (e) e.hidden = true; } }

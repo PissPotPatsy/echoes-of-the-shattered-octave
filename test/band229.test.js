@@ -45,7 +45,7 @@ const step = async (name, fn) => { try { await fn(); passed++; console.log('PASS
           const o = [], ctx = Engine.ctx;
           for (const [map, timer] of [['oakhaven', 0], ['oakhaven', 65], ['p100_halls', 0]]) {   // (in the last there is no objective over the compass)
             __at(map); controlsTick(1 / 60);
-            G.escapeTimer = timer; G.whistleT = 0; const top = [], _f = ctx.fillText; ctx.fillText = function (t, x, y) { top.push([String(t), x, y]); return _f.apply(this, arguments); }; PHONE131.hudOver(); ctx.fillText = _f; __look(); for (let i = 0; i < 5; i++) msg(STRAY226.TX.beat, 'warn', 60000);
+            G.escapeTimer = timer; G.whistleT = 0; const top = [], _f = ctx.fillText; ctx.fillText = function (t, x, y) { top.push([String(t), x, y]); return _f.apply(this, arguments); }; PHONE131.hudOver(); ctx.fillText = _f; __look(); for (let i = 0; i < 5; i++) msg(STRAY226.TX.come, 'warn', 60000);
             const v = document.querySelector('#view').getBoundingClientRect(), k = v.width / 320, R = (e) => e.getBoundingClientRect(), L = [...document.querySelectorAll('#msgs .m')].map(R), lo = Math.max(...top.filter((q) => q[1] < 260).map((q) => v.top + (q[2] + 3) * k)), bars = v.left + (PHONE131.vis().x1 - 50) * k;
             const hit = [...document.querySelectorAll('#p131-hud .tb')].filter((b) => R(b).width > 0).filter((b) => L.some((q) => q.left < R(b).right && q.right > R(b).left && q.top < R(b).bottom && q.bottom > R(b).top)).map((b) => b.id);
             o.push({ full: PHONE131.full(), top: Math.min(...L.map((q) => q.top)), lo, right: Math.max(...L.map((q) => q.right)), bars, left: Math.min(...L.map((q) => q.left)), bottom: Math.max(...L.map((q) => q.bottom)), hit, said: top.map((q) => q[0]).join('|') });

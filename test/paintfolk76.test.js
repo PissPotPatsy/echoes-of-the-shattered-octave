@@ -21,7 +21,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     try { const bits = (a) => (a instanceof Float32Array ? new Uint32Array(a.buffer, a.byteOffset, a.length) : a);
       const h = (a, s) => { a = bits(a); let x = s >>> 0; for (let i = 0; i < a.length; i++) x = Math.imul(x ^ a[i], 16777619) >>> 0; return x; };
       out.pin = {};
-      for (const id of ['kaelen', 'townsman', 'legionnaire', 'lyra']) { const M = PAINTFOLK.model(id); if (!M) continue; let s = 2166136261; s = h(M.data, s); s = h(M.owner, s); s = h(M.thick, s);
+      for (const id of ['kaelen', 'townsman', 'legionnaire']) { const M = PAINTFOLK.model(id); if (!M) continue; let s = 2166136261; s = h(M.data, s); s = h(M.owner, s); s = h(M.thick, s);
         for (const an of ['idle', 'walk', 'talk', 'attack']) for (const ph of [0.1, 0.45, 0.8]) for (let o = 0; o < 8; o++) { const f = PAINTFOLK.render(id, an, ph, o * Math.PI / 4); if (f) { s = h(f.data, s); s = Math.imul(s ^ f.w, 16777619) >>> 0; s = Math.imul(s ^ f.h, 16777619) >>> 0; } }
         out.pin[id] = s; } } finally { GFX.walk206 = w206; }
     const same = (a, b) => a.w === b.w && a.h === b.h && a.data.every((v, i) => v === b.data[i]);
@@ -99,11 +99,11 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     out.presets = ['original', 'low', 'medium', 'high', 'ultra', 'cinematic'].filter((p) => { PRESETS.apply(p); return GFX.paintfolk === false; });
     return out;
   });
-  check(['kaelen', 'townsman', 'legionnaire', 'lyra'].every((id) => r.has[id]), 'the four hand-rigged paintings are loaded');
+  check(['kaelen', 'townsman', 'legionnaire'].every((id) => r.has[id]) && !r.has.lyra, 'the three hand-rigged paintings are loaded');   // (Phase 229: Lyra is painted again, and is a figure of her own: test/figs229b)
   // (24 Dec 2026, Phase 217: kaelen and townsman taken again. A few pure-black holes in the back of the hair now take the hair's
   // own colour; of 131 figures compared standing, six changed, by 2 to 14 pixels, every one of them black before and none after.)
-  { const PIN = { kaelen: 4077349690, townsman: 2186720470, legionnaire: 2293500408, lyra: 3095618000 }, off = Object.keys(PIN).filter((id) => r.pin[id] !== PIN[id]);
-    check(!off.length, 'the pictures are, to the last pixel, what they were before the painter was made cheaper on 1 Dec 2026 (if one of these four paintings was itself repainted, take the fingerprint again)' + (off.length ? ' (changed: ' + off.map((id) => id + ' ' + r.pin[id]).join(', ') + ')' : '')); }
+  { const PIN = { kaelen: 4077349690, townsman: 2186720470, legionnaire: 2293500408 }, off = Object.keys(PIN).filter((id) => r.pin[id] !== PIN[id]);
+    check(!off.length, 'the pictures are, to the last pixel, what they were before the painter was made cheaper on 1 Dec 2026 (if one of these three paintings was itself repainted, take the fingerprint again)' + (off.length ? ' (changed: ' + off.map((id) => id + ' ' + r.pin[id]).join(', ') + ')' : '')); }
   for (const id of r.ids) {
     const o = r.per[id];
     check(o.size[1] >= o.size[3] * 2 - 2 && o.size[1] <= o.size[3] * 2 && Math.abs(o.hs - 1) < 0.01, id + ': twice the painting\'s pixels, the same height in the world (' + o.size.join(',') + ')');

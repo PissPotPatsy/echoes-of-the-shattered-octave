@@ -10,6 +10,7 @@
 // people, no way in from Book One); the French; no page errors.
 'use strict';
 const fs = require('fs');
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const src = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -296,7 +297,7 @@ const check = (ok, text) => { if (ok) { passes++; console.log('PASS ' + text); }
     const tsv = src('tools/i18n/p180-valley.tsv').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'));
     const pairs = new Map(tsv.map((r) => [r[0], r[1]]));
     const texts = await E(() => VALLEY180.TEXTS.slice());
-    const noFr = texts.filter((t) => !pairs.has(t) || !(fr.s[hash(norm(t))] || fr.p.some((p) => p[0] === norm(t))));
+    const noFr = texts.filter((t) => !waits(t) && (!pairs.has(t) || !(fr.s[hash(norm(t))] || fr.p.some((p) => p[0] === norm(t)))));
     check(texts.length >= 70 && noFr.length === 0 && tsv.every((r) => r.length === 2 && r[1].trim()), 'every string has its French in p180-valley.tsv and locales/story/fr.json (' + noFr.length + ' missing' + (noFr.length ? ': ' + noFr[0].slice(0, 60) : '') + ')');
     check(tsv.some((r) => /la Vallée de la Vélocité/i.test(r[1])) && tsv.some((r) => /Tramway de Fer/.test(r[1])) && tsv.some((r) => /Moisson/.test(r[1])) && !tsv.some((r) => /Harvestmonth/.test(r[1])), 'the French follows the glossary (la Vallée de la Vélocité, le Tramway de Fer, Moisson)');
 

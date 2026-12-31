@@ -101,6 +101,7 @@ const GEARLOOK21 = (() => {
     4: F({ skin: [222, 186, 164], hair: [34, 30, 34], style: 'bob' }),       // black hair, hooded
     5: F({ skin: [176, 124, 94], hair: [60, 44, 36], style: 'bald' }),       // shaved head, a scar
     6: F({ skin: [214, 180, 160], hair: [196, 196, 204], style: 'long' }),   // long silver hair
+    7: F({ skin: [196, 142, 104], hair: [40, 36, 34], style: 'knot' }),      // (Phase 229) Lyra, when she is played: dark hair, put up
   });
   // the same calling palettes js/partner19.js paints the co-op traveller with (coat, cloak/robe accent)
   const CALLINGS = F({
@@ -477,7 +478,7 @@ const GEARLOOK21 = (() => {
   function armorId(p, slot) { const id = p && p.armor && p.armor[slot]; return own(ARM, id) && ARM[id].slot === slot ? id : null; }
   function weaponId(p) { const w = p && Array.isArray(p.weapons) ? p.weapons[p.weapon] : null; return typeof w === 'string' ? w : 'hands'; }
   function classId(p) { const c = p && p.cls; const id = c && typeof c === 'object' ? c.id : c; return own(CALLINGS, id) ? id : 'blade'; }
-  function faceOf(p) { const f = p && p.face; return [1, 2, 3, 4, 5, 6].includes(f) ? f : 1; }
+  function faceOf(p) { const f = p && p.face; return [1, 2, 3, 4, 5, 6, 7].includes(f) ? f : 1; }
   function offhandId(p) {
     try {
       if (typeof ARMS12 === 'object' && ARMS12 && typeof ARMS12.dualActive === 'function' && p === (typeof G !== 'undefined' ? G.player : null) && ARMS12.dualActive()) {

@@ -16,7 +16,7 @@
 //          From the side and the back the same parts are seen edge-on and from behind (hair, cloth and plate carried
 //          round from the painting's own colours).
 //
-//  PAINTFOLK.has(id)                       rigged, and its painting is loaded (pilot: kaelen, townsman, legionnaire, lyra)
+//  PAINTFOLK.has(id)                       rigged, and its painting is loaded (pilot: kaelen, townsman, legionnaire)
 //  PAINTFOLK.frame(id, anim, f, octant)    -> an engine sprite { w, h, data, hs, cx, emit } (cached, least-recent dropped)
 //  PAINTFOLK.render(id, anim, phase, yaw)  uncached
 //  PAINTFOLK.source(id, sprite)            give a painting by hand (tests, tools); in the game Engine.sprites is read
@@ -75,17 +75,7 @@ const PAINTFOLK = (() => {
         ['thighL', 'thighL', [[47, 96, 49, 118, 8]], limbs({ ymin: 96, cap: 6.5 })], ['shinL', 'shinL', [[49, 118, 50, 152, 8]], limbs({ cap: 6 })],
       ],
     },
-    lyra: {
-      w: 53, cx: 25, hair: 7, armsFixed: true,
-      J: { root: [25, 76], neck: [25, 24], shR: [11, 34], shL: [40, 34], elbowR: [8, 58], elbowL: [43, 58], handR: [22, 56], handL: [28, 56], hipR: [20, 80], hipL: [31, 80], kneeR: [19, 114], kneeL: [32, 114], ankleR: [18, 152], ankleL: [33, 152] },
-      parts: [
-        ['head', 'head', [[25, 6, 25, 16, 10]], { ymax: 23, cap: 9, back: 'hair' }],
-        ['torso', 'torso', [[25, 26, 25, 66, 26]], { ymax: 93, cap: 13, back: 'edge' }],
-        ['skirt', 'pelvis', [[25, 74, 25, 146, 24]], { ymin: 66, ymax: 150, cap: 15, back: 'edge' }],
-        ['shinR', 'shinR', [[19, 130, 18, 154, 6]], limbs({ ymin: 149, cap: 4 })], ['shinL', 'shinL', [[32, 130, 33, 154, 6]], limbs({ ymin: 149, cap: 4 })],
-      ],
-      ghosts: [['thighR', 20, 80, 19, 114, 9], ['thighL', 31, 80, 32, 114, 9], ['shinR', 19, 114, 18, 150, 8], ['shinL', 32, 114, 33, 150, 8]],
-    },
+    // (Phase 229: Lyra had a rig here for the painting she was given at first. She is a figure of her own now: js/figs229b.js)
   };
 
   // ---------------------------------------------------------------- 1. enlarge the painting, sharply
@@ -398,7 +388,7 @@ const PAINTFOLK = (() => {
 
   // ---------------------------------------------------------------- models and frames
   // ---------------------------------------------------------------- a rig for anyone: read off the painting itself
-  // The four pilot paintings have rigs laid by hand (RIGS). A painting with the same outline as one of them (the many
+  // The three pilot paintings have rigs laid by hand (RIGS). A painting with the same outline as one of them (the many
   // recoloured orchardmen) borrows that rig. Anyone else is measured: where the head ends, where the legs part, whether
   // the arms hang clear of the body. The rule is caution: a part only moves on its own when the painting shows it
   // standing clear; a robe, a shawl, a jug held to the chest or a staff stays in one piece and moves with the body.

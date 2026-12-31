@@ -5,6 +5,7 @@
 // farther, the lamps, finish); the Chapel and its glass read from below; both renderers draw; the switch off draws nothing
 // extra; story order (nothing the books do later); every line has its French; Book One untouched; no page errors.
 'use strict';
+const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -107,7 +108,7 @@ const check = (cond, label) => { if (cond) console.log('PASS ' + label); else { 
     // the French
     const tsv = new Set(fs.readFileSync(path.join(ROOT, 'tools', 'i18n', 'p179-organum.tsv'), 'utf8').split('\n').filter((l) => l.includes('\t') && l.split('\t')[1].trim()).map((l) => l.split('\t')[0]));
     const texts = await E(() => ORGANUM179.TEXTS.slice());
-    const miss = texts.filter((t) => !tsv.has(t));
+    const miss = texts.filter((t) => !tsv.has(t) && !waits(t));
     check(!miss.length, 'every line has its French (' + texts.length + ' lines' + (miss.length ? '; missing: ' + miss[0].slice(0, 50) : '') + ')');
     check(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''));
   } finally { await browser.close(); }

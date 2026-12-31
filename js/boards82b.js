@@ -61,7 +61,7 @@ const BOARDS82B = (function () {
       tasks: ['traps', 'reed'] },
     combe: { map: 'p22_combe', at: [28.6, 21.0], title: S('Wethercombe: the Bellwether\'s board'),
       notices: [S('A fair-day bill, brown with age. WETHERCOMBE FAIR. EIGHT HUNDRED HEAD. The year is 417. There has not been another.'), S('STRAYS TO THE PINFOLD. A penny a head to have them back. Nobody has crossed it out, though there is nothing to stray.'), S('In Gideon Thrale\'s hand: ROOMS, A SOVEREIGN. CIDER. NO CREDIT ON WOOL UNTIL THERE IS WOOL.')],
-      lore: [S('The levy notice of the autumn of 417, the Moot\'s seal still on it: every fleece in the Reach, for the Hedge.'), S('The rhyme, in chalk: When the Ram is white and the fires burn, the barrow gives back.')],
+      lore: [S('The levy notice of the summer of 417, the Moot\'s seal still on it: every fleece in the Reach, for the Hedge.'), S('The rhyme, in chalk: When the Ram is white and the fires burn, the barrow gives back.')],
       tasks: ['hurdles', 'bell'] },
     harbour: { map: 'cantabile_harbour', at: [42.4, 51.8], title: S('Port Cantabile: the Harbour board'),
       notices: [S('DUES AT SLACK WATER, TO THE HARBOUR-QUEEN\'S OWN HAND. Six sovereigns a hull, a day.'), S('ARTICLE THE SIXTEENTH. What lies below the tide-mark belongs to whoever brings it up. The Harbour takes a fifth.'), S('NOBODY SLEEPS ASHORE.')],
