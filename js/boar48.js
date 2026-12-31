@@ -18,6 +18,7 @@
 //       loudest thing in the room (a shout, a bronze weapon rung on the hearth, a shot), or keep still and Vane does it,
 //       on purpose, as in the book. Kaelen's fist comes down through the one at the boots; the other flees up the
 //       chimney singing The Last Sheaf in Davin's voice.
+//    4b THE SILENCE (Phase 237, js/hush237.js): the lamps out, nobody the first to make a noise, until you or Hetty. The stage stays 4.
 //    5  AFTER. Davin's boots side by side on the flags, still laced; a patch of dead hearth; the clerk's ledger
 //       ("Hale, D. Carter. Dissonant: self-inflicted. No further action."); Hetty wiping the board and chalking the four
 //       rules again, her hand perfectly steady.
@@ -96,11 +97,10 @@ const BOAR48 = (function () {
     vaneDrew: S('You keep still. Vane doesn\'t. He throws back his head and laughs, loud, on purpose, the biggest and ugliest laugh he has, and both hounds turn from the bar and go for him, and he laughs right into their mouths as they come. The first reaches his boots. Then a pale blue fist comes down through the middle of it.'),
     fled: S('The last one breaks and flees up the chimney, singing The Last Sheaf in Davin Hale\'s voice all the way up and out over the square and away toward the Hedge.'),
     // 5 after
-    afterTitle: S('Then there was nothing in the Boar & Dulcimer but people breathing'),
-    after: S('Nobody speaks for a long time. Davin Hale\'s boots stand on the flags by the hearth, side by side, still laced. Nothing else. A leather mug on its side, and a patch of hearthstone where the ash has gone dead and flat. Kaelen stands in the middle of the room with his left arm bare and blazing, and the ringing is deeper now than it was when he came in. He looks at the arm as though it belongs to someone he does not much like.<br><br>The Legionnaires come eventually, too late, and a Synod clerk with a ledger, who looks at the boots and writes for some time. You read it upside down as he passes: Hale, D. Carter. Dissonant: self-inflicted. No further action.<br><br>Then Hetty Bram goes to the black board by the door and wipes the rules off it, slowly, line by line, and picks up the chalk. NO SINGING. NO TOASTS. NO DICE. NO WEEPING ABOVE A HAND. Her hand does not shake at all.'),
+    after: S('Davin Hale\'s boots stand on the flags by the hearth, side by side, still laced. Nothing else. A leather mug on its side, and a patch of hearthstone where the ash has gone dead and flat. Someone is weeping. Above a hand. Nobody stops them.<br><br>Kaelen stands in the middle of the room with his left arm hanging bare at his side, blazing and ringing again, and the ringing is deeper now than it was when he came in. He looks at the arm as though it belongs to someone he does not much like.<br><br>The Legionnaires come eventually, too late, and a Synod clerk with a ledger, who looks at the boots and writes for some time. You read it upside down as he passes: Hale, D. Carter. Dissonant: self-inflicted. No further action.<br><br>Then Hetty Bram goes to the black board by the door and wipes the rules off it, slowly, line by line, and picks up the chalk. NO SINGING. NO TOASTS. NO DICE. NO WEEPING ABOVE A HAND. Her hand does not shake at all.'),
     afterYou: S('Across the felt, Vane is looking at you. "You drew them off the children," he says. "You did it on purpose." It is not quite a question.'),
     afterVane: S('Vane\'s hands are shaking so badly he cannot get his powder-horn open. He puts the pistols down on the felt and sits on them.'),
-    afterGo: S('Sit with them'),
+    afterGo: S('Sit with them'), breathing: S('Listen'),
     boots: S('Davin Hale\'s boots'),
     bootsLook: S('A carter\'s boots on the flags by the hearth, side by side, still laced. Nobody has moved them. Nobody will until morning.'),
     ash: S('A patch of dead hearth'),
@@ -245,8 +245,13 @@ const BOAR48 = (function () {
     kill(hs[0]);
     if (hs[1]) { hs[1].dead = true; hs[1].hidden = true; }
     say(TX.fled, '', 7000);
-    showEvent(TX.loudTitle, who === 'you' ? TX.youDrew : TX.vaneDrew, [{ t: TX.afterGo, f: () => afterCard() }]);
+    showEvent(TX.loudTitle, who === 'you' ? TX.youDrew : TX.vaneDrew, [{ t: TX.breathing, f: () => silence() }]);
   }
+
+  // (Phase 237) and then nobody makes a noise (js/hush237.js); the boots, the clerk and the board come when somebody has
+  function silence() { if (stage() !== 4) return; try { if (typeof HUSH237 !== 'undefined' && HUSH237 && HUSH237.begin(afterCard)) return; } catch (e) { warnOnce('silence', e); } afterCard(); }
+  // a save made at the drawing-off, or in the silence, is taken up where it was (Phase 237: it used to stand still for good)
+  function resume() { if (stage() !== 4 || guest() || G.mapId !== TAVERN) return; if (!F().p48_drew) { if (hounds().length < 2) for (let i = hounds().length; i < 2; i++) { const h = hound(G.map, 5 + i, AT.gaps[i]); h.state = 'idle'; G.map.entities.push(h); } loudCard(); } else silence(); }
 
   // ================================================================ 5 · after
   function afterCard() {
@@ -259,7 +264,12 @@ const BOAR48 = (function () {
     try { journal('main', TX.jDone); journal('side', f.p48_drew === 'you' ? TX.jYou : TX.jVane); } catch (e) { /* none */ }
     try { questXp(f.p48_drew === 'you' ? 50 : 30); } catch (e) { /* none */ }
     stage0(G.map);
-    showEvent(TX.afterTitle, TX.after + '<br><br>' + (f.p48_drew === 'you' ? TX.afterYou : TX.afterVane), [{ t: TX.afterGo, f: null }]);
+    showEvent(TX.standTitle, TX.after + '<br><br>' + (f.p48_drew === 'you' ? TX.afterYou : TX.afterVane), [{ t: TX.afterGo, f: null }]);
+  }
+  // (Phase 237) carried out of the room in the middle of it (a death, a tool): what came of it is so, and is told by the logbook alone
+  function over() {
+    const f = F(); setStage(5); f.davin_gone = true; f.davin_gone_seen = true; const L = G.ledger || (G.ledger = []);
+    if (!L.some((r) => r && r.name === 'Davin Hale')) L.push({ name: 'Davin Hale', where: TX.ledgerWhere, day: G.day }); try { journal('main', TX.jDone); if (f.p48_drew) journal('side', f.p48_drew === 'you' ? TX.jYou : TX.jVane); } catch (e) { /* none */ }
   }
   function missed() {
     if (!hasG() || inExtra()) return;
@@ -282,7 +292,7 @@ const BOAR48 = (function () {
       missed();
       if (due()) { begin(); return; }
       const s = stage();
-      if (G.mapId !== TAVERN) return;
+      if (G.mapId !== TAVERN) { if (s === 4) over(); return; }
       if (s === 2) tickCount(dt);
       else if (s === 3) tickFight(dt);
     } catch (e) { warnOnce('tick', e); }
@@ -324,11 +334,11 @@ const BOAR48 = (function () {
     for (const fn of ['loadMap', 'restoreGame']) {
       if (typeof window[fn] !== 'function') continue;
       const _f = window[fn];
-      window[fn] = function () { const r = _f.apply(this, arguments); if (fn === 'restoreGame') { R.ct = stage() === 2 ? 0 : -1; R.ci = 0; R.ft = stage() === 3 ? 0 : -1; R.step = 0; } onLoad(); return r; };
+      window[fn] = function () { const r = _f.apply(this, arguments); if (fn === 'restoreGame') { R.ct = stage() === 2 ? 0 : -1; R.ci = 0; R.ft = stage() === 3 ? 0 : -1; R.step = 0; } onLoad(); if (fn === 'restoreGame' && hasG() && stage() === 4 && G.mapId === TAVERN) setTimeout(() => { try { resume(); } catch (e) { warnOnce('resume', e); } }, 0); return r; };
     }
   }
   try { wire(); } catch (e) { console.warn('boar48 failed to wire', e); }
 
-  return { TX, TEXTS, AT, R, DAY, AT_HOUR, TICK, stage, live, due, begin, way, inThrough, drew, afterCard, hounds, stage0, missed, vaneReady };
+  return { TX, TEXTS, AT, R, DAY, AT_HOUR, TICK, stage, live, due, begin, way, inThrough, drew, afterCard, silence, resume, over, hounds, stage0, missed, vaneReady };
 })();
 if (typeof window !== 'undefined') window.BOAR48 = BOAR48;

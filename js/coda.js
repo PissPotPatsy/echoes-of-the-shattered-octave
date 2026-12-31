@@ -402,13 +402,14 @@ function ringReset(keepSet) {
   const f = G.flags;
   f.ring_fight = false; f.ring_sung = false;
   if (!keepSet) { f.ring_set = false; f.ring_go = false; f.coda_go = false; }
-  delete f.ring_t; delete f.ring_w;
+  delete f.ring_t; delete f.ring_w; if (stop237()) stop237().reset();
   if (G.ents) for (let i = G.ents.length - 1; i >= 0; i--) if (G.ents[i].ring && G.ents[i].kind === 'enemy') { G.ents[i].dead = true; G.ents[i].hidden = true; G.ents.splice(i, 1); }
   if (typeof PAIR229 !== 'undefined' && PAIR229) PAIR229.ringOff();
   ringSync();
 }
 // a blow on the ring's Wearer does nothing: the strike is Kaelen's and the Aegis's (MS 6280, 6388)
 function ringShield() { return 0; }
+const stop237 = () => (typeof STOP237 !== 'undefined' && STOP237) || null;
 function ringWearer() { return G.ents.find(o => o.ring && o.kind === 'enemy' && !o.dead); }
 function ringSay(text, vo) {
   if (ringBoots()) { try { BOOTS125.coda.caption(text, vo); return; } catch (e) { /* the plain message below */ } }
@@ -429,18 +430,19 @@ function ringTick(dt) {
     if (t <= 0) {
       f.ring_sung = true; f.ring_w = RING.strike;
       codaClose();
-      ringSay(RING_TX.twoVoice, ['lyra_ruined.ring.twovoice']); ringSay(RING_TX.alone);
+      ringSay(RING_TX.twoVoice, ['lyra_ruined.ring.twovoice']); ringSay(RING_TX.alone); if (stop237()) stop237().begin();
     }
   } else {
-    const w0 = f.ring_w; f.ring_w -= dt;
-    if (f.aegis_follow) for (const [at, k] of [[RING.held, 'nowKael'], [RING.held - 0.6, 'nothingCame'], [(RING.held + RING.opens) / 2, 'shut'], [RING.opens, 'opened']]) if (w0 > at && f.ring_w <= at) ringSay(RING_TX[k]);
+    // (Phase 237) the close is played (js/stop237.js): it says how many seconds are left to the blow, and holds them still while she sings
+    const w0 = f.ring_w, own = stop237() && (stop237().live() || stop237().played()); f.ring_w = own && stop237().live() ? stop237().close(dt, w0) : w0 - dt;
+    if (f.aegis_follow && !own) for (const [at, k] of [[RING.held, 'nowKael'], [RING.held - 0.6, 'nothingCame'], [(RING.held + RING.opens) / 2, 'shut'], [RING.opens, 'opened']]) if (w0 > at && f.ring_w <= at) ringSay(RING_TX[k]);
     if (f.ring_w <= 0) { const e = ringWearer(); if (e) { f.ring_struck = 'kaelen'; killEnemy(e, true); } }
   }
   // the Wearer circles in from the dark, never where the people are
   const e = ringWearer();
   if (e) {
     const k = Math.max(0, Math.min(1, f.ring_t / 31));
-    const r = 1.2 + 8.8 * k, a = -Math.PI / 2 + Math.sin(f.ring_clock * 0.35) * (0.3 + 0.9 * k);
+    const r = stop237() ? stop237().near(1.2 + 8.8 * k) : 1.2 + 8.8 * k, a = -Math.PI / 2 + (stop237() ? stop237().side(Math.sin(f.ring_clock * 0.35) * (0.3 + 0.9 * k), dt) : Math.sin(f.ring_clock * 0.35) * (0.3 + 0.9 * k));
     e.x = RING.bx + Math.cos(a) * r; e.y = RING.by + Math.sin(a) * r; e.facing = Math.atan2(RING.by - e.y, RING.bx - e.x); e.state = 'passive';
   }
   if (f.ring_sung && typeof PAIR229 !== 'undefined' && PAIR229) PAIR229.ring(f.ring_w, e);   // (Phase 229) Kaelen, seen to come out of the dark behind it: the kill is above, and stays when it was
@@ -456,7 +458,8 @@ function ringKill(e) {
   const f = G.flags;
   f.ring_fight = false; f.coda_done = true; f.wearer_dead = true; f.wearer_coda_dead = true; f.coda_fight = false; f.ring_struck = 'kaelen'; questXp(150);
   const T = RING_TX, br = '<br><br>';
-  showEvent(T.burstTitle, [T.room, T.third].concat(f.aegis_follow ? [T.nowKael, T.nothingCame + ' ' + T.held, T.pulled, T.cheek, T.hers, T.two, T.lastLine, T.opened] : [], [T.apart, f.aegis_follow ? T.struck : T.struckAlone, T.burst, T.ate, ringVoices().join('<br>'), T.under, T.underneath, T.still, T.stood, T.lastWord, T.larkLast, T.nothing]).join(br), [
+  const told = stop237() && stop237().played();   // (Phase 237: what has been played is not told again)
+  showEvent(T.burstTitle, (told ? [] : [T.room, T.third]).concat(f.aegis_follow && !told ? [T.nowKael, T.nothingCame + ' ' + T.held, T.pulled, T.cheek, T.hers, T.two, T.lastLine, T.opened] : [], [T.apart, f.aegis_follow ? T.struck : T.struckAlone, T.burst, T.ate, ringVoices().join('<br>'), T.under, T.underneath, T.still, T.stood, T.lastWord, T.larkLast, T.nothing]).join(br), [
     { t: T.afterGo, f: () => ringAfter() },
   ]);
   journal('main', 'Coda: in the clearing by the Mausoleum of Chords, inside the ring of lamps, Lyra sang her father\'s office at full voice past the last lamp, eight bars in harmony with the thing that ate him, and the coda alone, ' + (f.aegis_follow ? 'and the Aegis stopped Kaelen in his run, and looked from one of them to the other, and let him go, and he struck it inside the lamps, and the Aegis a second behind him' : 'and Kaelen struck it inside the lamps') + ', and the Wearer burst. Everything it ever ate came out at once, ending with Tobin, getting louder.' + (f.tank_patched ? '' : ' The Kestrel still needs her lift-tank patched.'));
@@ -465,7 +468,7 @@ function ringKill(e) {
 }
 function ringAfter() {
   const f = G.flags, T = RING_TX; if (typeof PAIR229 !== 'undefined' && PAIR229) PAIR229.ringAfter();
-  const body = [T.satDown, T.legs + (f.aegis_follow ? ' ' + T.legsHand : ''), T.thatsIt, T.lyraName, T.endOfHim, T.nothingAtAll, T.saySomething, T.no, T.kaelenName, T.sitHere, f.aegis_follow ? (f.cloak_given ? T.sat : T.satCloak) : T.satAlone, T.hand, T.both].join('<br><br>');
+  const body = [T.satDown, T.legs + (f.aegis_follow || stop237() ? ' ' + T.legsHand : ''), T.thatsIt, T.lyraName, T.endOfHim, T.nothingAtAll, T.saySomething, T.no, T.kaelenName, T.sitHere, f.aegis_follow ? (f.cloak_given ? T.sat : T.satCloak) : T.satAlone, T.hand, T.both].join('<br><br>');
   const inBoots = ringBoots();
   showEvent(T.afterTitle, body, [{ t: inBoots && BOOTS125.TX ? BOOTS125.TX.stepOut : T.afterGo, f: () => { if (inBoots) { try { BOOTS125.exit(); } catch (e) { /* none */ } } if (typeof PAIR229 !== 'undefined' && PAIR229) PAIR229.ringOff(); ringSync(); } }]);
 }

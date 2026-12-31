@@ -431,6 +431,8 @@ const BOOTS125 = (function () {
         },
         again() { Engine.cam.x = SPOT().x; Engine.cam.y = SPOT().y; try { ringRestartPart(); } catch (e) { warnOnce('part', e); } S.x.started = !!S.input.song; },
         until: () => !!G.flags.ring_sung },
+      // (Phase 237) the close, "a two-voice part", with the other voice left out: js/stop237.js, which has her sing, and stop singing, and look at him
+      { k: 'close', walk: true, enter: () => { S.anchor = SPOT(); }, tick() { Engine.cam.x = SPOT().x; Engine.cam.y = SPOT().y; }, until: () => !(typeof STOP237 !== 'undefined' && STOP237 && STOP237.live()) },
       { k: 'burst' },   // ringKill's card, then ringAfter's, whose button steps out
     ],
   };
