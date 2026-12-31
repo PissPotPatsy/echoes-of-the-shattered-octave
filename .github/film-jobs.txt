@@ -1,0 +1,20 @@
+node tools/dev/bench230.js twice > $OUT/twice.txt 2>&1; cat $OUT/twice.txt
+node tools/dev/bench230.js match > $OUT/match.txt 2>&1; cat $OUT/match.txt
+node test/bench230.test.js > $OUT/test.txt 2>&1; cat $OUT/test.txt
+node tools/dev/bench230.js run foes=hound minutes=18 out=$OUT/hound.jsonl
+node tools/dev/bench230.js run foes=hound.x3 minutes=18 out=$OUT/hound.x3.jsonl
+node tools/dev/bench230.js run foes=mites minutes=18 out=$OUT/mites.jsonl
+node tools/dev/bench230.js run foes=weaverling minutes=18 out=$OUT/weaverling.jsonl
+node tools/dev/bench230.js run foes=hushmoth minutes=18 out=$OUT/hushmoth.jsonl
+node tools/dev/bench230.js run foes=briarsprite minutes=18 out=$OUT/briarsprite.jsonl
+node tools/dev/bench230.js run foes=fretcrawler minutes=18 out=$OUT/fretcrawler.jsonl
+node tools/dev/bench230.js run foes=legionnaire minutes=18 out=$OUT/legionnaire.jsonl
+node tools/dev/bench230.js run foes=proctor minutes=18 out=$OUT/proctor.jsonl
+node tools/dev/bench230.js run foes=marine minutes=18 out=$OUT/marine.jsonl
+node tools/dev/bench230.js run foes=outrider minutes=18 out=$OUT/outrider.jsonl
+node tools/dev/bench230.js run foes=hushwarden minutes=18 out=$OUT/hushwarden.jsonl
+node tools/dev/bench230.js run foes=tongueless minutes=18 out=$OUT/tongueless.jsonl
+node tools/dev/bench230.js run foes=p95_flambeau minutes=18 out=$OUT/p95_flambeau.jsonl
+node tools/dev/bench230.js run foes=golem minutes=18 out=$OUT/golem.jsonl
+node tools/dev/bench230.js run foes=drowned minutes=18 out=$OUT/drowned.jsonl
+node tools/dev/bench230.js run foes=quiet minutes=18 out=$OUT/quiet.jsonl
