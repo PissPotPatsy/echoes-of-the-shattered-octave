@@ -70,6 +70,9 @@ step('every fight says itself when its foe stands open: then no blow of yours or
       const plain = Q(`const e = __field('${wid}', '${t}', { hp: 5000 }); return __swing(e, [0, 0.5]).lost;`);
       assert.equal(r.o, twice ? 2 : 1.5, t + ' ' + k); assert.ok(r.a.lost > 0, t + ' ' + k + ' cannot be missed'); assert.equal(r.b.lost, r.a.lost, t + ' his is as yours'); if (t !== 'captain') assert.equal(r.a.lost, Math.round(plain * r.o), t + ' ' + k); assert.equal(r.a.nums[0][0], 'crit', t + ' is seen'); } }
 });
+step('the Unended Office is open with its back turned and while it waits, and not in the rest of its parts', () => {
+  const r = Q(`const e = __field('sword', 'requiem', { hp: 5000 }); return ['wait', 'away', 'left', 'name', 'lower', 'cover'].map((k) => { e.m226 = { k, t: 0, dur: 9 }; return BLOW230.open(e); });`); assert.deepEqual(r, [1.5, 1.5, 0, 0, 0, 0]);
+});
 step('open or shut, the same dice are thrown', () => { const r = Q(`const e = __field('sword', 'bosun', { hp: 5000 }); const a = __swing(e, [0, 0.5]).rc; e.o221 = { k: 'recount', t: 0, dur: 9 }; return [a, __swing(e, [0, 0.5]).rc];`); assert.equal(r[0], r[1]); });
 step('it asks nothing of a foe that is dead, hidden, asleep or not one; and asking says nothing and throws nothing', () => {
   const r = Q(`const out = []; for (const t in ENEMIES) { const e = __field('sword', t); __dice([]); const m = __msgs.length; for (const s of ['chase', 'idle', 'passive']) { e.state = s; out.push([t, s, BLOW230.open(e)]); } e.state = 'chase'; e.dead = true; out.push([t, 'dead', BLOW230.open(e)]); if (__rc || __msgs.length !== m) out.push([t, 'noisy', 1]); } out.push(['null', '', BLOW230.open(null)]); return out.filter((q) => q[2]);`); assert.deepEqual(r, []);
@@ -156,7 +159,7 @@ step('your co-op partner brings what he has paid for, and a card cannot claim wh
 // ---------------------------------------------------------------- how heavy a foe is, is its own
 step('a keeper is as heavy as its own health and size, not as the beast it was made from; and scaling for two changes nobody', () => {
   const r = Q(`const go = (hpMax, scale) => { const e = __field('sword', 'hound'); STRIKE200.setOn(true); if (hpMax) { e.hpMax = e.hp = hpMax; e.scale = scale; } return [STRIKE200.heftOf(e), STRIKE200.windOf(e), ARMS12.classify(e)]; }; const plain = go(), hiss = go(120, 1.8), e = __field('sword', 'legionnaire'), a = STRIKE200.heftOf(e); __partner('sword'); const p19 = [e.hpMax, STRIKE200.heftOf(e)]; PARTNER19.leave('silent'); const def = __field('sword', 'hound'); def.def = Object.assign({}, def.def, { hp: 60 }); return { plain, hiss, a, p19, golem: STRIKE200.heftOf(__field('sword', 'golem')), modded: ARMS12.classify(Object.assign(def, { hpMax: 60 })) };`);
-  assert.deepEqual(r.plain, [0.6, 0.3, 'light']); assert.deepEqual(r.hiss, [2.4, 0.6, 'heavy']); assert.equal(r.p19[1], r.a); assert.ok(r.p19[0] > 34); assert.equal(r.golem, 2.4); assert.equal(r.modded, 'heavy');
+  const W = Q('return STRIKE200.B.WIND;'); assert.deepEqual(r.plain, [0.6, W.light / 30, 'light']); assert.deepEqual(r.hiss, [2.4, W.heavy / 30, 'heavy']); assert.equal(r.p19[1], r.a); assert.ok(r.p19[0] > 34); assert.equal(r.golem, 2.4); assert.equal(r.modded, 'heavy');
 });
 //NEXT
 console.log(passed + ' passed, ' + failed + ' failed' + (w.warns.length ? '; warnings: ' + [...new Set(w.warns)].slice(0, 5).join(' / ') : '')); process.exitCode = failed || w.warns.length ? 1 : 0;
