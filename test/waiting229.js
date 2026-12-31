@@ -11,6 +11,7 @@ const WAITING = {
     "put something in the phase port, and the lock threw.",
     "His voice is shaking slightly, and",
     "I've thought so for ten years.",
+    "His voice is shaking slightly, and he is working hard to stop it.",
   ],
   'js/bell69.js': [
     "The fire came along the bottom tier first.",
@@ -59,6 +60,7 @@ const WAITING = {
     "He read it standing up in two feet of water, twice",
     "setting a table that stands in two feet of lit water",
     "in the Ashfall of 416; it is leaf nine",
+    "ated fourteen months before the Fracture",
   ],
   'js/game.js': [
     "Then he leans, and the handle goes down, and he goes back to it.",
@@ -75,6 +77,7 @@ const WAITING = {
     "Two feet of warm, lit water.",
     "set in two feet of lit water.",
     "set in two feet of water.",
+    "dated fourteen months before the Fracture",
   ],
   'js/grove31.js': [
     "74,611 at twenty a night is ten years and a hundred and thirty-one days.",

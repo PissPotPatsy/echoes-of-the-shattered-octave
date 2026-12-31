@@ -638,7 +638,7 @@ Object.assign(ITEMS, {
   oil: { name: 'Flask of Lamp-Oil', sprite: 'loot', desc: 'Colza oil from the Cloister vestry, still good. Somebody in Whisper-Grove has been lighting dry lamps for three years.', key: true },
   press741: { name: 'Office Hand-Press, 741', sprite: 'loot', desc: 'Forty pounds of iron and brass, a felted die, a dial that reads in Hertz. Ninety seconds, three questions, eight seconds of 741. Kaelen wants to know how it works so that he can learn how to stop one.', key: true },
   returns: { name: 'Calibration Returns', sprite: 'loot', desc: 'Engineer K. Vance, Iron Synod, the Dawning. His own initials against line ninety-four. The Office keeps everything, including other people\'s files.', key: true },
-  folder: { name: 'The Grey Arbiterium Folder', sprite: 'loot', desc: 'Dated eight months before the Fracture. "The object of Stage 9 is not extraction. An Anchor will yield without limit if it believes it has been relieved." And: Engineer V. is not to be told.', key: true },
+  folder: { name: 'The Grey Arbiterium Folder', sprite: 'loot', desc: 'Dated fourteen months before the Fracture. "The object of Stage 9 is not extraction. An Anchor will yield without limit if it believes it has been relieved." And: Engineer V. is not to be told.', key: true },
   redcloak: { name: 'The Red Cloak', sprite: 'loot', desc: 'A child\'s choir cloak, red, from the eleventh peg. There is no name-tape in the collar.', key: true },
 });
 
