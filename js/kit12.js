@@ -382,7 +382,7 @@ const KIT12 = (() => {
     const cap = kind === 'boss' ? Math.min(B.capPerFoe, Math.ceil((e.hpMax || e.def.hp) * B.bossCapFrac)) : B.capPerFoe;
     dmg = Math.min(dmg, cap - done); if (dmg <= 0) return 0;
     f.dealt.set(e, done + dmg);
-    e.hp -= dmg; stats.burnTicks++;
+    hurtEnemy(e, dmg, { by: 'world', kind: 'fire', x: f.x, y: f.y }); stats.burnTicks++;
     try { if (typeof HUD11 !== 'undefined' && HUD11.addNumber) { if (GFX.enemyBars) HUD11.recent.set(e, HUD11.clock + 2.5); HUD11.addNumber('hit', dmg, e); } } catch (err) { /* cosmetic */ }
     // a burnt foe that did not know of you goes to look at the fire, not at you
     if (e.hp > 0 && (e.state === 'idle' || e.state === 'passive') && !e.passive) { e.investigation = { x: f.x, y: f.y, left: 6 }; e.state = 'investigate'; }

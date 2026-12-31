@@ -136,7 +136,7 @@ function executeCustomSong(s) {
         if (ef === 'stun_core' && e.def.core) { e.stun = Math.max(e.stun || 0, 4.0); dmg = Math.round(dmg * 1.3); }
         if (e.def.quiet) dmg = Math.round(dmg * 0.35);
         if (e.def.coda) dmg = codaShield(e, dmg);
-        e.hp -= dmg; e.flash = true; setTimeout(() => { e.flash = false; }, 110);
+        hurtEnemy(e, dmg, { by: 'host', kind: 'song', x: c.x, y: c.y }); e.flash = true; setTimeout(() => { e.flash = false; }, 110);
         if (s.stun && e.def.cacophony) e.stun = Math.max(e.stun || 0, s.stun);
         if (s.bleed) e.bleed = (e.bleed || 0) + s.bleed;
         if (e.state === 'idle' || e.state === 'passive' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }

@@ -194,12 +194,12 @@ function partyAbility() {
   }
   partyHud();
 }
-function partyHit(o, dmg, big) {
+function partyHit(o, dmg, big, how) {   // how: from where, if whoever calls has it (js/blow230.js)
   const d = o.def;
   if (d.quiet || d.hushkin) { dmg = Math.floor(dmg * 0.4); if (!big && Math.random() < 0.3) msg('Kaelen\'s glass cannot ring inside it.', 'warn', 1800); }
   if (o.type === 'wearer_coda' || o.type === 'requiem') dmg = codaShield(o, dmg);
   if (d.cacophony && !big) dmg = Math.floor(dmg * 1.35);
-  o.hp -= dmg; o.flash = true;
+  hurtEnemy(o, dmg, Object.assign({ by: 'mate', kind: 'swing', big: !!big }, how)); o.flash = true;
   if (o.state === 'idle' || o.state === 'passive') o.state = 'chase';
   Audio_.sfx.glasshit();
   if (o.hp <= 0) { killEnemy(o, false); msg(`Kaelen finishes ${theName(d.name, false)}.`, 'good', 2000); }

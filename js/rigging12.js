@@ -340,7 +340,7 @@ const RIGGING = (function () {
     const big = bossLike(e);
     if (big) { dmg = Math.min(dmg, Math.max(1, Math.ceil((e.hpMax || e.hp) * CFG.bossCap))); stun = Math.min(stun, CFG.bossStun); }
     dmg = Math.max(1, Math.round(dmg));
-    e.hp -= dmg; e.flash = true; e.stun = Math.max(e.stun || 0, stun);
+    hurtEnemy(e, dmg, { by: 'world', kind: 'fall' }); e.flash = true; e.stun = Math.max(e.stun || 0, stun);
     if (e.state === 'idle' || e.state === 'investigate') { delete e.investigation; e.state = 'chase'; e.alertT = 8; }
     try { if (typeof HUD11 === 'object' && HUD11.addNumber && GFX.dmgNumbers) HUD11.addNumber('hit', dmg, e); } catch (err) { /* cosmetic */ }
     if (e.hp <= 0) killEnemy(e, false);
