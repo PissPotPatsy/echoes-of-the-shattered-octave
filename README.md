@@ -102,7 +102,25 @@ To play together, both players press **Play together** on the title screen: one 
 
 The plain link works on phones too: a phone or tablet starts in touch mode by itself. The `?touch=1` link also turns the touch controls on for a touchscreen laptop. A mouse that moves hands control back, unless Options → Controls → Touch controls is set to On.
 
-## New: a shift, a door, and three fights changed
+## New: Kaelen and Lyra, as the books have them
+
+<table>
+<tr>
+<td width="42%"><img src="screenshots/p229-coat.jpg" alt="Lyra: small, dark-haired, a rag round her right hand, in a captain's long coat too big for her"></td>
+<td width="58%"><img src="screenshots/p229-kaelen.jpg" alt="Kaelen in the scenes of the story, his left arm of glass bare and glowing"></td>
+</tr>
+<tr>
+<td>Lyra is painted new: small, dark, a rag round the hand her slate cut, and a captain's coat after the ring.</td>
+<td>Kaelen fights "like a man breaking up a wall", and his arm answers what is near.</td>
+</tr>
+</table>
+
+- **Both of them move, fight and follow in ways of their own,** and do in every scene what the book has them do.
+- **The Stray hunts.** It comes looking for you by what it sees and hears, and can be lost.
+- **The words match the books,** which were strengthened on 30 December: about 115 places. Changed lines are silent until the voices are made, at the very end.
+- **Sharper paint** on seven figures, cut from their full-size paintings at no cost in speed.
+
+## Also new: a shift, a door, and three fights changed
 
 Six workers of black slag walk their last shift in the Nine Hundred's Wall, and each has a tool to give you. The shut vault has a door in Oakhaven's burying ground. And three of the last voices no longer fight like anything else: the floor opens where you have stood, a Stray lets you fall in beside it, and a Wearer's voice is never where the Wearer is.
 
