@@ -1,39 +1,39 @@
-// guard — blocking and parrying that actually work (Phase 10 integration).
-// The game has always promised "F to block and parry" (help text, Controls, the Combat roadmap) and has triggerBlock()
-// and UPG.parryWindow / UPG.parryCool, but nothing ever counted the timers down or read them when a blow landed.
-// This module makes the guard real, with no new state and nothing saved:
-//   - F (or the rebound block key, read by motion10.js) raises the guard via the existing triggerBlock();
-//   - for the first parryWindow seconds (0.28 s, 0.40 s with the Parry Master perk) a melee blow is turned aside: no damage;
-//   - after that, while the guard is still up (until parryCool runs out), a melee blow is blocked: half damage, a third with
-//     a shield worn. Crossbow bolts, traps, falls and Songs are never blocked.
-// The timers tick here every frame of play; motion10.js only ticks them itself when this module is absent.
+// guard — what a guard does to a blow (Phase 10; Phase 230: held, and before you only).
+// How it is raised, held, let down and beaten down is js/guard230.js, the same for every input. Here:
+//   - inside the parry window a melee blow is turned aside: no damage;
+//   - while the guard is up after that it is blocked: half damage, a third with a shield worn. Bolts, traps, falls and
+//     Songs are never blocked (whoever deals them clears inMelee: js/office221.js unguarded);
+//   - both only for a blow from in front (GUARD230.front); from behind it lands whole.
+// state.foe is whose step is running (or whose blow it is, when a fight deals it outside its own step).
 'use strict';
 
 const GUARD = (() => {
-  const st = { inMelee: false, parried: 0, blocked: 0 };
+  const st = { inMelee: false, foe: null, parried: 0, blocked: 0 };
   function shieldWorn() {
     try { return typeof worn === 'function' && !!worn('shield') && !(typeof shieldBlocked === 'function' && shieldBlocked()); } catch (e) { return false; }
   }
+  // the part of a blocked blow that comes through, for the player or, in co-op, for the partner (js/guard230.js)
+  function share(p) { try { if (p && p !== G.player) return p.armor && p.armor.shield ? 0.33 : 0.5; } catch (e) { /* as below */ } return shieldWorn() ? 0.33 : 0.5; }
   function wire() {
     if (typeof enemyUpdate === 'function') {
       const _eu = enemyUpdate;
       enemyUpdate = function (e) {
         const melee = !!(e && e.kind === 'enemy' && e.def);
-        const was = st.inMelee; st.inMelee = melee;
-        try { return _eu.apply(this, arguments); } finally { st.inMelee = was; }
+        const was = st.inMelee, foe = st.foe; st.inMelee = melee; st.foe = melee ? e : null;
+        try { return _eu.apply(this, arguments); } finally { st.inMelee = was; st.foe = foe; }
       };
     }
     if (typeof damagePlayer === 'function') {
       const _dp = damagePlayer;
       damagePlayer = function (dmg, src) {
-        if (st.inMelee && typeof UPG !== 'undefined' && UPG.blocking && UPG.parryCool > 0 && G.state === 'play') {
+        if (st.inMelee && G.state === 'play' && GUARD230.stops(st.foe)) {
           if (UPG.parryWindow > 0) {
-            st.parried++;
+            st.parried++; GUARD230.turned();
             try { msg('You turn the blow aside.', 'good', 1600); Audio_.sfx.swing(); } catch (e) { /* no HUD */ }
             return;
           }
-          st.blocked++;
-          dmg = Math.max(1, Math.round(dmg * (shieldWorn() ? 0.33 : 0.5)));
+          st.blocked++; GUARD230.jolt();
+          dmg = Math.max(1, Math.round(dmg * share(G.player)));
         }
         return _dp.call(this, dmg, src);
       };
@@ -41,15 +41,12 @@ const GUARD = (() => {
     if (typeof update === 'function') {
       const _up = update;
       update = function (dt) {
-        if (typeof UPG !== 'undefined' && G.state === 'play' && dt > 0) {
-          if (UPG.parryWindow > 0) UPG.parryWindow = Math.max(0, UPG.parryWindow - dt);
-          if (UPG.parryCool > 0) { UPG.parryCool = Math.max(0, UPG.parryCool - dt); if (UPG.parryCool === 0) UPG.blocking = false; }
-        }
+        if (typeof GUARD230 === 'object') GUARD230.tick(dt);
         return _up.apply(this, arguments);
       };
     }
   }
   wire();
-  return { state: st, shieldWorn };
+  return { state: st, shieldWorn, share };
 })();
 if (typeof window !== 'undefined') window.GUARD = GUARD;

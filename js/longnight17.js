@@ -925,7 +925,10 @@ const LONGNIGHT17 = (function () {
   function strike(e, d0) {
     const dmg = d0.dmg[0] + Math.floor(R.rng() * (d0.dmg[1] - d0.dmg[0] + 1));
     try { Audio_.sfx.enemy(e.def, 'attack'); } catch (er) { /* silent */ }
-    damagePlayer(dmg, e.def.name);
+    // (Phase 230) the night deals its blows outside the foe's own step, so a guard never saw them. Now it does, and still a third
+    // or more of each comes through a block (js/guard.js), and nothing staggers for a parry: he said to leave this night harder
+    const gs = GUARD.state, was = gs.inMelee, foe = gs.foe; gs.inMelee = true; gs.foe = e;
+    try { damagePlayer(dmg, e.def.name); } finally { gs.inMelee = was; gs.foe = foe; }
   }
 
   // ---------------------------------------------------------------- keepers, lamps, oil, warmth
@@ -1790,7 +1793,7 @@ const LONGNIGHT17 = (function () {
     start, begin, end, finishRun, beginDawn, climbToOrchard, tick, morningTick, fall, startSing, endSing, singStep, tendLamp, takeOil, callStart, callStep, wake, spawnFoe, foes, setKept, lampSet,
     buildGallery, buildOrchard, buildAllHere: freshMaps, showTally, tableHtml, recordWin, resetTally, loadTally, saveTally, centsAt, flowTo, steer, litNear, sheltered, inNook, onUse, keeperQuest,
     drawHUD17, registerExtra, snapshot, restore, freshRun, installCatalog, ensureCoats, hourStart, layersTick, syncVisuals, F, bandNow,
-    prompt, aside, show, OWN, HAND,
+    prompt, aside, show, OWN, HAND, bite: strike,
     setRun(r) { R = r; },
   };
 })();
