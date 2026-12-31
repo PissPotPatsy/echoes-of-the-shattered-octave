@@ -771,16 +771,12 @@ const msText = (lines) => norm(lines.map((n) => MS[n - 1] || '').join(' '));
     // ---------------------------------------------------------------- 21. the Arbiter, not in the traveller's seam glass
     {
       const r = await sect('21', () => {
-        const out = {}, P = PUMPS58.TX;
-        const run = (cls) => { T.cls(cls); delete G.flags.p58; const ev0 = T.evs(); PUMPS58.voice(); const e = window.__ev[ev0]; delete G.flags.p58; return e ? e.b : ''; };
-        const b = run('blade'), c = run('cantor');
-        out.blade = b.includes(P.voiceGlass) && /It is not your glass anything is speaking through/.test(b) && !/a voice speaks in it, very gently/.test(b);
-        out.other = c.startsWith(P.voiceKaelen) && c === P.voiceKaelen + '<br><br>' + P.voice;
-        out.src = !/a voice speaks in it/.test(P.voiceGlass);
-        return out;
+        // (Phase 235) it is played in the room now (js/yard235.js): one line for a glassed traveller, and nothing speaks in his own arm
+        const own = YARD235.AL.filter((l) => l.who === 'own'), all = YARD235.AL.map((l) => l.t).join(' ');
+        return { blade: own.length === 1 && /It is not your glass anything is speaking through/.test(own[0].t) && !/a voice speaks in it/.test(all), other: /It comes out of his arm/.test(all) };
       });
-      check(r.blade === true && r.src === true, '21. the Arbiter in the archive (js/pumps58.js) as Glass-Hand: P1, and not the old voiceGlass');
-      check(r.other === true, '21. as anyone else it is unchanged');
+      check(r.blade === true, '21. the Arbiter in the archive (js/yard235.js) as Glass-Hand: your arm goes cold, and it is not your glass that speaks');
+      check(r.other === true, '21. it speaks out of Kaelen\'s, whoever you are');
     }
 
     // ---------------------------------------------------------------- 22, 23. the budget, and one Engine.render a frame

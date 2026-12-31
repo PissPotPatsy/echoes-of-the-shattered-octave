@@ -1,8 +1,9 @@
 // PREVIEW_URL=http://127.0.0.1:4074 PLAYWRIGHT_MODULE=/opt/node-tools/node_modules/playwright node test/malting61.test.js
 // The Malting's front door and the Reach-displaced queue (js/malting61.js; R9 item 15; Book One ch. 18): the queue-yard
 // between the Cloister road and the Malting; the first sight and the plan; the three halves (in at the front with Sable
-// and Ansel Hay's eight seconds; the kiln end; the queue); people told what is in the first room walk off into the
-// orchard; the clerk notices, and the bell rings early; Sable's line after; and French.
+// and Ansel Hay's eight seconds; the kiln end; the queue). (Phase 235) People told what is in the first room stay where they
+// are, and no bell rings; a save from before then keeps its empty places, its bell and Sable's line after. What the queue does on
+// the day itself, and who they are, is test/yard235.test.js.
 'use strict';
 const fs = require('fs');
 const { waits } = require('./waiting229');   // changed on 30 Dec 2026; no French for now (the owner, 16 Dec 2026)
@@ -126,36 +127,38 @@ const frCheck = async (page, file, mod, label) => {
     check(r.guarded && r.drawn, 'the press room is still guarded; the hall is looking at Sable');
     check(r.bettis, 'in the press room, they bring Bettis Renn in from the yard: Sable has asked for her');
 
-    // ---- (c) the queue
+    // ---- (c) the queue: they hear you, and they stay
     r = await page.evaluate(() => {
       T.reset(); T.yard(); T.pick(/Go on/); T.pick(/with the queue/); const out = {};
       out.card = T.last().t === 'Under the shelter' && /You could tell them what is in the first room/.test(T.last().b);
       T.far(); const t = T.tell('ansel'); out.told = t.ok && /Food after/.test(t.log) && G.flags.p61 === 3;
-      const a = T.who('ansel'); T.run(30); out.gone = a.hidden && !G.flags.p61_noticed;
-      T.far(); const o = T.tell('old'); T.run(3); out.stays = /I'm old, and my feet are done/.test(o.log) && !T.who('old').hidden && MALTING61.toldCount() === 1;
-      T.far(); T.tell('mother'); T.far(); T.tell('dyer'); T.run(2); out.three = !G.flags.p61_noticed;
-      T.far(); T.tell('hay'); T.run(5); out.notYet = !G.flags.p61_noticed; T.run(5);
-      out.noticed = G.flags.p61_noticed === 1 && G.flags.malting_alarm && window.__msgs.some((m) => /counts, and counts again/.test(m));
-      loadMap('malting'); T.run(0.3);
-      out.reserve = G.ents.filter((e) => e.requires === 'malting_alarm' && !e.dead).every((e) => !e.hidden && e.state === 'chase') && T.hallProctors().every((e) => !e.passive);
+      T.far(); const o = T.tell('old'); out.old = /I'm old, and my feet are done/.test(o.log);
+      for (const k of ['mother', 'dyer', 'hay', 'carter', 'washer']) { T.far(); T.tell(k); } T.run(20);
+      out.stay = ['ansel', 'old', 'mother', 'dyer', 'hay', 'carter', 'washer'].every((k) => !T.who(k).hidden && !T.who(k)._leaving) && MALTING61.count() === 49 && MALTING61.toldCount() === 0;
+      out.quiet = !G.flags.p61_noticed && !G.flags.malting_alarm;
+      talk(T.who('hay')); out.again = /It's a roof/.test(document.getElementById('dlg-log').innerHTML) && !DLG.choices.some((c) => /first room/.test(c.t)); try { document.getElementById('d-bye').click(); } catch (e) { /* none */ } G.state = 'play';
+      const c = T.who('clerk'); c.x = 14.0; c.y = 9.45; c._path = []; c._wait = 1e9; Engine.cam.x = 14.6; Engine.cam.y = 9.45; T.tell('fuller'); T.run(0.5);
+      out.heard = !G.flags.p61_noticed && window.__msgs.some((m) => /Nobody had asked him/.test(m));
       return out;
     });
-    check(r.card && r.told && r.gone, 'tell Ansel Hay what is in the first room, and he walks off into the orchard');
-    check(r.stays, 'the old man will not go: "Tell the young ones"');
-    check(r.three && r.notYet && r.noticed, 'four empty places, and after a little the clerk counts the benches; the bell rings early');
-    check(r.reserve, 'go in after that, and the hall is awake and the reserve is out');
+    check(r.card && r.told && r.old, 'tell them what is in the first room, and each has an answer; the old man: "Tell the young ones"');
+    check(r.stay && r.quiet && r.again, 'and nobody gets up: forty-nine on the benches, no bell, and the next time each says it again');
+    check(r.heard, 'tell someone within the clerk\'s hearing, and he is not troubled: "There\'s food after"');
 
+    // ---- a save from before Phase 235, with places empty
     r = await page.evaluate(() => {
-      T.reset(); T.yard(); T.pick(/Go on/); T.pick(/with the queue/); const out = {};
-      const c = T.who('clerk'); c.x = 14.0; c.y = 9.45; c._path = []; c._wait = 1e9; Engine.cam.x = 14.6; Engine.cam.y = 9.45;
-      T.tell('fuller'); T.run(0.5); out.heard = G.flags.p61_noticed === 1 && window.__msgs.some((m) => /He heard that/.test(m));
-      // Ansel warned, then in at the front: someone else is on the stool
+      T.reset(); const out = {}; G.flags.p61_seen = 1; G.flags.p61 = 3; G.flags.p61_told = 1 | 2 | 4 | 512; T.yard(); T.run(1);
+      out.gone = ['ansel', 'dyer', 'hay', 'mother'].every((k) => T.who(k).hidden) && MALTING61.count() === 45 && MALTING61.toldCount() === 4;
+      T.run(10); out.noticed = G.flags.p61_noticed === 1 && G.flags.malting_alarm && window.__msgs.some((m) => /counts, and counts again/.test(m));
+      loadMap('malting'); T.run(0.3);
+      out.reserve = G.ents.filter((e) => e.requires === 'malting_alarm' && !e.dead).every((e) => !e.hidden && e.state === 'chase') && T.hallProctors().every((e) => !e.passive);
+      // Ansel gone then, and in at the front: someone else is on the stool
       T.reset(); G.flags.p61_seen = 1; G.flags.p61_told = 1; T.yard(); T.pick(/front with Sable/); T.pick(/Go on/); T.pick(/Go with them/);
       out.other = /Ansel Hay is in the orchard/.test(T.last().b) && !G.ledger.some((l) => l.name === 'Ansel Hay');
       return out;
     });
-    check(r.heard, 'tell someone within the clerk\'s hearing and the bell rings at once');
-    check(r.other, 'warn Ansel Hay first, and it is someone else on the stool; Ansel Hay is in the orchard');
+    check(r.gone && r.noticed && r.reserve, 'an older save with four gone: they stay gone, the clerk counts the benches, the bell rings early and the reserve is out');
+    check(r.other, 'Ansel Hay gone in an older save: it is someone else on the stool; Ansel Hay is in the orchard');
 
     // ---- after the press; saves
     r = await page.evaluate(() => {
@@ -172,7 +175,7 @@ const frCheck = async (page, file, mod, label) => {
       T.reset(); G.flags.press_taken = true; window.__ev.length = 0; T.yard(); out.old = !window.__ev.length && LIFE60.people(G.map).length === 0;
       return out;
     });
-    check(r.none && r.some && r.noticed && r.once, 'after the press, the shelter is empty, and Sable has a line for what you did to her queue (once)');
+    check(r.none && r.some && r.noticed && r.once, 'a save with the press taken before Phase 235: the shelter is empty, and Sable has a line for what you did to her queue (once)');
     check(r.unsaved && r.old, 'the queue is never saved; a save that already had the press sees an empty yard and no cards');
 
     await frCheck(page, 'p61-malting.tsv', 'MALTING61', 'the queue-yard');

@@ -127,18 +127,21 @@ const frCheck = async (page, file, mod, label) => {
       loadMap('malting'); G.state = 'play';
       const box = G.ents.find((e) => e._p58 === 'box'); out.box = !!box && box.transient;
       useDeco(box); out.notYet = /grey spine/.test(T.last().b) && PUMPS58.stage() === 0;
-      Engine.cam.x = 15.5; Engine.cam.y = 16.6; T.step(1);
-      out.voice = PUMPS58.stage() === 1 && /your arm goes cold/.test(T.last().b) && /third shelf, grey spine/.test(T.last().b) && /I keep a list too/.test(T.last().b);
+      // (Phase 235) the voice is played in the room by js/yard235.js (test/yard235.test.js); its last words send you to the box
+      Engine.cam.x = 15.5; Engine.cam.y = 16.6; const evs = window.__ev.length; T.step(1); out.noCard = window.__ev.length === evs;
+      const words = YARD235.AL.map((l) => l.t).join(' '); PUMPS58.voice();
+      out.voice = out.noCard && PUMPS58.stage() === 1 && /third shelf, grey spine/.test(words) && /I keep a list too/.test(words) && G.journal.some((j) => /third shelf, grey spine/.test(j.text));
       useDeco(box);
       out.page = /Edders\. Ruhl\. Caine\. Ott\. Sennet\. Vey\. Marrow\. Hale, B\. \(no relation\)/.test(T.last().b) && /Beside Ott, Vey there is a pencil tick/.test(T.last().b);
       const n0 = G.ledger.length; T.pick(/Tear the page out/);
       out.torn = PUMPS58.stage() === 2 && G.ledger.length === n0 + 8 && /I wrote them down/.test(T.last().b) && !G.ents.some((e) => e._p58 === 'box');
-      T.reset(); G.flags.part3 = true; G.player.glassed = false; loadMap('malting'); G.state = 'play'; Engine.cam.x = 15.5; Engine.cam.y = 16.6; T.step(1);
-      out.kaelen = /Kaelen stops with his glass hand flat on the wall/.test(T.last().b);
+      // if you do not, Kaelen does
+      T.reset(); G.flags.part3 = true; G.flags.p58 = 1; G.ledger.length = 0; loadMap('malting'); G.state = 'play'; const did = PUMPS58.taken();
+      out.kaelen = did && PUMPS58.stage() === 2 && G.ledger.length === 8 && !PUMPS58.taken();
       return out;
     });
-    check(r.box && r.notYet && r.voice, 'the Malting\'s archive: the Arbiter speaks through the glass, "third shelf, grey spine. I keep a list too."');
-    check(r.page && r.torn && r.kaelen, 'the grey spine: eight names, ticks by the ones you said at the pumps; tear the page out and all eight go in the ledger (through Kaelen if you are not glassed)');
+    check(r.box && r.notYet && r.voice, 'the Malting\'s archive: the Arbiter sends you to it in the scene that is played there, and no card, "third shelf, grey spine. I keep a list too."');
+    check(r.page && r.torn && r.kaelen, 'the grey spine: eight names, ticks by the ones you said at the pumps; tear the page out and all eight go in the ledger; if you do not, Kaelen does');
 
     await frCheck(page, 'p56-cargo.tsv', 'CARGO56', 'Cargo night');
     await frCheck(page, 'p57-tobiah.tsv', 'TOBIAH57', 'Tobiah');

@@ -73,7 +73,7 @@ function wgTrigger1(t) {
   }
   if (t.id === 'aegis_wake') { if (!f.aegis_awake && !f.aegis_done) aegisWake(); return true; }
   if (t.id === 'chorister_floor') {
-    if (!t.done) { t.done = true; msg('Under the floor, very far down, something is reciting a list. Names. It reaches the bottom of a page and starts the page again. The Chorister of Memory, beneath the Office\'s archive, trying to finish.', 'voice', 9000); }
+    if (!t.done) { t.done = true; msg('Under the floor, very far down, something is reciting. It goes on and on, and stops, and goes back, and takes the same passage again from an earlier place. The Anchor of Memory, beneath the Office\'s archive, trying to get past the eighth.', 'voice', 9000); }
     return true;
   }
   return false;
@@ -226,7 +226,7 @@ function wgLadder() {
   if (!f.aegis_done) left.push('the Aegis still stands in the Cloister');
   if (!f.bettis_awake && G.maps.malting) left.push('in the Malting a Hollow woman is still putting a coat over her arm that is not there');
   if (!f.lamps_lit) left.push('the lamps of the Sunken Court are still dry');
-  if (!G.has('folder') && !f.folder_given) left.push('something in the Malting\'s Tuning Room has not been read');
+  if (!G.has('folder') && !f.folder_given && !f.folder_read) left.push('something in the Malting\'s Tuning Room has not been read');
   showEvent('The mast-ladder', 'A hundred feet of rope up into the lilac mist, and the Kestrel\'s keel above it, lift-tanks murmuring. Vane is shouting something about weight.' + (left.length ? '<br><br>Behind you, ' + left.join('; ') + '.' : '') + '<br><br><span class="muted">Climbing leaves Whisper-Grove behind for good.</span>', [
     { t: 'Climb.', f: () => startPart4() },
     { t: 'Not yet.', f: null },
