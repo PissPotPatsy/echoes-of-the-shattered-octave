@@ -1194,7 +1194,8 @@ const BODY21 = (() => {
     const k = b.k ? 0.4 / b.k * 1.02 : 0.4, iw = img.width * k, ih = img.height * k;
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VWv(), VHv()); ctx.clip();
     if (rightSide) { ctx.translate(VWv() - 20 - iw * 0.5, VHv() + 34 + bobNow(1.7) * 1.5 + drop + WS.gk * 30); ctx.rotate(-0.42); }
-    else { ctx.translate(20 + iw * 0.5, VHv() + 34 + bobNow(1.7) * 1.5 + drop + WS.gk * 30); ctx.rotate(0.42); ctx.scale(-1, 1); }
+    else { ctx.translate(20 + iw * 0.5 + (wid === 'hands' ? WS.gk * 34 : 0), VHv() + 34 + bobNow(1.7) * 1.5 + drop + WS.gk * (wid === 'hands' ? -26 : 30));   // (Phase 230) with nothing in either hand both fists come up to guard
+      ctx.rotate(0.42); ctx.scale(-1, 1); }
     const ox = -iw * 0.5 + (b.k ? (b.right || 0) * b.k * 2 * k * 0.8 : 0), oy = -ih + 12 + (b.k ? (b.below || 0) * b.k * 2 * k * 0.8 : 0);
     if (sculpt(ctx, b, ox, oy, iw, ih)) { ctx.restore(); stats.drawn.glassIdle++; return true; }   // Phase 112
     if (b.ext && b.pixel) put2(ctx, lit(b.ext.canvas, b.ext.emis), ox + b.ext.ox * k, oy + b.ext.oy * k, b.ext.w * k, b.ext.h * k, b.ext.emis);   // Phase 111: the pixel arm on past its picture

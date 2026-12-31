@@ -131,7 +131,7 @@ async function begin(page) {
     });
     await step('you see it: the weapon comes across the body and stays there, thrown wide when the guard breaks; at rest it lies as it did', async () => {
       const r = await Q(() => { const o = {}; const p = __stage(); const z = (q) => ({ x: Math.round(q.x), r: Math.round(q.rotation * 100) }); o.rest = GUARD230.pose(currentWeapon()); __key('keydown'); __run(0.5); o.up = z(GUARD230.pose(currentWeapon())); __run(1); o.held = z(GUARD230.pose(currentWeapon())); p.fat = 1; __blow(12); __run(0.15); o.broke = z(GUARD230.pose(currentWeapon())); __key('keyup'); __run(2); o.end = GUARD230.pose(currentWeapon()); return o; });
-      assert.equal(r.rest, null); assert.equal(r.end, null); assert.deepEqual(r.up, r.held); assert.ok(r.up.x < -20 && r.up.r < -30, JSON.stringify(r)); assert.ok(r.broke.x > r.held.x + 20, JSON.stringify(r));
+      assert.equal(r.rest, null); assert.equal(r.end, null); assert.deepEqual(r.up, r.held); assert.ok(r.up.x < -10 && r.up.r < -40, 'leaned in across the body: ' + JSON.stringify(r)); assert.ok(r.broke.r > 15, 'and thrown out the other way: ' + JSON.stringify(r));
     });
     await step('nothing in the guard draws from the game\'s dice', async () => {
       const r = await Q(() => { __stage(); let n = 0; const m = Math.random; Math.random = () => { n++; return 0.5; }; Audio_.sfx.swing(); const swing = n; n = 0; GUARD230.press('t'); const a = n - swing; n = 0; GUARD230.tick(1 / 60); __blow(12); GUARD230.release('t'); GUARD230.tick(1 / 60); const b = n; Math.random = m; return { a, b }; });

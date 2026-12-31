@@ -201,7 +201,7 @@
   // ---------------------------------------------------------------- seeing it
   // how the weapon is held (js/game.js drawHUD): across the body while the guard is up, thrown wide when it is beaten down.
   // Behind a shield the weapon only comes in a little: the shield itself comes up (js/body21.js). Null: at rest, as ever
-  const HOLD = { blade: [-64, -4, -0.78, 1], fist: [-40, -26, -0.2, 1.04], ranged: [-22, 2, -0.3, 1], shield: [-8, 6, 0.06, 1] }, WIDE = [34, 30, 0.5, 1];
+  const HOLD = { blade: [-17, 28, -0.55, 1], fist: [-40, -26, -0.2, 1.04], ranged: [-10, 12, -0.3, 1], shield: [-8, 6, 0.06, 1] }, WIDE = [-4, -8, 0.32, 1];   // [by eye: the hand low and right of the middle, the blade up across it, clear of the lines of words]
   const ease = (v, to, dt, rate) => { const n = v + (to - v) * (1 - Math.exp(-rate * dt)); return Math.abs(n - to) < 0.004 ? to : n; };
   function look(dt) {
     const a = up() ? 1 : 0, b = st.broke > 0 ? 1 : 0;
