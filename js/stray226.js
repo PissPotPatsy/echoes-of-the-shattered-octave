@@ -187,7 +187,8 @@ const STRAY226 = (() => {
   }
   // before its step. While you are in there with it, it is about its beat, whether it sees you or not. At its post it does not wander, and does not look into noises; staggered by something, it loses its place in the line and not its clock
   function before(e) {
-    if (e.investigation) delete e.investigation; if (e.state === 'investigate') e.state = 'idle'; if (!isGuest() && e.state !== 'passive' && (partnerIn() || inMag(host().x, host().y))) { e.state = 'chase'; e.alertT = 9; }
+    const h = host();   // (first, and always: here it is still the host's turn, and in the partner's this is where he is taken to be)
+    if (e.investigation) delete e.investigation; if (e.state === 'investigate') e.state = 'idle'; if (!isGuest() && e.state !== 'passive' && (inMag(h.x, h.y) || partnerIn())) { e.state = 'chase'; e.alertT = 9; }
     if (e.state === 'idle') { e.wanderT = 1; e.m226 = e.m226w = null; e.m222f = null; } if (e.stun > 0 || e._p12netEnt) e.m226 = null;
   }
   function wrong(e) { if (!alive(e)) return; S.st.wrongs++; e.m226w = null; face(e, Math.atan2(cam().y - e.y, cam().x - e.x)); act(e, 'wrong'); sfx('swing', { twoHanded: true }); }
