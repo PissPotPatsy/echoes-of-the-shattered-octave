@@ -476,7 +476,8 @@ const PARTNER19 = (function () {
   const POSE = { 'slash right': 1, 'slash left': 2, 'chop down': 3, 'cut up': 4, thrust: 5 };
   function setAct(a, dur) { S.act = a; S.actT = dur; S.actDur = dur; }
   function partnerWeapon() { const p = S.pp; return WEAPONS[p.weapons[p.weapon]] || WEAPONS.hands; }
-  function partnerAttack(label) {
+  function partnerAttack(label) { return ARMS12.grip(S.pp.weapons[S.pp.weapon] || 'hands', () => partnerSwing(label)); }   // (Phase 230) a two-hander is as heavy, as long and as slow in his hands as in yours
+  function partnerSwing(label) {
     const p = S.pp, w = partnerWeapon();
     if (S.down || S.atkT > 0 || S.songT > 0) return { ok: false, reason: 'busy' };
     if (w.ammo) { const k = w.ammo; if (!((p[k] || 0) > 0)) { feed(TX.gNoAmmo, 'bad'); return { ok: false, reason: 'ammo' }; } p[k]--; S.earned.spent[k] = (S.earned.spent[k] || 0) + 1; }

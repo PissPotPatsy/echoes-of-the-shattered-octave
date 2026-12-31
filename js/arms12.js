@@ -173,6 +173,8 @@ const ARMS12 = (() => {
       return fn();
     } finally { W.dmg = d0; W.reach = r0; W.speed = s0; }
   }
+  // (Phase 230) both hands on a two-hander, whoever holds it: fn runs with the weapon as it then is (js/partner19.js, js/sync19.js)
+  const grip = (wid, fn) => (S.two && isTwo(WEAPONS[wid]) ? withMods(wid, BAL.two, fn) : fn());
   // the numbers a swing will really use, for the table in the inventory and for tests
   function effective(wid, hand) {
     const W = WEAPONS[wid]; if (!W) return null;
@@ -499,7 +501,7 @@ const ARMS12 = (() => {
   try { wire(); } catch (e) { console.warn('arms12 wiring failed', e); }
   try { wireInput(); } catch (e) { console.warn('arms12 input failed', e); }
 
-  return { BAL, S, st, OFF_IDS, NEW_WEAPONS, STOCK, setSwitch, bash, classify, planKnock, setOff, stowOff, offId, offEligible, dualActive,
+  return { grip, BAL, S, st, OFF_IDS, NEW_WEAPONS, STOCK, setSwitch, bash, classify, planKnock, setOff, stowOff, offId, offEligible, dualActive,
     enforce, effective, withMods, shieldUsable, appendRows, decorateInventory, stock, load, save };
 })();
 if (typeof window !== 'undefined') window.ARMS12 = ARMS12;

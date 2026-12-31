@@ -55,7 +55,7 @@ step('with the same arms, the same hands and the same dice, your partner\'s blow
   assert.deepEqual(r.bad, []); assert.ok(r.n >= 140, 'pairs: ' + r.n);
 });
 step('what he wears counts for him, and what you wear does not', () => {
-  const r = Q(`const v = { hands: 'a_p114g_vambrace' }; const go = (mine, his) => { const f = __field('sword', 'golem', { hp: 5000, armor: mine }); __partner('glass', { cls: 'blade', armor: his }); f.hp = f.hpMax = 5000; const n = __theirs(f, [0.1, 0.5]).lost; PARTNER19.leave('silent'); return n; }; return [go({}, {}), go(v, {}), go({}, v)];`);
+  const r = Q(`const v = { hands: 'a_p114g_vambrace' }; const go = (mine, his) => { const f = __field('sword', 'bosun', { hp: 5000, armor: mine }); __partner('glass', { cls: 'blade', armor: his }); f.hp = f.hpMax = 5000; const n = __theirs(f, [0.1, 0.5]).lost; PARTNER19.leave('silent'); return n; }; return [go({}, {}), go(v, {}), go({}, v)];`);
   assert.equal(r[0], r[1]); assert.ok(r[2] > r[0], JSON.stringify(r));
 });
 //NEXT
