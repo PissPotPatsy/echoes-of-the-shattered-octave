@@ -1935,7 +1935,7 @@ function inventoryDoll(p = G.player) {
   ${feet && metal(feet) ? '<path d="M75 155V170M100 155V170" stroke="#d1d1bc"/>' : ''}
   ${weaponArt}
   ${shield && !blocked ? `<path d="M120 86L145 91L142 119L130 ${shield.name.includes('Kite') ? '145' : '128'}L117 118Z" fill="#6d5140" stroke="#b8a16b" stroke-width="3"/><path d="M130 95L130 123M122 106H139" stroke="#b8a16b"/>` : ''}
-  </g></svg><figcaption><img src="img/face_${[1, 2, 3, 4, 5, 6].includes(p.face) ? p.face : 1}.jpg" alt="Chosen character portrait" width="28" height="28"> ${weapon.name}${shield && blocked ? ' · shield stowed' : ''}</figcaption></figure>`;
+  </g></svg><figcaption><img src="img/face_${[1, 2, 3, 4, 5, 6, 7].includes(p.face) ? p.face : 1}.jpg" alt="Chosen character portrait" width="28" height="28"> ${weapon.name}${shield && blocked ? ' · shield stowed' : ''}</figcaption></figure>`;
 }
 function renderInventory() {
   const p = G.player, AR = armorRating(), AN = armorNoise();
@@ -1961,7 +1961,7 @@ function renderInventory() {
 }
 function renderCharacter() {
   const p = G.player; const stage = p.glass >= 100 ? 'Heartglass' : p.glass >= 40 ? 'Set' : p.glass >= 15 ? 'Frost' : p.glass > 0 ? 'Ringing' : 'Unglassed';
-  openModal(`<h2>${p.name}</h2><button class="dfbtn small close" id="x">Close</button><div class="row"><div class="col" style="flex:0 0 18cqw"><img src="img/face_${[1, 2, 3, 4, 5, 6].includes(p.face) ? p.face : 1}.jpg" style="width:16cqw;height:16cqw;border:2px solid #0b0806"><p class="muted">${p.cls.name}<br>Level ${p.level} · ${p.xp} xp<br>${p.cls.hz}</p></div>
+  openModal(`<h2>${p.name}</h2><button class="dfbtn small close" id="x">Close</button><div class="row"><div class="col" style="flex:0 0 18cqw"><img src="img/face_${[1, 2, 3, 4, 5, 6, 7].includes(p.face) ? p.face : 1}.jpg" style="width:16cqw;height:16cqw;border:2px solid #0b0806"><p class="muted">${p.cls.name}<br>Level ${p.level} · ${p.xp} xp<br>${p.cls.hz}</p></div>
   <div class="col"><div class="attrs">${ATTRS.map(a => `<div><span>${a}</span><b>${p.attrs[a]}</b></div>`).join('')}</div>
   <h3>Vitals</h3><div>Health ${Math.ceil(p.hp)} / ${p.hpMax}</div><div class="bar-h"><i style="width:${100 * p.hp / p.hpMax}%;background:var(--red)"></i></div>
   <div>Fatigue ${Math.round(p.fat)} / ${p.fatMax}</div><div class="bar-h"><i style="width:${100 * p.fat / p.fatMax}%;background:var(--green)"></i></div>

@@ -135,7 +135,7 @@ const PEOPLE229 = (() => {
     const c = choose(e, s, P), F = c && figOf(e, who, c.mv); if (!F) return null; const o = octant(e, s), m = P.state ? P.state(e, F, c.mv) : c.mv; s.shown = { mv: c.mv, i: c.i, o, m };
     let sp = E.frameOrNear(F.fig, m, c.i, o); if (!sp) sp = s.pk && s.pf === F ? s.pk : E.getFrame(F.fig, m, c.i, o, true);
     // (what comes next of an act is painted while there is leave to, so that it comes whole)
-    if (s.act && running(s.act) && E.budget() > 0) { const n = F.MOVES[c.mv].n; for (let j = c.i + 1; j < n && j < c.i + 5 && E.budget() > 0; j++) E.getFrame(F.fig, c.mv, j, o); }
+    if (s.act && running(s.act) && E.budget() > 0) { const mv = F.fig.from ? c.mv : m, n = F.MOVES[mv].alone ? 0 : F.MOVES[mv].n; for (let j = c.i + 1; j < n && j < c.i + 5 && E.budget() > 0; j++) E.getFrame(F.fig, mv, j, o); }   // (his brighter pictures are made from the plain one; hers, sat or walking, are pictures of their own)
     if (sp) { s.pk = sp; s.pf = F; } return sp;
   }
 

@@ -126,6 +126,7 @@ const CARD21 = (() => {
       4: { skin: [224, 186, 166], hair: [28, 24, 30], style: 'fringe', wear: 'hood', wearCol: [42, 46, 64], eyeY: 41, chinY: 80 },
       5: { skin: [172, 120, 90], hair: null, style: 'bald', scar: true, eyeY: 50, chinY: 75 },
       6: { skin: [226, 192, 174], hair: [198, 202, 208], style: 'long', streak: true, eyeY: 45, chinY: 80 },
+      7: { skin: [196, 142, 104], hair: [40, 36, 34], style: 'knot', eyeY: 48, chinY: 84 },   // (Phase 229) Lyra Ashgrove, when she is played (js/prologue17.js): dark, her hair put up. Not one of the six a traveller chooses from
     },
   };
   // BODY's shared table (js/gearlook21.js, GEARLOOK21) is the source of truth for what each piece IS (shape, material,
@@ -205,7 +206,7 @@ const CARD21 = (() => {
       for (const id of Object.keys(S.ARMOR)) { const o = adaptArmor(S.ARMOR[id], LOCAL.armor[id]); if (o) A.armor[id] = o; }
       for (const id of Object.keys(S.WEAPONS)) A.weapons[id] = adaptWeapon(S.WEAPONS[id], LOCAL.weapons[id]);
       for (const id of Object.keys(LOCAL.calling)) { const c = S.CALLINGS && S.CALLINGS[id]; A.calling[id] = Object.assign({}, LOCAL.calling[id], c ? { coat: c.coat, cloak: c.accent } : {}); }
-      for (const n of [1, 2, 3, 4, 5, 6]) {
+      for (const n of [1, 2, 3, 4, 5, 6, 7]) {
         const f = S.FACES && S.FACES[n], lf = LOCAL.faces[n];
         A.faces[n] = Object.assign({}, lf, f ? { skin: f.skin, hair: lf.hair ? f.hair : null } : {});
       }
@@ -305,7 +306,7 @@ const CARD21 = (() => {
     if (!p || typeof p !== 'object') return L;
     const cid = p.cls && typeof p.cls === 'object' ? p.cls.id : p.cls;
     const ci = CLS_IDS.indexOf(cid); L.ci = ci >= 0 ? ci : 0; L.cls = CLS_IDS[L.ci];
-    L.face = [1, 2, 3, 4, 5, 6].includes(p.face) ? p.face : 1;
+    L.face = [1, 2, 3, 4, 5, 6, 7].includes(p.face) ? p.face : 1;
     const glassed = !!p.glassed;   // as js/gearlook21.js reads it (the Dissonant Blade's left arm)
     L.glass = glassed ? clamp(Math.round(Number.isFinite(p.glass) ? p.glass : 0), 0, 100) : -1;
     const ar = p.armor && typeof p.armor === 'object' ? p.armor : {};
@@ -323,7 +324,7 @@ const CARD21 = (() => {
     if (!o || typeof o !== 'object') return null;
     const L = { v: 1, cls: 'blade', ci: 0, face: 1, glass: -1, head: null, body: null, hands: null, feet: null, shield: null, cape: null, stowed: false, weapon: 'hands', off: null };
     const ci = CLS_IDS.indexOf(o.cls); L.ci = ci >= 0 ? ci : clamp(o.ci | 0, 0, 5); L.cls = CLS_IDS[L.ci];
-    L.face = [1, 2, 3, 4, 5, 6].includes(o.face) ? o.face : 1;
+    L.face = [1, 2, 3, 4, 5, 6, 7].includes(o.face) ? o.face : 1;
     L.glass = Number.isFinite(o.glass) && o.glass >= 0 ? clamp(Math.round(o.glass), 0, 100) : -1;
     for (const s of SLOTS) L[s] = armorOk(o[s], s) ? o[s] : null;
     L.weapon = weaponOk(o.weapon) ? o.weapon : 'hands';
@@ -948,6 +949,7 @@ const CARD21 = (() => {
           section(X, cz + 1.7, cz + RZ + 0.45, (z) => [hc[0] - 0.3, 0], (z) => (RX + 0.4) * Math.sqrt(Math.max(0, 1 - ((z - cz) / (RZ + 0.45)) ** 2)), (z) => (RD + 0.36) * Math.sqrt(Math.max(0, 1 - ((z - cz) / (RZ + 0.45)) ** 2)), hair);
           if (fc.style !== 'bald') section(X, cz - 2.6, cz + 1.9, (z) => [hc[0] - 0.45, 0], (z) => (RX + 0.32) * Math.max(0.6, prof(z)), (z) => (RD + 0.25) * Math.max(0.6, prof(z)), hair, { arc: 1.2 });
         }
+        if (fc.style === 'knot' && wear !== 'hood' && wear !== 'cowl') { next(); sphere(X, [hc[0] - RD - 0.9, 0, cz - 0.9], 1.6, hair); }
         if (fc.style === 'braids') {
           for (const s of [1, -1]) {
             next();

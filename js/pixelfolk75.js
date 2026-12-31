@@ -387,9 +387,9 @@ const PIXELFOLK = (() => {
       },
     };
   }
-  // --- Lyra Ashgrove: green-grey shawl, brown dress, a red braid over her shoulder.
+  // --- Lyra Ashgrove: "small and dark and plainly dressed" (Book One, l.1406): grey shawl, dark skirt, her hair put up in a knot. (Phase 229: it was a red braid.)
   {
-    const skin = ramp('#cfa487'), hair = ramp('#98432a'), shawl = ramp('#4f5a49'), dress = ramp('#75503b'), under = ramp('#8a6a52'), boots = ramp('#3b2a20'), eye = ramp('#d8d2c4'), lip = ramp('#b0705f'), cord = ramp('#c8b58a');
+    const skin = ramp('#c08a66'), hair = ramp('#2e2926'), shawl = ramp('#5c5747'), dress = ramp('#4c3b39'), under = ramp('#43372f'), boots = ramp('#3b2a20'), eye = ramp('#d8d2c4'), lip = ramp('#a0604e');
     C.lyra = {
       body: Object.assign({}, BODY, { s: 0.95, shW: 14, hipW: 6, toeOut: 0.1, stride: 0.27 }),
       idleArms(P, J0) {                                          // hands held together at her waist
@@ -412,9 +412,7 @@ const PIXELFOLK = (() => {
           paint: (t, az) => { const a = abs(az); if (a < 0.1 + t * 0.34) { P_skip = true; return; } if (t > 0.9 + 0.1 * h2((az * 9) | 0, 7)) { P_skip = true; return; } if (a < 0.2 + t * 0.34 || t > 0.86) P_off = 1; else if (sin(az * 7 + t * 4) > 0.7) P_off = -1; } });
         const hd = head(J, P, { s: 0.86, skin, eye, hair, lip, female: true, hairline: (az, a) => a < 0.9 ? 0.5 - 0.12 * abs(sin(az * 2.2)) : a < 1.6 ? 0.05 : -0.9 });
         ball(add(hd.c, add(mul(hd.fw, -1.8), [0, 0, 1])), 10.2, 11.4, { ramp: hair, rd: 10.4, yaw: hd.yaw, paint: (az, el) => { const a = abs(az); if (a < 1.05 || el < (a < 1.9 ? -0.3 : -0.86)) P_skip = true; else if (sin(az * 10 + el * 3) > 0.5) P_off = -1; else if (el > 0.45 && sin(az * 10) < -0.7) P_off = 1; } });
-        // the braid: down past her left collarbone, swinging a little as she walks
-        let p = add(hd.c, add(mul(hd.side, 7.6), [0, -1, -6])); const swg = (P.swing || 0) * 1.6;
-        for (let i = 0; i < 9; i++) { const q = add(p, [0.9 - i * 0.16 + swg * i * 0.12, i < 4 ? 3.4 : 0.5, -4.1]); capsule(p, q, 3.2 - i * 0.12, 3.1 - i * 0.12, { ramp: i === 8 ? cord : hair, paint: (t) => { if (t > 0.55) P_off = -1; else if (t < 0.25) P_off = 1; } }); p = q; }
+        ball(add(hd.c, add(mul(hd.fw, -10.6), [0, 0, -1])), 4.6, 4.6, { ramp: hair, paint: (az, el) => { if (sin(az * 4 + el * 5) > 0.6) P_off = -1; } });   // the knot
       },
     };
   }

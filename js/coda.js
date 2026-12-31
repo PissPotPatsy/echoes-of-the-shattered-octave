@@ -344,6 +344,7 @@ const RING_TX = {
   kaelenName: '"<i>Kaelen.</i>"',
   sitHere: '"You don\'t want something said," he said. "You want somebody to sit here. I can do that one."',
   sat: 'So he sat there, a yard away in the wet moss, with a nine-foot automaton standing over the pair of them with its left hand open and nothing in it, and the lamps burning down, and the ship creaking in the dark, and four hundred and thirty-two people murmuring in her hold.',
+  satCloak: 'So he sat there, a yard away in the wet moss, with a nine-foot automaton standing over the pair of them holding a child\'s red cloak, and the lamps burning down, and the ship creaking in the dark, and four hundred and thirty-two people murmuring in her hold.',
   satAlone: 'So he sat there, a yard away in the wet moss, … and the lamps burning down, and the ship creaking in the dark, and four hundred and thirty-two people murmuring in her hold.',
   hand: 'And at some point before dawn Lyra Ashgrove put her hand out sideways, without looking, and found his good one, and did not let go of it, and did not forgive him either.',
   both: 'Both of those things were true at the same time, and would be for a long while yet.',
