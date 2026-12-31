@@ -2,17 +2,21 @@
 //  pair229 — Phase 229 (30 Dec 2026): what Kaelen and Lyra do beside you, and in a fight.
 //
 //  The owner, 30 Dec: "keep to the lore Bible". He breaks; she listens. "He did not fight like a soldier. He fought like a man breaking up
-//  a wall" (Book One, l.1602); "she was not a fighter and knew it" (l.4499), and she harms nobody here.
+//  a wall" (Book One, l.1602); "she was not a fighter and knew it" (l.4499), and she harms nobody here. (In the plaza she does, twice, and is
+//  sick after it: l.4483, 4497. That is the story's, and hers; it is not a way of fighting.) Lines are of the manuscript of 30 Dec 2026, the last edit.
 //
 //    Kaelen's blow   one in a fixed order: into it and through ("into the nearest hound's flank and through it", l.1602); down from above
 //                    ("a pale blue fist came down through the middle of it", l.1618); a backhand for the next [PROPOSED]. On anything large, the
 //                    knee first ("went under it and hit the thing in the knee-joint", l.3290). As often and as hard as before (js/party.js)
-//    drinks it       a machine, or a Legionnaire's bell, that has one blow left in it: the hand laid flat, and the sound goes into the arm (l.1891, 3304)
-//    looks at it     after the last of them, the arm hanging bright, he looks down at it (l.1654)
+//    drinks it       a machine, or a Legionnaire's bell, that has one blow left in it: the hand laid flat, and the sound goes into the arm (l.1891,
+//                    3304). It is what he does when he "could not get at the knee", and he knows what it costs (l.3300)
+//    looks at it     after the last of them, the arm hanging bright, he looks down at it (l.1654). After hounds and their kind it is dark first, "with no more
+//                    light in it than a bottle, like something that has fed and lain down" (l.1630)
 //    Dissonant Blade he runs to it over the ground, "at a dead run" (l.6388), and does not simply arrive. He goes round you, and round nobody and
 //                    nothing else: a wall or a post stops him. Never into water nor off a drop. A run that ends in no blow costs him little
 //    between         one step across, when something comes at you, or at Lyra ("the way he stood between the Cantor and the rest of the world", l.1685)
-//    the arm locks   a hand-press struck at him: one knee, and the arm "would not answer him at all" (l.4465). 3 s, once a fight, and never his death
+//    the arm locks   a hand-press struck at him: one knee, and the arm "would not answer him at all" (l.4465). 3 s, once a fight, and never his
+//                    death. It lasts as long as the press rings: he "could not have got up for a kingdom until it stopped" (l.5434)
 //    hurt, hum       he folds half a beat late (l.4451); below a third of his health he hums (l.1257)
 //    Lyra            hums as she goes; gives ground with her face to it (l.4499); whistles, and points at the one it stopped (l.4501, 4507); sings, and it
 //                    costs her (l.3592); comes close for the tending breath (l.987, 1149); goes flat when something heavy is drawn back behind her
@@ -36,7 +40,7 @@ const PAIR229 = (() => {
     every: 1.3, reach: 1.0, over: 0.5, pace: 2.4, arm: 0.7,       // his blow: how often, how near he goes, how far off it still lands, his walk (all but `over` js/party.js's own); and the last step in, to where his arm reaches it
     BLOW: { through: [0.68, 0.357], above: [0.70, 0.4375], back: [0.66, 0.357], knee: [0.80, 0.4375], drink: [1.5, 0.6] },   // seconds, and the part of it at which it lands: where the picture has it land (js/figs229a.js MARKS); what he drinks is gone a moment after his hand is on it
     large: 1.2, last: 8, hold: 0.3,                               // what is large; health that is one blow (and half his level); from where in it the thing is held
-    look: 1.6, calm: 0.5, breaks: 6.5,                            // looks at the arm; so long after the last of them; not if you are further off than this
+    look: 1.6, calm: 0.5, fed: 1.2, breaks: 6.5,                  // looks at the arm; so long after the last of them; or so long, dark, when it was hounds; not if you are further off than this
     RUN: { far: 7, time: 0.5, slow: 5, fast: 12, stop: 0.78, most: 0.9, step: 0.12, near: 0.63, drop: 0.5, hit: [0.7, 0.3125], lands: 1.6, back: 5, wide: 3, reel: 1.5 },
     BET: { from: 7, near: 2.2, out: 1.45, side: 0.5, far: 3.6, dur: 0.5, most: 1.0, sp: 4.6, again: 8 },   // (out in front of you, a little to one side, and not over your sight)
     lock: 3, fight: 10, hurt: 0.5, beat: 0.1, low: 0.35,
@@ -66,7 +70,7 @@ const PAIR229 = (() => {
   const level = (a, b) => Math.abs(gnd(a.x, a.y) - gnd(b.x, b.y)) <= MELEE_RISE;
 
   // what each is doing: never on the figure, never saved
-  const ST = new WeakMap(), of = (e) => { let s = ST.get(e); if (!s) ST.set(e, s = { n: 0, blow: null, run: null, look: 0, fought: false, calm: 0, bet: null, betT: 0, lock: 0, locked: false, quiet: 0, hp: null, hurt: 0, wait: 0, str: 0, tend: -9, tendT: 0, round: 0, slow: 0, px: null, py: 0, pt: -9, hold: 0, dropT: 0, t: 0, faced: false }); return s; };
+  const ST = new WeakMap(), of = (e) => { let s = ST.get(e); if (!s) ST.set(e, s = { n: 0, blow: null, run: null, look: 0, fought: false, fed: false, calm: 0, bet: null, betT: 0, lock: 0, locked: false, quiet: 0, hp: null, hurt: 0, wait: 0, str: 0, tend: -9, tendT: 0, round: 0, slow: 0, px: null, py: 0, pt: -9, hold: 0, dropT: 0, t: 0, faced: false }); return s; };
   const low = () => { const P = G.party; return !!P && P.hp < partyMax(P.id) * B.low; };
   const large = (o) => { const d = o.def; return !d.cacophony && !!(d.machine || (o.scale || d.scale || 1) >= B.large); };
   const bell = (o) => !!(o.def.machine || (o.def.core && !o.def.nobell));
@@ -80,14 +84,14 @@ const PAIR229 = (() => {
     b.hit = true; e.atkT = B.every;
     if (!at(o)) { o = null; let bd = 1e9; for (const q of G.ents) if (at(q) && q.state === 'chase') { const d = hyp(q.x - e.x, q.y - e.y); if (d < bd) { bd = d; o = q; } } }   // (it fell, or got away: the next one has it)
     if (!o) { st.air++; e.atkT = B.every * 0.5; sfx('swing', {}); return; }
-    s.fought = true; st.blows++; let n = rndi(5, 11) + lvl(); if (b.mv === 'drink') { n = Math.max(n, Math.ceil(o.hp)); st.drinks++; pic('light', e, 0.65, null, 5); }
+    s.fought = true; s.fed = !!o.def.cacophony; st.blows++; let n = rndi(5, 11) + lvl(); if (b.mv === 'drink') { n = Math.max(n, Math.ceil(o.hp)); st.drinks++; pic('light', e, 0.65, null, 5); }
     partyHit(o, n, false); partyNoise(0.8);
   }
   // his way to it: straight, as ever; and round you, once he has walked up against you (he used to stand there pushing)
   function goes(e, s, foe, dt, x) {
     s.slow = s.px != null && s.t - s.pt < 0.1 && hyp(e.x - s.px, e.y - s.py) < B.pace * dt * 0.3 ? s.slow + dt : 0; s.px = e.x; s.py = e.y; s.pt = s.t;
     if (s.round > 0) s.round -= dt; else if (s.slow > 0.15) { s.round = 0.6; s.slow = e.stuckT = 0; }
-    const n = s.round > 0 ? strideTo(e, foe, around(e, foe), e.x, e.y, foe.x, foe.y, 0.12) : null, k = n ? 4 : 0; return Object.assign({ sp: B.pace, x: n ? e.x + (n[0] - e.x) * k : foe.x, y: n ? e.y + (n[1] - e.y) * k : foe.y }, x);
+    const n = s.round > 0 ? strideTo(e, foe, around(e, foe, true), e.x, e.y, foe.x, foe.y, 0.12) : null, k = n ? 4 : 0; return Object.assign({ sp: B.pace, x: n ? e.x + (n[0] - e.x) * k : foe.x, y: n ? e.y + (n[1] - e.y) * k : foe.y }, x);
   }
   function blows(e, s, foe, d, dt) {
     if (e.atkT == null) e.atkT = 0;
@@ -115,9 +119,9 @@ const PAIR229 = (() => {
     const g0 = gnd(x0, y0), g = gnd(x, y); if (g - g0 > STEP_UP || g0 - g > R.drop || (m.smooth && g > g0 + 0.02 && m.gradeAt(x, y) > MAX_GRADE)) return 2;
     let hit = 0; for (const q of near) { const a = hyp(q.x - x, q.y - y); if (a < q.r && a < hyp(q.x - x0, q.y - y0)) { if (!q.who) return 2; hit = 1; } } return hit;
   }
-  const around = (e, foe) => {
+  const around = (e, foe, walks) => {   // (walking, he goes round a trunk or a stone too; it is the run that they stop)
     const L = [{ x: Engine.cam.x, y: Engine.cam.y, r: B.RUN.near, who: 1 }], ps = PS(); if (ps) L.push({ x: ps.x, y: ps.y, r: B.RUN.near, who: 1 });
-    for (const q of G.ents) if (q !== e && q !== foe && q.solid && !q.hidden && !q.dead && hyp(q.x - e.x, q.y - e.y) < B.RUN.far + 3) L.push({ x: q.x, y: q.y, r: (q.radius || 0.3) + 0.22, who: q.kind === 'npc' ? 1 : 0 }); return L;
+    for (const q of G.ents) if (q !== e && q !== foe && q.solid && !q.hidden && !q.dead && hyp(q.x - e.x, q.y - e.y) < B.RUN.far + 3) L.push({ x: q.x, y: q.y, r: (q.radius || 0.3) + 0.22, who: walks || q.kind === 'npc' ? 1 : 0 }); return L;
   };
   // the next step of `s` toward (tx, ty): round a person, and stopped by anything else. [x, y] or null
   function strideTo(e, foe, near, x, y, tx, ty, s) {
@@ -156,7 +160,7 @@ const PAIR229 = (() => {
     if (!r.hit && r.t >= R.hit[0] * R.hit[1]) {
       r.hit = true; const at = (q) => foeOk(q) && hyp(q.x - e.x, q.y - e.y) <= R.lands && level(e, q); if (!at(o)) o = G.ents.find((q) => at(q) && q.state === 'chase');
       if (!o) { pullsUp(e, s, foeOk(r.foe) ? TX.short : TX.nobody); return { }; }
-      st.landed++; s.fought = true; partyNoise(3); sfx('crack'); const x = o.x, y = o.y, line = `Kaelen's glass arm comes down on ${theName(o.def.name, false)} like a struck bell. Everything near it reels.`;
+      st.landed++; s.fought = true; s.fed = !!o.def.cacophony; partyNoise(3); sfx('crack'); const x = o.x, y = o.y, line = `Kaelen's glass arm comes down on ${theName(o.def.name, false)} like a struck bell. Everything near it reels.`;
       partyHit(o, o.def.cacophony ? 40 : 26, true);
       for (const q of G.ents) if (q !== o && foeOk(q) && hyp(q.x - x, q.y - y) < R.wide) q.stun = Math.max(q.stun || 0, R.reel); say(line, 'good', 3000);
     }
@@ -179,7 +183,7 @@ const PAIR229 = (() => {
   // two strides to get there, as he got to her at the Boar (l.1594), round you if he was behind you; and then he stands in the way of it a moment
   function across(e, s, foe, dt) {
     const N = B.BET, b = s.bet, d = hyp(b.x - e.x, b.y - e.y), face = foeOk(b.foe) ? Math.atan2(b.foe.y - e.y, b.foe.x - e.x) : null; b.t += dt; if (!foeOk(b.foe) || (foe && hyp(foe.x - e.x, foe.y - e.y) <= B.reach + 0.4)) return null;
-    if (b.at == null) { if (d <= 0.15) { b.at = b.t; act(e, 'between', { dur: N.dur }); } else { if (b.t > N.most) return null; const n = strideTo(e, b.foe, around(e, b.foe), e.x, e.y, b.x, b.y, Math.min(d, 0.12)); return n ? { x: e.x + (n[0] - e.x) * Math.min(4, d / 0.12), y: e.y + (n[1] - e.y) * Math.min(4, d / 0.12), sp: N.sp } : null; } }
+    if (b.at == null) { if (d <= 0.15) { b.at = b.t; act(e, 'between', { dur: N.dur }); } else { if (b.t > N.most) return null; const n = strideTo(e, b.foe, around(e, b.foe, true), e.x, e.y, b.x, b.y, Math.min(d, 0.12)); return n ? { x: e.x + (n[0] - e.x) * Math.min(4, d / 0.12), y: e.y + (n[1] - e.y) * Math.min(4, d / 0.12), sp: N.sp } : null; } }
     return b.t - b.at < N.dur ? { face } : null;
   }
 
@@ -202,9 +206,9 @@ const PAIR229 = (() => {
     s.betT -= dt;
     if (s.bet) { const r = across(e, s, foe, dt); if (r) return r; s.bet = null; stop(e, 'between'); }
     if (s.betT <= 0) { s.betT = 0.15; const b = between(e, s); if (b) { s.bet = b; s.betT = B.BET.again; st.steps++; const r = across(e, s, foe, 0); if (r) return r; } }
-    if (foe) { s.calm = 0; if (s.look) { s.look = 0; stop(e, 'look'); } return blows(e, s, foe, Math.sqrt((foe.x - e.x) ** 2 + (foe.y - e.y) ** 2), dt); }
+    if (foe) { if (s.calm && s.fed) pic('light', e, null, null); s.calm = 0; if (s.look) { s.look = 0; stop(e, 'look'); } return blows(e, s, foe, Math.sqrt((foe.x - e.x) ** 2 + (foe.y - e.y) ** 2), dt); }
     if (s.look > 0) { if ((s.look -= dt) > 0 && o.d < B.breaks) return { }; s.look = 0; stop(e, 'look'); return null; }
-    if (s.fought) { if (o.d >= B.breaks) s.fought = false; else if ((s.calm += dt) >= B.calm) { s.fought = false; s.calm = 0; s.look = B.look; st.looks++; act(e, 'look', { dur: B.look }); } if (s.look || s.fought) return { }; }   // (he stays where it ended)
+    if (s.fought) { if (o.d >= B.breaks) s.fought = false; else { if (s.fed && !s.calm) pic('light', e, 0.05, null, B.fed); if ((s.calm += dt) >= (s.fed ? B.fed : B.calm)) { s.fought = false; s.calm = 0; s.look = B.look; st.looks++; if (s.fed) pic('light', e, null, null); act(e, 'look', { dur: B.look }); } } if (s.look || s.fought) return { }; }   // (he stays where it ended)
     return null;
   }
   function lyra(e, s, foe, dt, o) {
@@ -257,7 +261,8 @@ const PAIR229 = (() => {
     const N = B.RING, held = stops(); if (!thing || w > (held ? N.first : N.comes) || !(w > 0) && !R1) return;
     if (!R1) {
       const a0 = Math.atan2(thing.y - RING.by, thing.x - RING.bx); let at = null;
-      for (let r = N.from; r > 3 && !at; r -= 0.75) for (const q of [1, -1, 1.5, -1.5, 0.5, -0.5, 0].map((k) => k * N.side[0])) { const x = thing.x + Math.cos(a0 + q) * r, y = thing.y + Math.sin(a0 + q) * r; if (!G.map.isBlocked(x | 0, y | 0)) { at = [x, y, q < 0 ? -1 : 1]; break; } } if (!at) return;
+      for (let r = N.from; r > 3 && !at; r -= 0.75) for (const q of [1, 1.6, 0.5, -1, -1.6, -0.5].map((k) => k * N.side[0] * (Math.cos(a0) > 0 ? -1 : 1))) {   // (on the side it leaves open to her, and never straight behind it)
+        const x = thing.x + Math.cos(a0 + q) * r, y = thing.y + Math.sin(a0 + q) * r; if (!G.map.isBlocked(x | 0, y | 0)) { at = [x, y, q < 0 ? -1 : 1]; break; } } if (!at) return;
       const e = hydrate({ kind: 'deco', sprite: 'kaelen', x: at[0], y: at[1], scale: 1, solid: false, nopick: true, transient: true }); e.solid = false; e.m229ring = true; e.facing = Math.atan2(thing.y - at[1], thing.x - at[0]); G.ents.push(e);
       R1 = { e, x: at[0], y: at[1], k: at[2], w, mate: null }; const m = partyEnt(); if (m && G.party && G.party.id === 'kaelen' && !m.hidden) { m.hidden = true; R1.mate = m; } act(e, 'run', { dur: 0.5, loop: true }); if (held && w > RING.opens + 0.5) bronze(thing, a0);
     }

@@ -63,7 +63,7 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
       };
       window.__table = (who, sets, N, o) => sets.map(([name, set, oo]) => { const s = [0, 0, 0, 0, 0]; for (let n = 1; n <= N; n++) __bout(who, set, n, Object.assign({}, o, oo)).forEach((v, i) => { s[i] += v; }); return [name, ...s.map((v) => +(v / N).toFixed(2))]; });
     });
-    if (process.env.EVAL) { console.log(JSON.stringify(await Q(new Function('return (' + require('fs').readFileSync(process.env.EVAL, 'utf8') + ')()')), null, 1)); console.log('errors', errors.slice(0, 5)); return; }
+    if (process.env.EVAL) { await Q(() => { window.__mv = (e) => { const n = PP.now(e || __c); return n ? n.mv : ''; }; window.__rel = (e) => [+(e.x - Engine.cam.x).toFixed(2), +(e.y - Engine.cam.y).toFixed(2)]; }); console.log(JSON.stringify(await Q(new Function('return (' + require('fs').readFileSync(process.env.EVAL, 'utf8') + ')()')), null, 1)); console.log('errors', errors.slice(0, 5)); return; }
     if (process.env.BENCH) {
       const rows = await Q(() => ({ field: [__field(), __Fn], kaelen: __table('kaelen', [['hounds x2', ['hound', 'hound']], ['hounds x4', ['hound', 'hound', 'hound', 'hound']], ['weaverlings x3', ['weaverling', 'weaverling', 'weaverling']], ['proctors x2', ['proctor', 'proctor']], ['tongueless x2', ['tongueless', 'tongueless']], ['outrider', 'outrider'], ['cutter-man', 'marine'], ['quiet', 'quiet'], ['dirge', 'dirge'], ['warden', 'warden'], ['brood-mother', 'broodmother'], ['golem', 'golem'], ['legionnaires x2', ['legionnaire', 'legionnaire']]], 12, {}),
         blade: __table('kaelen', [['hounds x4, X', ['hound', 'hound', 'hound', 'hound']], ['proctors x2, X', ['proctor', 'proctor']], ['warden, X', 'warden'], ['dirge, X', 'dirge']], 12, { abil: true }),
@@ -107,6 +107,10 @@ const step = async (name, fn) => { if (ONLY && !name.includes(ONLY)) return; try
     await step('after the last of them he looks at the arm; not between two; and not if you walk away from him', async () => {
       const r = await Q(() => { const e = __stage('kaelen', { at: [0, -2] }), a = __foe('hound', 0, -3, { hp: 1 }), b = __foe('hound', 0, -6, { hp: 1 }); __still(a); __still(b); const L = __acts(9, e).filter((q) => q[0]); const e2 = __stage('kaelen', { at: [0, -2] }); __still(__foe('hound', 0, -3, { hp: 1 })); __until(() => __mv(e2) === 'look', 5); Engine.cam.y += 5; __run(0.1); return [L, __mv(e2)]; });
       J(r); const k = r[0].map((q) => q[0]); assert.equal(k.filter((q) => q === 'look').length, 1); assert.equal(k[k.length - 1], 'look'); assert.ok(Math.abs(r[0][k.length - 1][1] - 1.6) < 0.1); assert.notEqual(r[1], 'look');
+    });
+    await step('after hounds the arm is dark a moment, fed and lain down, and then it blazes and he looks at it; after men it is not; another coming ends it', async () => {
+      const r = await Q(() => { const go = (t, two) => { const e = __stage('kaelen', { at: [0, -2] }), f = __still(__foe(t, 0, -3, { hp: 1 })); f.def = Object.assign({}, f.def, { press: false }); __until(() => f.dead, 5); __until(() => !PR.of(e).blow, 2); let lo = 9, n = 0, hi = 0; if (two) { __run(0.3); lo = PP.lit(e); const g = __still(__foe('hound', 0, -4, { hp: 900 })); __run(0.05); return [+lo.toFixed(2), +PP.lit(e).toFixed(2) >= 0.3]; } while (__mv(e) !== 'look' && n < 240) { lo = Math.min(lo, PP.lit(e)); n++; update(1 / 60); } hi = PP.lit(e); return [+lo.toFixed(2), +(n / 60).toFixed(1), hi > 0.7]; }; return [go('hound'), go('proctor'), go('hound', true)]; });
+      J(r); assert.ok(r[0][0] < 0.1 && r[0][1] > 1 && r[0][1] < 1.4 && r[0][2] && r[1][0] > 0.3 && r[1][1] < 0.7 && r[1][2] && r[2][0] < 0.1 && r[2][1], JSON.stringify(r));
     });
 
     // ---- Dissonant Blade
